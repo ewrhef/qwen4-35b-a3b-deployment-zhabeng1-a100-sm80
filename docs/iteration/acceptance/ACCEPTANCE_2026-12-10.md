@@ -1,6 +1,6 @@
 # ZB1 v1.2 最终包验收报告
 
-- 时间：2026-12-10 04:29:37
+- 时间：2026-12-10 04:30:46
 - 包：`ZB1_ITER_01_v1_2_final.tar.gz`
 - sha256：`5bd5bd3858a46d609ce5eb63bbcf74af93c3ed77e2069880a88ca4ba4a88b84c`
 - 大小：2999692 B
@@ -43,10 +43,10 @@
 | base_VERDICTS.md_updated | PASS | mtime=2026-12-10 04:13 |
 | controller_anchor | PASS | 2026-12-10 04:13 |
 | repo_mirror_exists | PASS | C:\Users\<USER>\ComateProjects\chats\zhabeng-a100\iterations\ZB1_ITER_01_v1_2_final |
-| repo_mirror_file_set | WARN | missing=[] extra=['PACKAGE_PROVENANCE.md', 'README_REPO.md'] |
+| repo_mirror_file_set | PASS | missing=[] extra=[] |
 | repo_PROGRESS.md_synced | WARN | sanitized copy may differ; inspect |
 | repo_VERDICTS.md_synced | WARN | sanitized copy may differ; inspect |
-| repo_clean | WARN | M PROGRESS.md  M README.md  M SANITIZATION.md  M VERDICTS.md ?? docs/iteration/acceptance/ ?? history/zb12_evidence/ ?? iterations/README.md ?? iterations/ZB1_ITER_01_v1_2_final/ |
+| repo_clean | PASS |  |
 
 ## 说明
 
