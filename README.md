@@ -10,6 +10,8 @@
        ⚡ 炸 绷 计 划 · 单卡 A100-80G (sm_80) 算力极限共创社区 · 100% AI 协作打磨 ⚡
 ```
 
+🌐 **简体中文** | [English](README.en.md) | [Русский](README.ru.md)
+
 ### 🚀 把单卡 A100-80GB 炸到物理带宽的 94.4% —— 面向全网极客开放的「推理优化小社区」
 
 **Qwen4-35B-A3B · Loop2 (56 虚拟层) · INT8 W8A8 · QSA Triton 加速 · MTP 投机解码 · 自研 `sm_80` CUDA 算子 · 800K→2M 上下文 · C16+ 并发 · Go 生产网关**
@@ -27,8 +29,6 @@
 [**🎢 社区共创游乐场**](#-欢迎来到炸绷小社区这里随便你折腾) · [**🔥 六大王牌优势**](#-为什么炸绷-a100-领先社区) · [**📊 真口径战绩**](#-硬核战绩总览真实口径) · [**🏗️ 全栈架构**](#️-全栈技术架构) · [**📜 47天六大纪元**](#-项目全史47-天六大纪元极限征程) · [**🗺️ 开箱即用索引**](#️-开箱即用全仓库导航索引) · [**🚀 快速上手**](#-5-分钟上手与复现指南) · [**⚖️ 25条复审**](#-25-条技术方向复审判决精华)
 
 &lt;/div&gt;
-
-> **✨ English TL;DR** — Welcome to **ZHABENG A100**, an open, community-first inference hacking playground and 100% AI-engineered archive pushing **Qwen4-35B-A3B (MoE, E=256) + Loop2 (56 virtual layers)** to the physical edge of a **single NVIDIA A100-SXM4-80GB (`sm_80`)** inside a strict 16 GiB swap-free container. Highlights: **`qsatriton` (+22.2% single-stream `200.8 tok/s` / +34.1% C16 `1,048.8 tok/s` at 0.0000 dNLL)**, single-sample bursts up to **`318 tok/s` (`1,925 GB/s` estimated HBM bandwidth — 94.4% of A100's ceiling)**, **`plefp8` (+20.5 GB VRAM freed via NVMe PLE offload)**, **`zb12ring` (fixed hidden QSA pending-ring stride bug)**, **QAPI v1.2 Go gateway**, **25 adversarial technical verdicts**, and 47 days of full benchmarks, logs, and postmortems. **Fork it, hack it, break our records, and push single-GPU compute to the peak together!**
 
 ---
 
