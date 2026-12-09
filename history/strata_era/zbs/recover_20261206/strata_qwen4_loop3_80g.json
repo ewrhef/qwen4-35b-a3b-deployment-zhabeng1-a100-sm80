@@ -1,0 +1,53 @@
+{
+  "exe": "/opt/strata/strata",
+  "arch": "qwen4exp_q4_lite",
+  "model_name": "qwen4-35b-a3b-ud-q4_k_xl",
+  "tokenizer": "/opt/models/qwen4-q4/pack-trunk40/tokenizer",
+  "cwd": "/opt/strata",
+  "parallel": 1,
+  "args": [
+    "--pack", "/opt/models/qwen4-q4/pack-trunk40",
+    "--native", "/opt/models/qwen4-q4/qwen4-35b-a3b-trunk40.gguf",
+    "--native-dense-gguf", "/opt/models/qwen4-q4/qwen4-35b-a3b-trunk40.gguf",
+    "--ple-gguf", "/opt/models/qwen4-q4/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+    "--expert-profile", "/opt/models/qwen4-q4/expert-profile.bin",
+    "--expert-cache", "24576",
+    "--prefill", "8192",
+    "--max-context", "1048576",
+    "--kv", "int8",
+    "--vram-reserve-mib", "512",
+    "--mtp", "/opt/models/qwen4-q4/mtp-rt",
+    "--spec", "3",
+    "--spec-min-p", "0.5",
+    "--loop-adapter", "/opt/models/qwen4-strata/Qwen4-35B-A3B-Loop.safetensors",
+    "--loop-passes", "3",
+    "--loop-coda", "universal"
+  ],
+  "log": "/data/logs/engine_child.log",
+  "env": {
+    "STRATA_PREFILL_CPU_SHARE": "0",
+    "STRATA_SELECT_TWO_PASS": "1",
+    "STRATA_QSA_ROWS": "1",
+    "STRATA_ATTN_DAILY": "1",
+    "STRATA_EXPDEC": "1",
+    "STRATA_SIDE_MIXER": "1",
+    "STRATA_B6_MMVQ_ROWS": "1",
+    "STRATA_QSA_SPLIT_ATTN": "1",
+    "STRATA_PF_FUSED_NT": "256",
+    "STRATA_PF_BATCH": "128",
+    "STRATA_PF_FUSED_WS": "1",
+    "STRATA_PLE_COMPACT": "1",
+    "STRATA_PLE_COPY_STREAM": "1",
+    "STRATA_EMBED_VRAM": "1",
+    "STRATA_DEQUANT_SIDE": "1",
+    "STRATA_PREFILL_ROUTED_STREAM": "1"
+  },
+  "vision": {
+    "exe": "/opt/strata/strata-vision",
+    "mmproj": "/opt/models/qwen4-q4/mmproj-BF16.gguf",
+    "model": "/opt/models/qwen4-q4/qwen4-35b-a3b-trunk40.gguf",
+    "gpu": true,
+    "max_tokens": 300,
+    "threads": 4
+  }
+}

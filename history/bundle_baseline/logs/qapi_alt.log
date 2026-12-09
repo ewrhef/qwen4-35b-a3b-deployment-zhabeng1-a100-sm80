@@ -1,0 +1,3 @@
+{"time":"2026-12-05T08:30:57.089494877Z","level":"WARN","msg":"bbr unavailable","current":"cubic","err":null,"kernel_msg":"sysctl: setting key \"net.ipv4.tcp_congestion_control\", ignoring: Read-only file system","hint":"host must load the bbr module and expose writable /proc/sys; QUIC tunnel traffic does not use TCP CC"}
+{"time":"2026-12-05T08:30:57.090419864Z","level":"INFO","msg":"skystar relay listening","addr":"127.0.0.1:18081","upstream":"http://127.0.0.1:8080","vendor":"qwen3.8-flash-iq3s","model":"qwen4-35b-a3b-ud-q4_k_xl","context":1048576,"max_slots":1}
+{"time":"2026-12-05T08:30:57.317496948Z","level":"INFO","msg":"warmup ok","model":"qwen4-35b-a3b-ud-q4_k_xl","ms":227}

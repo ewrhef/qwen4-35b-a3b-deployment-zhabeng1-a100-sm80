@@ -1,0 +1,9 @@
+hc RC=0 LOG=/opt/logs/g3_pkg_original_hc_20261208_193216.log
+norm RC=0 LOG=/opt/logs/g3_pkg_original_norm_20261208_193216.log
+dense RC=1 LOG=/opt/logs/g3_pkg_original_dense_20261208_193216.log
+guards RC=0 LOG=/opt/logs/g3_pkg_original_guards_20261208_193216.log
+topk RC=0 LOG=/opt/logs/g3_pkg_original_topk_20261208_193216.log
+rmsnorm RC=1 LOG=/opt/logs/g3_pkg_original_rmsnorm_20261208_193216.log
+moe RC=1 LOG=/opt/logs/g3_pkg_original_moe_20261208_193216.log
+wrapper RC=0 LOG=/opt/logs/g3_pkg_original_wrapper_20261208_193216.log
+SUMMARY=/opt/logs/g3_pkg_original_suites_20261208_193216.summary

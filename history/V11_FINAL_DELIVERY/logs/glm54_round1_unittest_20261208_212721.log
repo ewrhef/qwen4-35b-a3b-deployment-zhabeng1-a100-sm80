@@ -1,0 +1,181 @@
+PY_COMPILE_RC=0
+test_default_revision_is_exact_c93e56b_head (test_v11_1_upgrades.V111MtpHotSwapTests.test_default_revision_is_exact_c93e56b_head) ... ok
+test_identical_local_and_remote_skips_swap_without_touching_model_dir (test_v11_1_upgrades.V111MtpHotSwapTests.test_identical_local_and_remote_skips_swap_without_touching_model_dir) ... ok
+test_plan_hash_compare_extract_apply_receipt_and_rollback (test_v11_1_upgrades.V111MtpHotSwapTests.test_plan_hash_compare_extract_apply_receipt_and_rollback) ... ok
+test_patch_ring_v10_five_file_verifier (test_v11_1_upgrades.V111QsaWideDraftAndRingTests.test_patch_ring_v10_five_file_verifier) ... RING_VERIFY_FAIL: graph(/tmp/tmpfidahh1g/graph.py) missing marker: 'RING_SIZE: tl.constexpr,'
+RING_VERIFY_FAIL: graph(/tmp/tmpfidahh1g/graph.py) missing marker: 'RING_SIZE=pool.qsa_pending_ring_size,'
+ok
+test_require_chain_speculation_wide_draft_gate (test_v11_1_upgrades.V111QsaWideDraftAndRingTests.test_require_chain_speculation_wide_draft_gate) ... ok
+test_k2r_v11_safety_guards_and_zero_secrets (test_v11_1_upgrades.V111ScriptsAndHygieneTests.test_k2r_v11_safety_guards_and_zero_secrets) ... ok
+test_get_humming_block_m_probes_attributes_and_override (test_v11_humming_routing.V11HotPathAndScriptsTests.test_get_humming_block_m_probes_attributes_and_override) ... ok
+test_k2r_v11_and_start_qapi_contracts (test_v11_humming_routing.V11HotPathAndScriptsTests.test_k2r_v11_and_start_qapi_contracts) ... ok
+test_select_backend_for_m_fast_zero_stat_syscalls (test_v11_humming_routing.V11HotPathAndScriptsTests.test_select_backend_for_m_fast_zero_stat_syscalls) ... ok
+test_tier2_sglang_runner_receives_dispatch_output_in_smoke (test_v11_humming_routing.V11HotPathAndScriptsTests.test_tier2_sglang_runner_receives_dispatch_output_in_smoke) ... <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:3504: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:427: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  epi_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2391: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:103: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+ok
+test_loop_k2_id_dedup_when_orig_reclaimed (test_v11_humming_routing.V11LoopDedupAndNaNGuardTests.test_loop_k2_id_dedup_when_orig_reclaimed) ... ok
+test_nan_smoke_gate_rejects_and_preserves_weights (test_v11_humming_routing.V11LoopDedupAndNaNGuardTests.test_nan_smoke_gate_rejects_and_preserves_weights) ... ok
+test_categorize_and_summarize_events (test_v11_humming_routing.V11ProfilerCategorizeTests.test_categorize_and_summarize_events) ... ok
+test_ensure_humming_env_sets_cache_and_bounds_jobs (test_v11_humming_routing.V11RoutingTests.test_ensure_humming_env_sets_cache_and_bounds_jobs) ... ok
+test_routing_table_selection_and_w4_ownership (test_v11_humming_routing.V11RoutingTests.test_routing_table_selection_and_w4_ownership) ... ok
+test_unclamped_dp4a_max_m_and_modes (test_v11_humming_routing.V11RoutingTests.test_unclamped_dp4a_max_m_and_modes) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 8.235s
+
+OK
+[mtp-swap] Plan: 1 MTP tensors across 1 shard(s): ['model-00033-of-00033.safetensors']
+{
+  "skipped": true,
+  "reason": "local_and_remote_mtp_tensors_byte_identical",
+  "repo": "Qwen/Qwen4-35B-A3B",
+  "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "downloaded_shard_sha256": {
+    "model-00033-of-00033.safetensors": "659c1fa088b27bf9b1c360b03f35219915a85db4374afb9dd0a7baa733dd58ed"
+  },
+  "identical_key_count": 1,
+  "recommendation": "SKIP_AB_IDENTICAL"
+}
+[mtp-swap] Plan: 2 MTP tensors across 1 shard(s): ['model-00002-of-00002.safetensors']
+{
+  "dry_run": true,
+  "repo": "Qwen/Qwen4-35B-A3B",
+  "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "required_remote_shards": [
+    "model-00002-of-00002.safetensors"
+  ],
+  "downloaded_shard_sha256": {
+    "model-00002-of-00002.safetensors": "95e087291d72e4558d5700fc32e04dbe9386ea0c7f3c6eb2b5a9e15ba62780f0"
+  },
+  "all_identical": false,
+  "local_key_count": 2,
+  "remote_key_count": 2,
+  "identical_key_count": 0,
+  "changed_key_count": 1,
+  "changed_keys": [
+    {
+      "key": "mtp.fc.weight",
+      "local_dtype": "BF16",
+      "remote_dtype": "BF16",
+      "local_sha256": "8d70d691c822d55638b6e7fd54cd94170c87d19eb1f628b757506ede5688d297",
+      "remote_sha256": "1dce6604591efb439d5e87418a1d00dbfd014327d8c4dea862815714b76ae9a5"
+    }
+  ],
+  "added_keys": [
+    "mtp.norm.weight"
+  ],
+  "removed_keys": [
+    "mtp.old_only"
+  ],
+  "recommendation": "PROCEED_SWAP_THEN_MEASURE_ACCEPT_A2_AND_VERIFY_EQUIV"
+}
+[mtp-swap] Plan: 2 MTP tensors across 1 shard(s): ['model-00002-of-00002.safetensors']
+{
+  "source_repo": "Qwen/Qwen4-35B-A3B",
+  "source_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "prefix": "mtp.",
+  "new_shard_name": "model-mtp-c93e56b.safetensors",
+  "new_shard_bytes": 324,
+  "new_shard_sha256": "be752f3ae8e37f785177fa137dfb223b01eb5fc93d8509852f1a077bf0472712",
+  "downloaded_shard_sha256": {
+    "model-00002-of-00002.safetensors": "95e087291d72e4558d5700fc32e04dbe9386ea0c7f3c6eb2b5a9e15ba62780f0"
+  },
+  "tensor_hash_comparison": {
+    "all_identical": false,
+    "local_key_count": 2,
+    "remote_key_count": 2,
+    "identical_keys": [],
+    "changed_keys": [
+      {
+        "key": "mtp.fc.weight",
+        "local_dtype": "BF16",
+        "remote_dtype": "BF16",
+        "local_sha256": "8d70d691c822d55638b6e7fd54cd94170c87d19eb1f628b757506ede5688d297",
+        "remote_sha256": "1dce6604591efb439d5e87418a1d00dbfd014327d8c4dea862815714b76ae9a5"
+      }
+    ],
+    "added_keys": [
+      "mtp.norm.weight"
+    ],
+    "removed_keys": [
+      "mtp.old_only"
+    ]
+  },
+  "remote_tensor_hashes": {
+    "mtp.fc.weight": {
+      "dtype": "BF16",
+      "shape": [
+        4
+      ],
+      "nbytes": 8,
+      "sha256": "1dce6604591efb439d5e87418a1d00dbfd014327d8c4dea862815714b76ae9a5"
+    },
+    "mtp.norm.weight": {
+      "dtype": "BF16",
+      "shape": [
+        2
+      ],
+      "nbytes": 4,
+      "sha256": "0266e6487067dd3f94697182346f9c62a24f71289de46f0eb411371b348830f4"
+    }
+  },
+  "installed_mtp_keys": [
+    "mtp.fc.weight",
+    "mtp.norm.weight"
+  ],
+  "replaced_old_mtp_key_count": 2,
+  "untouched_base_key_count": 1,
+  "backup_dir": "/tmp/tmpty7rom4x/local_model/.mtp_backup_pre_c93e56b",
+  "post_swap_mandatory_checks": [
+    "Measure accept_length on new MTP weights",
+    "Measure A2 throughput against pre-swap baseline",
+    "Run verify_mtp_equiv.py strict token-ID equivalence gate"
+  ],
+  "updated_utc": "2026-12-08T21:27:22.511045+00:00",
+  "dry_run": false
+}
+[mtp-swap] MANDATORY NEXT STEPS: measure accept_length + A2 throughput, and pass verify_mtp_equiv.py before keeping!
+[mtp-swap] Plan: 2 MTP tensors across 1 shard(s): ['model-00002-of-00002.safetensors']
+{
+  "skipped": true,
+  "reason": "local_and_remote_mtp_tensors_byte_identical",
+  "repo": "Qwen/Qwen4-35B-A3B",
+  "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "downloaded_shard_sha256": {
+    "model-00002-of-00002.safetensors": "95e087291d72e4558d5700fc32e04dbe9386ea0c7f3c6eb2b5a9e15ba62780f0"
+  },
+  "identical_key_count": 2,
+  "recommendation": "SKIP_AB_IDENTICAL"
+}
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+UNITTEST_RC=0

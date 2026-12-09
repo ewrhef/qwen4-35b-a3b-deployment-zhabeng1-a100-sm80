@@ -1,0 +1,30 @@
+[SERVER_INFO] {'speculative_algorithm': None, 'speculative_num_steps': None, 'speculative_num_draft_tokens': None, 'kv_cache_dtype': 'fp8_e5m2', 'model_path': '/opt/models/qwen4-int8-loop2', 'revision': None, 'quantization': None, 'context_length': 1048576, 'enable_deterministic_inference': False, 'chunked_prefill_size': 4096, 'disable_radix_cache': False, 'speculative_algorithm_present': True, 'max_total_num_tokens': 1048576, 'source': '/get_server_info'}
+Traceback (most recent call last):
+  File "/opt/sglang_a100/verify_mtp_equiv.py", line 365, in <module>
+    main()
+  File "/opt/sglang_a100/verify_mtp_equiv.py", line 330, in main
+    cur[name] = sample_one(payload, args.max_tokens, args.respect_eos)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang_a100/verify_mtp_equiv.py", line 212, in sample_one
+    flush_cache()
+  File "/opt/sglang_a100/verify_mtp_equiv.py", line 35, in flush_cache
+    with urllib.request.urlopen(req, timeout=30) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 401: Unauthorized

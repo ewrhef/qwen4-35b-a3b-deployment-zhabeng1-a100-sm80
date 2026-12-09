@@ -1,0 +1,3 @@
+PREFILL_EXACT 1024: tokens=1024 ttft=0.19s -> 5363 tok/s
+PREFILL_EXACT 4096: tokens=4096 ttft=0.37s -> 11172 tok/s
+saved /opt/logs/prefill_v9_fp8_warm1k4k.json

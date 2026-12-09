@@ -1,0 +1,12 @@
+alloc
+pack
+[W1207 11:11:09.105286997 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 268435456 bytes (free: 22740992, total: 85293072384).
+[W1207 11:11:09.105528373 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 268435456 bytes (free: 22740992, total: 85293072384).
+Traceback (most recent call last):
+  File "/opt/sglang_a100/bench_w4_vs_i8.py", line 13, in <module>
+    w13u, g13, r13 = pack_int8_or_bf16_to_w4g64(w13, w13s)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_w4a8.py", line 48, in pack_int8_or_bf16_to_w4g64
+    w_u4 = torch.empty((E, R, K // 2), dtype=torch.uint8, device=dev)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 79.44 GiB of which 21.69 MiB is free. Process 4059463 has 492.00 MiB memory in use. Process 4059712 has 77.67 GiB memory in use. Process 4068563 has 1.25 GiB memory in use. Of the allocated memory 771.00 MiB is allocated by PyTorch, and 19.00 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

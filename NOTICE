@@ -1,0 +1,29 @@
+# NOTICE
+
+This repository contains original work from the ZHABENG1 / 炸绷 A100 project,
+plus modified copies of third-party open-source files used for deployment,
+debugging and benchmarking. Third-party files remain under their original
+licenses.
+
+## Third-party components referenced or partially included
+
+| Component | License | What is included here |
+|---|---|---|
+| **SGLang** (sgl-project/sglang) | Apache License 2.0 | Modified Python files under `code/**/payload/sp/sglang/`, `code/**/patches/`, `pod_snapshot/**/sglang_changed/`, and related docs. Original copyright notices are retained where present. |
+| **PyTorch** (pytorch/pytorch) | BSD 3-Clause | A modified `torch/utils/cpp_extension.py` (CUDA/C++20 build fix). |
+| **FlashInfer** (flashinfer-ai/flashinfer) | Apache License 2.0 | A modified `flashinfer/data/include/flashinfer/sampling.cuh`. |
+| **Qwen** model family | Apache License 2.0 (model card) | Model/tokenizer configs and chat template. No model weights are included. |
+| **llama.cpp / GGUF tooling** | MIT | Only references, diffs and research notes; no upstream source tree is redistributed. |
+| **Cloudflare cloudflared** | Apache License 2.0 | Scripts and references only; no binary is included. |
+| **Strata engine** | Property of its respective authors | Only research notes, measured results and interface descriptions are included. The upstream source tree and the original `loop_adapter.cu/.hpp` are **not** redistributed. |
+
+## Explicitly not included
+
+- Model weights (Qwen4-35B-A3B, INT8 W8A8 shards, LoRA/adapter `.pt`/`.safetensors`, MTP heads, GGUF files)
+- Compiled binaries (`.so`, `cloudflared`, `qapi_zh`, `wstunnel`, installers)
+- Credentials, SSH keys, tunnel tokens, API keys, `.env` files
+- Personal chat transcripts and raw user messages
+- Full upstream source trees (SGLang, Strata, llama.cpp, PyTorch, FlashInfer)
+
+If you believe a file in this repository infringes your rights, please open an
+issue and it will be reviewed and removed promptly.

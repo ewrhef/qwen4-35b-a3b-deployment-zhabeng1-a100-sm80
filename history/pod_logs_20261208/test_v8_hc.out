@@ -1,0 +1,16 @@
+BF16 down M=1 rc=0
+  t2: cos=1.000000119 maxdiff=1.7881393e-07 mean=2.5733243e-08
+  sa: cos=1.000000119 maxdiff=1.7881393e-07 mean=4.4703484e-08
+BF16 down M=4 rc=0
+  t2: cos=1.000000000 maxdiff=4.7683716e-07 mean=3.2245222e-08
+  sa: cos=1.000000000 maxdiff=2.3841858e-07 mean=5.2154064e-08
+FP8 down M=4 rc=0
+  t2: cos=0.999998689 maxdiff=0.0021386147 mean=0.00025632745
+  sa: cos=0.999991000 maxdiff=0.0087552667 mean=0.0044448525
+BF16 up M=4 rc=0
+  out(bf16): cos=1.000000000 maxdiff=9.3132257e-09 mean=1.1368684e-12
+  out(vs fp32): cos=0.999998689 maxdiff=0.0019518137 mean=0.0002949913
+combine M=4 rc=0
+  out_res: cos=1.000000119 maxdiff=0 mean=0
+  out_norm: cos=1.000000000 maxdiff=0 mean=0
+DONE

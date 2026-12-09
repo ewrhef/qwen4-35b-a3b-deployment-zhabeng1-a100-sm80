@@ -1,0 +1,8 @@
+server=660798 log=/data/logs/engine_serve_kvpool_4.log
+READY 15x2s
+{"status": "ok", "max_context": 262144, "model": "qwen4-35b-a3b-ud-q4_k_xl", "family": "qwen4", "images": true, "api_key": false, "image_generation": false, "loaded": true, "service": "strata"}
+== SINGLE 180K Loop2 ==
+http=200 time=88.216093
+usage {'prompt_tokens': 179982, 'completion_tokens': 200, 'total_tokens': 180182, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 73}}
+== 4 CONCURRENT Loop1 ==
+loop 1 wall 113.63 res [(54.3, 1558, None), (101.4, 1476, None), (101.48, 1556, None), (113.62, 0, 'HTTP Error 503: Service Unavailable')]

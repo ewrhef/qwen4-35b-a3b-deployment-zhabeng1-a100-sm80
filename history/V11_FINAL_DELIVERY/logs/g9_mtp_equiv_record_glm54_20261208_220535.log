@@ -1,0 +1,22 @@
+[SERVER_INFO] {'speculative_algorithm': None, 'speculative_num_steps': None, 'speculative_num_draft_tokens': None, 'kv_cache_dtype': 'fp8_e5m2', 'model_path': '/opt/models/qwen4-int8-loop2', 'revision': None, 'quantization': None, 'context_length': 1048576, 'enable_deterministic_inference': False, 'chunked_prefill_size': 4096, 'disable_radix_cache': False, 'speculative_algorithm_present': True, 'max_total_num_tokens': 1048576, 'source': '/get_server_info'}
+[record] short_zh p_tok=30 c_tok=96 ids=96 acc_len=None wall=2.06s
+[record] short_code p_tok=18 c_tok=96 ids=96 acc_len=None wall=1.17s
+[record] long_2500_summary p_tok=3548 c_tok=96 ids=96 acc_len=None wall=3.94s
+[record] long_needle_2600 p_tok=3970 c_tok=96 ids=96 acc_len=None wall=1.52s
+[record] boundary_455_phase3 p_tok=455 c_tok=96 ids=96 acc_len=None wall=1.10s
+[record] boundary_456_phase0 p_tok=456 c_tok=96 ids=96 acc_len=None wall=1.10s
+[record] boundary_457_phase1 p_tok=457 c_tok=96 ids=96 acc_len=None wall=1.09s
+[record] boundary_458_phase2 p_tok=458 c_tok=96 ids=96 acc_len=None wall=1.09s
+[record] boundary_1797_phase1 p_tok=1797 c_tok=96 ids=96 acc_len=None wall=9.73s
+[record] boundary_1798_phase2 p_tok=1798 c_tok=96 ids=96 acc_len=None wall=1.92s
+[record] boundary_1799_phase3 p_tok=1799 c_tok=96 ids=96 acc_len=None wall=1.22s
+[record] boundary_1800_phase0 p_tok=1800 c_tok=96 ids=96 acc_len=None wall=1.22s
+[record] boundary_4056_phase0 p_tok=4056 c_tok=96 ids=96 acc_len=None wall=1.42s
+[record] boundary_4057_phase1 p_tok=4057 c_tok=96 ids=96 acc_len=None wall=2.35s
+[record] boundary_4058_phase2 p_tok=4058 c_tok=96 ids=96 acc_len=None wall=1.42s
+[record] boundary_4059_phase3 p_tok=4059 c_tok=96 ids=96 acc_len=None wall=1.43s
+[record] boundary_8500_phase0 p_tok=8500 c_tok=96 ids=96 acc_len=None wall=11.17s
+[record] boundary_8501_phase1 p_tok=8501 c_tok=96 ids=96 acc_len=None wall=2.03s
+[record] boundary_8502_phase2 p_tok=8502 c_tok=96 ids=96 acc_len=None wall=2.03s
+[record] boundary_8503_phase3 p_tok=8503 c_tok=96 ids=96 acc_len=None wall=2.02s
+RECORDED_GOLD: /opt/logs/mtp_equiv_gold.json

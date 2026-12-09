@@ -1,0 +1,4 @@
+{"path": "/v1/chat/completions/render", "body": {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "xhigh"}, "messages": [{"content": "hi", "role": "user"}], "model": "qwen3.8-flash-iq3s"}}
+{"path": "/v1/chat/completions", "body": {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "xhigh"}, "max_tokens": 16, "messages": [{"content": "hi", "role": "user"}], "model": "qwen3.8-flash-iq3s", "stream": false}}
+{"path": "/v1/chat/completions/render", "body": {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "xhigh"}, "messages": [{"content": "hi", "role": "user"}], "model": "qwen3.8-flash-iq3s"}}
+{"path": "/v1/chat/completions", "body": {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "xhigh"}, "max_tokens": 16, "messages": [{"content": "hi", "role": "user"}], "model": "qwen3.8-flash-iq3s", "stream": true}}

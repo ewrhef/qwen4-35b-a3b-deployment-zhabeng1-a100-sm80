@@ -1,0 +1,14 @@
+PREFILL_EXACT 1024: tokens=1024 ttft=0.23s -> 4416 tok/s
+saved /data/logs/bench_prefill_exact.json
+PREFILL_EXACT 4096: tokens=4096 ttft=0.35s -> 11733 tok/s
+saved /data/logs/bench_prefill_exact.json
+PREFILL_EXACT 8192: tokens=8192 ttft=0.62s -> 13134 tok/s
+saved /data/logs/bench_prefill_exact.json
+PREFILL_EXACT 32768 FAILED: Remote end closed connection without response
+saved /data/logs/bench_prefill_exact.json
+server tokenize failed: <urlopen error [Errno 111] Connection refused>
+PREFILL_EXACT 90112 FAILED: <urlopen error [Errno 111] Connection refused>
+saved /data/logs/bench_prefill_exact.json
+server tokenize failed: <urlopen error [Errno 111] Connection refused>
+PREFILL_EXACT 180224 FAILED: <urlopen error [Errno 111] Connection refused>
+saved /data/logs/bench_prefill_exact.json

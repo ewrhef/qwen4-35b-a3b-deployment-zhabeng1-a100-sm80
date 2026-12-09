@@ -1,0 +1,23 @@
+=== [1] Package & API Audit (Humming SM80 V11) ===
+humming-kernels version: 0.1.20
+sgl_kernel symbols: ['apply_gguf_moe_weights', 'cutlass_moe', 'cutlass_w4a8_moe_mm', 'get_cutlass_w4a8_moe_mm_data', 'ggml_moe_a8', 'ggml_moe_a8_vec', 'ggml_moe_get_block_size', 'int8_scaled_mm', 'moe', 'moe_align_block_size', 'moe_sum', 'moe_sum_reduce', 'prepare_moe_input', 'sgl_per_token_group_quant_int8']
+  [humming_w8a8] compiled & ready!
+  [humming_w8a8_det] compiled & ready!
+  [humming_w4a8] compiled & ready!
+  [humming_w4a16] compiled & ready!
+
+=== [2] 5-Way MoE PK Benchmark (M=1..8192) ===
+Traceback (most recent call last):
+  File "/opt/sglang_a100/probe_humming_sm80.py", line 327, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/opt/sglang_a100/probe_humming_sm80.py", line 219, in main
+    ot1 = triton_runner.run(disp, tinfo).hidden_states
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/runner.py", line 196, in run
+    return self.fused_func(dispatch_output, quant_info, self.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton.py", line 237, in fused_experts_none_to_triton
+    pre_quant = dispatch_output.hidden_states_pre_quant
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: '_FallbackDisp' object has no attribute 'hidden_states_pre_quant'

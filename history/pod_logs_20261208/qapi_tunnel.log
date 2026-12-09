@@ -1,0 +1,42 @@
+2026-12-08T06:48:23Z INF Starting tunnel tunnelID=<UUID>
+2026-12-08T06:48:23Z INF Version 2026.12.0 (Checksum 55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef)
+2026-12-08T06:48:23Z INF GOOS: linux, GOVersion: go1.27.4, GoArch: amd64
+2026-12-08T06:48:23Z INF Settings: map[no-autoupdate:true p:http2 protocol:http2 token:*****]
+2026-12-08T06:48:23Z INF Generated Connector ID: <UUID>
+2026-12-08T06:48:23Z INF Initial protocol http2
+2026-12-08T06:48:23Z INF ICMP proxy will use <IP> as source for IPv4
+2026-12-08T06:48:23Z INF ICMP proxy will use fe80::a04e:64ff:fee9:590d in zone eth0 as source for IPv6
+2026-12-08T06:48:23Z INF ICMP proxy will use <IP> as source for IPv4
+2026-12-08T06:48:23Z INF ICMP proxy will use fe80::a04e:64ff:fee9:590d in zone eth0 as source for IPv6
+2026-12-08T06:48:23Z INF Starting metrics server on 127.0.0.1:20242/metrics
+2026-12-08T06:48:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+2026-12-08T06:48:24Z INF +--------------------------------------------------------------------------------------+
+2026-12-08T06:48:24Z INF |                               CONNECTIVITY PRE-CHECKS                                |
+2026-12-08T06:48:24Z INF +--------------------------------------------------------------------------------------+
+2026-12-08T06:48:24Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                        |
+2026-12-08T06:48:24Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+2026-12-08T06:48:24Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+2026-12-08T06:48:24Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |
+2026-12-08T06:48:24Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |
+2026-12-08T06:48:24Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+2026-12-08T06:48:24Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+2026-12-08T06:48:24Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+2026-12-08T06:48:24Z INF |                                                                                      |
+2026-12-08T06:48:24Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+2026-12-08T06:48:24Z INF +--------------------------------------------------------------------------------------+
+2026-12-08T06:48:24Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=81b84475-617d-463b-8673-291af25a0eef status=pass target=region1.v2.argotunnel.com
+2026-12-08T06:48:24Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=81b84475-617d-463b-8673-291af25a0eef status=pass target=region2.v2.argotunnel.com
+2026-12-08T06:48:24Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=81b84475-617d-463b-8673-291af25a0eef status=pass target=region1.v2.argotunnel.com
+2026-12-08T06:48:24Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=81b84475-617d-463b-8673-291af25a0eef status=pass target=region2.v2.argotunnel.com
+2026-12-08T06:48:24Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=81b84475-617d-463b-8673-291af25a0eef status=pass target=region1.v2.argotunnel.com
+2026-12-08T06:48:24Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=81b84475-617d-463b-8673-291af25a0eef status=pass target=region2.v2.argotunnel.com
+2026-12-08T06:48:24Z INF precheck component="Cloudflare API" details="API is reachable" run_id=81b84475-617d-463b-8673-291af25a0eef status=pass target=api.cloudflare.com:443
+2026-12-08T06:48:24Z INF precheck complete hard_fail=false run_id=81b84475-617d-463b-8673-291af25a0eef suggested_protocol=http2
+2026-12-08T06:48:25Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax08 protocol=http2
+2026-12-08T06:48:25Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+2026-12-08T06:48:25Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\",\"service\":\"http://127.0.0.1:18080\"},{\"service\":\"http_status:404\"}],\"warp-routing\":{\"enabled\":false}}" version=8
+2026-12-08T06:48:26Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+2026-12-08T06:48:26Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+2026-12-08T06:48:27Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+2026-12-08T06:48:27Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=http2
+2026-12-08T06:48:29Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2

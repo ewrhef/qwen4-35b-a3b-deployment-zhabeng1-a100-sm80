@@ -1,0 +1,32 @@
+launched tag=v9_fp8 alg=NEXTN
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+READY 115s
+health=200
+79358 MiB, 70.25 W
+anon=5017124864
+oom_kill 0
+[2026-12-08 08:44:05 PID19418] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 185024, K size: 1.24 GB, V size: 1.24 GB
+[2026-12-08 08:44:05 PID19418] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 185024, K size: 0.09 GB, V size: 0.09 GB
+[2026-12-08 08:44:17 PID19418] max_total_num_tokens=185024, chunked_prefill_size=8192, max_prefill_tokens=8192, max_running_requests=16, context_len=1048576, available_gpu_mem=1.97 GB

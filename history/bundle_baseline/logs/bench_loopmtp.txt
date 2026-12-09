@@ -1,0 +1,2 @@
+{"n": 4000, "wall": 18.27, "prompt": 4506, "completion": 2000}
+{"n": 90000, "wall": 25.59, "prompt": 100067, "completion": 29}

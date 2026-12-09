@@ -1,0 +1,6 @@
+Tue Dec  8 21:34:51 UTC 2026
+nvcc flags: -O3 -arch=sm_80 --expt-relaxed-constexpr -shared -Xcompiler -fPIC
+34683be08ddc744a282ebc3c5d1799d4d66b9051102a5020bb90e07ea18e3c09  /opt/qwen4_sm80_ops_v11.so
+lrwxrwxrwx 1 root root      26 Dec  8 21:31 /opt/qwen4_sm80_ops_v10.so -> /opt/qwen4_sm80_ops_v11.so
+-rwxr-xr-x 1 root root 1992648 Dec  8 21:31 /opt/qwen4_sm80_ops_v11.so
+0 MiB

@@ -1,0 +1,292 @@
+"""Qwen4 in-place INT8 quantization of the dense backbone + lm_head (GPU, zero disk I/O).
+
+WHY: the W8A8 checkpoint keeps the dense linears (GDN in_proj_qkvz/out_proj, QSA
+qkv_proj/o_proj, shared-expert gate_up/down) and lm_head in BF16 (~5.0 GB).  LoRA
+merging happens in `G.load_weights`; SGLang allocates the KV/mamba pools only AFTER
+weights are loaded.  Quantizing those modules in place right after the merge frees
+~2.5 GB that the cache pool then claims -> 1M KV + MTP can coexist.
+
+Numerics: W per-output-channel symmetric int8 (row-wise amax/127, exact same scheme
+the checkpoint used for the experts).  Activations: Group-64 dynamic quant for M<=8
+(torch-free __dp4a kernel, bitwise deterministic, zero atomics), per-token quant +
+INT8 tensor-core GEMM for M>8 (prefill).
+"""
+import ctypes
+import gc
+import logging
+import os
+
+import torch
+import torch.nn as nn
+
+logger = logging.getLogger(__name__)
+
+_LIB = None
+
+
+def _lib():
+    global _LIB
+    if _LIB is None:
+        lib = ctypes.CDLL(os.environ.get("QWEN4_FAST_INT8_SO", "/opt/qwen4_sm80_ops_v4.so"))
+        lib.dense_dp4a_smallm_forward.restype = ctypes.c_int
+        lib.dense_dp4a_smallm_forward_f32.restype = ctypes.c_int
+        _LIB = lib
+    return _LIB
+
+
+def _tier():
+    try:
+        return int(os.environ.get("QWEN4_FAST_INT8_TIER", "0"))
+    except ValueError:
+        return 0
+
+
+_TIER1 = ("lm_head",)
+_TIER2 = (
+    "linear_attn.in_proj_qkvz",
+    "qkv_proj",
+    "mlp.shared_expert.gate_up_proj",
+    "mlp.shared_expert.gate_proj",
+    "mlp.shared_expert.up_proj",
+)
+_TIER3 = (
+    "linear_attn.out_proj",
+    "o_proj",
+    "mlp.shared_expert.down_proj",
+)
+
+
+def _want(name, tier):
+    if name.endswith("lm_head"):
+        return tier >= 1
+    if "visual." in name or ".layers." not in name:
+        return False
+    if any(name.endswith(x) for x in _TIER2):
+        return tier >= 2
+    if any(name.endswith(x) for x in _TIER3):
+        return tier >= 3
+    return False
+
+
+def quantize_module_(mod, name=""):
+    """Row-wise symmetric int8 in place.  Keeps a bf16 and an f32 copy of the scale."""
+    if getattr(mod, "_q4_int8", False):
+        return False
+    w = getattr(mod, "weight", None)
+    if w is None or w.dim() != 2 or w.dtype != torch.bfloat16:
+        return False
+    K = w.shape[1]
+    if K % 64 != 0:
+        return False
+    amax = w.data.abs().amax(dim=1, keepdim=True).float()
+    sc = (amax / 127.0).clamp(min=1e-8)
+    wq = torch.round(w.data.float() / sc).clamp(-127, 127).to(torch.int8).contiguous()
+    mod.weight = nn.Parameter(wq, requires_grad=False)
+    mod._ws_f32 = sc.reshape(-1).contiguous()
+    mod._ws_bf16 = sc.to(torch.bfloat16).reshape(-1).contiguous()
+    mod._q4_int8 = True
+    logger.info("[fast_int8] %s %s -> int8 %s (K=%d)", name, tuple(w.shape), tuple(wq.shape), K)
+    return True
+
+
+def _buffers(mod, K, N, device):
+    buf = getattr(mod, "_q4_buf", None)
+    if buf is None:
+        buf = {
+            "xq": torch.empty((8, K), dtype=torch.int8, device=device),
+            "xs": torch.empty((8, K // 64), dtype=torch.float32, device=device),
+            "out": torch.empty((8, N), dtype=torch.bfloat16, device=device),
+        }
+        mod._q4_buf = buf
+    return buf
+
+
+def _lm_buffers(mod, K, N, device):
+    buf = getattr(mod, "_q4_buf_f32", None)
+    if buf is None:
+        buf = {
+            "xq": torch.empty((8, K), dtype=torch.int8, device=device),
+            "xs": torch.empty((8, K // 64), dtype=torch.float32, device=device),
+            "out": torch.empty((8, N), dtype=torch.float32, device=device),
+        }
+        mod._q4_buf_f32 = buf
+    return buf
+
+
+def _fast_linear(mod, x):
+    w = mod.weight
+    if x.dtype != torch.bfloat16:
+        x = x.to(torch.bfloat16)
+    M, K = x.shape
+    N = w.shape[0]
+    xc = x if x.is_contiguous() else x.contiguous()
+    bias = getattr(mod, "bias", None)
+    stream = torch.cuda.current_stream(x.device).cuda_stream
+    lib = _lib()
+    if M <= 8 and K % 64 == 0 and xc.dtype == torch.bfloat16:
+        buf = _buffers(mod, K, N, x.device)
+        rc = lib.dense_dp4a_smallm_forward(
+            ctypes.c_void_p(xc.data_ptr()),
+            ctypes.c_void_p(w.data_ptr()),
+            ctypes.c_void_p(mod._ws_f32.data_ptr()),
+            ctypes.c_void_p(None if bias is None else bias.data_ptr()),
+            ctypes.c_void_p(buf["xq"].data_ptr()),
+            ctypes.c_void_p(buf["xs"].data_ptr()),
+            ctypes.c_void_p(buf["out"].data_ptr()),
+            int(M), N, K, ctypes.c_void_p(stream))
+        if rc != 0:
+            raise RuntimeError("dense_dp4a_smallm_forward rc=%d" % rc)
+        return buf["out"][:M]
+    from sglang.kernels.ops.quantization.int8_kernel import per_token_quant_int8
+    from sgl_kernel import int8_scaled_mm
+
+    xq, xs = per_token_quant_int8(xc.reshape(-1, K))
+    out = int8_scaled_mm(
+        xq,
+        w.T,
+        xs,
+        mod._ws_f32.unsqueeze(1),
+        out_dtype=torch.bfloat16,
+        bias=None if bias is None else bias.to(torch.bfloat16),
+    )
+    return out.view(*x.shape[:-1], N)
+
+
+def _lm_head_f32(mod, hidden, out=None):
+    w = mod.weight
+    M, K = hidden.shape
+    assert K % 64 == 0 and w.shape[1] == K
+    stream = torch.cuda.current_stream(hidden.device).cuda_stream
+    lib = _lib()
+    if M <= 8:
+        buf = _lm_buffers(mod, K, w.shape[0], hidden.device)
+        xc = hidden if hidden.is_contiguous() else hidden.contiguous()
+        rc = lib.dense_dp4a_smallm_forward_f32(
+            ctypes.c_void_p(xc.data_ptr()),
+            ctypes.c_void_p(w.data_ptr()),
+            ctypes.c_void_p(mod._ws_f32.data_ptr()),
+            ctypes.c_void_p(None),
+            ctypes.c_void_p(buf["xq"].data_ptr()),
+            ctypes.c_void_p(buf["xs"].data_ptr()),
+            ctypes.c_void_p(buf["out"].data_ptr()),
+            int(M), w.shape[0], K, ctypes.c_void_p(stream))
+        if rc != 0:
+            raise RuntimeError("dense_dp4a_smallm_forward_f32 rc=%d" % rc)
+        logits = buf["out"][:M]
+        if out is not None and out.shape == logits.shape and out.dtype == torch.float32:
+            out.copy_(logits)
+            return out
+        return logits
+    return _fast_linear(mod, hidden).float()
+
+
+_PATCHED_LINEAR = False
+_PATCHED_LMHEAD = False
+
+
+def _mk_patch(orig, tuple_out):
+    def fwd(self, x, *args, **kwargs):
+        if getattr(self, "_q4_int8", False) and x.is_cuda and x.dim() == 2:
+            out_sink = kwargs.pop("output_tensor", None)
+            o = _fast_linear(self, x)
+            if out_sink is not None:
+                out_sink.copy_(o)
+                return (out_sink, None) if tuple_out else out_sink
+            if tuple_out:
+                return o, (self.bias if self.skip_bias_add else None)
+            return o
+        return orig(self, x, *args, **kwargs)
+
+    return fwd
+
+
+def patch_linears():
+    global _PATCHED_LINEAR
+    if _PATCHED_LINEAR:
+        return
+    from sglang.srt.layers.linear import (
+        ColumnParallelLinear,
+        MergedColumnParallelRepeatedLinear,
+        ReplicatedLinear,
+        RowParallelLinear,
+    )
+
+    for cls, tuple_out in (
+        (ColumnParallelLinear, True),
+        (RowParallelLinear, True),
+        (ReplicatedLinear, True),
+        (MergedColumnParallelRepeatedLinear, False),
+    ):
+        if getattr(cls, "_q4_fast_patched", False):
+            continue
+        cls.forward = _mk_patch(cls.forward, tuple_out)
+        cls._q4_fast_patched = True
+    _PATCHED_LINEAR = True
+    logger.info("[fast_int8] linear forward patch installed")
+
+
+def patch_lm_head():
+    global _PATCHED_LMHEAD
+    if _PATCHED_LMHEAD:
+        return
+    from sglang.srt.layers.logits_processor import LogitsProcessor
+
+    orig = LogitsProcessor._compute_lm_head
+
+    def _compute(self, hidden_states, lm_head, embedding_bias=None, *, out=None):
+        if getattr(lm_head, "_q4_int8", False) and embedding_bias is None:
+            return _lm_head_f32(lm_head, hidden_states, out)
+        return orig(self, hidden_states, lm_head, embedding_bias, out=out)
+
+    LogitsProcessor._compute_lm_head = _compute
+    _PATCHED_LMHEAD = True
+    logger.info("[fast_int8] lm_head fp32 patch installed")
+
+
+def apply_all(model, allow_lm_head=True):
+    tier = _tier()
+    if tier <= 0:
+        return 0
+    n = 0
+    seen = set()
+    for name, mod in model.named_modules():
+        if id(mod) in seen:
+            continue
+        seen.add(id(mod))
+        if name.endswith("lm_head") and not allow_lm_head:
+            continue
+        if _want(name, tier):
+            try:
+                n += int(quantize_module_(mod, name))
+            except Exception:
+                logger.exception("[fast_int8] quantize failed for %s", name)
+    if n:
+        patch_linears()
+        patch_lm_head()
+        gc.collect()
+        torch.cuda.empty_cache()
+        free, total = torch.cuda.mem_get_info()
+        logger.info("[fast_int8] tier=%d quantized %d modules; free VRAM now %.2f GiB",
+                    tier, n, free / 2**30)
+    return n
+
+
+def patch_mtp_class():
+    try:
+        from sglang.srt.models.qwen4_exp import Qwen4ExpForCausalLMNextN
+    except Exception:
+        return
+    if getattr(Qwen4ExpForCausalLMNextN, "_q4_fast_hooked", False):
+        return
+    orig = Qwen4ExpForCausalLMNextN.load_weights
+
+    def load_weights(self, weights):
+        out = orig(self, weights)
+        try:
+            apply_all(self, allow_lm_head=False)
+        except Exception:
+            logger.exception("[fast_int8] MTP quantize failed")
+        return out
+
+    Qwen4ExpForCausalLMNextN.load_weights = load_weights
+    Qwen4ExpForCausalLMNextN._q4_fast_hooked = True

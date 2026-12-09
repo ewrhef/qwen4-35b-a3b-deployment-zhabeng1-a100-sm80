@@ -1,0 +1,6 @@
+prefill-only(1 tok): wall=0.287s keys_ttft=['e2e_latency', 'first_token_latency', 'prefill_latency']
+bs1 rep0: wall=0.862 e2e=0.859 ttft=0.279 -> decode 274.0 t/s
+bs1 rep1: wall=0.866 e2e=0.863 ttft=0.279 -> decode 271.9 t/s
+bs1 rep2: wall=0.867 e2e=0.864 ttft=0.279 -> decode 271.7 t/s
+C16: 2544 decode tok / (2.03s - ttft 0.28s) = 1455.7 t/s per-stream 91.0
+saved /data/logs/perf_probe2.json {"meta_keys": ["api_server_dispatch_finish_ts", "cached_tokens", "cached_tokens_details", "completion_tokens", "dp_rank", "e2e_latency", "finish_reason", "first_token_latency", "forward_entry_time", "id", "num_retractions", "other_queue", "prefill_finished_time", "prefill_latency", "prompt_tokens", "queue_time", "reasoning_tokens", "request_finished_ts", "request_received_ts", "response_sent_to_cl

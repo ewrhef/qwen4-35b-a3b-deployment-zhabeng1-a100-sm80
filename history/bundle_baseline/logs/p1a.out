@@ -1,0 +1,17 @@
+stopped
+=== M1: loop2 + mamba bf16 18:10:44 ===
+launched tag=m1a alg=none
+READY 80s
+health=200
+78018 MiB, 86.18 W
+anon=4863553536
+oom_kill 0
+[2026-12-06 18:11:55 PID76830] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 700288, K size: 4.68 GB, V size: 4.68 GB
+[2026-12-06 18:12:01 PID76830] max_total_num_tokens=700288, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=41, context_len=1048576, available_gpu_mem=3.29 GB
+PREFILL 4096: prompt=2311 ttft=1.16s -> 1986 tok/s
+PREFILL 8192: prompt=4646 ttft=0.65s -> 7188 tok/s
+DECODE ctx=2603 gen=400 ttft=0.31s tps=75.65809702296701
+CONC n=4 wall=5.14s agg=155.5 tok/s per=[57.8, 63.0, 63.0, 63.1]
+CONC n=16 wall=12.00s agg=266.8 tok/s per=[18.4, 20.3, 22.1, 22.1, 24.3, 24.3, 27.0, 27.0, 30.4, 34.7, 34.7, 40.4, 40.4, 44.2, 44.2, 44.3]
+GPU: 81296, 97, 130.46, 1410
+=== DONE 18:12:34 ===

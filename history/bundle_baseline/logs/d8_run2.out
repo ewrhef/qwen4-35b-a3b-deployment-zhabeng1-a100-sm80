@@ -1,0 +1,16 @@
+launched tag=d8 alg=none
+READY 80s
+health=200
+78022 MiB, 86.18 W
+anon=4883222528
+oom_kill 0
+[2026-12-06 17:21:32 PID75351] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 754304, K size: 5.04 GB, V size: 5.04 GB
+[2026-12-06 17:21:38 PID75351] max_total_num_tokens=754304, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=22, context_len=1048576, available_gpu_mem=3.29 GB
+=== bench d8 ===
+PREFILL 4096: prompt=2321 ttft=0.49s -> 4762 tok/s
+PREFILL 8192: prompt=4578 ttft=0.61s -> 7524 tok/s
+DECODE ctx=2615 gen=400 ttft=0.30s tps=78.6268869977171
+CONC n=4 wall=5.01s agg=155.7 tok/s per=[63.7, 50.7, 62.8, 63.1]
+CONC n=16 wall=11.90s agg=262.2 tok/s per=[23.1, 42.5, 32.3, 21.9, 18.4, 20.2, 21.9, 23.9, 29.3, 26.4, 33.0, 26.4, 37.8, 41.2, 37.8, 41.2]
+GPU: 81286, 92, 145.56, 1410
+=== DONE 17:22:08 ===

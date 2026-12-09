@@ -1,0 +1,12 @@
+{
+ "tag": "moe_base2",
+ "ts": 1796576737.2578309,
+ "decode": {
+  "ctx_target": 2600,
+  "prompt_tokens": 1525,
+  "gen_tokens": 300,
+  "ttft": 0.20375192002393305,
+  "decode_s": 3.8349239989183843,
+  "decode_tps": 78.22840819912287
+ }
+}

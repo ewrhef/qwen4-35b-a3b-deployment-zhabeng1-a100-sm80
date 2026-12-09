@@ -1,0 +1,23 @@
+=== START r7base 22:23:59 ===
+[22:23:59] STATE=testing tag=r7base prompt=/tmp/p180_long_l2.json
+APPLIED extra=[] env={} drop=[] ckey={}
+gpu_after_stop=433 MiB
+[22:24:32] ready_s=28
+--prefill 8192 --loop-adapter /opt/models/qwen4-strata/Qwen4-35B-A3B-Loop.safetensors --loop-passes 2 
+http=200 wall=61.163958
+[22:25:34] STATE=restoring
+[22:26:08] restored_ready_s=29
+[22:26:08] STATE=done
+=== END r7base rc=0 22:26:08 ===
+=== START r7fused 22:26:09 ===
+[22:26:09] STATE=testing tag=r7fused prompt=/tmp/p180_long_l2.json
+APPLIED extra=[] env={'STRATA_PF_FUSED': '1'} drop=[] ckey={}
+gpu_after_stop=433 MiB
+[22:26:42] ready_s=28
+--prefill 8192 --loop-adapter /opt/models/qwen4-strata/Qwen4-35B-A3B-Loop.safetensors --loop-passes 2 
+http=200 wall=61.206102
+[22:27:44] STATE=restoring
+[22:28:16] restored_ready_s=28
+[22:28:17] STATE=done
+=== END r7fused rc=0 22:28:17 ===
+DRIVER_DONE

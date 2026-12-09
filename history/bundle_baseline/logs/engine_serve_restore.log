@@ -1,0 +1,719 @@
+loading the vision encoder ...
+loading the model (the first start takes a minute or two) ...
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] Drafting: MTP (DFlash2 is for Qwen3.8-Flash-Next only)
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] Qwen4-35B-A3B: Loop (2 steps): thinks each word twice. Slower (about 40% fewer words per second while writing, prompt reading about half as fast), a little closer to the original model.
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the experts into RAM (about 24 GB) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (10240 experts, 19.92 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] loop_direct_t1: non-thinking requests (enable_thinking=false) run stock single-pass (loop_passes=1) unless overridden
+[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 1048576 tokens, images on)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped
+the vision encoder starts with the first picture (elastic) ...
+loading the model (the first start takes a minute or two) ...
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] Drafting: MTP (DFlash2 is for Qwen3.8-Flash-Next only)
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] Qwen4-35B-A3B: Loop (2 steps): thinks each word twice. Slower (about 40% fewer words per second while writing, prompt reading about half as fast), a little closer to the original model.
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the experts into RAM (about 24 GB) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (10240 experts, 19.92 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] loop_direct_t1: non-thinking requests (enable_thinking=false) run stock single-pass (loop_passes=1) unless overridden
+[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)
+[strata] images: the image encoder starts with the first picture and stops after 120 s without one
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 1048576 tokens, images on)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+[strata] done: 1 tokens in 0 s (no speed) (length, cancel=False)
+[strata] the reply reached max tokens while still thinking, so it has no answer: a thinking budget (reasoning_budget_tokens, in the request or in strata-<model>.json for every request) leaves room to answer
+[strata] reading the prompt: 8,192 of 93,357 tokens, 5 s so far
+[strata] reading the prompt: 16,420 of 93,357 tokens, 7 s so far
+[strata] reading the prompt: 24,612 of 93,357 tokens, 9 s so far
+[strata] reading the prompt: 32,804 of 93,357 tokens, 11 s so far
+[strata] reading the prompt: 40,996 of 93,357 tokens, 13 s so far
+[strata] reading the prompt: 49,188 of 93,357 tokens, 15 s so far
+[strata] reading the prompt: 57,380 of 93,357 tokens, 17 s so far
+[strata] reading the prompt: 65,572 of 93,357 tokens, 20 s so far
+[strata] reading the prompt: 73,764 of 93,357 tokens, 22 s so far
+[strata] reading the prompt: 81,956 of 93,357 tokens, 24 s so far
+[strata] reading the prompt: 90,148 of 93,357 tokens, 26 s so far
+[strata] reading the prompt: 93,356 of 93,357 tokens, 27 s so far
+[strata] thinking: 113 of budget 337500 (max 450000) tokens, 115.2 tok/s, 28 s
+[strata] thinking: 217 of budget 337500 (max 450000) tokens, 109.1 tok/s, 29 s
+[strata] thinking: 321 of budget 337500 (max 450000) tokens, 106.9 tok/s, 30 s
+[strata] thinking: 426 of budget 337500 (max 450000) tokens, 106.2 tok/s, 31 s
+[strata] thinking: 540 of budget 337500 (max 450000) tokens, 107.5 tok/s, 32 s
+[strata] thinking: 652 of budget 337500 (max 450000) tokens, 107.9 tok/s, 33 s
+[strata] thinking: 752 of budget 337500 (max 450000) tokens, 106.6 tok/s, 34 s
+[strata] thinking: 850 of budget 337500 (max 450000) tokens, 105.4 tok/s, 35 s
+[strata] thinking: 954 of budget 337500 (max 450000) tokens, 105.1 tok/s, 36 s
+[strata] thinking: 1051 of budget 337500 (max 450000) tokens, 104.1 tok/s, 37 s
+[strata] thinking: 1139 of budget 337500 (max 450000) tokens, 102.7 tok/s, 38 s
+[strata] thinking: 1245 of budget 337500 (max 450000) tokens, 102.8 tok/s, 39 s
+[strata] thinking: 1363 of budget 337500 (max 450000) tokens, 104.0 tok/s, 40 s
+[strata] thinking: 1484 of budget 337500 (max 450000) tokens, 105.1 tok/s, 41 s
+[strata] thinking: 1591 of budget 337500 (max 450000) tokens, 105.2 tok/s, 42 s
+[strata] thinking: 1696 of budget 337500 (max 450000) tokens, 105.1 tok/s, 43 s
+[strata] thinking: 1807 of budget 337500 (max 450000) tokens, 105.4 tok/s, 44 s
+[strata] thinking: 1904 of budget 337500 (max 450000) tokens, 104.8 tok/s, 45 s
+[strata] thinking: 2016 of budget 337500 (max 450000) tokens, 105.2 tok/s, 46 s
+[strata] thinking: 2126 of budget 337500 (max 450000) tokens, 105.4 tok/s, 47 s
+[strata] thinking: 2220 of budget 337500 (max 450000) tokens, 104.8 tok/s, 48 s
+[strata] thinking: 2333 of budget 337500 (max 450000) tokens, 105.1 tok/s, 49 s
+[strata] thinking: 2437 of budget 337500 (max 450000) tokens, 105.0 tok/s, 50 s
+[strata] thinking: 2548 of budget 337500 (max 450000) tokens, 105.3 tok/s, 51 s
+[strata] thinking: 2660 of budget 337500 (max 450000) tokens, 105.5 tok/s, 52 s
+[strata] thinking: 2764 of budget 337500 (max 450000) tokens, 105.4 tok/s, 53 s
+[strata] thinking: 2879 of budget 337500 (max 450000) tokens, 105.7 tok/s, 54 s
+[strata] thinking: 2983 of budget 337500 (max 450000) tokens, 105.7 tok/s, 55 s
+[strata] thinking: 3092 of budget 337500 (max 450000) tokens, 105.7 tok/s, 56 s
+[strata] thinking: 3188 of budget 337500 (max 450000) tokens, 105.4 tok/s, 57 s
+[strata] thinking: 3281 of budget 337500 (max 450000) tokens, 105.0 tok/s, 58 s
+[strata] thinking: 3384 of budget 337500 (max 450000) tokens, 104.9 tok/s, 59 s
+[strata] thinking: 3485 of budget 337500 (max 450000) tokens, 104.8 tok/s, 60 s
+[strata] thinking: 3596 of budget 337500 (max 450000) tokens, 104.9 tok/s, 61 s
+[strata] thinking: 3702 of budget 337500 (max 450000) tokens, 104.9 tok/s, 62 s
+[strata] thinking: 3810 of budget 337500 (max 450000) tokens, 105.0 tok/s, 63 s
+[strata] thinking: 3928 of budget 337500 (max 450000) tokens, 105.3 tok/s, 64 s
+[strata] thinking: 4038 of budget 337500 (max 450000) tokens, 105.4 tok/s, 65 s
+[strata] thinking: 4150 of budget 337500 (max 450000) tokens, 105.5 tok/s, 66 s
+[strata] thinking: 4263 of budget 337500 (max 450000) tokens, 105.7 tok/s, 67 s
+[strata] thinking: 4364 of budget 337500 (max 450000) tokens, 105.5 tok/s, 68 s
+[strata] thinking: 4474 of budget 337500 (max 450000) tokens, 105.6 tok/s, 69 s
+[strata] thinking: 4584 of budget 337500 (max 450000) tokens, 105.7 tok/s, 70 s
+[strata] thinking: 4694 of budget 337500 (max 450000) tokens, 105.7 tok/s, 72 s
+[strata] thinking: 4799 of budget 337500 (max 450000) tokens, 105.7 tok/s, 73 s
+[strata] thinking: 4915 of budget 337500 (max 450000) tokens, 105.9 tok/s, 74 s
+[strata] thinking: 5026 of budget 337500 (max 450000) tokens, 106.0 tok/s, 75 s
+[strata] thinking: 5122 of budget 337500 (max 450000) tokens, 105.7 tok/s, 76 s
+[strata] thinking: 5216 of budget 337500 (max 450000) tokens, 105.5 tok/s, 77 s
+[strata] thinking: 5317 of budget 337500 (max 450000) tokens, 105.4 tok/s, 78 s
+[strata] thinking: 5418 of budget 337500 (max 450000) tokens, 105.3 tok/s, 79 s
+[strata] thinking: 5513 of budget 337500 (max 450000) tokens, 105.0 tok/s, 80 s
+[strata] thinking: 5616 of budget 337500 (max 450000) tokens, 105.0 tok/s, 81 s
+[strata] thinking: 5726 of budget 337500 (max 450000) tokens, 105.1 tok/s, 82 s
+[strata] thinking: 5818 of budget 337500 (max 450000) tokens, 104.9 tok/s, 83 s
+[strata] thinking: 5927 of budget 337500 (max 450000) tokens, 104.9 tok/s, 84 s
+[strata] thinking: 6031 of budget 337500 (max 450000) tokens, 104.9 tok/s, 85 s
+[strata] thinking: 6136 of budget 337500 (max 450000) tokens, 104.8 tok/s, 86 s
+[strata] thinking: 6244 of budget 337500 (max 450000) tokens, 104.9 tok/s, 87 s
+[strata] thinking: 6352 of budget 337500 (max 450000) tokens, 104.9 tok/s, 88 s
+[strata] thinking: 6461 of budget 337500 (max 450000) tokens, 105.0 tok/s, 89 s
+[strata] thinking: 6568 of budget 337500 (max 450000) tokens, 105.0 tok/s, 90 s
+[strata] thinking: 6677 of budget 337500 (max 450000) tokens, 105.0 tok/s, 91 s
+[strata] thinking: 6784 of budget 337500 (max 450000) tokens, 105.1 tok/s, 92 s
+[strata] thinking: 6898 of budget 337500 (max 450000) tokens, 105.2 tok/s, 93 s
+[strata] thinking: 7020 of budget 337500 (max 450000) tokens, 105.4 tok/s, 94 s
+[strata] thinking: 7146 of budget 337500 (max 450000) tokens, 105.7 tok/s, 95 s
+[strata] thinking: 7257 of budget 337500 (max 450000) tokens, 105.8 tok/s, 96 s
+[strata] thinking: 7359 of budget 337500 (max 450000) tokens, 105.7 tok/s, 97 s
+[strata] thinking: 7465 of budget 337500 (max 450000) tokens, 105.7 tok/s, 98 s
+[strata] thinking: 7570 of budget 337500 (max 450000) tokens, 105.7 tok/s, 99 s
+[strata] thinking: 7674 of budget 337500 (max 450000) tokens, 105.6 tok/s, 100 s
+[strata] answering: 7780 of max 450000 tokens, 105.6 tok/s, 101 s
+[strata] writing a tool call: write: 7912 of max 450000 tokens, 106.0 tok/s, 102 s
+[strata] writing a tool call: write: 8046 of max 450000 tokens, 106.3 tok/s, 103 s
+[strata] writing a tool call: write: 8178 of max 450000 tokens, 106.7 tok/s, 104 s
+[strata] writing a tool call: write: 8316 of max 450000 tokens, 107.1 tok/s, 105 s
+[strata] writing a tool call: write: 8457 of max 450000 tokens, 107.5 tok/s, 106 s
+[strata] writing a tool call: write: 8589 of max 450000 tokens, 107.8 tok/s, 107 s
+[strata] writing a tool call: write: 8717 of max 450000 tokens, 108.0 tok/s, 108 s
+[strata] writing a tool call: write: 8862 of max 450000 tokens, 108.5 tok/s, 109 s
+[strata] writing a tool call: write: 8975 of max 450000 tokens, 108.5 tok/s, 110 s
+[strata] writing a tool call: write: 9100 of max 450000 tokens, 108.7 tok/s, 111 s
+[strata] writing a tool call: write: 9216 of max 450000 tokens, 108.8 tok/s, 112 s
+[strata] writing a tool call: write: 9355 of max 450000 tokens, 109.1 tok/s, 113 s
+[strata] writing a tool call: write: 9487 of max 450000 tokens, 109.4 tok/s, 114 s
+[strata] writing a tool call: write: 9618 of max 450000 tokens, 109.6 tok/s, 115 s
+[strata] writing a tool call: write: 9753 of max 450000 tokens, 109.9 tok/s, 116 s
+[strata] writing a tool call: write: 9879 of max 450000 tokens, 110.0 tok/s, 117 s
+[strata] writing a tool call: write: 10011 of max 450000 tokens, 110.3 tok/s, 118 s
+[strata] writing a tool call: write: 10137 of max 450000 tokens, 110.4 tok/s, 119 s
+[strata] writing a tool call: write: 10265 of max 450000 tokens, 110.6 tok/s, 120 s
+[strata] writing a tool call: write: 10405 of max 450000 tokens, 110.9 tok/s, 121 s
+[strata] writing a tool call: write: 10535 of max 450000 tokens, 111.1 tok/s, 122 s
+[strata] writing a tool call: write: 10688 of max 450000 tokens, 111.6 tok/s, 123 s
+[strata] writing a tool call: write: 10836 of max 450000 tokens, 111.9 tok/s, 124 s
+[strata] writing a tool call: write: 10984 of max 450000 tokens, 112.3 tok/s, 125 s
+[strata] writing a tool call: write: 11116 of max 450000 tokens, 112.5 tok/s, 126 s
+[strata] writing a tool call: write: 11255 of max 450000 tokens, 112.7 tok/s, 127 s
+[strata] writing a tool call: write: 11391 of max 450000 tokens, 112.9 tok/s, 128 s
+[strata] writing a tool call: write: 11537 of max 450000 tokens, 113.3 tok/s, 129 s
+[strata] writing a tool call: write: 11663 of max 450000 tokens, 113.4 tok/s, 130 s
+[strata] writing a tool call: write: 11822 of max 450000 tokens, 113.8 tok/s, 131 s
+[strata] writing a tool call: write: 11981 of max 450000 tokens, 114.2 tok/s, 132 s
+[strata] writing a tool call: write: 12126 of max 450000 tokens, 114.5 tok/s, 133 s
+[strata] done: 12272 tokens in 134 s (114.8 tok/s) (stop, cancel=False)
+[strata] reading the prompt: 99,535 of 105,721 tokens, 2 s so far
+[strata] reading the prompt: 105,717 of 105,721 tokens, 3 s so far
+[strata] thinking: 91 of budget 337500 (max 450000) tokens, 113.1 tok/s, 4 s
+[strata] thinking: 199 of budget 337500 (max 450000) tokens, 109.6 tok/s, 5 s
+[strata] thinking: 311 of budget 337500 (max 450000) tokens, 109.8 tok/s, 6 s
+[strata] thinking: 439 of budget 337500 (max 450000) tokens, 114.4 tok/s, 7 s
+[strata] thinking: 562 of budget 337500 (max 450000) tokens, 115.8 tok/s, 8 s
+[strata] thinking: 680 of budget 337500 (max 450000) tokens, 116.2 tok/s, 10 s
+[strata] thinking: 783 of budget 337500 (max 450000) tokens, 114.0 tok/s, 11 s
+[strata] thinking: 910 of budget 337500 (max 450000) tokens, 115.6 tok/s, 12 s
+[strata] thinking: 1024 of budget 337500 (max 450000) tokens, 115.3 tok/s, 13 s
+[strata] thinking: 1136 of budget 337500 (max 450000) tokens, 114.9 tok/s, 14 s
+[strata] thinking: 1249 of budget 337500 (max 450000) tokens, 114.6 tok/s, 15 s
+[strata] thinking: 1376 of budget 337500 (max 450000) tokens, 115.6 tok/s, 16 s
+[strata] thinking: 1478 of budget 337500 (max 450000) tokens, 114.5 tok/s, 17 s
+[strata] thinking: 1586 of budget 337500 (max 450000) tokens, 114.0 tok/s, 18 s
+[strata] thinking: 1694 of budget 337500 (max 450000) tokens, 113.5 tok/s, 19 s
+[strata] writing a tool call: edit: 1807 of max 450000 tokens, 113.4 tok/s, 20 s
+[strata] writing a tool call: edit: 1991 of max 450000 tokens, 117.5 tok/s, 21 s
+[strata] writing a tool call: edit: 2203 of max 450000 tokens, 122.7 tok/s, 22 s
+[strata] writing a tool call: edit: 2445 of max 450000 tokens, 129.0 tok/s, 23 s
+[strata] writing a tool call: edit: 2684 of max 450000 tokens, 134.5 tok/s, 24 s
+[strata] writing a tool call: edit: 2911 of max 450000 tokens, 138.9 tok/s, 25 s
+[strata] writing a tool call: edit: 3072 of max 450000 tokens, 139.9 tok/s, 26 s
+[strata] done: 3094 tokens in 26 s (140.1 tok/s) (stop, cancel=False)
+[strata] thinking: 79 of budget 337500 (max 450000) tokens, 106.2 tok/s, 1 s
+[strata] thinking: 178 of budget 337500 (max 450000) tokens, 101.4 tok/s, 2 s
+[strata] thinking: 298 of budget 337500 (max 450000) tokens, 107.9 tok/s, 3 s
+[strata] thinking: 419 of budget 337500 (max 450000) tokens, 111.0 tok/s, 4 s
+[strata] thinking: 529 of budget 337500 (max 450000) tokens, 110.7 tok/s, 5 s
+[strata] thinking: 644 of budget 337500 (max 450000) tokens, 111.1 tok/s, 6 s
+[strata] thinking: 770 of budget 337500 (max 450000) tokens, 113.1 tok/s, 7 s
+[strata] thinking: 891 of budget 337500 (max 450000) tokens, 114.1 tok/s, 8 s
+[strata] thinking: 996 of budget 337500 (max 450000) tokens, 112.9 tok/s, 9 s
+[strata] thinking: 1109 of budget 337500 (max 450000) tokens, 112.9 tok/s, 10 s
+[strata] thinking: 1232 of budget 337500 (max 450000) tokens, 113.7 tok/s, 11 s
+[strata] thinking: 1324 of budget 337500 (max 450000) tokens, 111.8 tok/s, 12 s
+[strata] thinking: 1439 of budget 337500 (max 450000) tokens, 112.0 tok/s, 13 s
+[strata] thinking: 1554 of budget 337500 (max 450000) tokens, 112.1 tok/s, 14 s
+[strata] thinking: 1662 of budget 337500 (max 450000) tokens, 111.8 tok/s, 15 s
+[strata] thinking: 1766 of budget 337500 (max 450000) tokens, 111.2 tok/s, 16 s
+[strata] thinking: 1871 of budget 337500 (max 450000) tokens, 110.8 tok/s, 17 s
+[strata] thinking: 1969 of budget 337500 (max 450000) tokens, 110.0 tok/s, 18 s
+[strata] thinking: 2085 of budget 337500 (max 450000) tokens, 110.2 tok/s, 19 s
+[strata] thinking: 2204 of budget 337500 (max 450000) tokens, 110.7 tok/s, 20 s
+[strata] thinking: 2310 of budget 337500 (max 450000) tokens, 110.4 tok/s, 21 s
+[strata] thinking: 2436 of budget 337500 (max 450000) tokens, 111.1 tok/s, 22 s
+[strata] thinking: 2558 of budget 337500 (max 450000) tokens, 111.5 tok/s, 23 s
+[strata] thinking: 2658 of budget 337500 (max 450000) tokens, 111.0 tok/s, 24 s
+[strata] thinking: 2776 of budget 337500 (max 450000) tokens, 111.3 tok/s, 25 s
+[strata] thinking: 2874 of budget 337500 (max 450000) tokens, 110.7 tok/s, 26 s
+[strata] thinking: 2981 of budget 337500 (max 450000) tokens, 110.6 tok/s, 27 s
+[strata] thinking: 3078 of budget 337500 (max 450000) tokens, 110.1 tok/s, 28 s
+[strata] thinking: 3177 of budget 337500 (max 450000) tokens, 109.7 tok/s, 29 s
+[strata] thinking: 3277 of budget 337500 (max 450000) tokens, 109.4 tok/s, 30 s
+[strata] thinking: 3383 of budget 337500 (max 450000) tokens, 109.2 tok/s, 31 s
+[strata] thinking: 3490 of budget 337500 (max 450000) tokens, 109.1 tok/s, 32 s
+[strata] thinking: 3584 of budget 337500 (max 450000) tokens, 108.6 tok/s, 33 s
+[strata] thinking: 3695 of budget 337500 (max 450000) tokens, 108.7 tok/s, 34 s
+[strata] thinking: 3795 of budget 337500 (max 450000) tokens, 108.4 tok/s, 35 s
+[strata] thinking: 3918 of budget 337500 (max 450000) tokens, 108.8 tok/s, 36 s
+[strata] thinking: 4029 of budget 337500 (max 450000) tokens, 108.8 tok/s, 37 s
+[strata] thinking: 4145 of budget 337500 (max 450000) tokens, 109.0 tok/s, 38 s
+[strata] thinking: 4258 of budget 337500 (max 450000) tokens, 109.0 tok/s, 39 s
+[strata] thinking: 4374 of budget 337500 (max 450000) tokens, 109.2 tok/s, 40 s
+[strata] thinking: 4485 of budget 337500 (max 450000) tokens, 109.2 tok/s, 41 s
+[strata] thinking: 4600 of budget 337500 (max 450000) tokens, 109.4 tok/s, 42 s
+[strata] thinking: 4705 of budget 337500 (max 450000) tokens, 109.2 tok/s, 43 s
+[strata] thinking: 4825 of budget 337500 (max 450000) tokens, 109.4 tok/s, 44 s
+[strata] thinking: 4936 of budget 337500 (max 450000) tokens, 109.5 tok/s, 45 s
+[strata] thinking: 5038 of budget 337500 (max 450000) tokens, 109.3 tok/s, 46 s
+[strata] thinking: 5137 of budget 337500 (max 450000) tokens, 109.0 tok/s, 47 s
+[strata] thinking: 5241 of budget 337500 (max 450000) tokens, 108.9 tok/s, 48 s
+[strata] thinking: 5342 of budget 337500 (max 450000) tokens, 108.7 tok/s, 49 s
+[strata] thinking: 5441 of budget 337500 (max 450000) tokens, 108.5 tok/s, 50 s
+[strata] thinking: 5552 of budget 337500 (max 450000) tokens, 108.5 tok/s, 51 s
+[strata] thinking: 5665 of budget 337500 (max 450000) tokens, 108.6 tok/s, 52 s
+[strata] thinking: 5776 of budget 337500 (max 450000) tokens, 108.6 tok/s, 53 s
+[strata] thinking: 5875 of budget 337500 (max 450000) tokens, 108.4 tok/s, 54 s
+[strata] thinking: 5988 of budget 337500 (max 450000) tokens, 108.5 tok/s, 55 s
+[strata] thinking: 6112 of budget 337500 (max 450000) tokens, 108.8 tok/s, 56 s
+[strata] thinking: 6221 of budget 337500 (max 450000) tokens, 108.7 tok/s, 57 s
+[strata] thinking: 6333 of budget 337500 (max 450000) tokens, 108.8 tok/s, 59 s
+[strata] thinking: 6453 of budget 337500 (max 450000) tokens, 108.9 tok/s, 60 s
+[strata] thinking: 6584 of budget 337500 (max 450000) tokens, 109.3 tok/s, 61 s
+[strata] thinking: 6698 of budget 337500 (max 450000) tokens, 109.3 tok/s, 62 s
+[strata] thinking: 6806 of budget 337500 (max 450000) tokens, 109.3 tok/s, 63 s
+[strata] thinking: 6915 of budget 337500 (max 450000) tokens, 109.3 tok/s, 64 s
+[strata] thinking: 7027 of budget 337500 (max 450000) tokens, 109.3 tok/s, 65 s
+[strata] thinking: 7145 of budget 337500 (max 450000) tokens, 109.5 tok/s, 66 s
+[strata] thinking: 7247 of budget 337500 (max 450000) tokens, 109.3 tok/s, 67 s
+[strata] thinking: 7369 of budget 337500 (max 450000) tokens, 109.5 tok/s, 68 s
+[strata] thinking: 7464 of budget 337500 (max 450000) tokens, 109.3 tok/s, 69 s
+[strata] thinking: 7572 of budget 337500 (max 450000) tokens, 109.3 tok/s, 70 s
+[strata] thinking: 7668 of budget 337500 (max 450000) tokens, 109.1 tok/s, 71 s
+[strata] thinking: 7777 of budget 337500 (max 450000) tokens, 109.0 tok/s, 72 s
+[strata] thinking: 7881 of budget 337500 (max 450000) tokens, 109.0 tok/s, 73 s
+[strata] thinking: 8002 of budget 337500 (max 450000) tokens, 109.1 tok/s, 74 s
+[strata] thinking: 8113 of budget 337500 (max 450000) tokens, 109.1 tok/s, 75 s
+[strata] thinking: 8218 of budget 337500 (max 450000) tokens, 109.0 tok/s, 76 s
+[strata] thinking: 8339 of budget 337500 (max 450000) tokens, 109.2 tok/s, 77 s
+[strata] thinking: 8461 of budget 337500 (max 450000) tokens, 109.3 tok/s, 78 s
+[strata] thinking: 8580 of budget 337500 (max 450000) tokens, 109.5 tok/s, 79 s
+[strata] thinking: 8688 of budget 337500 (max 450000) tokens, 109.4 tok/s, 80 s
+[strata] thinking: 8790 of budget 337500 (max 450000) tokens, 109.3 tok/s, 81 s
+[strata] thinking: 8904 of budget 337500 (max 450000) tokens, 109.4 tok/s, 82 s
+[strata] thinking: 9025 of budget 337500 (max 450000) tokens, 109.5 tok/s, 83 s
+[strata] thinking: 9150 of budget 337500 (max 450000) tokens, 109.7 tok/s, 84 s
+[strata] thinking: 9274 of budget 337500 (max 450000) tokens, 109.8 tok/s, 85 s
+[strata] thinking: 9388 of budget 337500 (max 450000) tokens, 109.9 tok/s, 86 s
+[strata] thinking: 9507 of budget 337500 (max 450000) tokens, 110.0 tok/s, 87 s
+[strata] thinking: 9615 of budget 337500 (max 450000) tokens, 110.0 tok/s, 88 s
+[strata] thinking: 9739 of budget 337500 (max 450000) tokens, 110.1 tok/s, 89 s
+[strata] thinking: 9851 of budget 337500 (max 450000) tokens, 110.1 tok/s, 90 s
+[strata] thinking: 9971 of budget 337500 (max 450000) tokens, 110.2 tok/s, 91 s
+[strata] thinking: 10082 of budget 337500 (max 450000) tokens, 110.2 tok/s, 92 s
+[strata] thinking: 10194 of budget 337500 (max 450000) tokens, 110.2 tok/s, 93 s
+[strata] thinking: 10308 of budget 337500 (max 450000) tokens, 110.3 tok/s, 94 s
+[strata] thinking: 10419 of budget 337500 (max 450000) tokens, 110.3 tok/s, 95 s
+[strata] thinking: 10541 of budget 337500 (max 450000) tokens, 110.4 tok/s, 96 s
+[strata] thinking: 10660 of budget 337500 (max 450000) tokens, 110.5 tok/s, 97 s
+[strata] thinking: 10783 of budget 337500 (max 450000) tokens, 110.6 tok/s, 98 s
+[strata] thinking: 10896 of budget 337500 (max 450000) tokens, 110.6 tok/s, 99 s
+[strata] thinking: 11010 of budget 337500 (max 450000) tokens, 110.6 tok/s, 100 s
+[strata] thinking: 11131 of budget 337500 (max 450000) tokens, 110.7 tok/s, 101 s
+[strata] thinking: 11246 of budget 337500 (max 450000) tokens, 110.7 tok/s, 102 s
+[strata] thinking: 11358 of budget 337500 (max 450000) tokens, 110.7 tok/s, 103 s
+[strata] thinking: 11458 of budget 337500 (max 450000) tokens, 110.6 tok/s, 104 s
+[strata] thinking: 11574 of budget 337500 (max 450000) tokens, 110.7 tok/s, 105 s
+[strata] thinking: 11700 of budget 337500 (max 450000) tokens, 110.8 tok/s, 106 s
+[strata] thinking: 11810 of budget 337500 (max 450000) tokens, 110.8 tok/s, 107 s
+[strata] thinking: 11913 of budget 337500 (max 450000) tokens, 110.7 tok/s, 108 s
+[strata] thinking: 12040 of budget 337500 (max 450000) tokens, 110.8 tok/s, 109 s
+[strata] thinking: 12148 of budget 337500 (max 450000) tokens, 110.8 tok/s, 110 s
+[strata] thinking: 12269 of budget 337500 (max 450000) tokens, 110.9 tok/s, 111 s
+[strata] thinking: 12380 of budget 337500 (max 450000) tokens, 110.9 tok/s, 112 s
+[strata] thinking: 12507 of budget 337500 (max 450000) tokens, 111.0 tok/s, 113 s
+[strata] thinking: 12625 of budget 337500 (max 450000) tokens, 111.1 tok/s, 114 s
+[strata] thinking: 12757 of budget 337500 (max 450000) tokens, 111.2 tok/s, 115 s
+[strata] thinking: 12856 of budget 337500 (max 450000) tokens, 111.1 tok/s, 116 s
+[strata] thinking: 12964 of budget 337500 (max 450000) tokens, 111.1 tok/s, 117 s
+[strata] thinking: 13082 of budget 337500 (max 450000) tokens, 111.1 tok/s, 118 s
+[strata] thinking: 13202 of budget 337500 (max 450000) tokens, 111.2 tok/s, 119 s
+[strata] thinking: 13323 of budget 337500 (max 450000) tokens, 111.3 tok/s, 120 s
+[strata] thinking: 13427 of budget 337500 (max 450000) tokens, 111.2 tok/s, 121 s
+[strata] thinking: 13533 of budget 337500 (max 450000) tokens, 111.1 tok/s, 122 s
+[strata] thinking: 13640 of budget 337500 (max 450000) tokens, 111.1 tok/s, 123 s
+[strata] thinking: 13739 of budget 337500 (max 450000) tokens, 111.0 tok/s, 124 s
+[strata] thinking: 13846 of budget 337500 (max 450000) tokens, 111.0 tok/s, 125 s
+[strata] thinking: 13964 of budget 337500 (max 450000) tokens, 111.0 tok/s, 126 s
+[strata] thinking: 14082 of budget 337500 (max 450000) tokens, 111.0 tok/s, 127 s
+[strata] thinking: 14209 of budget 337500 (max 450000) tokens, 111.2 tok/s, 128 s
+[strata] thinking: 14328 of budget 337500 (max 450000) tokens, 111.2 tok/s, 129 s
+[strata] writing a tool call: edit: 14455 of max 450000 tokens, 111.3 tok/s, 130 s
+[strata] writing a tool call: edit: 14616 of max 450000 tokens, 111.7 tok/s, 131 s
+[strata] writing a tool call: edit: 14759 of max 450000 tokens, 111.9 tok/s, 132 s
+[strata] writing a tool call: edit: 14962 of max 450000 tokens, 112.6 tok/s, 133 s
+[strata] writing a tool call: edit: 15145 of max 450000 tokens, 113.1 tok/s, 134 s
+[strata] writing a tool call: edit: 15315 of max 450000 tokens, 113.5 tok/s, 135 s
+[strata] writing a tool call: edit: 15501 of max 450000 tokens, 114.1 tok/s, 136 s
+[strata] writing a tool call: edit: 15701 of max 450000 tokens, 114.7 tok/s, 137 s
+[strata] writing a tool call: edit: 15866 of max 450000 tokens, 115.0 tok/s, 138 s
+[strata] writing a tool call: edit: 16044 of max 450000 tokens, 115.5 tok/s, 139 s
+[strata] writing a tool call: edit: 16218 of max 450000 tokens, 115.9 tok/s, 140 s
+[strata] writing a tool call: edit: 16398 of max 450000 tokens, 116.3 tok/s, 141 s
+[strata] writing a tool call: edit: 16593 of max 450000 tokens, 116.9 tok/s, 142 s
+[strata] writing a tool call: edit: 16771 of max 450000 tokens, 117.3 tok/s, 143 s
+[strata] writing a tool call: edit: 16958 of max 450000 tokens, 117.8 tok/s, 144 s
+[strata] done: 17129 tokens in 145 s (118.3 tok/s) (stop, cancel=False)
+[strata] reading the prompt: 117,079 of 126,312 tokens, 2 s so far
+[strata] reading the prompt: 125,271 of 126,312 tokens, 4 s so far
+[strata] thinking: 28 of budget 337500 (max 450000) tokens, 112.0 tok/s, 5 s
+[strata] thinking: 142 of budget 337500 (max 450000) tokens, 113.2 tok/s, 6 s
+[strata] writing a tool call: write: 269 of max 450000 tokens, 118.9 tok/s, 7 s
+[strata] writing a tool call: write: 397 of max 450000 tokens, 121.6 tok/s, 8 s
+[strata] writing a tool call: write: 523 of max 450000 tokens, 122.4 tok/s, 9 s
+[strata] writing a tool call: write: 660 of max 450000 tokens, 125.1 tok/s, 10 s
+[strata] writing a tool call: write: 802 of max 450000 tokens, 127.7 tok/s, 11 s
+[strata] writing a tool call: write: 944 of max 450000 tokens, 129.7 tok/s, 12 s
+[strata] writing a tool call: write: 1091 of max 450000 tokens, 131.6 tok/s, 13 s
+[strata] writing a tool call: write: 1222 of max 450000 tokens, 131.5 tok/s, 14 s
+[strata] writing a tool call: write: 1361 of max 450000 tokens, 132.2 tok/s, 15 s
+[strata] writing a tool call: write: 1493 of max 450000 tokens, 132.2 tok/s, 16 s
+[strata] writing a tool call: write: 1628 of max 450000 tokens, 132.3 tok/s, 17 s
+[strata] writing a tool call: write: 1771 of max 450000 tokens, 133.0 tok/s, 19 s
+[strata] writing a tool call: write: 1905 of max 450000 tokens, 132.9 tok/s, 20 s
+[strata] writing a tool call: write: 2050 of max 450000 tokens, 133.6 tok/s, 21 s
+[strata] writing a tool call: write: 2196 of max 450000 tokens, 134.2 tok/s, 22 s
+[strata] writing a tool call: write: 2362 of max 450000 tokens, 135.9 tok/s, 23 s
+[strata] writing a tool call: write: 2502 of max 450000 tokens, 136.1 tok/s, 24 s
+[strata] writing a tool call: write: 2655 of max 450000 tokens, 136.9 tok/s, 25 s
+[strata] writing a tool call: write: 2811 of max 450000 tokens, 137.8 tok/s, 26 s
+[strata] writing a tool call: write: 2957 of max 450000 tokens, 138.1 tok/s, 27 s
+[strata] writing a tool call: write: 3101 of max 450000 tokens, 138.3 tok/s, 28 s
+[strata] writing a tool call: write: 3250 of max 450000 tokens, 138.7 tok/s, 29 s
+[strata] writing a tool call: write: 3398 of max 450000 tokens, 138.9 tok/s, 30 s
+[strata] writing a tool call: write: 3543 of max 450000 tokens, 139.1 tok/s, 31 s
+[strata] writing a tool call: write: 3681 of max 450000 tokens, 139.0 tok/s, 32 s
+[strata] writing a tool call: write: 3813 of max 450000 tokens, 138.7 tok/s, 33 s
+[strata] writing a tool call: write: 3942 of max 450000 tokens, 138.4 tok/s, 34 s
+[strata] writing a tool call: write: 4071 of max 450000 tokens, 137.9 tok/s, 35 s
+[strata] writing a tool call: write: 4192 of max 450000 tokens, 137.3 tok/s, 36 s
+[strata] writing a tool call: write: 4309 of max 450000 tokens, 136.6 tok/s, 37 s
+[strata] writing a tool call: write: 4445 of max 450000 tokens, 136.5 tok/s, 38 s
+[strata] writing a tool call: write: 4577 of max 450000 tokens, 136.4 tok/s, 39 s
+[strata] writing a tool call: write: 4716 of max 450000 tokens, 136.4 tok/s, 40 s
+[strata] writing a tool call: write: 4856 of max 450000 tokens, 136.5 tok/s, 41 s
+[strata] writing a tool call: write: 4989 of max 450000 tokens, 136.3 tok/s, 42 s
+[strata] writing a tool call: write: 5129 of max 450000 tokens, 136.4 tok/s, 43 s
+[strata] writing a tool call: write: 5270 of max 450000 tokens, 136.4 tok/s, 44 s
+[strata] writing a tool call: write: 5402 of max 450000 tokens, 136.3 tok/s, 45 s
+[strata] writing a tool call: write: 5526 of max 450000 tokens, 136.0 tok/s, 46 s
+[strata] writing a tool call: write: 5667 of max 450000 tokens, 136.1 tok/s, 47 s
+[strata] writing a tool call: write: 5815 of max 450000 tokens, 136.3 tok/s, 48 s
+[strata] writing a tool call: write: 5948 of max 450000 tokens, 136.2 tok/s, 49 s
+[strata] writing a tool call: write: 6084 of max 450000 tokens, 136.2 tok/s, 50 s
+[strata] writing a tool call: write: 6225 of max 450000 tokens, 136.3 tok/s, 51 s
+[strata] writing a tool call: write: 6357 of max 450000 tokens, 136.2 tok/s, 52 s
+[strata] writing a tool call: write: 6499 of max 450000 tokens, 136.3 tok/s, 53 s
+[strata] writing a tool call: write: 6630 of max 450000 tokens, 136.2 tok/s, 54 s
+[strata] writing a tool call: write: 6732 of max 450000 tokens, 135.4 tok/s, 55 s
+[strata] writing a tool call: write: 6793 of max 450000 tokens, 133.8 tok/s, 56 s
+[strata] writing a tool call: write: 6854 of max 450000 tokens, 132.4 tok/s, 57 s
+[strata] writing a tool call: write: 6899 of max 450000 tokens, 130.7 tok/s, 58 s
+[strata] writing a tool call: write: 6963 of max 450000 tokens, 129.5 tok/s, 59 s
+[strata] writing a tool call: write: 7041 of max 450000 tokens, 128.5 tok/s, 60 s
+[strata] writing a tool call: write: 7133 of max 450000 tokens, 127.8 tok/s, 61 s
+[strata] writing a tool call: write: 7192 of max 450000 tokens, 126.6 tok/s, 62 s
+[strata] writing a tool call: write: 7248 of max 450000 tokens, 125.3 tok/s, 63 s
+[strata] writing a tool call: write: 7375 of max 450000 tokens, 125.3 tok/s, 64 s
+[strata] writing a tool call: write: 7514 of max 450000 tokens, 125.5 tok/s, 65 s
+[strata] writing a tool call: write: 7648 of max 450000 tokens, 125.7 tok/s, 66 s
+[strata] writing a tool call: write: 7763 of max 450000 tokens, 125.5 tok/s, 67 s
+[strata] writing a tool call: write: 7884 of max 450000 tokens, 125.4 tok/s, 68 s
+[strata] writing a tool call: write: 8020 of max 450000 tokens, 125.5 tok/s, 69 s
+[strata] writing a tool call: write: 8150 of max 450000 tokens, 125.5 tok/s, 70 s
+[strata] writing a tool call: write: 8282 of max 450000 tokens, 125.6 tok/s, 71 s
+[strata] writing a tool call: write: 8420 of max 450000 tokens, 125.8 tok/s, 72 s
+[strata] writing a tool call: write: 8557 of max 450000 tokens, 125.9 tok/s, 73 s
+[strata] writing a tool call: write: 8683 of max 450000 tokens, 125.9 tok/s, 74 s
+[strata] writing a tool call: write: 8822 of max 450000 tokens, 126.1 tok/s, 75 s
+[strata] writing a tool call: write: 8957 of max 450000 tokens, 126.2 tok/s, 76 s
+[strata] writing a tool call: write: 9092 of max 450000 tokens, 126.3 tok/s, 77 s
+[strata] writing a tool call: write: 9234 of max 450000 tokens, 126.5 tok/s, 78 s
+[strata] writing a tool call: write: 9370 of max 450000 tokens, 126.6 tok/s, 79 s
+[strata] writing a tool call: write: 9507 of max 450000 tokens, 126.7 tok/s, 80 s
+[strata] writing a tool call: write: 9637 of max 450000 tokens, 126.8 tok/s, 81 s
+[strata] writing a tool call: write: 9783 of max 450000 tokens, 127.0 tok/s, 82 s
+[strata] writing a tool call: write: 9910 of max 450000 tokens, 127.0 tok/s, 83 s
+[strata] writing a tool call: write: 10036 of max 450000 tokens, 126.9 tok/s, 84 s
+[strata] writing a tool call: write: 10142 of max 450000 tokens, 126.7 tok/s, 85 s
+[strata] writing a tool call: write: 10239 of max 450000 tokens, 126.3 tok/s, 86 s
+[strata] writing a tool call: write: 10287 of max 450000 tokens, 125.3 tok/s, 87 s
+[strata] writing a tool call: write: 10353 of max 450000 tokens, 124.6 tok/s, 88 s
+[strata] writing a tool call: write: 10404 of max 450000 tokens, 123.7 tok/s, 89 s
+[strata] writing a tool call: write: 10487 of max 450000 tokens, 123.2 tok/s, 90 s
+[strata] writing a tool call: write: 10548 of max 450000 tokens, 122.5 tok/s, 91 s
+[strata] writing a tool call: write: 10606 of max 450000 tokens, 121.7 tok/s, 92 s
+[strata] writing a tool call: write: 10663 of max 450000 tokens, 121.0 tok/s, 93 s
+[strata] writing a tool call: write: 10722 of max 450000 tokens, 120.2 tok/s, 94 s
+[strata] writing a tool call: write: 10821 of max 450000 tokens, 120.0 tok/s, 95 s
+[strata] writing a tool call: write: 10958 of max 450000 tokens, 120.1 tok/s, 96 s
+[strata] writing a tool call: write: 11101 of max 450000 tokens, 120.4 tok/s, 97 s
+[strata] writing a tool call: write: 11237 of max 450000 tokens, 120.5 tok/s, 98 s
+[strata] writing a tool call: write: 11375 of max 450000 tokens, 120.7 tok/s, 99 s
+[strata] writing a tool call: write: 11500 of max 450000 tokens, 120.7 tok/s, 100 s
+[strata] writing a tool call: write: 11629 of max 450000 tokens, 120.8 tok/s, 101 s
+[strata] writing a tool call: write: 11770 of max 450000 tokens, 121.0 tok/s, 102 s
+[strata] writing a tool call: write: 11904 of max 450000 tokens, 121.1 tok/s, 103 s
+[strata] writing a tool call: write: 12044 of max 450000 tokens, 121.3 tok/s, 104 s
+[strata] writing a tool call: write: 12174 of max 450000 tokens, 121.4 tok/s, 105 s
+[strata] writing a tool call: write: 12314 of max 450000 tokens, 121.6 tok/s, 106 s
+[strata] writing a tool call: write: 12451 of max 450000 tokens, 121.7 tok/s, 107 s
+[strata] writing a tool call: write: 12586 of max 450000 tokens, 121.8 tok/s, 108 s
+[strata] writing a tool call: write: 12716 of max 450000 tokens, 121.9 tok/s, 109 s
+[strata] writing a tool call: write: 12848 of max 450000 tokens, 122.0 tok/s, 110 s
+[strata] writing a tool call: write: 12987 of max 450000 tokens, 122.2 tok/s, 112 s
+[strata] writing a tool call: write: 13122 of max 450000 tokens, 122.3 tok/s, 113 s
+[strata] writing a tool call: write: 13266 of max 450000 tokens, 122.5 tok/s, 114 s
+[strata] writing a tool call: write: 13405 of max 450000 tokens, 122.6 tok/s, 115 s
+[strata] writing a tool call: write: 13535 of max 450000 tokens, 122.7 tok/s, 116 s
+[strata] writing a tool call: write: 13667 of max 450000 tokens, 122.7 tok/s, 117 s
+[strata] writing a tool call: write: 13805 of max 450000 tokens, 122.9 tok/s, 118 s
+[strata] writing a tool call: write: 13935 of max 450000 tokens, 122.9 tok/s, 119 s
+[strata] writing a tool call: write: 14072 of max 450000 tokens, 123.0 tok/s, 120 s
+[strata] writing a tool call: write: 14213 of max 450000 tokens, 123.2 tok/s, 121 s
+[strata] writing a tool call: write: 14344 of max 450000 tokens, 123.2 tok/s, 122 s
+[strata] writing a tool call: write: 14487 of max 450000 tokens, 123.4 tok/s, 123 s
+[strata] writing a tool call: write: 14630 of max 450000 tokens, 123.6 tok/s, 124 s
+[strata] writing a tool call: write: 14769 of max 450000 tokens, 123.7 tok/s, 125 s
+[strata] writing a tool call: write: 14909 of max 450000 tokens, 123.8 tok/s, 126 s
+[strata] writing a tool call: write: 15056 of max 450000 tokens, 124.0 tok/s, 127 s
+[strata] writing a tool call: write: 15189 of max 450000 tokens, 124.1 tok/s, 128 s
+[strata] writing a tool call: write: 15327 of max 450000 tokens, 124.2 tok/s, 129 s
+[strata] writing a tool call: write: 15467 of max 450000 tokens, 124.3 tok/s, 130 s
+[strata] writing a tool call: write: 15603 of max 450000 tokens, 124.4 tok/s, 131 s
+[strata] writing a tool call: write: 15743 of max 450000 tokens, 124.5 tok/s, 132 s
+[strata] done: 15802 tokens in 132 s (124.5 tok/s) (stop, cancel=False)
+[strata] thinking: 67 of budget 337500 (max 450000) tokens, 105.2 tok/s, 1 s
+[strata] thinking: 193 of budget 337500 (max 450000) tokens, 117.1 tok/s, 2 s
+[strata] thinking: 290 of budget 337500 (max 450000) tokens, 109.3 tok/s, 3 s
+[strata] thinking: 394 of budget 337500 (max 450000) tokens, 107.7 tok/s, 4 s
+[strata] thinking: 494 of budget 337500 (max 450000) tokens, 105.8 tok/s, 5 s
+[strata] thinking: 600 of budget 337500 (max 450000) tokens, 105.8 tok/s, 6 s
+[strata] thinking: 706 of budget 337500 (max 450000) tokens, 105.6 tok/s, 7 s
+[strata] thinking: 810 of budget 337500 (max 450000) tokens, 105.1 tok/s, 8 s
+[strata] thinking: 916 of budget 337500 (max 450000) tokens, 105.2 tok/s, 9 s
+[strata] thinking: 1002 of budget 337500 (max 450000) tokens, 103.1 tok/s, 10 s
+[strata] thinking: 1097 of budget 337500 (max 450000) tokens, 102.3 tok/s, 11 s
+[strata] thinking: 1192 of budget 337500 (max 450000) tokens, 101.6 tok/s, 12 s
+[strata] thinking: 1317 of budget 337500 (max 450000) tokens, 103.4 tok/s, 13 s
+[strata] thinking: 1441 of budget 337500 (max 450000) tokens, 104.8 tok/s, 14 s
+[strata] thinking: 1562 of budget 337500 (max 450000) tokens, 105.9 tok/s, 15 s
+[strata] thinking: 1677 of budget 337500 (max 450000) tokens, 106.4 tok/s, 16 s
+[strata] thinking: 1787 of budget 337500 (max 450000) tokens, 106.5 tok/s, 17 s
+[strata] thinking: 1908 of budget 337500 (max 450000) tokens, 107.3 tok/s, 18 s
+[strata] thinking: 2024 of budget 337500 (max 450000) tokens, 107.8 tok/s, 19 s
+[strata] thinking: 2130 of budget 337500 (max 450000) tokens, 107.6 tok/s, 20 s
+[strata] thinking: 2236 of budget 337500 (max 450000) tokens, 107.4 tok/s, 21 s
+[strata] thinking: 2345 of budget 337500 (max 450000) tokens, 107.5 tok/s, 22 s
+[strata] thinking: 2441 of budget 337500 (max 450000) tokens, 107.0 tok/s, 23 s
+[strata] thinking: 2530 of budget 337500 (max 450000) tokens, 106.2 tok/s, 24 s
+[strata] thinking: 2631 of budget 337500 (max 450000) tokens, 105.9 tok/s, 25 s
+[strata] thinking: 2738 of budget 337500 (max 450000) tokens, 105.9 tok/s, 26 s
+[strata] thinking: 2836 of budget 337500 (max 450000) tokens, 105.5 tok/s, 27 s
+[strata] thinking: 2938 of budget 337500 (max 450000) tokens, 105.4 tok/s, 28 s
+[strata] thinking: 3035 of budget 337500 (max 450000) tokens, 105.1 tok/s, 29 s
+[strata] thinking: 3129 of budget 337500 (max 450000) tokens, 104.7 tok/s, 30 s
+[strata] thinking: 3227 of budget 337500 (max 450000) tokens, 104.4 tok/s, 31 s
+[strata] thinking: 3328 of budget 337500 (max 450000) tokens, 104.3 tok/s, 32 s
+[strata] thinking: 3437 of budget 337500 (max 450000) tokens, 104.4 tok/s, 33 s
+[strata] thinking: 3542 of budget 337500 (max 450000) tokens, 104.4 tok/s, 34 s
+[strata] thinking: 3645 of budget 337500 (max 450000) tokens, 104.4 tok/s, 35 s
+[strata] thinking: 3746 of budget 337500 (max 450000) tokens, 104.3 tok/s, 36 s
+[strata] thinking: 3839 of budget 337500 (max 450000) tokens, 103.9 tok/s, 37 s
+[strata] thinking: 3935 of budget 337500 (max 450000) tokens, 103.7 tok/s, 38 s
+[strata] thinking: 4055 of budget 337500 (max 450000) tokens, 104.1 tok/s, 39 s
+[strata] thinking: 4176 of budget 337500 (max 450000) tokens, 104.5 tok/s, 40 s
+[strata] thinking: 4271 of budget 337500 (max 450000) tokens, 104.2 tok/s, 41 s
+[strata] thinking: 4370 of budget 337500 (max 450000) tokens, 104.1 tok/s, 42 s
+[strata] thinking: 4479 of budget 337500 (max 450000) tokens, 104.2 tok/s, 43 s
+[strata] thinking: 4584 of budget 337500 (max 450000) tokens, 104.2 tok/s, 44 s
+[strata] thinking: 4693 of budget 337500 (max 450000) tokens, 104.3 tok/s, 45 s
+[strata] thinking: 4798 of budget 337500 (max 450000) tokens, 104.3 tok/s, 46 s
+[strata] thinking: 4912 of budget 337500 (max 450000) tokens, 104.5 tok/s, 47 s
+[strata] thinking: 5008 of budget 337500 (max 450000) tokens, 104.3 tok/s, 48 s
+[strata] thinking: 5114 of budget 337500 (max 450000) tokens, 104.3 tok/s, 49 s
+[strata] thinking: 5236 of budget 337500 (max 450000) tokens, 104.6 tok/s, 50 s
+[strata] thinking: 5346 of budget 337500 (max 450000) tokens, 104.7 tok/s, 51 s
+[strata] thinking: 5434 of budget 337500 (max 450000) tokens, 104.4 tok/s, 52 s
+[strata] thinking: 5536 of budget 337500 (max 450000) tokens, 104.3 tok/s, 53 s
+[strata] answering: 5642 of max 450000 tokens, 104.3 tok/s, 54 s
+[strata] writing a tool call: write: 5772 of max 450000 tokens, 104.8 tok/s, 55 s
+[strata] writing a tool call: write: 5899 of max 450000 tokens, 105.1 tok/s, 56 s
+[strata] writing a tool call: write: 6017 of max 450000 tokens, 105.3 tok/s, 57 s
+[strata] writing a tool call: write: 6157 of max 450000 tokens, 105.9 tok/s, 58 s
+[strata] writing a tool call: write: 6295 of max 450000 tokens, 106.4 tok/s, 60 s
+[strata] writing a tool call: write: 6435 of max 450000 tokens, 107.0 tok/s, 61 s
+[strata] writing a tool call: write: 6568 of max 450000 tokens, 107.4 tok/s, 62 s
+[strata] writing a tool call: write: 6702 of max 450000 tokens, 107.8 tok/s, 63 s
+[strata] writing a tool call: write: 6841 of max 450000 tokens, 108.3 tok/s, 64 s
+[strata] writing a tool call: write: 6970 of max 450000 tokens, 108.6 tok/s, 65 s
+[strata] writing a tool call: write: 7104 of max 450000 tokens, 108.9 tok/s, 66 s
+[strata] writing a tool call: write: 7248 of max 450000 tokens, 109.5 tok/s, 67 s
+[strata] writing a tool call: write: 7384 of max 450000 tokens, 109.8 tok/s, 68 s
+[strata] writing a tool call: write: 7518 of max 450000 tokens, 110.2 tok/s, 69 s
+[strata] writing a tool call: write: 7648 of max 450000 tokens, 110.5 tok/s, 70 s
+[strata] writing a tool call: write: 7782 of max 450000 tokens, 110.8 tok/s, 71 s
+[strata] writing a tool call: write: 7912 of max 450000 tokens, 111.0 tok/s, 72 s
+[strata] writing a tool call: write: 8051 of max 450000 tokens, 111.4 tok/s, 73 s
+[strata] writing a tool call: write: 8185 of max 450000 tokens, 111.7 tok/s, 74 s
+[strata] writing a tool call: write: 8322 of max 450000 tokens, 112.0 tok/s, 75 s
+[strata] writing a tool call: write: 8463 of max 450000 tokens, 112.4 tok/s, 76 s
+[strata] writing a tool call: write: 8591 of max 450000 tokens, 112.6 tok/s, 77 s
+[strata] writing a tool call: write: 8728 of max 450000 tokens, 112.9 tok/s, 78 s
+[strata] writing a tool call: write: 8860 of max 450000 tokens, 113.1 tok/s, 79 s
+[strata] writing a tool call: write: 8996 of max 450000 tokens, 113.4 tok/s, 80 s
+[strata] writing a tool call: write: 9130 of max 450000 tokens, 113.7 tok/s, 81 s
+[strata] writing a tool call: write: 9267 of max 450000 tokens, 113.9 tok/s, 82 s
+[strata] writing a tool call: write: 9405 of max 450000 tokens, 114.2 tok/s, 83 s
+[strata] writing a tool call: write: 9542 of max 450000 tokens, 114.5 tok/s, 84 s
+[strata] writing a tool call: write: 9680 of max 450000 tokens, 114.7 tok/s, 85 s
+[strata] writing a tool call: write: 9807 of max 450000 tokens, 114.8 tok/s, 86 s
+[strata] writing a tool call: write: 9953 of max 450000 tokens, 115.2 tok/s, 87 s
+[strata] writing a tool call: write: 10099 of max 450000 tokens, 115.5 tok/s, 88 s
+[strata] writing a tool call: write: 10236 of max 450000 tokens, 115.8 tok/s, 89 s
+[strata] writing a tool call: write: 10384 of max 450000 tokens, 116.1 tok/s, 90 s
+[strata] writing a tool call: write: 10511 of max 450000 tokens, 116.2 tok/s, 91 s
+[strata] writing a tool call: write: 10647 of max 450000 tokens, 116.4 tok/s, 92 s
+[strata] writing a tool call: write: 10783 of max 450000 tokens, 116.6 tok/s, 93 s
+[strata] writing a tool call: write: 10923 of max 450000 tokens, 116.9 tok/s, 94 s
+[strata] writing a tool call: write: 11070 of max 450000 tokens, 117.2 tok/s, 95 s
+[strata] writing a tool call: write: 11211 of max 450000 tokens, 117.4 tok/s, 96 s
+[strata] writing a tool call: write: 11351 of max 450000 tokens, 117.6 tok/s, 97 s
+[strata] writing a tool call: write: 11492 of max 450000 tokens, 117.9 tok/s, 98 s
+[strata] writing a tool call: write: 11632 of max 450000 tokens, 118.1 tok/s, 99 s
+[strata] writing a tool call: write: 11771 of max 450000 tokens, 118.3 tok/s, 100 s
+[strata] writing a tool call: write: 11949 of max 450000 tokens, 118.8 tok/s, 101 s
+[strata] writing a tool call: write: 12080 of max 450000 tokens, 119.0 tok/s, 102 s
+[strata] writing a tool call: write: 12227 of max 450000 tokens, 119.2 tok/s, 103 s
+[strata] writing a tool call: write: 12395 of max 450000 tokens, 119.7 tok/s, 104 s
+[strata] writing a tool call: write: 12560 of max 450000 tokens, 120.1 tok/s, 105 s
+[strata] writing a tool call: write: 12710 of max 450000 tokens, 120.4 tok/s, 106 s
+[strata] writing a tool call: write: 12871 of max 450000 tokens, 120.7 tok/s, 107 s
+[strata] writing a tool call: write: 13022 of max 450000 tokens, 121.0 tok/s, 108 s
+[strata] writing a tool call: write: 13180 of max 450000 tokens, 121.3 tok/s, 109 s
+[strata] writing a tool call: write: 13320 of max 450000 tokens, 121.5 tok/s, 110 s
+[strata] writing a tool call: write: 13452 of max 450000 tokens, 121.6 tok/s, 111 s
+[strata] writing a tool call: write: 13575 of max 450000 tokens, 121.6 tok/s, 112 s
+[strata] writing a tool call: write: 13719 of max 450000 tokens, 121.8 tok/s, 113 s
+[strata] writing a tool call: write: 13868 of max 450000 tokens, 122.0 tok/s, 114 s
+[strata] writing a tool call: write: 14040 of max 450000 tokens, 122.4 tok/s, 115 s
+[strata] writing a tool call: write: 14187 of max 450000 tokens, 122.6 tok/s, 116 s
+[strata] writing a tool call: write: 14315 of max 450000 tokens, 122.7 tok/s, 117 s
+[strata] writing a tool call: write: 14441 of max 450000 tokens, 122.7 tok/s, 118 s
+[strata] writing a tool call: write: 14578 of max 450000 tokens, 122.8 tok/s, 119 s
+[strata] writing a tool call: write: 14704 of max 450000 tokens, 122.8 tok/s, 120 s
+[strata] writing a tool call: write: 14840 of max 450000 tokens, 122.9 tok/s, 121 s
+[strata] writing a tool call: write: 14975 of max 450000 tokens, 123.0 tok/s, 122 s
+[strata] writing a tool call: write: 15109 of max 450000 tokens, 123.1 tok/s, 123 s
+[strata] writing a tool call: write: 15236 of max 450000 tokens, 123.1 tok/s, 124 s
+[strata] writing a tool call: write: 15371 of max 450000 tokens, 123.2 tok/s, 125 s
+[strata] writing a tool call: write: 15505 of max 450000 tokens, 123.2 tok/s, 126 s
+[strata] writing a tool call: write: 15639 of max 450000 tokens, 123.3 tok/s, 127 s
+[strata] writing a tool call: write: 15764 of max 450000 tokens, 123.3 tok/s, 128 s
+[strata] writing a tool call: write: 15895 of max 450000 tokens, 123.4 tok/s, 129 s
+[strata] writing a tool call: write: 16017 of max 450000 tokens, 123.3 tok/s, 130 s
+[strata] writing a tool call: write: 16131 of max 450000 tokens, 123.3 tok/s, 131 s
+[strata] writing a tool call: write: 16240 of max 450000 tokens, 123.2 tok/s, 132 s
+[strata] done: 16363 tokens in 133 s (123.2 tok/s) (stop, cancel=False)
+[strata] thinking: 64 of budget 337500 (max 450000) tokens, 98.3 tok/s, 1 s
+[strata] thinking: 171 of budget 337500 (max 450000) tokens, 103.1 tok/s, 2 s
+[strata] thinking: 267 of budget 337500 (max 450000) tokens, 99.9 tok/s, 3 s
+[strata] thinking: 377 of budget 337500 (max 450000) tokens, 102.5 tok/s, 4 s
+[strata] thinking: 491 of budget 337500 (max 450000) tokens, 105.0 tok/s, 5 s
+[strata] thinking: 586 of budget 337500 (max 450000) tokens, 103.1 tok/s, 6 s
+[strata] thinking: 677 of budget 337500 (max 450000) tokens, 101.2 tok/s, 7 s
+[strata] thinking: 789 of budget 337500 (max 450000) tokens, 102.6 tok/s, 8 s
+[strata] thinking: 891 of budget 337500 (max 450000) tokens, 102.4 tok/s, 9 s
+[strata] thinking: 993 of budget 337500 (max 450000) tokens, 102.3 tok/s, 10 s
+[strata] thinking: 1091 of budget 337500 (max 450000) tokens, 101.8 tok/s, 11 s
+[strata] thinking: 1205 of budget 337500 (max 450000) tokens, 102.8 tok/s, 12 s
+[strata] thinking: 1312 of budget 337500 (max 450000) tokens, 103.1 tok/s, 13 s
+[strata] thinking: 1416 of budget 337500 (max 450000) tokens, 103.1 tok/s, 14 s
+[strata] thinking: 1515 of budget 337500 (max 450000) tokens, 102.7 tok/s, 15 s
+[strata] thinking: 1642 of budget 337500 (max 450000) tokens, 104.2 tok/s, 16 s
+[strata] thinking: 1754 of budget 337500 (max 450000) tokens, 104.6 tok/s, 17 s
+[strata] thinking: 1868 of budget 337500 (max 450000) tokens, 105.1 tok/s, 18 s
+[strata] thinking: 1975 of budget 337500 (max 450000) tokens, 105.2 tok/s, 19 s
+[strata] thinking: 2073 of budget 337500 (max 450000) tokens, 104.8 tok/s, 20 s
+[strata] writing a tool call: bash: 2181 of max 450000 tokens, 105.0 tok/s, 21 s
+[strata] writing a tool call: bash: 2319 of max 450000 tokens, 106.4 tok/s, 22 s
+[strata] done: 2338 tokens in 22 s (106.6 tok/s) (stop, cancel=False)
+[strata] thinking: 68 of budget 337500 (max 450000) tokens, 106.1 tok/s, 1 s
+[strata] thinking: 180 of budget 337500 (max 450000) tokens, 109.6 tok/s, 2 s
+[strata] thinking: 282 of budget 337500 (max 450000) tokens, 106.3 tok/s, 3 s
+[strata] writing a tool call: edit: 392 of max 450000 tokens, 106.9 tok/s, 4 s
+[strata] writing a tool call: edit: 563 of max 450000 tokens, 120.2 tok/s, 5 s
+[strata] writing a tool call: edit: 709 of max 450000 tokens, 124.4 tok/s, 6 s
+[strata] writing a tool call: edit: 893 of max 450000 tokens, 132.8 tok/s, 7 s
+[strata] writing a tool call: edit: 1094 of max 450000 tokens, 141.7 tok/s, 8 s
+[strata] writing a tool call: edit: 1307 of max 450000 tokens, 149.5 tok/s, 9 s
+[strata] done: 1469 tokens in 10 s (153.0 tok/s) (stop, cancel=False)
+[strata] thinking: 79 of budget 337500 (max 450000) tokens, 107.2 tok/s, 1 s
+[strata] thinking: 184 of budget 337500 (max 450000) tokens, 105.1 tok/s, 2 s
+[strata] thinking: 277 of budget 337500 (max 450000) tokens, 100.3 tok/s, 3 s
+[strata] thinking: 389 of budget 337500 (max 450000) tokens, 103.1 tok/s, 4 s
+[strata] thinking: 489 of budget 337500 (max 450000) tokens, 102.3 tok/s, 5 s
+[strata] thinking: 587 of budget 337500 (max 450000) tokens, 101.4 tok/s, 6 s
+[strata] thinking: 676 of budget 337500 (max 450000) tokens, 99.4 tok/s, 7 s
+[strata] thinking: 769 of budget 337500 (max 450000) tokens, 98.4 tok/s, 8 s
+[strata] thinking: 883 of budget 337500 (max 450000) tokens, 100.1 tok/s, 9 s
+[strata] thinking: 979 of budget 337500 (max 450000) tokens, 99.5 tok/s, 10 s
+[strata] thinking: 1079 of budget 337500 (max 450000) tokens, 99.5 tok/s, 11 s
+[strata] thinking: 1183 of budget 337500 (max 450000) tokens, 99.9 tok/s, 12 s
+[strata] thinking: 1285 of budget 337500 (max 450000) tokens, 100.0 tok/s, 13 s
+[strata] thinking: 1389 of budget 337500 (max 450000) tokens, 100.3 tok/s, 14 s
+[strata] thinking: 1494 of budget 337500 (max 450000) tokens, 100.5 tok/s, 15 s
+[strata] thinking: 1588 of budget 337500 (max 450000) tokens, 100.1 tok/s, 16 s
+[strata] thinking: 1681 of budget 337500 (max 450000) tokens, 99.6 tok/s, 17 s
+[strata] thinking: 1782 of budget 337500 (max 450000) tokens, 99.6 tok/s, 18 s
+[strata] thinking: 1880 of budget 337500 (max 450000) tokens, 99.5 tok/s, 19 s
+[strata] thinking: 1985 of budget 337500 (max 450000) tokens, 99.7 tok/s, 20 s
+[strata] thinking: 2089 of budget 337500 (max 450000) tokens, 99.8 tok/s, 21 s
+[strata] thinking: 2207 of budget 337500 (max 450000) tokens, 100.6 tok/s, 22 s
+[strata] thinking: 2320 of budget 337500 (max 450000) tokens, 101.1 tok/s, 23 s
+[strata] thinking: 2428 of budget 337500 (max 450000) tokens, 101.4 tok/s, 24 s
+[strata] thinking: 2528 of budget 337500 (max 450000) tokens, 101.3 tok/s, 25 s
+[strata] thinking: 2633 of budget 337500 (max 450000) tokens, 101.4 tok/s, 26 s
+[strata] thinking: 2723 of budget 337500 (max 450000) tokens, 101.0 tok/s, 27 s
+[strata] thinking: 2822 of budget 337500 (max 450000) tokens, 100.8 tok/s, 28 s
+[strata] thinking: 2927 of budget 337500 (max 450000) tokens, 101.0 tok/s, 29 s
+[strata] thinking: 3031 of budget 337500 (max 450000) tokens, 101.1 tok/s, 30 s
+[strata] thinking: 3119 of budget 337500 (max 450000) tokens, 100.6 tok/s, 31 s
+[strata] answering: 3218 of max 450000 tokens, 100.5 tok/s, 32 s
+[strata] writing a tool call: write: 3343 of max 450000 tokens, 101.2 tok/s, 33 s
+[strata] writing a tool call: write: 3467 of max 450000 tokens, 101.9 tok/s, 34 s
+[strata] writing a tool call: write: 3605 of max 450000 tokens, 102.8 tok/s, 35 s
+[strata] writing a tool call: write: 3751 of max 450000 tokens, 104.0 tok/s, 36 s
+[strata] writing a tool call: write: 3891 of max 450000 tokens, 104.9 tok/s, 37 s
+[strata] writing a tool call: write: 4033 of max 450000 tokens, 105.9 tok/s, 38 s
+[strata] writing a tool call: write: 4168 of max 450000 tokens, 106.6 tok/s, 39 s
+[strata] writing a tool call: write: 4301 of max 450000 tokens, 107.2 tok/s, 40 s
+[strata] writing a tool call: write: 4424 of max 450000 tokens, 107.6 tok/s, 41 s
+[strata] writing a tool call: write: 4553 of max 450000 tokens, 108.1 tok/s, 42 s
+[strata] writing a tool call: write: 4687 of max 450000 tokens, 108.7 tok/s, 43 s
+[strata] writing a tool call: write: 4827 of max 450000 tokens, 109.4 tok/s, 44 s
+[strata] writing a tool call: write: 4960 of max 450000 tokens, 109.9 tok/s, 45 s
+[strata] writing a tool call: write: 5089 of max 450000 tokens, 110.3 tok/s, 46 s
+[strata] writing a tool call: write: 5216 of max 450000 tokens, 110.6 tok/s, 47 s
+[strata] writing a tool call: write: 5339 of max 450000 tokens, 110.8 tok/s, 48 s
+[strata] writing a tool call: write: 5466 of max 450000 tokens, 111.1 tok/s, 49 s
+[strata] writing a tool call: write: 5600 of max 450000 tokens, 111.6 tok/s, 50 s
+[strata] writing a tool call: write: 5740 of max 450000 tokens, 112.1 tok/s, 51 s
+[strata] writing a tool call: write: 5878 of max 450000 tokens, 112.6 tok/s, 52 s
+[strata] writing a tool call: write: 6021 of max 450000 tokens, 113.1 tok/s, 54 s
+[strata] writing a tool call: write: 6159 of max 450000 tokens, 113.5 tok/s, 55 s
+[strata] writing a tool call: write: 6306 of max 450000 tokens, 114.1 tok/s, 56 s
+[strata] writing a tool call: write: 6431 of max 450000 tokens, 114.3 tok/s, 57 s
+[strata] writing a tool call: write: 6553 of max 450000 tokens, 114.4 tok/s, 58 s
+[strata] writing a tool call: write: 6685 of max 450000 tokens, 114.7 tok/s, 59 s
+[strata] writing a tool call: write: 6821 of max 450000 tokens, 115.0 tok/s, 60 s
+[strata] writing a tool call: write: 6953 of max 450000 tokens, 115.3 tok/s, 61 s
+[strata] writing a tool call: write: 7086 of max 450000 tokens, 115.6 tok/s, 62 s
+[strata] writing a tool call: write: 7219 of max 450000 tokens, 115.8 tok/s, 63 s
+[strata] writing a tool call: write: 7366 of max 450000 tokens, 116.3 tok/s, 64 s
+[strata] writing a tool call: write: 7506 of max 450000 tokens, 116.7 tok/s, 65 s
+[strata] writing a tool call: write: 7649 of max 450000 tokens, 117.1 tok/s, 66 s
+[strata] writing a tool call: write: 7785 of max 450000 tokens, 117.3 tok/s, 67 s
+[strata] writing a tool call: write: 7927 of max 450000 tokens, 117.7 tok/s, 68 s
+[strata] writing a tool call: write: 8067 of max 450000 tokens, 118.0 tok/s, 69 s
+[strata] writing a tool call: write: 8200 of max 450000 tokens, 118.2 tok/s, 70 s
+[strata] writing a tool call: write: 8329 of max 450000 tokens, 118.3 tok/s, 71 s
+[strata] writing a tool call: write: 8469 of max 450000 tokens, 118.6 tok/s, 72 s
+[strata] writing a tool call: write: 8596 of max 450000 tokens, 118.7 tok/s, 73 s
+[strata] writing a tool call: write: 8723 of max 450000 tokens, 118.8 tok/s, 74 s
+[strata] writing a tool call: write: 8862 of max 450000 tokens, 119.0 tok/s, 75 s
+[strata] writing a tool call: write: 8995 of max 450000 tokens, 119.2 tok/s, 76 s
+[strata] writing a tool call: write: 9127 of max 450000 tokens, 119.3 tok/s, 77 s
+[strata] writing a tool call: write: 9257 of max 450000 tokens, 119.5 tok/s, 78 s
+[strata] writing a tool call: write: 9390 of max 450000 tokens, 119.6 tok/s, 79 s
+[strata] writing a tool call: write: 9523 of max 450000 tokens, 119.8 tok/s, 80 s
+[strata] writing a tool call: write: 9654 of max 450000 tokens, 119.9 tok/s, 81 s
+[strata] writing a tool call: write: 9786 of max 450000 tokens, 120.0 tok/s, 82 s
+[strata] writing a tool call: write: 9914 of max 450000 tokens, 120.1 tok/s, 83 s
+[strata] writing a tool call: write: 10044 of max 450000 tokens, 120.2 tok/s, 84 s
+[strata] writing a tool call: write: 10174 of max 450000 tokens, 120.3 tok/s, 85 s
+[strata] writing a tool call: write: 10310 of max 450000 tokens, 120.5 tok/s, 86 s
+[strata] writing a tool call: write: 10440 of max 450000 tokens, 120.6 tok/s, 87 s
+[strata] writing a tool call: write: 10576 of max 450000 tokens, 120.8 tok/s, 88 s
+[strata] done: 10667 tokens in 89 s (120.9 tok/s) (stop, cancel=False)
+[strata] thinking: 69 of budget 337500 (max 450000) tokens, 103.4 tok/s, 1 s
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] this instance is draining; retry against the next instance. The usual cause is running out of RAM: Linux then ends the biggest program (check: sudo dmesg | grep -i -E 'killed process|out of memory'); Windows slows down instead. Close other programs or use a smaller model (Q2_0 / IQ2_XS). The next request starts the engine again. Its log: /data/logs/engine_child.log
+[strata] done: 169 tokens in 2 s (102.5 tok/s) (error, cancel=False)
+[strata] stopped

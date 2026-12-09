@@ -1,0 +1,19 @@
+### target=500 prompt_tokens=456 out=48
+ identical seq: False
+ run1: max|dlogp|=0.596893 first=(0, 0.092488)
+ run2: max|dlogp|=0.511729 first=(0, 0.035392)
+ run3: max|dlogp|=0.455112 first=(0, 0.044359)
+ run4: max|dlogp|=0.983401 first=(0, 0.048501)
+ run5: max|dlogp|=0.684731 first=(0, 0.045034)
+### target=1990 prompt_tokens=1796 out=48
+ identical seq: False
+ run1: max|dlogp|=2.413579 first=(0, 0.154894)
+ run2: max|dlogp|=0.245439 first=(0, 0.149722)
+ run3: max|dlogp|=2.320173 first=(0, 0.143748)
+ run4: max|dlogp|=2.365848 first=(0, 0.126952)
+ run5: max|dlogp|=2.449465 first=(0, 0.126952)
+== bench ==
+DECODE ctx=4633 gen=400 ttft=1.23s tps=137.24879283199272
+CONC n=16 wall=14.42s agg=222.0 tok/s per=[57.1, 39.5, 58.7, 26.7, 31.3, 25.1, 19.6, 27.7, 25.1, 41.8, 41.8, 32.2, 59.5, 49.8, 71.6, 85.7]
+GPU: 79850, 78, 178.61, 1410
+DONE

@@ -1,0 +1,112 @@
++ export TMPDIR=/opt/tmp
++ TMPDIR=/opt/tmp
++ mkdir -p /opt/tmp /opt/models/qwen4-sgl
++ export HF_ENDPOINT=https://hf-mirror.com
++ HF_ENDPOINT=https://hf-mirror.com
++ export HF_HUB_ENABLE_HF_TRANSFER=0
++ HF_HUB_ENABLE_HF_TRANSFER=0
+++ date -u
++ echo '=== T0 Sun Dec  6 02:35:43 UTC 2026 ==='
+=== T0 Sun Dec  6 02:35:43 UTC 2026 ===
++ mon
++ awk '/^anon' '/{printf' 'anon=%.2fGn,/1073741824}' /sys/fs/cgroup/memory.stat
+awk: line 1: runaway regular expression /^anon ...
++ '[' '!' -x /opt/sglang-venv/bin/python ']'
++ /opt/conda/bin/python -m venv /opt/sglang-venv
++ P=/opt/sglang-venv/bin/pip
++ /opt/sglang-venv/bin/pip install -q -U pip -i https://pypi.tuna.tsinghua.edu.cn/simple
+++ date -u
++ echo '=== installing sglang 1.0.0 Sun Dec  6 02:35:48 UTC 2026 ==='
+=== installing sglang 1.0.0 Sun Dec  6 02:35:48 UTC 2026 ===
++ mon
++ awk '/^anon' '/{printf' 'anon=%.2fGn,/1073741824}' /sys/fs/cgroup/memory.stat
+awk: line 1: runaway regular expression /^anon ...
++ /opt/sglang-venv/bin/pip install --only-binary=:all: -i https://pypi.tuna.tsinghua.edu.cn/simple sglang==1.0.0
++ tail -40
+Collecting parso<0.9.0,>=0.8.7 (from jedi>=0.18.2->IPython->sglang==1.0.0)
+  Downloading parso-0.8.7-py2.py3-none-any.whl (107 kB)
+Collecting ptyprocess>=0.5 (from pexpect>4.6->IPython->sglang==1.0.0)
+  Downloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)
+Collecting executing>=1.2.0 (from stack_data>=0.6.0->IPython->sglang==1.0.0)
+  Downloading executing-2.3.0-py3-none-any.whl (29 kB)
+Collecting asttokens>=2.1.0 (from stack_data>=0.6.0->IPython->sglang==1.0.0)
+  Downloading asttokens-3.0.2-py3-none-any.whl (28 kB)
+Collecting pure-eval (from stack_data>=0.6.0->IPython->sglang==1.0.0)
+  Downloading pure_eval-0.2.4-py3-none-any.whl (11 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->humming-kernels==0.1.18->humming-kernels[cu13]==0.1.18->sglang==1.0.0)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Collecting modelscope-hub>=0.7.0 (from modelscope->sglang==1.0.0)
+  Downloading modelscope_hub-0.7.3-py3-none-any.whl (315 kB)
+Collecting cryptography>=41 (from modelscope-hub>=0.7.0->modelscope->sglang==1.0.0)
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 110.1 MB/s  0:00:00
+Collecting nvidia-nvvm (from nvidia-cuda-nvcc->humming-kernels[cu13]==0.1.18->sglang==1.0.0)
+  Downloading nvidia_nvvm-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (75.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 75.1/75.1 MB 109.2 MB/s  0:00:00
+Collecting nvidia-cuda-crt (from nvidia-cuda-nvcc->humming-kernels[cu13]==0.1.18->sglang==1.0.0)
+  Downloading nvidia_cuda_crt-13.5.37-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (166 kB)
+Collecting Cython>=0.29.24 (from nvshmem4py-cu13->sglang==1.0.0)
+  Downloading cython-3.3.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 136.8 MB/s  0:00:00
+Collecting shellingham>=1.3.0 (from typer->transformers==5.19.0->sglang==1.0.0)
+  Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+Collecting rich>=13.8.0 (from typer->transformers==5.19.0->sglang==1.0.0)
+  Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer->transformers==5.19.0->sglang==1.0.0)
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers==5.19.0->sglang==1.0.0)
+  Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Installing collected packages: z3-solver, torchaudio, py-spy, pure-eval, ptyprocess, nvidia-ml-py, nvidia-mathdx, nvidia-cusparselt-cu13, mpmath, easydict, cuda-toolkit, zstandard, xxhash, wcwidth, uvloop, urllib3, typing-extensions, truststore, triton, traitlets, tqdm, torchcodec, torch_memory_saver, tomlkit, tml-renderers, tabulate, sympy, sniffio, six, shellingham, sgl-deep-gemm, setuptools, setproctitle, sentencepiece, safetensors, rpds-py, regex, pyzmq, pyyaml, python-multipart, pyproject_hooks, pygments, pycryptodomex, pycparser, pycountry, pybase64, pyarrow, psutil, protobuf, propcache, prometheus-client, pillow, pexpect, partial_json_parser, parso, packaging, orjson, nvidia-nvvm, nvidia-nvtx, nvidia-nvshmem-cu13, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-curand, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-crt, nvidia-cuda-cccl, numpy, ninja, networkx, nest_asyncio, multidict, msgspec, mdurl, MarkupSafe, lxml, loguru, llvmlite, llguidance, lark, kernels-data, jiter, interegular, idna, hf-xet, h11, fsspec, frozenlist, filelock, executing, einops, docstring-parser, distro, diskcache, dill, deepseek-recipe, Cython, cuda-pathfinder, cloudpickle, click, charset_normalizer, certifi, attrs, asttokens, annotated-types, annotated-doc, airportsdata, aiohappyeyeballs, yarl, uvicorn, typing-inspection, stack_data, scipy, requests, referencing, python-dateutil, pydantic-core, prompt_toolkit, opentelemetry-api, nvidia-cusparse, nvidia-cufft, nvidia-cuda-nvcc, nvidia-cublas, numba, multiprocess, ml-dtypes, matplotlib-inline, markdown-it-py, jinja2, jedi, ipython-pygments-lexers, httpcore2, httpcore, grpcio, cuda-tile, cuda-core, cuda-bindings, cffi, build, blobfile, blake3, apache-tvm-ffi, anyio, aiosignal, watchfiles, tiktoken, starlette, soundfile, rich, pydantic, pandas, nvidia-cutlass-dsl-libs-core, nvidia-cusolver, nvidia-cudnn-cu13, nccl4py, jsonschema-specifications, IPython, httpx2, httpx, grpcio-reflection, grpcio-health-checking, gguf, cuda-python, cryptography, aiohttp, typer, pydantic-extra-types, openai-harmony, openai, nvshmem4py-cu13, nvidia-cutlass-dsl-libs-base, nccl-extensions, modelscope-hub, jsonschema, huggingface_hub, fastapi, anthropic, torch, tokenizers, outlines_core, nvidia-cutlass-dsl-libs-cu13, nvidia-cutlass-dsl-libs-cu12, modelscope, kernels, datasets, transformers, torchvision, torch-c-dlpack-ext, sglang-kernel, sgl-flash-mla, sgl-fa3, sgl-deep-ep, outlines, nvidia-cutlass-dsl, mistral_common, humming-kernels, xgrammar, timm, tilelang, quack-kernels, compressed-tensors, nvidia-cudnn-frontend, flashinfer_python, sglang
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 65.5.0
+    Uninstalling setuptools-65.5.0:
+      Successfully uninstalled setuptools-65.5.0
+
+Successfully installed Cython-3.3.2 IPython-9.19.1 MarkupSafe-3.0.4 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 airportsdata-20260905 annotated-doc-0.0.7 annotated-types-0.8.0 anthropic-2.17.0 anyio-4.16.0 apache-tvm-ffi-0.1.11 asttokens-3.0.2 attrs-26.1.0 blake3-1.0.11 blobfile-3.0.0 build-1.6.1 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 compressed-tensors-0.18.0 cryptography-51.0.1 cuda-bindings-13.5.0 cuda-core-1.2.2 cuda-pathfinder-1.9.1 cuda-python-13.5.0 cuda-tile-1.8.1 cuda-toolkit-<IP> datasets-5.2.0 deepseek-recipe-0.2.0 dill-0.4.1 diskcache-5.6.3 distro-1.9.0 docstring-parser-0.18.0 easydict-1.15 einops-0.8.2 executing-2.3.0 fastapi-0.165.2 filelock-4.3.3 flashinfer_python-0.7.4 frozenlist-1.8.0 fsspec-2026.9.0 gguf-0.19.0 grpcio-1.86.0 grpcio-health-checking-1.86.0 grpcio-reflection-1.86.0 h11-0.16.0 hf-xet-1.8.0 httpcore-1.0.9 httpcore2-2.18.0 httpx-0.29.0 httpx2-2.18.0 huggingface_hub-1.33.0 humming-kernels-0.1.18 idna-3.21 interegular-0.3.3 ipython-pygments-lexers-1.2.0 jedi-0.20.1 jinja2-3.1.6 jiter-0.19.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 kernels-0.14.1 kernels-data-0.16.2 lark-1.3.1 llguidance-1.9.1 llvmlite-0.47.0 loguru-0.8.0 lxml-6.2.1 markdown-it-py-4.3.0 matplotlib-inline-0.2.2 mdurl-0.1.2 mistral_common-1.13.1 ml-dtypes-0.7.0 modelscope-1.40.3 modelscope-hub-0.7.3 mpmath-1.3.0 msgspec-0.23.0 multidict-7.2.1 multiprocess-0.70.19 nccl-extensions-0.3.0 nccl4py-0.7.0 nest_asyncio-1.6.0 networkx-3.6.1 ninja-1.13.2 numba-0.65.1 numpy-2.3.5 nvidia-cublas-<IP> nvidia-cuda-cccl-<IP>.6 nvidia-cuda-crt-13.5.37 nvidia-cuda-cupti-13.0.85 nvidia-cuda-nvcc-13.5.37 nvidia-cuda-nvrtc-13.0.88 nvidia-cuda-runtime-13.0.96 nvidia-cudnn-cu13-<IP> nvidia-cudnn-frontend-1.34.0 nvidia-cufft-<IP> nvidia-cufile-<IP> nvidia-curand-<IP> nvidia-cusolver-<IP> nvidia-cusparse-<IP> nvidia-cusparselt-cu13-0.8.1 nvidia-cutlass-dsl-4.8.0 nvidia-cutlass-dsl-libs-base-4.8.0 nvidia-cutlass-dsl-libs-core-4.8.0 nvidia-cutlass-dsl-libs-cu12-4.8.0 nvidia-cutlass-dsl-libs-cu13-4.8.0 nvidia-mathdx-25.6.0 nvidia-ml-py-13.615.71 nvidia-nccl-cu13-2.30.7 nvidia-nvjitlink-13.5.37 nvidia-nvshmem-cu13-3.4.5 nvidia-nvtx-13.0.85 nvidia-nvvm-13.5.37 nvshmem4py-cu13-0.4.1 openai-2.8.0 openai-harmony-0.0.4 opentelemetry-api-1.46.1 orjson-3.13.0 outlines-0.1.11 outlines_core-0.1.26 packaging-26.4 pandas-3.1.2 parso-0.8.7 partial_json_parser-<IP>.post7 pexpect-4.9.0 pillow-12.3.0 prometheus-client-0.26.0 prompt_toolkit-3.0.53 propcache-0.5.4 protobuf-7.36.2 psutil-7.2.2 ptyprocess-0.7.0 pure-eval-0.2.4 py-spy-0.4.4 pyarrow-26.0.1 pybase64-1.5.2 pycountry-26.2.16 pycparser-3.12 pycryptodomex-3.24.2 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-extra-types-2.11.1 pygments-2.21.0 pyproject_hooks-1.3.3 python-dateutil-2.9.0.post0 python-multipart-0.0.34 pyyaml-6.0.4 pyzmq-27.3.0 quack-kernels-0.6.5 referencing-0.37.0 regex-2026.12.2 requests-2.34.2 rich-15.0.0 rpds-py-2026.9.1 safetensors-0.8.0 scipy-1.17.1 sentencepiece-0.2.1 setproctitle-1.3.8 setuptools-84.2.1 sgl-deep-ep-0.1.2.post1 sgl-deep-gemm-0.2.9 sgl-fa3-0.1.0 sgl-flash-mla-1.0.5 sglang-1.0.0 sglang-kernel-0.4.11 shellingham-1.5.4 six-1.17.0 sniffio-1.3.1 soundfile-0.13.1 stack_data-0.6.3 starlette-1.10.0 sympy-1.14.0 tabulate-0.10.0 tiktoken-0.14.0 tilelang-0.1.12 timm-1.0.25 tml-renderers-0.4.1 tokenizers-0.23.2 tomlkit-0.15.3 torch-2.14.1 torch-c-dlpack-ext-0.1.5 torch_memory_saver-0.0.10 torchaudio-2.11.0 torchcodec-0.17.0 torchvision-0.29.2 tqdm-4.70.1 traitlets-5.16.1 transformers-5.19.0 triton-3.8.0 truststore-0.10.5 typer-0.29.3 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.0 uvicorn-0.55.0 uvloop-0.23.0 watchfiles-1.3.0 wcwidth-0.9.6 xgrammar-0.2.7 xxhash-4.1.0 yarl-1.25.1 z3-solver-<IP> zstandard-0.26.0
++ RC=0
++ echo PIP_RC=0
+PIP_RC=0
++ mon
++ awk '/^anon' '/{printf' 'anon=%.2fGn,/1073741824}' /sys/fs/cgroup/memory.stat
+awk: line 1: runaway regular expression /^anon ...
++ '[' 0 -ne 0 ']'
++ /opt/sglang-venv/bin/python -c 'import sglang,sys;print("SGLANG_OK",sglang.__version__)'
+SGLANG_OK 1.0.0
+++ date -u
++ echo '=== downloading GPTQ-Int4 (~20G) Sun Dec  6 02:39:07 UTC 2026 ==='
+=== downloading GPTQ-Int4 (~20G) Sun Dec  6 02:39:07 UTC 2026 ===
++ mon
++ awk '/^anon' '/{printf' 'anon=%.2fGn,/1073741824}' /sys/fs/cgroup/memory.stat
+awk: line 1: runaway regular expression /^anon ...
++ /opt/sglang-venv/bin/python -
+Fetching 32 files:   0%|          | 0/32 [00:00<?, ?it/s]You have used a large amount of egress over the last 30 days. To protect our platform health, once you reach your account's max quota, your downloads will be throttled or blocked. If you regularly need more, you may consider upgrading your current user or organization plan to benefit from higher allowances.
+Fetching 32 files:   3%|▎         | 1/32 [00:01<00:42,  1.37s/it]Fetching 32 files:  16%|█▌        | 5/32 [00:01<00:06,  4.29it/s]Fetching 32 files:  22%|██▏       | 7/32 [00:19<01:30,  3.62s/it]Fetching 32 files:  25%|██▌       | 8/32 [00:42<03:02,  7.59s/it]Fetching 32 files:  28%|██▊       | 9/32 [00:47<02:43,  7.11s/it]Fetching 32 files:  31%|███▏      | 10/32 [00:47<01:58,  5.39s/it]Fetching 32 files:  34%|███▍      | 11/32 [00:48<01:26,  4.11s/it]Fetching 32 files:  38%|███▊      | 12/32 [00:48<01:00,  3.04s/it]Fetching 32 files:  41%|████      | 13/32 [01:02<01:56,  6.11s/it]Fetching 32 files:  44%|████▍     | 14/32 [01:19<02:44,  9.11s/it]Fetching 32 files:  50%|█████     | 16/32 [01:19<01:21,  5.08s/it]Fetching 32 files:  53%|█████▎    | 17/32 [01:20<01:01,  4.12s/it]Fetching 32 files:  56%|█████▋    | 18/32 [01:21<00:44,  3.19s/it]Fetching 32 files:  59%|█████▉    | 19/32 [01:22<00:35,  2.72s/it]Fetching 32 files:  62%|██████▎   | 20/32 [01:23<00:26,  2.21s/it]Fetching 32 files:  66%|██████▌   | 21/32 [01:24<00:20,  1.85s/it]Fetching 32 files:  69%|██████▉   | 22/32 [01:27<00:20,  2.06s/it]Fetching 32 files:  72%|███████▏  | 23/32 [01:27<00:15,  1.74s/it]Fetching 32 files:  75%|███████▌  | 24/32 [01:28<00:11,  1.47s/it]Fetching 32 files:  78%|███████▊  | 25/32 [01:28<00:07,  1.08s/it]Fetching 32 files:  81%|████████▏ | 26/32 [01:31<00:09,  1.63s/it]Fetching 32 files:  84%|████████▍ | 27/32 [01:46<00:27,  5.47s/it]Fetching 32 files:  88%|████████▊ | 28/32 [01:46<00:15,  3.89s/it]Fetching 32 files:  94%|█████████▍| 30/32 [01:47<00:04,  2.27s/it]Fetching 32 files:  97%|█████████▋| 31/32 [01:55<00:03,  3.62s/it]Fetching 32 files: 100%|██████████| 32/32 [02:00<00:00,  4.18s/it]Fetching 32 files: 100%|██████████| 32/32 [02:00<00:00,  3.78s/it]
+DL_OK /opt/models/qwen4-sgl/gptq-int4
++ echo GPTQ_RC=0
+GPTQ_RC=0
++ mon
++ awk '/^anon' '/{printf' 'anon=%.2fGn,/1073741824}' /sys/fs/cgroup/memory.stat
+awk: line 1: runaway regular expression /^anon ...
++ python3 -
+GPTQ_BYTES 66208420447
+++ date -u
++ echo '=== downloading PLE-INT8 Sun Dec  6 02:41:10 UTC 2026 ==='
+=== downloading PLE-INT8 Sun Dec  6 02:41:10 UTC 2026 ===
++ mon
++ awk '/^anon' '/{printf' 'anon=%.2fGn,/1073741824}' /sys/fs/cgroup/memory.stat
+awk: line 1: runaway regular expression /^anon ...
++ /opt/sglang-venv/bin/python -
+Fetching 57 files:   0%|          | 0/57 [00:00<?, ?it/s]Fetching 57 files:   2%|▏         | 1/57 [00:04<04:25,  4.75s/it]Fetching 57 files:   7%|▋         | 4/57 [00:04<00:50,  1.05it/s]Fetching 57 files:   9%|▉         | 5/57 [00:10<01:49,  2.11s/it]You have used a large amount of egress over the last 30 days. To protect our platform health, once you reach your account's max quota, your downloads will be throttled or blocked. If you regularly need more, you may consider upgrading your current user or organization plan to benefit from higher allowances.
+Fetching 57 files:  16%|█▌        | 9/57 [00:15<01:18,  1.63s/it]Fetching 57 files:  18%|█▊        | 10/57 [00:39<04:25,  5.64s/it]Fetching 57 files:  19%|█▉        | 11/57 [00:40<03:38,  4.75s/it]Fetching 57 files:  21%|██        | 12/57 [00:44<03:25,  4.58s/it]Fetching 57 files:  23%|██▎       | 13/57 [00:44<02:36,  3.55s/it]Fetching 57 files:  25%|██▍       | 14/57 [00:58<04:29,  6.26s/it]Fetching 57 files:  26%|██▋       | 15/57 [01:03<04:04,  5.83s/it]Fetching 57 files:  28%|██▊       | 16/57 [01:06<03:24,  4.99s/it]Fetching 57 files:  30%|██▉       | 17/57 [01:09<02:57,  4.43s/it]Fetching 57 files:  32%|███▏      | 18/57 [01:18<03:43,  5.74s/it]Fetching 57 files:  33%|███▎      | 19/57 [01:27<04:14,  6.69s/it]Fetching 57 files:  35%|███▌      | 20/57 [01:28<03:01,  4.91s/it]Fetching 57 files:  37%|███▋      | 21/57 [01:31<02:44,  4.58s/it]Fetching 57 files:  39%|███▊      | 22/57 [01:32<02:03,  3.53s/it]Fetching 57 files:  40%|████      | 23/57 [01:39<02:29,  4.41s/it]Fetching 57 files:  42%|████▏     | 24/57 [01:41<02:02,  3.70s/it]Fetching 57 files:  44%|████▍     | 25/57 [01:47<02:24,  4.50s/it]Fetching 57 files:  46%|████▌     | 26/57 [01:48<01:41,  3.26s/it]Fetching 57 files:  47%|████▋     | 27/57 [01:53<01:56,  3.88s/it]Fetching 57 files:  49%|████▉     | 28/57 [01:56<01:44,  3.62s/it]Fetching 57 files:  51%|█████     | 29/57 [02:02<02:01,  4.32s/it]Fetching 57 files:  53%|█████▎    | 30/57 [02:02<01:22,  3.07s/it]Fetching 57 files:  54%|█████▍    | 31/57 [02:10<01:57,  4.51s/it]Fetching 57 files:  56%|█████▌    | 32/57 [02:12<01:33,  3.74s/it]Fetching 57 files:  58%|█████▊    | 33/57 [02:16<01:30,  3.77s/it]Fetching 57 files:  61%|██████▏   | 35/57 [02:25<01:29,  4.08s/it]Fetching 57 files:  63%|██████▎   | 36/57 [02:27<01:15,  3.58s/it]Fetching 57 files:  65%|██████▍   | 37/57 [02:29<01:04,  3.24s/it]Fetching 57 files:  67%|██████▋   | 38/57 [02:31<00:55,  2.92s/it]Fetching 57 files:  68%|██████▊   | 39/57 [02:36<01:03,  3.50s/it]Fetching 57 files:  70%|███████   | 40/57 [02:44<01:22,  4.84s/it]Fetching 57 files:  72%|███████▏  | 41/57 [02:47<01:09,  4.35s/it]Fetching 57 files:  74%|███████▎  | 42/57 [02:48<00:49,  3.30s/it]Fetching 57 files:  75%|███████▌  | 43/57 [02:50<00:38,  2.77s/it]Fetching 57 files:  77%|███████▋  | 44/57 [02:51<00:31,  2.40s/it]Fetching 57 files:  79%|███████▉  | 45/57 [02:52<00:24,  2.06s/it]Fetching 57 files:  81%|████████  | 46/57 [02:54<00:21,  1.98s/it]Fetching 57 files:  82%|████████▏ | 47/57 [02:55<00:17,  1.75s/it]Fetching 57 files:  84%|████████▍ | 48/57 [02:57<00:15,  1.70s/it]Fetching 57 files:  86%|████████▌ | 49/57 [02:58<00:11,  1.44s/it]Fetching 57 files:  89%|████████▉ | 51/57 [03:01<00:08,  1.49s/it]Fetching 57 files:  91%|█████████ | 52/57 [03:01<00:06,  1.25s/it]Fetching 57 files:  93%|█████████▎| 53/57 [03:02<00:04,  1.04s/it]Fetching 57 files:  95%|█████████▍| 54/57 [03:03<00:02,  1.06it/s]Fetching 57 files:  96%|█████████▋| 55/57 [03:04<00:02,  1.04s/it]Fetching 57 files:  98%|█████████▊| 56/57 [03:04<00:00,  1.09it/s]Fetching 57 files: 100%|██████████| 57/57 [03:04<00:00,  3.25s/it]
+DL_OK /opt/models/qwen4-sgl/ple-int8
++ echo PLE_RC=0
+PLE_RC=0
++ mon
++ awk '/^anon' '/{printf' 'anon=%.2fGn,/1073741824}' /sys/fs/cgroup/memory.stat
+awk: line 1: runaway regular expression /^anon ...
+++ date -u
++ echo '=== DONE Sun Dec  6 02:44:17 UTC 2026 ==='
+=== DONE Sun Dec  6 02:44:17 UTC 2026 ===
++ mon
++ awk '/^anon' '/{printf' 'anon=%.2fGn,/1073741824}' /sys/fs/cgroup/memory.stat
+awk: line 1: runaway regular expression /^anon ...

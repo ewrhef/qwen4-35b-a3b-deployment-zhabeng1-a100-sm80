@@ -1,0 +1,294 @@
+path	lines	batch	status	note
+本会话主文档.md	1821	1-docs	yes	
+AGENTS.md	18	1-docs	yes	
+AUDIT/SCOPE.md	10	1-docs	yes	
+HANDOFF_2026-11-07.md	395	1-docs	yes	
+接手阅读台账_2026-11-07.md	170	1-docs	yes	
+STRATA_FINAL_HANDOFF.md	104	1-docs	yes	
+qapi/main_zh.go	3256	3-qapi	yes	read all 3256 lines present; file truncated at 1809-1810 (11 funcs missing)
+qapi/warm.go	258	3-qapi	yes	
+qapi/errors_zh.go	95	3-qapi	yes	
+qapi/strip_test.go	92	3-qapi	yes	
+qapi/go.mod	3	3-qapi	yes	
+strata_rebuild/bench_strata.py	106	2-strata	yes	
+strata_rebuild/build_strata_sm80.sh	157	2-strata	yes	
+strata_rebuild/client_ttft_gen.py	41	2-strata	yes	
+strata_rebuild/client_ttft.py	34	2-strata	yes	
+strata_rebuild/concurrency_100k.py	20	2-strata	yes	
+strata_rebuild/concurrency_8x100k.py	20	2-strata	yes	
+strata_rebuild/concurrency_long.py	25	2-strata	yes	
+strata_rebuild/concurrency_test.py	31	2-strata	yes	
+strata_rebuild/decode_bench4.py	18	2-strata	yes	
+strata_rebuild/decode_bench8.py	18	2-strata	yes	
+strata_rebuild/decode_single.py	11	2-strata	yes	
+strata_rebuild/download_sc117.sh	37	2-strata	yes	
+strata_rebuild/growth_test.py	38	2-strata	yes	
+strata_rebuild/long_needle_1m.py	21	2-strata	yes	
+strata_rebuild/long_needle_512k.py	21	2-strata	yes	
+strata_rebuild/long_needle.py	21	2-strata	yes	
+strata_rebuild/make_profile_subset.py	14	2-strata	yes	
+strata_rebuild/meta/packaging_build_cuda_linux.sh	67	2-strata	yes	
+strata_rebuild/meta/packaging_collect_libs.py	183	2-strata	yes	
+strata_rebuild/meta/packaging_package_engine.py	363	2-strata	yes	
+strata_rebuild/meta/setup.sh	76	2-strata	yes	
+strata_rebuild/needle512_single.py	14	2-strata	yes	
+strata_rebuild/pack_sc117.sh	25	2-strata	yes	
+strata_rebuild/preflight_new_pod.sh	46	2-strata	yes	
+strata_rebuild/qapi_tunnel_supervise.sh	19	2-strata	yes	
+strata_rebuild/quality_strata.py	228	2-strata	yes	
+strata_rebuild/run_qapi_strata.sh	27	2-strata	yes	
+strata_rebuild/run_strata_best.sh	7	2-strata	yes	
+strata_rebuild/run_strata_max.sh	27	2-strata	yes	
+strata_rebuild/run_strata_nomq.sh	27	2-strata	yes	
+strata_rebuild/run_strata_sc117.sh	30	2-strata	yes	
+strata_rebuild/setup_control.sh	36	2-strata	yes	
+strata_rebuild/start_qapi_1m.sh	22	2-strata	yes	
+strata_rebuild/start_qapi_batch4.sh	22	2-strata	yes	
+strata_rebuild/start_qapi_batch8.sh	22	2-strata	yes	
+strata_rebuild/start_qapi_kvgrow_512k_batch8_nogzip.sh	22	2-strata	yes	
+strata_rebuild/start_qapi_kvgrow_512k_batch8.sh	22	2-strata	yes	
+strata_rebuild/start_qapi_kvgrow_512k.sh	22	2-strata	yes	
+strata_rebuild/start_qapi_kvgrow.sh	22	2-strata	yes	
+strata_rebuild/start_qapi_strata.sh	22	2-strata	yes	
+strata_rebuild/STRATA_RUNBOOK.md	115	2-strata	yes	
+strata_rebuild/strata-sc117-1m.json	48	2-strata	yes	
+strata_rebuild/strata-sc117-batch4.json	45	2-strata	yes	
+strata_rebuild/strata-sc117-batch8-128k.json	45	2-strata	yes	
+strata_rebuild/strata-sc117-bigprefill.json	42	2-strata	yes	
+strata_rebuild/strata-sc117-cap20000b.json	42	2-strata	yes	
+strata_rebuild/strata-sc117-cap20000.json	42	2-strata	yes	
+strata_rebuild/strata-sc117.json	36	2-strata	yes	
+strata_rebuild/strata-sc117-kvgrow-512k-batch8-cc.json	56	2-strata	yes	
+strata_rebuild/strata-sc117-kvgrow-512k-batch8.json	52	2-strata	yes	
+strata_rebuild/strata-sc117-kvgrow-512k.json	52	2-strata	yes	
+strata_rebuild/strata-sc117-kvgrow-512k-pf32.json	52	2-strata	yes	
+strata_rebuild/strata-sc117-kvgrow-512k-spec8.json	52	2-strata	yes	
+strata_rebuild/strata-sc117-kvgrow.json	52	2-strata	yes	
+strata_rebuild/strata-sc117-max.json	40	2-strata	yes	
+strata_rebuild/strata-sc117-nospec.json	38	2-strata	yes	
+strata_rebuild/strata-sc117-profile.json	42	2-strata	yes	
+strata_rebuild/strata_smoke.sh	39	2-strata	yes	
+strata_rebuild/verify_public.sh	18	2-strata	yes	
+strata_rebuild/sc117_tree.json	1	2-strata	structure	1-line JSON, 28 entries; parsed structurally
+HANDOVER_2026-11-05.md	191	4-rootdocs	yes	
+HANDOVER_2026-11-04.md	174	4-rootdocs	yes	
+HANDOVER_FINAL.md	142	4-rootdocs	yes	
+TAKEOVER_2026-11-04.md	199	4-rootdocs	yes	
+READ_LEDGER_2026-11-05.md	367	4-rootdocs	yes	
+IQ3S_EFFICIENCY_2026-11-06.md	84	5-rootdocs	yes	
+READ_LEDGER_2026-10-31.md	105	5-rootdocs	yes	
+STRATA_OUTAGE_2026-11-07.md	28	5-rootdocs	yes	
+RECOVERY_NOW.md	26	5-rootdocs	yes	
+strata_build_lowimpact.sh	10	5-rootdocs	yes	
+handover/OPS.md	1281	6-handover	yes	
+handover/RULES.md	523	6-handover	yes	
+handover/FAILURES.md	194	6-handover	yes	
+handover/POSTMORTEM_2026-10-26.md	215	6-handover	yes	
+handover/POSTMORTEM.md	383	6-handover	yes	
+handover/CHATBOX_FIX_2026-11-04.md	411	6-handover	yes	
+handover/BOOTSTRAP.md	294	6-handover	yes	
+handover/HR_2026-10-30.md	297	6-handover	yes	
+handover/QWEN4_SWITCH.md	119	6-handover	yes	
+handover/REFLECT_2026-10-30_BASE_MODEL_ASSUMPTION.md	87	6-handover	yes	
+handover/REFLECT_2026-10-30_GOAL_MISSING_DOC_READ.md	73	6-handover	yes	
+handover/REFLECT_2026-10-30_GOAL_NOT_ARMED.md	71	6-handover	yes	
+handover/REFLECTION_2026-10-29_MISSING_REQUIREMENTS.md	64	6-handover	yes	
+handover/READ_LEDGER_2026-11-04.md	135	6-handover	yes	
+handover/BASELINE.md	73	6-handover	yes	
+handover/RECOVERY.md	59	6-handover	yes	
+handover/OPTIMIZATION_LOG.md	67	6-handover	yes	
+handover/HANDOVER_NOW_2026-10-30.md	208	6-handover	yes	
+handover/HANDOVER.md	199	6-handover	yes	
+handover/QWEN4_DAY0_RUNBOOK.md	208	6-handover	yes	
+handover/MATURE_PROXY_AUDIT.md	89	6-handover	yes	
+handover/RULES_2026-10-29_QWEN38_SPEED.md	89	6-handover	yes	
+handover/kit/00_recover.sh	89	7-handover-kit	yes	
+handover/kit/verify_slo.sh	87	7-handover-kit	yes	
+handover/kit/deploy_new_pod.sh	85	7-handover-kit	yes	
+handover/kit/guardian.sh	75	7-handover-kit	yes	
+handover/kit/README.md	74	7-handover-kit	yes	
+handover/kit/30_prepare_model.py	72	7-handover-kit	yes	
+handover/kit/baseline_check.sh	68	7-handover-kit	yes	
+handover/kit/dotdns.py	66	7-handover-kit	yes	
+handover/kit/verify_perf.sh	65	7-handover-kit	yes	
+handover/kit/40_launch.sh	65	7-handover-kit	yes	
+handover/kit/nxec.py	64	7-handover-kit	yes	
+handover/kit/05_restore_all.sh	60	7-handover-kit	yes	
+handover/kit/compat_matrix.py	54	7-handover-kit	yes	
+handover/restore_all.sh	46	7-handover-kit	yes	
+handover/kit/boot.sh	44	7-handover-kit	yes	
+handover/kit/envcheck.sh	40	7-handover-kit	yes	
+handover/kit/10_install.sh	40	7-handover-kit	yes	
+handover/kit/20_download.sh	21	7-handover-kit	yes	
+handover/kit/main_zh.go	3247	7-handover-kit	yes	full read 1-3247
+handover/QWEN4.md	1128	6-handover	yes	
+handover/ALL_HISTORY_2026-10-30.md	605	6-handover	yes	
+handover/eval_set.py	111	6-handover	yes	
+handover/RESULTS_2026-10-29_QWEN38_SPEED.md	101	6-handover	yes	
+handover/gen_one.py	55	6-handover	yes	
+handover/compat_matrix.py	54	6-handover	yes	
+handover/convert_dflash_bf16.py	38	6-handover	yes	
+handover/kit/memcalc.py	37	6-handover	yes	
+handover/kit/deploy.env	35	6-handover	yes	
+handover/kit/fast_rebuild.sh	31	6-handover	yes	
+handover/kit/50_qapi.sh	26	6-handover	yes	
+handover/kit/wsbridge.py	24	6-handover	yes	
+handover/kit/tmux_tunnel.sh	17	6-handover	yes	
+deploy/kit/main_zh.go	2514	8-deploy	yes	
+deploy/eval_set.py	111	8-deploy	dup	dup of handover/eval_set.py
+deploy/bench.py	103	8-deploy	yes	
+deploy/bench2.py	84	8-deploy	dup	dup of handover/bench2.py
+deploy/gen_one.py	55	8-deploy	dup	dup of handover/gen_one.py
+deploy/compat_matrix.py	54	8-deploy	dup	dup of handover/compat_matrix.py
+deploy/convert_dflash_bf16.py	38	8-deploy	dup	dup of handover/convert_dflash_bf16.py
+deploy/kit/README.md	74	8-deploy	dup	dup of handover/kit/README.md
+deploy/kit/10_install.sh	40	8-deploy	dup	dup of handover/kit/10_install.sh
+deploy/kit/memcalc.py	37	8-deploy	dup	dup of handover/kit/memcalc.py
+deploy/w4_fix_step1.py	51	8-deploy	yes	
+deploy/w4_fix_step2.py	44	8-deploy	yes	
+deploy/w4_fix_step3.py	45	8-deploy	yes	
+deploy/run_w8a8_dflash.sh	44	8-deploy	yes	
+deploy/run_w8a8_base.sh	32	8-deploy	yes	
+deploy/INDEX.md	31	8-deploy	yes	
+deploy/kit/00_recover.sh	76	8-deploy	yes	
+deploy/kit/30_prepare_model.py	57	8-deploy	yes	
+deploy/kit/40_launch.sh	58	8-deploy	yes	
+deploy/kit/50_qapi.sh	29	8-deploy	yes	
+deploy/kit/deploy.env	30	8-deploy	yes	
+deploy/kit/20_download.sh	21	8-deploy	yes	
+deploy/recover_tunnel.sh	18	8-deploy	yes	
+deploy/make_identity_template.py	16	8-deploy	yes	
+deploy/supervise.sh	15	8-deploy	yes	
+deploy/install_sglang.sh	13	8-deploy	yes	
+deploy/inspect_dflash.py	13	8-deploy	yes	
+restore/kit/make_int4_fixed.py	231	9-restore	yes	
+restore/kit/RUNBOOK.md	192	9-restore	yes	
+restore/kit/bootstrap_remote.sh	111	9-restore	yes	
+restore/kit/bench.py	110	9-restore	yes	
+restore/mock_upstream.py	109	9-restore	yes	
+restore/kit/30_prepare_draft.py	102	9-restore	yes	
+restore/kit/check_stale.py	101	9-restore	yes	
+restore/agent_srv.py	90	9-restore	yes	
+restore/kit/test_draft_convert.py	79	9-restore	yes	
+restore/kit/check_equiv.py	76	9-restore	yes	
+restore/verify_qapi.sh	75	9-restore	yes	
+restore/kit/probe_w4_fix.py	74	9-restore	yes	
+restore/kit/selftest_model_dir.sh	71	9-restore	yes	
+restore/kit/40_launch.sh	67	9-restore	yes	
+restore/kit/90_verify.sh	64	9-restore	yes	
+restore/cfrun.sh	56	9-restore	yes	
+restore/kit/deploy.env	45	9-restore	yes	
+restore/kit/50_qapi.sh	41	9-restore	yes	
+restore/README.md	40	9-restore	yes	
+restore/kit/10_install.sh	39	9-restore	yes	
+restore/kit/00_preflight.sh	38	9-restore	yes	
+restore/x.py	30	9-restore	yes	
+restore/kit/20_download.sh	29	9-restore	yes	
+restore/diag.sh	29	9-restore	yes	
+restore/ctl.sh	29	9-restore	yes	
+restore/chan_start.sh	25	9-restore	yes	
+restore/cfx.sh	19	9-restore	yes	
+restore/toktest/run.sh	18	9-restore	yes	
+restore/selftest_channel.sh	18	9-restore	yes	
+restore/kit/selftest_bench.sh	18	9-restore	yes	
+restore/kit/selftest_verify.sh	17	9-restore	yes	
+restore/toktest/dummy2222.py	9	9-restore	yes	
+restore/xmin.py	8	9-restore	yes	
+tools/quant_fp8_v3.py	180	10-tools	yes	
+tools/quant_fp8_v2.py	174	10-tools	yes	
+tools/quant_fp8.py	163	10-tools	yes	
+tools/sgl45_deploy.sh	78	10-tools	yes	
+tools/asc_deploy.sh	72	10-tools	yes	
+tools/vllm45_fp8.sh	63	10-tools	yes	
+tools/vllm45_deploy.sh	60	10-tools	yes	
+tools/nb_optimize.sh	53	10-tools	yes	
+tools/preflight.sh	41	10-tools	yes	
+tools/dl_model.sh	41	10-tools	yes	
+tools/qwen4_check.sh	36	10-tools	yes	
+tools/supervise_nb.sh	33	10-tools	yes	
+tools/memguard2.sh	32	10-tools	yes	
+tools/tunnel_named.sh	27	10-tools	yes	
+tools/run_zh.sh	26	10-tools	yes	
+tools/wexec.py	25	10-tools	yes	
+tools/guardian.sh	23	10-tools	yes	
+tools/qwen4_watch.sh	14	10-tools	yes	
+tools/nx.sh	5	10-tools	yes	
+tools/nx_b.sh	18	10-tools	yes	
+tools/nx_asc.sh	18	10-tools	yes	
+tools/package.json	5	10-tools	yes	
+tools/package-lock.json	33	10-tools	yes	
+tools/qwen4_baseline.txt	1	10-tools	yes	
+research/INDEX.md	51	11-research	yes	
+research/K2_VS_ORNITH.md	132	11-research	yes	
+research/CLOVER_35B_A3B.md	149	11-research	yes	
+research/ORNITH_1_5.md	172	11-research	yes	
+research/K2_HORIZON_MOVA_36B_A4B.md	174	11-research	yes	
+DELIVERY.md	60	12-backfill	yes	read earlier, logged now
+QWEN4_INTEL_2026-11-05.md	347	12-backfill	yes	read earlier, logged now
+QWEN4_READY_2026-11-05.md	126	12-backfill	yes	read earlier, logged now
+OOM_REFLECTION_2026-11-07.md	134	12-backfill	yes	read earlier, logged now
+STRATA_DEPLOYMENT_2026-11-07.md	123	12-backfill	yes	read earlier, logged now
+cf_edge_hosts.sh	17	12-backfill	yes	read earlier, logged now
+fix_kvgrow.py	112	12-backfill	yes	read earlier, logged now
+kvgrow_test.sh	56	12-backfill	yes	read earlier, logged now
+handover/bench2.py	84	12-backfill	yes	read earlier, logged now
+research/A100_80G_MODEL_SURVEY.md	258	11-research	yes	
+research/DEPLOYMENT_MASTER.md	246	11-research	yes	
+research/K2_DEEP_REPORT.md	554	11-research	yes	
+research/ORNITH_DEEP_REPORT.md	398	11-research	yes	
+backup-2026-10-31/MANIFEST.md	24	13-backup-takeover	yes	
+backup-2026-10-31/cf_h2.yml	4	13-backup-takeover	yes	
+backup-2026-10-31/cf_quic.yml	4	13-backup-takeover	yes	
+backup-2026-10-31/engine_guard.sh	13	13-backup-takeover	yes	
+backup-2026-10-31/run_c390_int4_full.sh	8	13-backup-takeover	yes	
+backup-2026-10-31/run_c390_int4_full_env.sh	4	13-backup-takeover	yes	
+backup-2026-10-31/run_qapi_c390.sh	13	13-backup-takeover	yes	
+backup-2026-10-31/tunnel_watchdog.sh	14	13-backup-takeover	yes	
+backup-2026-10-31/watchdog_guard.sh	6	13-backup-takeover	yes	
+takeover-2026-10-29/STATE.md	89	13-backup-takeover	yes	
+takeover-2026-10-29/CODER390_REFLECTION.md	101	13-backup-takeover	yes	
+takeover-2026-10-29/HANDOVER_2026-10-30.md	121	13-backup-takeover	yes	
+takeover-2026-10-29/READ_LEDGER.md	73	13-backup-takeover	yes	
+takeover-2026-10-29/PROGRESS.md	10	13-backup-takeover	yes	
+takeover-2026-10-29/notes/01-RULES-OPS-要点.md	48	13-backup-takeover	yes	
+iq3s/boot_sc117.sh	18	14-iq3s-prompts	yes	
+iq3s/run_llama_sc117.sh	44	14-iq3s-prompts	yes	
+iq3s/run_qapi_sc117.sh	10	14-iq3s-prompts	yes	
+iq3s/llama_guard.sh	10	14-iq3s-prompts	yes	
+iq3s/qapi_guard_sc117.sh	10	14-iq3s-prompts	yes	
+iq3s/watchdog_guard_sc117.sh	8	14-iq3s-prompts	yes	
+prompts/p1_rainy_konbini.txt	5	14-iq3s-prompts	yes	
+prompts/p2_pelican_svg.txt	1	14-iq3s-prompts	yes	
+prompts/p2b_pelican_svg.txt	15	14-iq3s-prompts	yes	
+prompts/rubiks-schlegel-prompt.md	385	14-iq3s-prompts	yes	
+qwen38-speed/IRON_RULES.md	264	15-qwen38	yes	
+qwen38-speed/REFLECTION_2026-10-29_CLIENT_TIMEOUT.md	41	15-qwen38	yes	
+qwen38-speed/REFLECTION_2026-10-29_EDGE_IP.md	37	15-qwen38	yes	
+qwen38-speed/REFLECTION_2026-10-29_INSTRUCTION_PRIORITY.md	27	15-qwen38	yes	
+qwen38-speed/REFLECTION_2026-10-29_TUNNEL_CONNECTORS.md	37	15-qwen38	yes	
+ironrules-2026-10-30/IRON_RULES.md	533	16-ironrules-qwen4	yes	
+ironrules-2026-10-30/READ_LEDGER.md	297	16-ironrules-qwen4	yes	
+qwen4/README.md	220	16-ironrules-qwen4	yes	
+qwen4/boot.sh	113	16-ironrules-qwen4	yes	
+qwen4/qwen4_check.sh	92	16-ironrules-qwen4	yes	
+qwen4/qwen4_launch.sh	44	16-ironrules-qwen4	yes	
+qwen4/qwen4_watch.sh	26	16-ironrules-qwen4	yes	
+qwen4/baseline.txt	1	16-ironrules-qwen4	yes	
+qwen4/qwen4_qapi_switch.sh	47	16-ironrules-qwen4	yes	
+qwen4/qwen4_rollback.sh	53	16-ironrules-qwen4	yes	
+qwen4/qwen4_accept.py	132	16-ironrules-qwen4	yes	
+qwen4/qwen4_bench.py	99	16-ironrules-qwen4	yes	
+qwen4/qwen4_quality.py	111	16-ironrules-qwen4	yes	
+qwen4/qwen4_compat.py	113	16-ironrules-qwen4	yes	
+qwen4/qwen4_fetch.py	179	16-ironrules-qwen4	yes	
+qwen4/qwen4_probe.py	155	16-ironrules-qwen4	yes	
+qwen4/qwen4_prepare.py	241	16-ironrules-qwen4	yes	
+qapi/main_zh.go.bak	2616	17-qapi-bak	yes	
+handover/kit/strip_test.go	92	18-dup-verify	yes-dup	byte-identical to qapi/strip_test.go (sha256 verified)
+handover/qapi/errors_zh.go	95	18-dup-verify	yes-dup	byte-identical to qapi/errors_zh.go (sha256 verified)
+handover/qapi/warm.go	258	18-dup-verify	yes-dup	byte-identical to qapi/warm.go (sha256 verified)
+handover/qapi/main_zh.go	2514	18-dup-verify	yes-dup	byte-identical to deploy/kit/main_zh.go (sha256 verified)
+k2-horizon-mova-36b-a4b-research.md	554	18-dup-verify	yes-dup	byte-identical to research/K2_DEEP_REPORT.md (sha256 verified)
+projects/rubiks/prompt.md	385	18-dup-verify	yes-dup	byte-identical to prompts/rubiks-schlegel-prompt.md (sha256 verified)
+strata_rebuild/meta/setup.py	11349	18-dup-verify	yes-dup	byte-identical to strata_rebuild/Strata-main/setup.py (sha256 verified)
+strata_rebuild/meta/CMakeLists.txt	3000	18-dup-verify	yes-dup	byte-identical to strata_rebuild/Strata-main/CMakeLists.txt (sha256 verified)

@@ -1,0 +1,2 @@
+{"tag": "zh", "completion_tokens": 512, "wall_s": 3.4103, "decode_tps_incl_prefill": 149.84}
+{"tag": "code", "completion_tokens": 512, "wall_s": 3.6933, "decode_tps_incl_prefill": 138.36}

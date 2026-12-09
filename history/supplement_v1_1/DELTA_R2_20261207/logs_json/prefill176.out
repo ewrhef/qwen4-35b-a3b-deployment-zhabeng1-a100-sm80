@@ -1,0 +1,3 @@
+server tokenize failed: HTTP Error 400: Bad Request
+PREFILL_EXACT 176000: tokens=176000 ttft=18.88s -> 9320 tok/s
+saved /data/logs/bench_prefill_exact.json

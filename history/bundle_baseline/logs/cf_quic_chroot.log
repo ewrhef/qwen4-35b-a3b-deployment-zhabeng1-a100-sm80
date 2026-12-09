@@ -1,0 +1,481 @@
+2026-12-05T04:36:01Z INF Starting tunnel tunnelID=<UUID>
+2026-12-05T04:36:01Z INF Version 2026.12.0 (Checksum )
+2026-12-05T04:36:01Z INF GOOS: linux, GOVersion: go1.27.4, GoArch: amd64
+2026-12-05T04:36:01Z INF Settings: map[config:/etc/cf.yml edge-ip-version:4 ha-connections:7 metrics:127.0.0.1:20243 no-autoupdate:true p:quic protocol:quic token-file:/tok]
+2026-12-05T04:36:01Z INF Generated Connector ID: <UUID>
+2026-12-05T04:36:01Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-05T04:36:01Z INF Initial protocol quic
+2026-12-05T04:36:01Z INF ICMP proxy will use <IP> as source for IPv4
+2026-12-05T04:36:01Z INF ICMP proxy will use fe80::c0eb:eeff:fe51:6cbe in zone eth0 as source for IPv6
+2026-12-05T04:36:01Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+2026-12-05T04:36:01Z WRN ICMP proxy feature is disabled error="cannot create ICMPv4 proxy: open /proc/sys/net/ipv4/ping_group_range: no such file or directory nor ICMPv6 proxy: bind: invalid argument"
+2026-12-05T04:36:01Z INF ICMP proxy will use <IP> as source for IPv4
+2026-12-05T04:36:01Z INF ICMP proxy will use fe80::c0eb:eeff:fe51:6cbe in zone eth0 as source for IPv6
+2026-12-05T04:36:01Z INF Starting metrics server on 127.0.0.1:20243/metrics
+2026-12-05T04:36:01Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+2026-12-05T04:36:01Z ERR Failed to initialize DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T04:36:02Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+2026-12-05T04:36:02Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+2026-12-05T04:36:02Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+2026-12-05T04:36:02Z INF +-------------------------------------------------------------------------------------+
+2026-12-05T04:36:02Z INF |                               CONNECTIVITY PRE-CHECKS                               |
+2026-12-05T04:36:02Z INF +-------------------------------------------------------------------------------------+
+2026-12-05T04:36:02Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |
+2026-12-05T04:36:02Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-05T04:36:02Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-05T04:36:02Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-05T04:36:02Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-05T04:36:02Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-05T04:36:02Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-05T04:36:02Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-12-05T04:36:02Z INF |                                                                                     |
+2026-12-05T04:36:02Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-05T04:36:02Z INF +-------------------------------------------------------------------------------------+
+2026-12-05T04:36:02Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region1.v2.argotunnel.com
+2026-12-05T04:36:02Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region2.v2.argotunnel.com
+2026-12-05T04:36:02Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region1.v2.argotunnel.com
+2026-12-05T04:36:02Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region2.v2.argotunnel.com
+2026-12-05T04:36:02Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region1.v2.argotunnel.com
+2026-12-05T04:36:02Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region2.v2.argotunnel.com
+2026-12-05T04:36:02Z INF precheck component="Cloudflare API" details="API is reachable" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=api.cloudflare.com:443
+2026-12-05T04:36:02Z INF precheck complete hard_fail=false run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 suggested_protocol=quic
+2026-12-05T04:36:02Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+2026-12-05T04:36:03Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+2026-12-05T04:36:04Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+2026-12-05T04:36:04Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=quic
+2026-12-05T04:36:05Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax07 protocol=quic
+2026-12-05T04:36:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+2026-12-05T04:36:05Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+2026-12-05T04:36:06Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=5 event=0 ip=<IP>
+2026-12-05T04:36:07Z INF Registered tunnel connection connIndex=5 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+2026-12-05T04:36:07Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=6 event=0 ip=<IP>
+2026-12-05T04:36:07Z INF Registered tunnel connection connIndex=6 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+2026-12-05T04:41:01Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T04:46:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T04:51:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T04:56:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:01:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:06:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:11:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:16:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:21:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:26:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:31:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:36:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:41:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:46:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:51:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T05:52:32Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=5 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T05:52:32Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=5 dest=https://<GATEWAY_HOST>/favicon.ico?v=2.0 event=0 ip=<IP> type=http
+2026-12-05T05:52:35Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=4 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T05:52:35Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=4 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+2026-12-05T05:56:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:01:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:06:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:11:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:16:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:21:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:26:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:31:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:36:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:41:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:46:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:51:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T06:56:02Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:01:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:01:07Z ERR  error="stream 21 canceled by remote with error code 0" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T07:01:07Z ERR Request failed error="stream 21 canceled by remote with error code 0" connIndex=1 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T07:06:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:11:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:16:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:21:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:26:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:31:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:36:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:41:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:46:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:51:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:51:51Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T07:51:51Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T07:53:57Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T07:53:57Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T07:56:03Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T07:56:04Z ERR  error="stream 233 canceled by remote with error code 0" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T07:56:04Z ERR Request failed error="stream 233 canceled by remote with error code 0" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T07:58:12Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T07:58:12Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:00:06Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:40564->127.0.0.1:18080: write tcp 127.0.0.1:40564->127.0.0.1:18080: use of closed network connection" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:00:06Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:40564->127.0.0.1:18080: write tcp 127.0.0.1:40564->127.0.0.1:18080: use of closed network connection" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:01:04Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T08:02:45Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:45470->127.0.0.1:18080: write tcp 127.0.0.1:45470->127.0.0.1:18080: use of closed network connection" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:02:45Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:45470->127.0.0.1:18080: write tcp 127.0.0.1:45470->127.0.0.1:18080: use of closed network connection" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:02:48Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:02:48Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:02:49Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:02:49Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:06:04Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T08:08:26Z ERR  error="stream 265 canceled by remote with error code 0" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:08:26Z ERR Request failed error="stream 265 canceled by remote with error code 0" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:09:20Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:51800->127.0.0.1:18080: write tcp 127.0.0.1:51800->127.0.0.1:18080: use of closed network connection" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:09:20Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:51800->127.0.0.1:18080: write tcp 127.0.0.1:51800->127.0.0.1:18080: use of closed network connection" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:09:22Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:09:22Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:11:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T08:11:31Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:11:31Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:13:13Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:13:13Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:15:19Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:15:19Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:16:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T08:16:30Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:46284->127.0.0.1:18080: write tcp 127.0.0.1:46284->127.0.0.1:18080: use of closed network connection" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:16:30Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:46284->127.0.0.1:18080: write tcp 127.0.0.1:46284->127.0.0.1:18080: use of closed network connection" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:21:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T08:26:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T08:26:12Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:26:12Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:28:19Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:28:19Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:30:04Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:30:04Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:31:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T08:36:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T08:37:14Z ERR  error="stream 325 canceled by remote with error code 0" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T08:37:14Z ERR Request failed error="stream 325 canceled by remote with error code 0" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-05T08:41:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T08:46:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T08:51:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T08:56:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:01:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:06:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:11:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:16:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:21:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:26:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:31:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:36:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:41:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:46:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:51:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T09:56:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:01:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:06:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:11:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:16:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:21:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:26:05Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:31:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:36:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:41:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:46:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:51:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T10:56:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:01:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:06:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:11:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:16:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:21:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:26:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:31:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:36:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:41:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:46:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:51:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T11:56:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:01:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:06:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:11:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:16:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:21:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:26:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:31:09Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:36:09Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:41:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:46:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:51:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T12:56:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:01:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:06:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:11:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:16:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:21:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:23:39Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=3 event=0 ip=<IP>
+2026-12-05T13:23:39Z INF Retrying connection in up to 2s connIndex=3 event=0 ip=<IP>
+2026-12-05T13:23:39Z WRN Connection terminated error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=3
+2026-12-05T13:23:48Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+2026-12-05T13:23:48Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax07 protocol=quic
+2026-12-05T13:26:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:31:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:34:12Z WRN Serve tunnel error error="datagram manager error: Application error 0x0 (remote)" connIndex=0 event=0 ip=<IP>
+2026-12-05T13:34:12Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=<IP>
+2026-12-05T13:34:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+2026-12-05T13:34:16Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+2026-12-05T13:36:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:41:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:46:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:51:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T13:56:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:01:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:06:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:11:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:16:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:21:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:26:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:31:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:36:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:41:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:46:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:51:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T14:56:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:01:10Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:06:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:11:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:16:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:20:58Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity" connIndex=5 event=0 ip=<IP>
+2026-12-05T15:20:58Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=5
+2026-12-05T15:21:07Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=5 event=0 ip=<IP>
+2026-12-05T15:21:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:21:17Z WRN Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=5 event=0 ip=<IP>
+2026-12-05T15:21:17Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=5
+2026-12-05T15:21:25Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=5 event=0 ip=<IP>
+2026-12-05T15:21:30Z INF Registered tunnel connection connIndex=5 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+2026-12-05T15:26:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:31:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:36:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:41:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:46:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:51:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T15:56:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:01:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:06:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:11:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:16:11Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:20:43Z WRN Serve tunnel error error="datagram manager error: Application error 0x0 (remote)" connIndex=6 event=0 ip=<IP>
+2026-12-05T16:20:43Z INF Retrying connection in up to 2s connIndex=6 event=0 ip=<IP>
+2026-12-05T16:20:43Z WRN Connection terminated error="datagram manager error: Application error 0x0 (remote)" connIndex=6
+2026-12-05T16:21:01Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=6 event=0 ip=<IP>
+2026-12-05T16:21:02Z INF Registered tunnel connection connIndex=6 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+2026-12-05T16:21:12Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:22:23Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=5 event=0 ip=<IP>
+2026-12-05T16:22:23Z INF Retrying connection in up to 2s connIndex=5 event=0 ip=<IP>
+2026-12-05T16:22:23Z WRN Connection terminated error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=5
+2026-12-05T16:22:32Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=5 event=0 ip=<IP>
+2026-12-05T16:22:32Z INF Registered tunnel connection connIndex=5 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+2026-12-05T16:25:15Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=2 event=0 ip=<IP>
+2026-12-05T16:25:15Z INF Retrying connection in up to 2s connIndex=2 event=0 ip=<IP>
+2026-12-05T16:25:16Z WRN Connection terminated error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=2
+2026-12-05T16:25:21Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+2026-12-05T16:25:23Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=quic
+2026-12-05T16:26:12Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:31:13Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:36:13Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:41:13Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:46:13Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:51:13Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T16:56:13Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:01:13Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:03:10Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T17:03:10Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+2026-12-05T17:05:18Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=1 event=0 ip=<IP>
+2026-12-05T17:05:18Z INF Retrying connection in up to 2s connIndex=1 event=0 ip=<IP>
+2026-12-05T17:05:18Z WRN Connection terminated error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=1
+2026-12-05T17:05:31Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+2026-12-05T17:05:31Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+2026-12-05T17:06:13Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:11:13Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:16:13Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:16:23Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=4 event=0 ip=<IP>
+2026-12-05T17:16:23Z INF Retrying connection in up to 2s connIndex=4 event=0 ip=<IP>
+2026-12-05T17:16:24Z WRN Connection terminated error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=4
+2026-12-05T17:16:35Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+2026-12-05T17:16:35Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+2026-12-05T17:21:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:26:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:31:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:36:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:41:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:46:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:51:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T17:56:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:01:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:06:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:11:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:16:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:21:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:26:14Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:31:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:36:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:41:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:46:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:51:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T18:56:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:01:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:06:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:11:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:16:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:21:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:26:16Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:31:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:36:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:41:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:46:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:51:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T19:56:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:01:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:06:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:11:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:16:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:21:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:26:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:31:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:36:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:41:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:46:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:51:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T20:56:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:01:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:06:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:11:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:16:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:21:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:26:18Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:31:19Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:36:19Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:41:19Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:46:19Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:51:19Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T21:56:19Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:01:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:06:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:11:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:16:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:21:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:26:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:31:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:36:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:41:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:46:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:51:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T22:56:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:01:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:06:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:11:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:16:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:21:20Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:26:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:31:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:36:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:41:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:46:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:51:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-05T23:56:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:01:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:06:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:11:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:16:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:21:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:26:04Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-06T00:26:04Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-06T00:26:07Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-06T00:26:07Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-06T00:26:16Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-06T00:26:16Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-06T00:26:21Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:26:26Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-06T00:26:26Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-06T00:31:22Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:31:56Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-06T00:31:56Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-06T00:32:24Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-06T00:32:24Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-06T00:36:22Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:41:22Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:45:20Z ERR  error="stream 281 canceled by remote with error code 0" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-06T00:45:20Z ERR Request failed error="stream 281 canceled by remote with error code 0" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+2026-12-06T00:46:22Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:51:22Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T00:56:22Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T01:01:22Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T01:29:07Z INF Starting tunnel tunnelID=<UUID>
+2026-12-06T01:29:07Z INF Version 2026.12.0 (Checksum )
+2026-12-06T01:29:07Z INF GOOS: linux, GOVersion: go1.27.4, GoArch: amd64
+2026-12-06T01:29:07Z INF Settings: map[config:/etc/cf.yml edge-ip-version:4 ha-connections:7 metrics:127.0.0.1:20243 no-autoupdate:true p:quic protocol:quic token-file:/tok]
+2026-12-06T01:29:07Z INF Generated Connector ID: <UUID>
+2026-12-06T01:29:07Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-06T01:29:07Z INF Initial protocol quic
+2026-12-06T01:29:07Z INF ICMP proxy will use <IP> as source for IPv4
+2026-12-06T01:29:07Z INF ICMP proxy will use fe80::1088:dff:fe27:44f9 in zone eth0 as source for IPv6
+2026-12-06T01:29:07Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+2026-12-06T01:29:07Z WRN ICMP proxy feature is disabled error="cannot create ICMPv4 proxy: open /proc/sys/net/ipv4/ping_group_range: no such file or directory nor ICMPv6 proxy: bind: invalid argument"
+2026-12-06T01:29:07Z INF ICMP proxy will use <IP> as source for IPv4
+2026-12-06T01:29:07Z INF ICMP proxy will use fe80::1088:dff:fe27:44f9 in zone eth0 as source for IPv6
+2026-12-06T01:29:07Z INF Starting metrics server on 127.0.0.1:20243/metrics
+2026-12-06T01:29:07Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+2026-12-06T01:29:07Z ERR Failed to initialize DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T01:29:08Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+2026-12-06T01:29:08Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+2026-12-06T01:29:08Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\",\"service\":\"http://127.0.0.1:18080\"},{\"service\":\"http_status:404\"}],\"warp-routing\":{\"enabled\":false}}" version=8
+2026-12-06T01:29:08Z INF +-------------------------------------------------------------------------------------+
+2026-12-06T01:29:08Z INF |                               CONNECTIVITY PRE-CHECKS                               |
+2026-12-06T01:29:08Z INF +-------------------------------------------------------------------------------------+
+2026-12-06T01:29:08Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |
+2026-12-06T01:29:08Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-06T01:29:08Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-06T01:29:08Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-06T01:29:08Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-06T01:29:08Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-06T01:29:08Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-06T01:29:08Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-12-06T01:29:08Z INF |                                                                                     |
+2026-12-06T01:29:08Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-06T01:29:08Z INF +-------------------------------------------------------------------------------------+
+2026-12-06T01:29:08Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region1.v2.argotunnel.com
+2026-12-06T01:29:08Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region2.v2.argotunnel.com
+2026-12-06T01:29:08Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region1.v2.argotunnel.com
+2026-12-06T01:29:08Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region2.v2.argotunnel.com
+2026-12-06T01:29:08Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region1.v2.argotunnel.com
+2026-12-06T01:29:08Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region2.v2.argotunnel.com
+2026-12-06T01:29:08Z INF precheck component="Cloudflare API" details="API is reachable" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=api.cloudflare.com:443
+2026-12-06T01:29:08Z INF precheck complete hard_fail=false run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 suggested_protocol=quic
+2026-12-06T01:29:08Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+2026-12-06T01:29:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+2026-12-06T01:29:09Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax05 protocol=quic
+2026-12-06T01:29:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+2026-12-06T01:29:10Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+2026-12-06T01:29:11Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+2026-12-06T01:29:11Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+2026-12-06T01:29:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=5 event=0 ip=<IP>
+2026-12-06T01:29:12Z INF Registered tunnel connection connIndex=5 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+2026-12-06T01:29:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=6 event=0 ip=<IP>
+2026-12-06T01:29:13Z INF Registered tunnel connection connIndex=6 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+2026-12-06T01:34:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T01:39:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T01:44:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T01:49:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T01:54:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T01:55:04Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-06T01:55:04Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+2026-12-06T01:55:15Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-06T01:55:15Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+2026-12-06T01:59:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:04:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:09:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:14:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:19:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:24:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:29:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:34:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:39:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:44:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:49:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:54:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:59:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:04:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:09:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:09:20Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=4 event=0 ip=<IP>
+2026-12-06T03:09:20Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=4
+2026-12-06T03:09:31Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+2026-12-06T03:09:33Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+2026-12-06T03:14:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:19:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:24:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"

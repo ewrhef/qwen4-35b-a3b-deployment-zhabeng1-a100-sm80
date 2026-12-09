@@ -1,0 +1,1 @@
+ERROR: Missing QAPI endpoint/key. Set QAPI_PUBLIC_URL & QAPI_API_KEY env vars or populate /data/.qapi_public_url & /data/.qapi_api_key.

@@ -1,0 +1,53 @@
+=== MFU RUN 01:24:17 ===
+launched tag=mfu alg=none
+READY 80s
+health=200
+77940 MiB, 86.18 W
+anon=4860469248
+oom_kill 0
+[2026-12-07 01:25:29 PID92969] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 01:25:34 PID92969] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.37 GB
+PREFILL 1024: prompt=630 ttft=0.40s -> 1594 tok/s
+PREFILL 4096: prompt=2338 ttft=0.27s -> 8722 tok/s
+PREFILL 8192: prompt=4664 ttft=0.56s -> 8274 tok/s
+DECODE ctx=2609 gen=400 ttft=0.28s tps=77.69704359013707
+GPU: 79494, 100, 123.79, 1410
+# HELP sglang:prompt_tokens_total Number of prefill tokens processed.
+# HELP sglang:prefill_effective_tokens_total Effective prefill tokens with retracted-request re-counts excluded, updated on each log interval. mode: device_hit, host_hit, storage_hit, input. Windowed prefix cache hit rate = rate(sum of *_hit) / rate(sum of all modes); per-tier rate uses a single *_hit mode in the numerator.
+# TYPE sglang:prefill_effective_tokens_total counter
+sglang:prefill_effective_tokens_total{engine_type="unified",mode="input",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 10268.0
+sglang:prefill_effective_tokens_total{engine_type="unified",mode="device_hit",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.0
+sglang:prefill_effective_tokens_total{engine_type="unified",mode="host_hit",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.0
+sglang:prefill_effective_tokens_total{engine_type="unified",mode="storage_hit",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.0
+# HELP sglang:dp_attention_pairs_total Causal (query, key) pairs attended by MLP-sync steps on this DP rank, pricing every layer as full attention: a decode row reads its sequence, a prefill chunk its prefix plus the pairs within the chunk. kind=scheduled: this rank; kind=imbalance: the busiest rank's excess over this rank. The context-length counterpart of sglang:dp_attention_tokens_total; like it, speculative-decode steps count one query per row. Sliding-window layers execute fewer pairs than counted, so on hybrid-SWA models long rows are overstated.
+sglang:cuda_graph_passes_total{engine_type="unified",mode="prefill_none",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 6.0
+# HELP sglang:realtime_tokens_total Total number of tokens processed (updated on each log interval). mode: prefill_compute, prefill_cache, decode.
+sglang:realtime_tokens_total{engine_type="unified",mode="prefill_compute",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 10268.0
+# HELP sglang:estimated_flops_per_gpu_total Estimated number of floating point operations per GPU (for Model FLOPs Utilization calculations).
+# TYPE sglang:estimated_flops_per_gpu_total counter
+sglang:estimated_flops_per_gpu_total{engine_type="unified",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 8.0756689076224e+13
+# HELP sglang:estimated_read_bytes_per_gpu_total Estimated number of bytes read from memory per GPU (for Model FLOPs Utilization calculations).
+# HELP sglang:estimated_write_bytes_per_gpu_total Estimated number of bytes written to memory per GPU (for Model FLOPs Utilization calculations).
+sglang:per_stage_req_latency_seconds_sum{engine_type="unified",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 2.207401741994545
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.001",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 0.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.0016200000000000001",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 0.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.0026244000000000007",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 0.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.004251528",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 0.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.006887475360000002",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 0.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.011157710083200004",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 0.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.018075490334784006",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 0.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.029282294342350097",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 0.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.047437316834607154",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 0.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.07684845327206359",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 0.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.12449449430074302",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 0.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.20168108076720373",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 1.0
+sglang:per_stage_req_latency_seconds_bucket{engine_type="unified",le="0.3267233508428701",model_name="/opt/models/qwen4-int8-loop2",moe_ep_rank="0",pp_rank="0",stage="prefill_forward",tp_rank="0"} 3.0
+launched tag=finaldetB alg=none
+READY 80s
+health=200
+77574 MiB, 86.18 W
+anon=4888281088
+oom_kill 0
+[2026-12-07 01:27:00 PID93654] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 01:27:06 PID93654] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.73 GB
+=== MFU+RESTORE DONE 01:27:14 ===

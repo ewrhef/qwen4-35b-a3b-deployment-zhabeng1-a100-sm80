@@ -1,0 +1,13 @@
+[
+ {
+  "target": 32768,
+  "tokens": 32768,
+  "ttft": 2.418813804164529,
+  "tps": 13547.136180380052,
+  "usage": {},
+  "meta_keys": {
+   "prompt_tokens": 32768,
+   "completion_tokens": 1
+  }
+ }
+]

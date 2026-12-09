@@ -1,0 +1,2 @@
+FAIL 0.4093472957611084 HTTPError HTTP Error 400: Bad Request
+{"error":{"message":"Input length (1000000 tokens) exceeds the maximum allowed length (185017 tokens). This model's maximum context length is 185017 tokens on this server. Use a shorter input or enable --allow-auto-truncate."}}

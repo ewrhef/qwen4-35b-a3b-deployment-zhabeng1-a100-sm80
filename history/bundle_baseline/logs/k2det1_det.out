@@ -1,0 +1,25 @@
+=== A run 16:13:47 ===
+written /data/logs/det_A.json {'n500': 455, 'n1990': 1797}
+=== restart B ===
+launched tag=k2det1b alg=none
+READY 75s
+health=200
+77948 MiB, 103.79 W
+anon=4854247424
+oom_kill 0
+[2026-12-06 16:15:03 PID61730] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 699520, K size: 4.67 GB, V size: 4.67 GB
+[2026-12-06 16:15:08 PID61730] max_total_num_tokens=699520, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=21, context_len=1048576, available_gpu_mem=3.36 GB
+=== B run ===
+written /data/logs/det_B.json {'n500': 455, 'n1990': 1797}
+=== compare ===
+n1990 ptok=1797 ids_equal=False max|dlogp|=2.20693626 first_diff=1 ntok=48/48
+n500 ptok=455 ids_equal=True max|dlogp|=0.0728003979 first_diff=1 ntok=48/48
+BITWISE_IDENTICAL: False
+=== bench ===
+PREFILL 4096: prompt=2325 ttft=0.31s -> 7500 tok/s
+PREFILL 8192: prompt=4631 ttft=0.54s -> 8548 tok/s
+DECODE ctx=2591 gen=400 ttft=0.31s tps=75.2098147439547
+CONC n=4 wall=5.27s agg=151.9 tok/s per=[48.0, 59.6, 59.9, 59.9]
+CONC n=16 wall=12.12s agg=264.1 tok/s per=[18.2, 20.0, 21.9, 21.9, 24.0, 26.7, 26.7, 24.0, 29.9, 43.5, 34.1, 43.5, 39.6, 34.1, 39.6, 43.6]
+GPU: 80504, 100, 306.42, 1410
+=== DONE 16:15:42 ===

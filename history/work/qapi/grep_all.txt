@@ -1,0 +1,1031 @@
+./docs/Qwen4-35B-A3B_单卡A100_最完美部署方案.md:135:- **H（质量门）**：14/16 是 loop3 历史结果、且出自**另一套服务**（`quality_loop3.json` 的 base 是 `127.0.0.1:18080`、模型名 `qwen4-35b-a3b-ud-q4_k_xl`，即早期的 qapi/Strata 栈），K=2 的 SGLang 服务从未跑过同构 16 项。**不算通过。**
+./docs/分析输入_Qwen4_A100_全量记录说明.md:114:| H | 14/16 | 未复验 | 原 harness 不存在（历史 JSON 来自 qapi/Strata 服务） | 16 项 gate 的原始定义在哪 |
+./docs/踩坑清单_Qwen4_A100.md:168:### P32 · ssh 经 cloudflared 长命令必断（exit 255）
+./docs/踩坑清单_Qwen4_A100.md:218:- 现象：`/data/control/post_recover_20261206/quality_loop3.json` 写着 14/16，但 `base=http://127.0.0.1:18080`、`model=qwen4-35b-a3b-ud-q4_k_xl`。
+./docs/踩坑清单_Qwen4_A100.md:219:- 根因：那是早期 qapi/Strata 栈的测试记录，不是当前 SGLang loop2 服务；原 harness 脚本在 pod 上已不存在。
+./logs/cf_apac.log:1:2026-12-05T04:32:29Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_apac.log:2:2026-12-05T04:32:29Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_apac.log:5:2026-12-05T04:32:29Z INF Settings: map[edge-ip-version:4 metrics:127.0.0.1:20244 no-autoupdate:true p:http2 protocol:http2 region:apac token-file:/opt/qapi.token]
+./logs/cf_apac.log:7:2026-12-05T04:32:29Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_apac.log:11:2026-12-05T04:32:29Z ERR edge discovery: error looking up Cloudflare edge IPs: the DNS query failed error="lookup _apac-v2-origintunneld._tcp.argotunnel.com on <IP>:53: no such host" event=0
+./logs/cf_apac.log:13:2026-12-05T04:32:29Z ERR   1. ensure that argotunnel.com is returning "origintunneld" service records. event=0
+./logs/cf_apac.log:14:2026-12-05T04:32:29Z ERR      Run your system's equivalent of: dig srv _origintunneld._tcp.argotunnel.com event=0
+./logs/cf_apac.log:17:2026-12-05T04:32:29Z ERR      For example, you could use Cloudflare's <IP> as your resolver: event=0
+./logs/cf_apac.log:18:2026-12-05T04:32:29Z ERR      https://developers.cloudflare.com/<IP>/setting-up-<IP>/ event=0
+./logs/cf_apac.log:19:2026-12-05T04:32:29Z ERR edge discovery: error looking up Cloudflare edge IPs: the DNS query failed error="lookup _apac-v2-origintunneld._tcp.argotunnel.com on <IP>:53: no such host" event=0
+./logs/cf_apac.log:21:2026-12-05T04:32:29Z ERR   1. ensure that argotunnel.com is returning "origintunneld" service records. event=0
+./logs/cf_apac.log:22:2026-12-05T04:32:29Z ERR      Run your system's equivalent of: dig srv _origintunneld._tcp.argotunnel.com event=0
+./logs/cf_apac.log:25:2026-12-05T04:32:29Z ERR      For example, you could use Cloudflare's <IP> as your resolver: event=0
+./logs/cf_apac.log:26:2026-12-05T04:32:29Z ERR      https://developers.cloudflare.com/<IP>/setting-up-<IP>/ event=0
+./logs/cf_apac.log:30:2026-12-05T04:32:29Z ERR edge discovery: error looking up Cloudflare edge IPs: the DNS query failed error="lookup _apac-v2-origintunneld._tcp.argotunnel.com on <IP>:53: no such host" event=0
+./logs/cf_apac.log:32:2026-12-05T04:32:29Z ERR   1. ensure that argotunnel.com is returning "origintunneld" service records. event=0
+./logs/cf_apac.log:33:2026-12-05T04:32:29Z ERR      Run your system's equivalent of: dig srv _origintunneld._tcp.argotunnel.com event=0
+./logs/cf_apac.log:36:2026-12-05T04:32:29Z ERR      For example, you could use Cloudflare's <IP> as your resolver: event=0
+./logs/cf_apac.log:37:2026-12-05T04:32:29Z ERR      https://developers.cloudflare.com/<IP>/setting-up-<IP>/ event=0
+./logs/cf_apac.log:38:2026-12-05T04:32:29Z INF Tunnel server stopped
+./logs/cf_apac.log:39:2026-12-05T04:32:29Z ERR Initiating shutdown error="Could not lookup srv records on _apac-v2-origintunneld._tcp.argotunnel.com: lookup _apac-v2-origintunneld._tcp.argotunnel.com on <IP>:53: no such host"
+./logs/cf_apac.log:41:Could not lookup srv records on _apac-v2-origintunneld._tcp.argotunnel.com: lookup _apac-v2-origintunneld._tcp.argotunnel.com on <IP>:53: no such host
+./logs/cf_h2.log:4:  cloudflared tunnel run - Proxy a local web server by running the given tunnel
+./logs/cf_h2.log:7:  cloudflared tunnel [tunnel command options] run [subcommand options] [TUNNEL]
+./logs/cf_h2.log:10:  Runs the tunnel identified by name or UUID, creating highly available connections
+./logs/cf_h2.log:11:  between your server and the Cloudflare edge. You can provide name or UUID of tunnel to run either as the
+./logs/cf_h2.log:12:  last command line argument or in the configuration file using "tunnel: TUNNEL".
+./logs/cf_h2.log:14:  This command requires the tunnel credentials file created when "cloudflared tunnel create" was run,
+./logs/cf_h2.log:15:  however it does not need access to cert.pem from "cloudflared login" if you identify the tunnel by UUID.
+./logs/cf_h2.log:16:  If you experience other problems running the tunnel, "cloudflared tunnel cleanup" may help by removing
+./logs/cf_h2.log:20:TUNNEL COMMAND OPTIONS:
+./logs/cf_h2.log:22:   --origincert value       Path to the certificate generated for your origin when you run cloudflared login. [$TUNNEL_ORIGIN_CERT]
+./logs/cf_h2.log:25:   --no-prechecks           Skip connectivity pre-checks at startup. (default: false) [$TUNNEL_NO_PRECHECKS]
+./logs/cf_h2.log:26:   --metrics value          Listen address for metrics reporting. If no address is passed cloudflared will try to bind to [localhost:20241 localhost:20242 localhost:20243 localhost:20244 localhost:20245].
+./logs/cf_h2.log:27:If all are unavailable, a random port will be used. Note that when running cloudflared from an virtual
+./logs/cf_h2.log:29:and virtualized host network stacks from each other (default: "localhost:0") [$TUNNEL_METRICS]
+./logs/cf_h2.log:30:   --pidfile value                                     Write the application's PID to this file after first successful connection. [$TUNNEL_PIDFILE]
+./logs/cf_h2.log:31:   --loglevel value                                    Application logging level {debug, info, warn, error, fatal}. At debug level cloudflared will log request URL, method, protocol, content length, as well as, all request and response headers. This can expose sensitive information in your logs. (default: "info") [$TUNNEL_LOGLEVEL]
+./logs/cf_h2.log:32:   --transport-loglevel value, --proto-loglevel value  DEPRECATED. No longer has any effect. (default: "info") [$TUNNEL_PROTO_LOGLEVEL, $TUNNEL_TRANSPORT_LOGLEVEL]
+./logs/cf_h2.log:33:   --logfile value                                     Save application log to this file for reporting issues. [$TUNNEL_LOGFILE]
+./logs/cf_h2.log:34:   --log-directory value                               Save application log to this directory for reporting issues. [$TUNNEL_LOGDIRECTORY]
+./logs/cf_h2.log:35:   --trace-output value                                Name of trace output file, generated when cloudflared stops. [$TUNNEL_TRACE_OUTPUT]
+./logs/cf_h2.log:36:   --output value                                      Output format for the logs (default, json) (default: "default") [$TUNNEL_MANAGEMENT_OUTPUT, $TUNNEL_LOG_OUTPUT]
+./logs/cf_h2.log:39:  --credentials-file value, --cred-file value  Filepath at which to read/write the tunnel credentials [$TUNNEL_CRED_FILE]
+./logs/cf_h2.log:40:  --credentials-contents value                 Contents of the tunnel credentials JSON file to use. When provided along with credentials-file, this will take precedence. [$TUNNEL_CRED_CONTENTS]
+./logs/cf_h2.log:41:  --post-quantum, --pq                         When given creates an experimental post-quantum secure tunnel (default: false) [$TUNNEL_POST_QUANTUM]
+./logs/cf_h2.log:43:  --token value                                The Tunnel token. When provided along with credentials, this will take precedence. Also takes precedence over token-file [$TUNNEL_TOKEN]
+./logs/cf_h2.log:44:  --token-file value                           Filepath at which to read the tunnel token. When provided along with credentials, this will take precedence. [$TUNNEL_TOKEN_FILE]
+./logs/cf_h2.log:45:  --icmpv4-src value                           Source address to send/receive ICMPv4 messages. If not provided cloudflared will dial a local address to determine the source IP or fallback to 0.0.0.0. [$TUNNEL_ICMPV4_SRC]
+./logs/cf_h2.log:46:  --icmpv6-src value                           Source address and the interface name to send/receive ICMPv6 messages. If not provided cloudflared will dial a local address to determine the source IP or fallback to ::. [$TUNNEL_ICMPV6_SRC]
+./logs/cf_h2.log:47:  --max-active-flows value                     Overrides the remote configuration for max active private network flows (TCP/UDP) that this cloudflared instance supports (default: 0) [$TUNNEL_MAX_ACTIVE_FLOWS]
+./logs/cf_h2.log:48:  --dns-resolver-addrs value                   Overrides the dynamic DNS resolver resolution to use these address:port's instead.  (accepts multiple inputs) [$TUNNEL_DNS_RESOLVER_ADDRS]
+./logs/cf_h2.log:49:  --url URL                                    Connect to the local webserver at URL. (default: "http://localhost:8080") [$TUNNEL_URL]
+./logs/cf_h2.log:50:  --hello-world                                Run Hello World Server (default: false) [$TUNNEL_HELLO_WORLD]
+./logs/cf_h2.log:51:  --socks5 --url                               specify if this tunnel is running as a SOCK5 Server This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false) [$TUNNEL_SOCKS]
+./logs/cf_h2.log:52:  --disable-path-normalization                 Disable URL path normalization before matching ingress rules. Use this setting at your own risk.An unnormalized request path could bypass Cloudflare Access rules and reach a protected origin. (default: true) [$TUNNEL_DISABLE_PATH_NORMALIZATION]
+./logs/cf_h2.log:53:  --proxy-connect-timeout --url                HTTP proxy timeout for establishing a new connection This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 30s)
+./logs/cf_h2.log:54:  --proxy-tls-timeout --url                    HTTP proxy timeout for completing a TLS handshake This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 10s)
+./logs/cf_h2.log:55:  --proxy-tcp-keepalive --url                  HTTP proxy TCP keepalive duration This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 30s)
+./logs/cf_h2.log:56:  --proxy-no-happy-eyeballs --url              HTTP proxy should disable "happy eyeballs" for IPv4/v6 fallback This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false)
+./logs/cf_h2.log:57:  --proxy-keepalive-connections --url          HTTP proxy maximum keepalive connection pool size This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 100)
+./logs/cf_h2.log:58:  --proxy-keepalive-timeout --url              HTTP proxy timeout for closing an idle connection This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 1m30s)
+./logs/cf_h2.log:61:  --http-host-header --url                     Sets the HTTP Host header for the local webserver. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress [$TUNNEL_HTTP_HOST_HEADER]
+./logs/cf_h2.log:62:  --origin-server-name --url                   Hostname on the origin server certificate. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress [$TUNNEL_ORIGIN_SERVER_NAME]
+./logs/cf_h2.log:63:  --unix-socket value                          Path to unix socket to use instead of --url [$TUNNEL_UNIX_SOCKET]
+./logs/cf_h2.log:64:  --origin-ca-pool --url                       Path to the CA for the certificate of your origin. This option should be used only if your certificate is not signed by Cloudflare. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress [$TUNNEL_ORIGIN_CA_POOL]
+./logs/cf_h2.log:65:  --no-tls-verify --url                        Disables TLS verification of the certificate presented by your origin. Will allow any certificate from the origin to be accepted. Note: The connection from your machine to Cloudflare's Edge is still encrypted. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false) [$NO_TLS_VERIFY]
+./logs/cf_h2.log:66:  --no-chunked-encoding --url                  Disables chunked transfer encoding; useful if you are running a WSGI server. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false) [$TUNNEL_NO_CHUNKED_ENCODING]
+./logs/cf_h2.log:67:  --http2-origin                               Enables HTTP/2 origin servers. (default: false) [$TUNNEL_ORIGIN_ENABLE_HTTP2]
+./logs/cf_h2.log:68:  --bastion                                    Runs as jump host (default: false) [$TUNNEL_BASTION]
+./logs/cf_h2.log:69:  --proxy-address value                        Listen address for the proxy. (default: "127.0.0.1") [$TUNNEL_PROXY_ADDRESS]
+./logs/cf_h2.log:70:  --proxy-port value                           Listen port for the proxy. (default: 0) [$TUNNEL_PROXY_PORT]
+./logs/cf_h2.log:73:2026-12-04T08:50:51Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_h2.log:74:2026-12-04T08:50:51Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_h2.log:79:2026-12-04T08:50:51Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_h2.log:83:2026-12-04T08:50:51Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_h2.log:88:2026-12-04T08:50:51Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_h2.log:94:2026-12-04T08:50:52Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2.log:95:2026-12-04T08:50:52Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2.log:96:2026-12-04T08:50:52Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2.log:97:2026-12-04T08:50:52Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2.log:98:2026-12-04T08:50:52Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2.log:99:2026-12-04T08:50:52Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2.log:100:2026-12-04T08:50:52Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+./logs/cf_h2.log:102:2026-12-04T08:50:52Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+./logs/cf_h2.log:104:2026-12-04T08:50:52Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=d64afe94-acd9-4993-bfda-5d49c0821027 status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2.log:105:2026-12-04T08:50:52Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=d64afe94-acd9-4993-bfda-5d49c0821027 status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2.log:106:2026-12-04T08:50:52Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=d64afe94-acd9-4993-bfda-5d49c0821027 status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2.log:107:2026-12-04T08:50:52Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=d64afe94-acd9-4993-bfda-5d49c0821027 status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2.log:108:2026-12-04T08:50:52Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=d64afe94-acd9-4993-bfda-5d49c0821027 status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2.log:109:2026-12-04T08:50:52Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=d64afe94-acd9-4993-bfda-5d49c0821027 status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2.log:110:2026-12-04T08:50:52Z INF precheck component="Cloudflare API" details="API is reachable" run_id=d64afe94-acd9-4993-bfda-5d49c0821027 status=pass target=api.cloudflare.com:443
+./logs/cf_h2.log:112:2026-12-04T08:50:53Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2.log:113:2026-12-04T08:50:53Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2.log:114:2026-12-04T08:50:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_h2.log:115:2026-12-04T08:50:54Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_h2.log:116:2026-12-04T08:50:55Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2.log:117:2026-12-04T08:50:55Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2.log:118:2026-12-04T08:50:56Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2.log:119:2026-12-04T08:50:58Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2.log:178:2026-12-04T13:35:06Z WRN Serve tunnel error error="connection with edge closed" connIndex=3 event=0 ip=<IP>
+./logs/cf_h2.log:181:2026-12-04T13:35:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2.log:182:2026-12-04T13:35:15Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2.log:192:2026-12-04T14:14:37Z WRN Serve tunnel error error="Error shutting down control stream: client disconnected" connIndex=3 event=0 ip=<IP>
+./logs/cf_h2.log:195:2026-12-04T14:14:55Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2.log:196:2026-12-04T14:14:56Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2.log:201:2026-12-04T14:26:48Z WRN Serve tunnel error error="Error shutting down control stream: client disconnected" connIndex=1 event=0 ip=<IP>
+./logs/cf_h2.log:204:2026-12-04T14:27:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2.log:205:2026-12-04T14:27:07Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2.log:213:2026-12-04T14:58:40Z WRN Serve tunnel error error="connection with edge closed" connIndex=3 event=0 ip=<IP>
+./logs/cf_h2.log:217:2026-12-04T14:58:41Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2.log:218:2026-12-04T14:58:46Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2_0.log:1:2026-12-04T08:50:10Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_h2_0.log:2:2026-12-04T08:50:10Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_h2_0.log:7:2026-12-04T08:50:10Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_h2_0.log:11:2026-12-04T08:50:10Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_h2_0.log:16:2026-12-04T08:50:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_0.log:18:2026-12-04T08:50:12Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_0.log:19:2026-12-04T08:50:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_0.log:24:2026-12-04T08:50:12Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_0.log:25:2026-12-04T08:50:12Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_0.log:26:2026-12-04T08:50:12Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_0.log:27:2026-12-04T08:50:12Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_0.log:28:2026-12-04T08:50:12Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_0.log:29:2026-12-04T08:50:12Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_0.log:30:2026-12-04T08:50:12Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+./logs/cf_h2_0.log:32:2026-12-04T08:50:12Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+./logs/cf_h2_0.log:34:2026-12-04T08:50:12Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=01e553a3-e00d-4046-8be8-8e0ed2848e52 status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_0.log:35:2026-12-04T08:50:12Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=01e553a3-e00d-4046-8be8-8e0ed2848e52 status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_0.log:36:2026-12-04T08:50:12Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=01e553a3-e00d-4046-8be8-8e0ed2848e52 status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_0.log:37:2026-12-04T08:50:12Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=01e553a3-e00d-4046-8be8-8e0ed2848e52 status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_0.log:38:2026-12-04T08:50:12Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=01e553a3-e00d-4046-8be8-8e0ed2848e52 status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_0.log:39:2026-12-04T08:50:12Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=01e553a3-e00d-4046-8be8-8e0ed2848e52 status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_0.log:40:2026-12-04T08:50:12Z INF precheck component="Cloudflare API" details="API is reachable" run_id=01e553a3-e00d-4046-8be8-8e0ed2848e52 status=pass target=api.cloudflare.com:443
+./logs/cf_h2_0.log:42:2026-12-04T08:50:13Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_h2_0.log:43:2026-12-04T08:50:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_0.log:44:2026-12-04T08:50:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_0.log:45:2026-12-04T08:50:16Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2_0.log:46:2026-12-04T08:50:16Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_0.log:47:2026-12-04T08:50:17Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_0.log:104:2026-12-04T13:29:10Z WRN Serve tunnel error error="connection with edge closed" connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_0.log:108:2026-12-04T13:29:25Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_0.log:109:2026-12-04T13:29:27Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_0.log:131:2026-12-04T15:04:04Z WRN Serve tunnel error error="connection with edge closed" connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_0.log:134:2026-12-04T15:04:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_0.log:135:2026-12-04T15:04:27Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_1.log:1:2026-12-04T08:50:10Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_h2_1.log:2:2026-12-04T08:50:10Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_h2_1.log:7:2026-12-04T08:50:10Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_h2_1.log:11:2026-12-04T08:50:10Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_h2_1.log:16:2026-12-04T08:50:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_1.log:22:2026-12-04T08:50:13Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_1.log:23:2026-12-04T08:50:13Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_1.log:24:2026-12-04T08:50:13Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_1.log:25:2026-12-04T08:50:13Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_1.log:26:2026-12-04T08:50:13Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_1.log:27:2026-12-04T08:50:13Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_1.log:28:2026-12-04T08:50:13Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+./logs/cf_h2_1.log:30:2026-12-04T08:50:13Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+./logs/cf_h2_1.log:32:2026-12-04T08:50:13Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=e4cad952-46a6-433c-bb36-204911da51de status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_1.log:33:2026-12-04T08:50:13Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=e4cad952-46a6-433c-bb36-204911da51de status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_1.log:34:2026-12-04T08:50:13Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=e4cad952-46a6-433c-bb36-204911da51de status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_1.log:35:2026-12-04T08:50:13Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=e4cad952-46a6-433c-bb36-204911da51de status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_1.log:36:2026-12-04T08:50:13Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=e4cad952-46a6-433c-bb36-204911da51de status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_1.log:37:2026-12-04T08:50:13Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=e4cad952-46a6-433c-bb36-204911da51de status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_1.log:38:2026-12-04T08:50:13Z INF precheck component="Cloudflare API" details="API is reachable" run_id=e4cad952-46a6-433c-bb36-204911da51de status=pass target=api.cloudflare.com:443
+./logs/cf_h2_1.log:40:2026-12-04T08:50:13Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_1.log:41:2026-12-04T08:50:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_1.log:42:2026-12-04T08:50:14Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_h2_1.log:43:2026-12-04T08:50:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_1.log:44:2026-12-04T08:50:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_1.log:45:2026-12-04T08:50:16Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_1.log:46:2026-12-04T08:50:21Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_1.log:47:2026-12-04T08:50:22Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_1.log:95:2026-12-04T12:44:16Z WRN Serve tunnel error error="connection with edge closed" connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_1.log:99:2026-12-04T12:44:18Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_1.log:100:2026-12-04T12:44:21Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_1.log:104:2026-12-04T12:57:36Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=0 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_1.log:105:2026-12-04T12:57:36Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_1.log:106:2026-12-04T12:59:14Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_1.log:107:2026-12-04T12:59:14Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_1.log:129:2026-12-04T14:38:30Z WRN Serve tunnel error error="connection with edge closed" connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_1.log:133:2026-12-04T14:38:33Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_1.log:134:2026-12-04T14:38:39Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2_2.log:1:2026-12-04T08:50:09Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_h2_2.log:2:2026-12-04T08:50:09Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_h2_2.log:7:2026-12-04T08:50:09Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_h2_2.log:11:2026-12-04T08:50:10Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_h2_2.log:17:2026-12-04T08:50:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_2.log:22:2026-12-04T08:50:11Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_2.log:23:2026-12-04T08:50:11Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_2.log:24:2026-12-04T08:50:11Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_2.log:25:2026-12-04T08:50:11Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_2.log:26:2026-12-04T08:50:11Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_2.log:27:2026-12-04T08:50:11Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_2.log:28:2026-12-04T08:50:11Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+./logs/cf_h2_2.log:30:2026-12-04T08:50:11Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+./logs/cf_h2_2.log:32:2026-12-04T08:50:11Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=56e0c923-0fc2-4b95-929e-3d35fa0b3967 status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_2.log:33:2026-12-04T08:50:11Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=56e0c923-0fc2-4b95-929e-3d35fa0b3967 status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_2.log:34:2026-12-04T08:50:11Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=56e0c923-0fc2-4b95-929e-3d35fa0b3967 status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_2.log:35:2026-12-04T08:50:11Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=56e0c923-0fc2-4b95-929e-3d35fa0b3967 status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_2.log:36:2026-12-04T08:50:11Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=56e0c923-0fc2-4b95-929e-3d35fa0b3967 status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_2.log:37:2026-12-04T08:50:11Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=56e0c923-0fc2-4b95-929e-3d35fa0b3967 status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_2.log:38:2026-12-04T08:50:11Z INF precheck component="Cloudflare API" details="API is reachable" run_id=56e0c923-0fc2-4b95-929e-3d35fa0b3967 status=pass target=api.cloudflare.com:443
+./logs/cf_h2_2.log:40:2026-12-04T08:50:12Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_2.log:41:2026-12-04T08:50:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_2.log:42:2026-12-04T08:50:12Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_h2_2.log:43:2026-12-04T08:50:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_2.log:44:2026-12-04T08:50:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_2.log:45:2026-12-04T08:50:14Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_2.log:46:2026-12-04T08:50:15Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2_2.log:47:2026-12-04T08:50:17Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2_2.log:97:2026-12-04T12:57:44Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_2.log:98:2026-12-04T12:57:44Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_2.log:99:2026-12-04T12:59:01Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_2.log:100:2026-12-04T12:59:01Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_2.log:101:2026-12-04T12:59:11Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_2.log:102:2026-12-04T12:59:11Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_2.log:103:2026-12-04T12:59:33Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_2.log:104:2026-12-04T12:59:33Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_2.log:105:2026-12-04T13:00:05Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_2.log:106:2026-12-04T13:00:05Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_2.log:108:2026-12-04T13:01:22Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=0 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_2.log:109:2026-12-04T13:01:22Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_2.log:119:2026-12-04T13:40:58Z WRN Serve tunnel error error="connection with edge closed" connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_2.log:123:2026-12-04T13:41:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_2.log:124:2026-12-04T13:41:11Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_2.log:129:2026-12-04T13:56:02Z WRN Serve tunnel error error="connection with edge closed" connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_2.log:133:2026-12-04T13:56:17Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_2.log:134:2026-12-04T13:56:22Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_3.log:1:2026-12-04T08:50:10Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_h2_3.log:2:2026-12-04T08:50:10Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_h2_3.log:7:2026-12-04T08:50:10Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_h2_3.log:11:2026-12-04T08:50:10Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_h2_3.log:16:2026-12-04T08:50:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_3.log:22:2026-12-04T08:50:11Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_3.log:23:2026-12-04T08:50:11Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_3.log:24:2026-12-04T08:50:11Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_3.log:25:2026-12-04T08:50:11Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_3.log:26:2026-12-04T08:50:11Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_3.log:27:2026-12-04T08:50:11Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_3.log:28:2026-12-04T08:50:11Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+./logs/cf_h2_3.log:30:2026-12-04T08:50:11Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+./logs/cf_h2_3.log:32:2026-12-04T08:50:11Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=6a3b253e-5de1-464e-851b-3aa37ff7caef status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_3.log:33:2026-12-04T08:50:11Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=6a3b253e-5de1-464e-851b-3aa37ff7caef status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_3.log:34:2026-12-04T08:50:11Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=6a3b253e-5de1-464e-851b-3aa37ff7caef status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_3.log:35:2026-12-04T08:50:11Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=6a3b253e-5de1-464e-851b-3aa37ff7caef status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_3.log:36:2026-12-04T08:50:11Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=6a3b253e-5de1-464e-851b-3aa37ff7caef status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_3.log:37:2026-12-04T08:50:11Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=6a3b253e-5de1-464e-851b-3aa37ff7caef status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_3.log:38:2026-12-04T08:50:11Z INF precheck component="Cloudflare API" details="API is reachable" run_id=6a3b253e-5de1-464e-851b-3aa37ff7caef status=pass target=api.cloudflare.com:443
+./logs/cf_h2_3.log:40:2026-12-04T08:50:15Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_3.log:41:2026-12-04T08:50:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_3.log:42:2026-12-04T08:50:15Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_h2_3.log:43:2026-12-04T08:50:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_3.log:44:2026-12-04T08:50:17Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_3.log:45:2026-12-04T08:50:17Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_3.log:46:2026-12-04T08:50:20Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_3.log:47:2026-12-04T08:50:20Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_3.log:54:2026-12-04T09:11:10Z WRN Serve tunnel error error="connection with edge closed" connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_3.log:57:2026-12-04T09:11:25Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_3.log:58:2026-12-04T09:11:27Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_3.log:105:2026-12-04T13:03:13Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_3.log:106:2026-12-04T13:03:13Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_3.log:109:2026-12-04T13:11:12Z ERR  error="context canceled" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_3.log:134:2026-12-04T15:03:43Z WRN Serve tunnel error error="Error shutting down control stream: client disconnected" connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_3.log:137:2026-12-04T15:03:57Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_3.log:138:2026-12-04T15:03:59Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2_3.log:141:2026-12-04T15:07:17Z WRN Serve tunnel error error="connection with edge closed" connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_3.log:145:2026-12-04T15:07:34Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_3.log:146:2026-12-04T15:07:39Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_4.log:1:2026-12-04T08:50:10Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_h2_4.log:2:2026-12-04T08:50:10Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_h2_4.log:7:2026-12-04T08:50:10Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_h2_4.log:11:2026-12-04T08:50:10Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_h2_4.log:16:2026-12-04T08:50:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_4.log:22:2026-12-04T08:50:12Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_4.log:23:2026-12-04T08:50:12Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_4.log:24:2026-12-04T08:50:12Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_4.log:25:2026-12-04T08:50:12Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_4.log:26:2026-12-04T08:50:12Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_4.log:27:2026-12-04T08:50:12Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_4.log:28:2026-12-04T08:50:12Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+./logs/cf_h2_4.log:30:2026-12-04T08:50:12Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+./logs/cf_h2_4.log:32:2026-12-04T08:50:12Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=2f7ba0df-1f64-453d-80cd-76d66935897d status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_4.log:33:2026-12-04T08:50:12Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=2f7ba0df-1f64-453d-80cd-76d66935897d status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_4.log:34:2026-12-04T08:50:12Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=2f7ba0df-1f64-453d-80cd-76d66935897d status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_4.log:35:2026-12-04T08:50:12Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=2f7ba0df-1f64-453d-80cd-76d66935897d status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_4.log:36:2026-12-04T08:50:12Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=2f7ba0df-1f64-453d-80cd-76d66935897d status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_4.log:37:2026-12-04T08:50:12Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=2f7ba0df-1f64-453d-80cd-76d66935897d status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_4.log:38:2026-12-04T08:50:12Z INF precheck component="Cloudflare API" details="API is reachable" run_id=2f7ba0df-1f64-453d-80cd-76d66935897d status=pass target=api.cloudflare.com:443
+./logs/cf_h2_4.log:40:2026-12-04T08:50:12Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2_4.log:41:2026-12-04T08:50:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_4.log:42:2026-12-04T08:50:12Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_h2_4.log:43:2026-12-04T08:50:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_4.log:44:2026-12-04T08:50:14Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2_4.log:45:2026-12-04T08:50:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_4.log:46:2026-12-04T08:50:15Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_h2_4.log:47:2026-12-04T08:50:17Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=http2
+./logs/cf_h2_4.log:97:2026-12-04T12:59:45Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_4.log:98:2026-12-04T12:59:45Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_4.log:110:2026-12-04T13:41:00Z WRN Serve tunnel error error="connection with edge closed" connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_4.log:113:2026-12-04T13:41:01Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_4.log:114:2026-12-04T13:41:03Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=http2
+./logs/cf_h2_chroot.log:1:2026-12-05T04:38:11Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_h2_chroot.log:6:2026-12-05T04:38:11Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_h2_chroot.log:10:2026-12-05T04:38:11Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_h2_chroot.log:15:2026-12-05T04:38:11Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:21:2026-12-05T04:38:12Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_chroot.log:22:2026-12-05T04:38:12Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_chroot.log:23:2026-12-05T04:38:12Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_chroot.log:24:2026-12-05T04:38:12Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_chroot.log:25:2026-12-05T04:38:12Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_chroot.log:26:2026-12-05T04:38:12Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_chroot.log:27:2026-12-05T04:38:12Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+./logs/cf_h2_chroot.log:29:2026-12-05T04:38:12Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+./logs/cf_h2_chroot.log:31:2026-12-05T04:38:12Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=660f9d39-5f7b-42a7-bb40-e8d26f48011e status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_chroot.log:32:2026-12-05T04:38:12Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=660f9d39-5f7b-42a7-bb40-e8d26f48011e status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_chroot.log:33:2026-12-05T04:38:12Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=660f9d39-5f7b-42a7-bb40-e8d26f48011e status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_chroot.log:34:2026-12-05T04:38:12Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=660f9d39-5f7b-42a7-bb40-e8d26f48011e status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_chroot.log:35:2026-12-05T04:38:12Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=660f9d39-5f7b-42a7-bb40-e8d26f48011e status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_chroot.log:36:2026-12-05T04:38:12Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=660f9d39-5f7b-42a7-bb40-e8d26f48011e status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_chroot.log:37:2026-12-05T04:38:12Z INF precheck component="Cloudflare API" details="API is reachable" run_id=660f9d39-5f7b-42a7-bb40-e8d26f48011e status=pass target=api.cloudflare.com:443
+./logs/cf_h2_chroot.log:39:2026-12-05T04:38:12Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax07 protocol=http2
+./logs/cf_h2_chroot.log:40:2026-12-05T04:38:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:41:2026-12-05T04:38:12Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_h2_chroot.log:42:2026-12-05T04:38:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:43:2026-12-05T04:38:13Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax09 protocol=http2
+./logs/cf_h2_chroot.log:44:2026-12-05T04:38:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:45:2026-12-05T04:38:14Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_chroot.log:46:2026-12-05T04:38:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:47:2026-12-05T04:38:15Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=http2
+./logs/cf_h2_chroot.log:48:2026-12-05T04:38:17Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_chroot.log:78:2026-12-05T07:07:10Z ERR  error="context canceled" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:82:2026-12-05T07:15:47Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=0 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:83:2026-12-05T07:15:47Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_chroot.log:87:2026-12-05T07:28:47Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:88:2026-12-05T07:28:47Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_chroot.log:124:2026-12-05T10:15:54Z WRN Serve tunnel error error="connection with edge closed" connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:127:2026-12-05T10:16:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:128:2026-12-05T10:16:06Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax10 protocol=http2
+./logs/cf_h2_chroot.log:132:2026-12-05T10:32:17Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=4 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:133:2026-12-05T10:32:17Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_chroot.log:134:2026-12-05T10:32:50Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:135:2026-12-05T10:32:50Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_chroot.log:172:2026-12-05T13:20:00Z WRN Serve tunnel error error="connection with edge closed" connIndex=4 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:175:2026-12-05T13:20:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:176:2026-12-05T13:20:13Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_chroot.log:181:2026-12-05T13:24:47Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:182:2026-12-05T13:24:48Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax05 protocol=http2
+./logs/cf_h2_chroot.log:186:2026-12-05T13:27:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:187:2026-12-05T13:27:14Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax09 protocol=http2
+./logs/cf_h2_chroot.log:191:2026-12-05T13:33:19Z WRN Serve tunnel error error="connection with edge closed" connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:195:2026-12-05T13:33:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:196:2026-12-05T13:33:25Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=http2
+./logs/cf_h2_chroot.log:252:2026-12-05T17:54:18Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:253:2026-12-05T17:54:19Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_chroot.log:307:2026-12-05T22:23:01Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=4 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:308:2026-12-05T22:23:01Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_chroot.log:313:2026-12-05T22:41:50Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=0 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:314:2026-12-05T22:41:50Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF"
+./logs/cf_h2_chroot.log:328:2026-12-05T23:48:17Z ERR  error="context canceled" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:338:2026-12-06T00:26:03Z ERR  error="unexpected EOF" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:340:2026-12-06T00:26:10Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:341:2026-12-06T00:26:10Z ERR failed to serve incoming request error="failed to proxy HTTP: Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused"
+./logs/cf_h2_chroot.log:345:2026-12-06T00:39:07Z ERR  error="context canceled" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:347:2026-12-06T00:43:10Z ERR  error="context canceled" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:351:2026-12-06T00:52:08Z ERR  error="context canceled" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:354:2026-12-06T00:57:34Z ERR  error="context canceled" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_h2_chroot.log:358:2026-12-06T01:29:07Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_h2_chroot.log:363:2026-12-06T01:29:07Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_h2_chroot.log:367:2026-12-06T01:29:07Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_h2_chroot.log:372:2026-12-06T01:29:07Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:378:2026-12-06T01:29:08Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_chroot.log:379:2026-12-06T01:29:08Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_h2_chroot.log:380:2026-12-06T01:29:08Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_chroot.log:381:2026-12-06T01:29:08Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_h2_chroot.log:382:2026-12-06T01:29:08Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_chroot.log:383:2026-12-06T01:29:08Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_h2_chroot.log:384:2026-12-06T01:29:08Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+./logs/cf_h2_chroot.log:386:2026-12-06T01:29:08Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+./logs/cf_h2_chroot.log:388:2026-12-06T01:29:08Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=9976b26e-d6bc-44eb-92e9-052adcddfb3e status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_chroot.log:389:2026-12-06T01:29:08Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=9976b26e-d6bc-44eb-92e9-052adcddfb3e status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_chroot.log:390:2026-12-06T01:29:08Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=9976b26e-d6bc-44eb-92e9-052adcddfb3e status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_chroot.log:391:2026-12-06T01:29:08Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=9976b26e-d6bc-44eb-92e9-052adcddfb3e status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_chroot.log:392:2026-12-06T01:29:08Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=9976b26e-d6bc-44eb-92e9-052adcddfb3e status=pass target=region1.v2.argotunnel.com
+./logs/cf_h2_chroot.log:393:2026-12-06T01:29:08Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=9976b26e-d6bc-44eb-92e9-052adcddfb3e status=pass target=region2.v2.argotunnel.com
+./logs/cf_h2_chroot.log:394:2026-12-06T01:29:08Z INF precheck component="Cloudflare API" details="API is reachable" run_id=9976b26e-d6bc-44eb-92e9-052adcddfb3e status=pass target=api.cloudflare.com:443
+./logs/cf_h2_chroot.log:396:2026-12-06T01:29:08Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax05 protocol=http2
+./logs/cf_h2_chroot.log:397:2026-12-06T01:29:08Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:398:2026-12-06T01:29:08Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\",\"service\":\"http://127.0.0.1:18080\"},{\"service\":\"http_status:404\"}],\"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_h2_chroot.log:399:2026-12-06T01:29:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:400:2026-12-06T01:29:09Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax07 protocol=http2
+./logs/cf_h2_chroot.log:401:2026-12-06T01:29:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:402:2026-12-06T01:29:10Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_chroot.log:403:2026-12-06T01:29:11Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+./logs/cf_h2_chroot.log:404:2026-12-06T01:29:11Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=http2
+./logs/cf_h2_chroot.log:405:2026-12-06T01:29:12Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_h2_chroot.log:409:2026-12-06T01:44:43Z ERR  error="context canceled" connIndex=4 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_qapi_h2.log:1:2026-12-05T02:40:20Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_qapi_h2.log:2:2026-12-05T02:40:20Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_qapi_h2.log:5:2026-12-05T02:40:20Z INF Settings: map[edge-ip-version:4 metrics:127.0.0.1:20242 no-autoupdate:true p:http2 protocol:http2 token-file:/opt/qapi.token]
+./logs/cf_qapi_h2.log:7:2026-12-05T02:40:20Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_qapi_h2.log:14:2026-12-05T02:40:20Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_qapi_h2.log:19:2026-12-05T02:40:21Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_qapi_h2.log:20:2026-12-05T02:40:21Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+./logs/cf_qapi_h2.log:21:2026-12-05T02:40:21Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_qapi_h2.log:22:2026-12-05T02:40:21Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |
+./logs/cf_qapi_h2.log:23:2026-12-05T02:40:21Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_qapi_h2.log:24:2026-12-05T02:40:21Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+./logs/cf_qapi_h2.log:25:2026-12-05T02:40:21Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+./logs/cf_qapi_h2.log:27:2026-12-05T02:40:21Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+./logs/cf_qapi_h2.log:29:2026-12-05T02:40:21Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 status=pass target=region1.v2.argotunnel.com
+./logs/cf_qapi_h2.log:30:2026-12-05T02:40:21Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 status=pass target=region2.v2.argotunnel.com
+./logs/cf_qapi_h2.log:31:2026-12-05T02:40:21Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 status=pass target=region1.v2.argotunnel.com
+./logs/cf_qapi_h2.log:32:2026-12-05T02:40:21Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 status=pass target=region2.v2.argotunnel.com
+./logs/cf_qapi_h2.log:33:2026-12-05T02:40:21Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 status=pass target=region1.v2.argotunnel.com
+./logs/cf_qapi_h2.log:34:2026-12-05T02:40:21Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 status=pass target=region2.v2.argotunnel.com
+./logs/cf_qapi_h2.log:35:2026-12-05T02:40:21Z INF precheck component="Cloudflare API" details="API is reachable" run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 status=pass target=api.cloudflare.com:443
+./logs/cf_qapi_h2.log:37:2026-12-05T02:40:22Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+./logs/cf_qapi_h2.log:38:2026-12-05T02:40:22Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_qapi_h2.log:39:2026-12-05T02:40:22Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_qapi_h2.log:40:2026-12-05T02:40:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_qapi_h2.log:41:2026-12-05T02:40:23Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=http2
+./logs/cf_qapi_h2.log:42:2026-12-05T02:40:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_qapi_h2.log:43:2026-12-05T02:40:24Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax08 protocol=http2
+./logs/cf_qapi_h2.log:44:2026-12-05T02:40:25Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+./logs/cf_qapi_h2.log:46:2026-12-05T04:35:14Z INF Unregistered tunnel connection connIndex=3 event=0 ip=<IP>
+./logs/cf_qapi_h2.log:47:2026-12-05T04:35:14Z INF Unregistered tunnel connection connIndex=2 event=0 ip=<IP>
+./logs/cf_qapi_h2.log:48:2026-12-05T04:35:14Z INF Unregistered tunnel connection connIndex=0 event=0 ip=<IP>
+./logs/cf_qapi_h2.log:49:2026-12-05T04:35:14Z INF Unregistered tunnel connection connIndex=1 event=0 ip=<IP>
+./logs/cf_qapi_h2.log:55:2026-12-05T04:35:15Z INF Tunnel server stopped
+./logs/cf_qapi_quic.log:1:2026-12-05T02:40:20Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_qapi_quic.log:2:2026-12-05T02:40:20Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_qapi_quic.log:5:2026-12-05T02:40:20Z INF Settings: map[edge-ip-version:4 metrics:127.0.0.1:20243 no-autoupdate:true p:quic protocol:quic token-file:/opt/qapi.token]
+./logs/cf_qapi_quic.log:7:2026-12-05T02:40:20Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_qapi_quic.log:14:2026-12-05T02:40:20Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_qapi_quic.log:19:2026-12-05T02:40:21Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_qapi_quic.log:20:2026-12-05T02:40:21Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_qapi_quic.log:21:2026-12-05T02:40:21Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_qapi_quic.log:22:2026-12-05T02:40:21Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_qapi_quic.log:23:2026-12-05T02:40:21Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_qapi_quic.log:24:2026-12-05T02:40:21Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_qapi_quic.log:25:2026-12-05T02:40:21Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+./logs/cf_qapi_quic.log:27:2026-12-05T02:40:21Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+./logs/cf_qapi_quic.log:29:2026-12-05T02:40:21Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=a2b527a9-eb99-4f64-a9d7-7bb4309ca510 status=pass target=region1.v2.argotunnel.com
+./logs/cf_qapi_quic.log:30:2026-12-05T02:40:21Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=a2b527a9-eb99-4f64-a9d7-7bb4309ca510 status=pass target=region2.v2.argotunnel.com
+./logs/cf_qapi_quic.log:31:2026-12-05T02:40:21Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=a2b527a9-eb99-4f64-a9d7-7bb4309ca510 status=pass target=region1.v2.argotunnel.com
+./logs/cf_qapi_quic.log:32:2026-12-05T02:40:21Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=a2b527a9-eb99-4f64-a9d7-7bb4309ca510 status=pass target=region2.v2.argotunnel.com
+./logs/cf_qapi_quic.log:33:2026-12-05T02:40:21Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=a2b527a9-eb99-4f64-a9d7-7bb4309ca510 status=pass target=region1.v2.argotunnel.com
+./logs/cf_qapi_quic.log:34:2026-12-05T02:40:21Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=a2b527a9-eb99-4f64-a9d7-7bb4309ca510 status=pass target=region2.v2.argotunnel.com
+./logs/cf_qapi_quic.log:35:2026-12-05T02:40:21Z INF precheck component="Cloudflare API" details="API is reachable" run_id=a2b527a9-eb99-4f64-a9d7-7bb4309ca510 status=pass target=api.cloudflare.com:443
+./logs/cf_qapi_quic.log:37:2026-12-05T02:40:21Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=quic
+./logs/cf_qapi_quic.log:38:2026-12-05T02:40:21Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_qapi_quic.log:39:2026-12-05T02:40:21Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_qapi_quic.log:40:2026-12-05T02:40:22Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_qapi_quic.log:41:2026-12-05T02:40:22Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_qapi_quic.log:42:2026-12-05T02:40:23Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_qapi_quic.log:43:2026-12-05T02:40:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_qapi_quic.log:44:2026-12-05T02:40:24Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax08 protocol=quic
+./logs/cf_qapi_quic.log:45:2026-12-05T02:45:23Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_qapi_quic.log:46:2026-12-05T02:45:23Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_qapi_quic.log:47:2026-12-05T02:45:38Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_qapi_quic.log:48:2026-12-05T02:45:38Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/favicon.ico?v=2.0 event=0 ip=<IP> type=http
+./logs/cf_qapi_quic.log:49:2026-12-05T03:05:03Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=1 event=0 ip=<IP>
+./logs/cf_qapi_quic.log:52:2026-12-05T03:05:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_qapi_quic.log:53:2026-12-05T03:05:30Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_qapi_quic.log:64:2026-12-05T04:35:22Z INF Tunnel server stopped
+./logs/cf_quic.log:4:  cloudflared tunnel run - Proxy a local web server by running the given tunnel
+./logs/cf_quic.log:7:  cloudflared tunnel [tunnel command options] run [subcommand options] [TUNNEL]
+./logs/cf_quic.log:10:  Runs the tunnel identified by name or UUID, creating highly available connections
+./logs/cf_quic.log:11:  between your server and the Cloudflare edge. You can provide name or UUID of tunnel to run either as the
+./logs/cf_quic.log:12:  last command line argument or in the configuration file using "tunnel: TUNNEL".
+./logs/cf_quic.log:14:  This command requires the tunnel credentials file created when "cloudflared tunnel create" was run,
+./logs/cf_quic.log:15:  however it does not need access to cert.pem from "cloudflared login" if you identify the tunnel by UUID.
+./logs/cf_quic.log:16:  If you experience other problems running the tunnel, "cloudflared tunnel cleanup" may help by removing
+./logs/cf_quic.log:20:TUNNEL COMMAND OPTIONS:
+./logs/cf_quic.log:22:   --origincert value       Path to the certificate generated for your origin when you run cloudflared login. [$TUNNEL_ORIGIN_CERT]
+./logs/cf_quic.log:25:   --no-prechecks           Skip connectivity pre-checks at startup. (default: false) [$TUNNEL_NO_PRECHECKS]
+./logs/cf_quic.log:26:   --metrics value          Listen address for metrics reporting. If no address is passed cloudflared will try to bind to [localhost:20241 localhost:20242 localhost:20243 localhost:20244 localhost:20245].
+./logs/cf_quic.log:27:If all are unavailable, a random port will be used. Note that when running cloudflared from an virtual
+./logs/cf_quic.log:29:and virtualized host network stacks from each other (default: "localhost:0") [$TUNNEL_METRICS]
+./logs/cf_quic.log:30:   --pidfile value                                     Write the application's PID to this file after first successful connection. [$TUNNEL_PIDFILE]
+./logs/cf_quic.log:31:   --loglevel value                                    Application logging level {debug, info, warn, error, fatal}. At debug level cloudflared will log request URL, method, protocol, content length, as well as, all request and response headers. This can expose sensitive information in your logs. (default: "info") [$TUNNEL_LOGLEVEL]
+./logs/cf_quic.log:32:   --transport-loglevel value, --proto-loglevel value  DEPRECATED. No longer has any effect. (default: "info") [$TUNNEL_PROTO_LOGLEVEL, $TUNNEL_TRANSPORT_LOGLEVEL]
+./logs/cf_quic.log:33:   --logfile value                                     Save application log to this file for reporting issues. [$TUNNEL_LOGFILE]
+./logs/cf_quic.log:34:   --log-directory value                               Save application log to this directory for reporting issues. [$TUNNEL_LOGDIRECTORY]
+./logs/cf_quic.log:35:   --trace-output value                                Name of trace output file, generated when cloudflared stops. [$TUNNEL_TRACE_OUTPUT]
+./logs/cf_quic.log:36:   --output value                                      Output format for the logs (default, json) (default: "default") [$TUNNEL_MANAGEMENT_OUTPUT, $TUNNEL_LOG_OUTPUT]
+./logs/cf_quic.log:39:  --credentials-file value, --cred-file value  Filepath at which to read/write the tunnel credentials [$TUNNEL_CRED_FILE]
+./logs/cf_quic.log:40:  --credentials-contents value                 Contents of the tunnel credentials JSON file to use. When provided along with credentials-file, this will take precedence. [$TUNNEL_CRED_CONTENTS]
+./logs/cf_quic.log:41:  --post-quantum, --pq                         When given creates an experimental post-quantum secure tunnel (default: false) [$TUNNEL_POST_QUANTUM]
+./logs/cf_quic.log:43:  --token value                                The Tunnel token. When provided along with credentials, this will take precedence. Also takes precedence over token-file [$TUNNEL_TOKEN]
+./logs/cf_quic.log:44:  --token-file value                           Filepath at which to read the tunnel token. When provided along with credentials, this will take precedence. [$TUNNEL_TOKEN_FILE]
+./logs/cf_quic.log:45:  --icmpv4-src value                           Source address to send/receive ICMPv4 messages. If not provided cloudflared will dial a local address to determine the source IP or fallback to 0.0.0.0. [$TUNNEL_ICMPV4_SRC]
+./logs/cf_quic.log:46:  --icmpv6-src value                           Source address and the interface name to send/receive ICMPv6 messages. If not provided cloudflared will dial a local address to determine the source IP or fallback to ::. [$TUNNEL_ICMPV6_SRC]
+./logs/cf_quic.log:47:  --max-active-flows value                     Overrides the remote configuration for max active private network flows (TCP/UDP) that this cloudflared instance supports (default: 0) [$TUNNEL_MAX_ACTIVE_FLOWS]
+./logs/cf_quic.log:48:  --dns-resolver-addrs value                   Overrides the dynamic DNS resolver resolution to use these address:port's instead.  (accepts multiple inputs) [$TUNNEL_DNS_RESOLVER_ADDRS]
+./logs/cf_quic.log:49:  --url URL                                    Connect to the local webserver at URL. (default: "http://localhost:8080") [$TUNNEL_URL]
+./logs/cf_quic.log:50:  --hello-world                                Run Hello World Server (default: false) [$TUNNEL_HELLO_WORLD]
+./logs/cf_quic.log:51:  --socks5 --url                               specify if this tunnel is running as a SOCK5 Server This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false) [$TUNNEL_SOCKS]
+./logs/cf_quic.log:52:  --disable-path-normalization                 Disable URL path normalization before matching ingress rules. Use this setting at your own risk.An unnormalized request path could bypass Cloudflare Access rules and reach a protected origin. (default: true) [$TUNNEL_DISABLE_PATH_NORMALIZATION]
+./logs/cf_quic.log:53:  --proxy-connect-timeout --url                HTTP proxy timeout for establishing a new connection This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 30s)
+./logs/cf_quic.log:54:  --proxy-tls-timeout --url                    HTTP proxy timeout for completing a TLS handshake This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 10s)
+./logs/cf_quic.log:55:  --proxy-tcp-keepalive --url                  HTTP proxy TCP keepalive duration This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 30s)
+./logs/cf_quic.log:56:  --proxy-no-happy-eyeballs --url              HTTP proxy should disable "happy eyeballs" for IPv4/v6 fallback This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false)
+./logs/cf_quic.log:57:  --proxy-keepalive-connections --url          HTTP proxy maximum keepalive connection pool size This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 100)
+./logs/cf_quic.log:58:  --proxy-keepalive-timeout --url              HTTP proxy timeout for closing an idle connection This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 1m30s)
+./logs/cf_quic.log:61:  --http-host-header --url                     Sets the HTTP Host header for the local webserver. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress [$TUNNEL_HTTP_HOST_HEADER]
+./logs/cf_quic.log:62:  --origin-server-name --url                   Hostname on the origin server certificate. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress [$TUNNEL_ORIGIN_SERVER_NAME]
+./logs/cf_quic.log:63:  --unix-socket value                          Path to unix socket to use instead of --url [$TUNNEL_UNIX_SOCKET]
+./logs/cf_quic.log:64:  --origin-ca-pool --url                       Path to the CA for the certificate of your origin. This option should be used only if your certificate is not signed by Cloudflare. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress [$TUNNEL_ORIGIN_CA_POOL]
+./logs/cf_quic.log:65:  --no-tls-verify --url                        Disables TLS verification of the certificate presented by your origin. Will allow any certificate from the origin to be accepted. Note: The connection from your machine to Cloudflare's Edge is still encrypted. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false) [$NO_TLS_VERIFY]
+./logs/cf_quic.log:66:  --no-chunked-encoding --url                  Disables chunked transfer encoding; useful if you are running a WSGI server. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false) [$TUNNEL_NO_CHUNKED_ENCODING]
+./logs/cf_quic.log:67:  --http2-origin                               Enables HTTP/2 origin servers. (default: false) [$TUNNEL_ORIGIN_ENABLE_HTTP2]
+./logs/cf_quic.log:68:  --bastion                                    Runs as jump host (default: false) [$TUNNEL_BASTION]
+./logs/cf_quic.log:69:  --proxy-address value                        Listen address for the proxy. (default: "127.0.0.1") [$TUNNEL_PROXY_ADDRESS]
+./logs/cf_quic.log:70:  --proxy-port value                           Listen port for the proxy. (default: 0) [$TUNNEL_PROXY_PORT]
+./logs/cf_quic.log:73:2026-12-04T08:50:51Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_quic.log:74:2026-12-04T08:50:51Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_quic.log:79:2026-12-04T08:50:51Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_quic.log:83:2026-12-04T08:50:51Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_quic.log:88:2026-12-04T08:50:51Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic.log:90:2026-12-04T08:50:52Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic.log:91:2026-12-04T08:50:52Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic.log:92:2026-12-04T08:50:52Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_quic.log:97:2026-12-04T08:50:52Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic.log:98:2026-12-04T08:50:52Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic.log:99:2026-12-04T08:50:52Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic.log:100:2026-12-04T08:50:52Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic.log:101:2026-12-04T08:50:52Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic.log:102:2026-12-04T08:50:52Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic.log:103:2026-12-04T08:50:52Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+./logs/cf_quic.log:105:2026-12-04T08:50:52Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+./logs/cf_quic.log:107:2026-12-04T08:50:52Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic.log:108:2026-12-04T08:50:52Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic.log:109:2026-12-04T08:50:52Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic.log:110:2026-12-04T08:50:52Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic.log:111:2026-12-04T08:50:52Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic.log:112:2026-12-04T08:50:52Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic.log:113:2026-12-04T08:50:52Z INF precheck component="Cloudflare API" details="API is reachable" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=api.cloudflare.com:443
+./logs/cf_quic.log:115:2026-12-04T08:50:53Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+./logs/cf_quic.log:116:2026-12-04T08:50:53Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic.log:117:2026-12-04T08:50:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic.log:118:2026-12-04T08:50:54Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=quic
+./logs/cf_quic.log:119:2026-12-04T08:50:55Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax10 protocol=quic
+./logs/cf_quic.log:169:2026-12-04T12:59:05Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic.log:170:2026-12-04T12:59:05Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic.log:171:2026-12-04T12:59:12Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic.log:172:2026-12-04T12:59:12Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic.log:173:2026-12-04T12:59:33Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic.log:174:2026-12-04T12:59:33Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic.log:177:2026-12-04T13:07:50Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic.log:178:2026-12-04T13:07:50Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_0.log:1:2026-12-04T08:50:11Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_quic_0.log:2:2026-12-04T08:50:11Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_quic_0.log:7:2026-12-04T08:50:11Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_quic_0.log:11:2026-12-04T08:50:11Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_quic_0.log:17:2026-12-04T08:50:11Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_0.log:18:2026-12-04T08:50:12Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_0.log:19:2026-12-04T08:50:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_0.log:20:2026-12-04T08:50:12Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_quic_0.log:21:2026-12-04T08:50:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_0.log:22:2026-12-04T08:50:13Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax08 protocol=quic
+./logs/cf_quic_0.log:23:2026-12-04T08:50:14Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_0.log:28:2026-12-04T08:50:14Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_0.log:29:2026-12-04T08:50:14Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_0.log:30:2026-12-04T08:50:14Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_0.log:31:2026-12-04T08:50:14Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_0.log:32:2026-12-04T08:50:14Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_0.log:33:2026-12-04T08:50:14Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_0.log:34:2026-12-04T08:50:14Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+./logs/cf_quic_0.log:36:2026-12-04T08:50:14Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+./logs/cf_quic_0.log:38:2026-12-04T08:50:14Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=ef0590c2-1645-492d-911b-c3b579b3e029 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_0.log:39:2026-12-04T08:50:14Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=ef0590c2-1645-492d-911b-c3b579b3e029 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_0.log:40:2026-12-04T08:50:14Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=ef0590c2-1645-492d-911b-c3b579b3e029 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_0.log:41:2026-12-04T08:50:14Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=ef0590c2-1645-492d-911b-c3b579b3e029 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_0.log:42:2026-12-04T08:50:14Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=ef0590c2-1645-492d-911b-c3b579b3e029 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_0.log:43:2026-12-04T08:50:14Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=ef0590c2-1645-492d-911b-c3b579b3e029 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_0.log:44:2026-12-04T08:50:14Z INF precheck component="Cloudflare API" details="API is reachable" run_id=ef0590c2-1645-492d-911b-c3b579b3e029 status=pass target=api.cloudflare.com:443
+./logs/cf_quic_0.log:46:2026-12-04T08:50:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_0.log:47:2026-12-04T08:50:15Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_0.log:48:2026-12-04T08:51:11Z ERR  error="stream 5 canceled by remote with error code 0" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_0.log:49:2026-12-04T08:51:11Z ERR Request failed error="stream 5 canceled by remote with error code 0" connIndex=1 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_0.log:76:2026-12-04T11:00:28Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_0.log:77:2026-12-04T11:00:28Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico?v=2.0 event=0 ip=<IP> type=http
+./logs/cf_quic_0.log:78:2026-12-04T11:02:51Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity" connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_0.log:81:2026-12-04T11:02:57Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_0.log:82:2026-12-04T11:02:57Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax07 protocol=quic
+./logs/cf_quic_0.log:108:2026-12-04T13:07:50Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=0 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_0.log:109:2026-12-04T13:07:50Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=0 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_1.log:1:2026-12-04T08:50:11Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_quic_1.log:2:2026-12-04T08:50:11Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_quic_1.log:7:2026-12-04T08:50:11Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_quic_1.log:11:2026-12-04T08:50:11Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_quic_1.log:16:2026-12-04T08:50:11Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_1.log:18:2026-12-04T08:50:12Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+./logs/cf_quic_1.log:19:2026-12-04T08:50:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_1.log:20:2026-12-04T08:50:12Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_quic_1.log:25:2026-12-04T08:50:12Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_1.log:26:2026-12-04T08:50:12Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_1.log:27:2026-12-04T08:50:12Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_1.log:28:2026-12-04T08:50:12Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_1.log:29:2026-12-04T08:50:12Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_1.log:30:2026-12-04T08:50:12Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_1.log:31:2026-12-04T08:50:12Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+./logs/cf_quic_1.log:33:2026-12-04T08:50:12Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+./logs/cf_quic_1.log:35:2026-12-04T08:50:12Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=eeffeb21-eb74-4cf8-bf45-15a1a5613fc1 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_1.log:36:2026-12-04T08:50:12Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=eeffeb21-eb74-4cf8-bf45-15a1a5613fc1 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_1.log:37:2026-12-04T08:50:12Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=eeffeb21-eb74-4cf8-bf45-15a1a5613fc1 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_1.log:38:2026-12-04T08:50:12Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=eeffeb21-eb74-4cf8-bf45-15a1a5613fc1 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_1.log:39:2026-12-04T08:50:12Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=eeffeb21-eb74-4cf8-bf45-15a1a5613fc1 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_1.log:40:2026-12-04T08:50:12Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=eeffeb21-eb74-4cf8-bf45-15a1a5613fc1 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_1.log:41:2026-12-04T08:50:12Z INF precheck component="Cloudflare API" details="API is reachable" run_id=eeffeb21-eb74-4cf8-bf45-15a1a5613fc1 status=pass target=api.cloudflare.com:443
+./logs/cf_quic_1.log:43:2026-12-04T08:50:13Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+./logs/cf_quic_1.log:44:2026-12-04T08:50:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_1.log:45:2026-12-04T08:50:14Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_1.log:46:2026-12-04T08:50:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_1.log:47:2026-12-04T08:50:15Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_1.log:74:2026-12-04T11:02:34Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_1.log:77:2026-12-04T11:02:46Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_1.log:78:2026-12-04T11:02:48Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_1.log:81:2026-12-04T11:15:10Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity" connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_1.log:85:2026-12-04T11:15:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_1.log:86:2026-12-04T11:15:23Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=quic
+./logs/cf_quic_1.log:108:2026-12-04T13:02:29Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_1.log:109:2026-12-04T13:02:29Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_1.log:111:2026-12-04T13:07:49Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_1.log:112:2026-12-04T13:07:49Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/robots.txt event=0 ip=<IP> type=http
+./logs/cf_quic_2.log:1:2026-12-04T08:50:12Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_quic_2.log:2:2026-12-04T08:50:12Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_quic_2.log:7:2026-12-04T08:50:12Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_quic_2.log:11:2026-12-04T08:50:12Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_quic_2.log:16:2026-12-04T08:50:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_2.log:18:2026-12-04T08:50:13Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_2.log:19:2026-12-04T08:50:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_2.log:24:2026-12-04T08:50:13Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_2.log:25:2026-12-04T08:50:13Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_2.log:26:2026-12-04T08:50:13Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_2.log:27:2026-12-04T08:50:13Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_2.log:28:2026-12-04T08:50:13Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_2.log:29:2026-12-04T08:50:13Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_2.log:30:2026-12-04T08:50:13Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+./logs/cf_quic_2.log:32:2026-12-04T08:50:13Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+./logs/cf_quic_2.log:34:2026-12-04T08:50:13Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=29d1160a-cb41-4687-97aa-246bd0b88b4c status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_2.log:35:2026-12-04T08:50:13Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=29d1160a-cb41-4687-97aa-246bd0b88b4c status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_2.log:36:2026-12-04T08:50:13Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=29d1160a-cb41-4687-97aa-246bd0b88b4c status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_2.log:37:2026-12-04T08:50:13Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=29d1160a-cb41-4687-97aa-246bd0b88b4c status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_2.log:38:2026-12-04T08:50:13Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=29d1160a-cb41-4687-97aa-246bd0b88b4c status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_2.log:39:2026-12-04T08:50:13Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=29d1160a-cb41-4687-97aa-246bd0b88b4c status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_2.log:40:2026-12-04T08:50:13Z INF precheck component="Cloudflare API" details="API is reachable" run_id=29d1160a-cb41-4687-97aa-246bd0b88b4c status=pass target=api.cloudflare.com:443
+./logs/cf_quic_2.log:42:2026-12-04T08:50:14Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_quic_2.log:43:2026-12-04T08:50:14Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+./logs/cf_quic_2.log:44:2026-12-04T08:50:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_2.log:45:2026-12-04T08:50:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_2.log:46:2026-12-04T08:50:15Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_2.log:47:2026-12-04T08:50:17Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+./logs/cf_quic_2.log:57:2026-12-04T09:38:55Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_2.log:58:2026-12-04T09:38:55Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_2.log:59:2026-12-04T09:38:58Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_2.log:60:2026-12-04T09:38:58Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_2.log:61:2026-12-04T09:39:00Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_2.log:62:2026-12-04T09:39:00Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_2.log:82:2026-12-04T11:14:35Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_2.log:85:2026-12-04T11:14:56Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_2.log:86:2026-12-04T11:14:56Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax08 protocol=quic
+./logs/cf_quic_2.log:88:2026-12-04T11:15:27Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_2.log:91:2026-12-04T11:15:46Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_2.log:92:2026-12-04T11:15:47Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax08 protocol=quic
+./logs/cf_quic_2.log:113:2026-12-04T12:59:38Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_2.log:114:2026-12-04T12:59:38Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_3.log:1:2026-12-04T08:50:12Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_quic_3.log:2:2026-12-04T08:50:12Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_quic_3.log:7:2026-12-04T08:50:12Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_quic_3.log:11:2026-12-04T08:50:12Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_quic_3.log:16:2026-12-04T08:50:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_3.log:18:2026-12-04T08:50:13Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_3.log:19:2026-12-04T08:50:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_3.log:20:2026-12-04T08:50:13Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_quic_3.log:21:2026-12-04T08:50:13Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=quic
+./logs/cf_quic_3.log:22:2026-12-04T08:50:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_3.log:23:2026-12-04T08:50:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_3.log:24:2026-12-04T08:50:15Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_3.log:25:2026-12-04T08:50:16Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+./logs/cf_quic_3.log:30:2026-12-04T08:50:17Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_3.log:31:2026-12-04T08:50:17Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_3.log:32:2026-12-04T08:50:17Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_3.log:33:2026-12-04T08:50:17Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_3.log:34:2026-12-04T08:50:17Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_3.log:35:2026-12-04T08:50:17Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_3.log:36:2026-12-04T08:50:17Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+./logs/cf_quic_3.log:38:2026-12-04T08:50:17Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+./logs/cf_quic_3.log:40:2026-12-04T08:50:17Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=218b0609-30b2-49e7-a565-4df53b7b764b status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_3.log:41:2026-12-04T08:50:17Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=218b0609-30b2-49e7-a565-4df53b7b764b status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_3.log:42:2026-12-04T08:50:17Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=218b0609-30b2-49e7-a565-4df53b7b764b status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_3.log:43:2026-12-04T08:50:17Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=218b0609-30b2-49e7-a565-4df53b7b764b status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_3.log:44:2026-12-04T08:50:17Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=218b0609-30b2-49e7-a565-4df53b7b764b status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_3.log:45:2026-12-04T08:50:17Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=218b0609-30b2-49e7-a565-4df53b7b764b status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_3.log:46:2026-12-04T08:50:17Z INF precheck component="Cloudflare API" details="API is reachable" run_id=218b0609-30b2-49e7-a565-4df53b7b764b status=pass target=api.cloudflare.com:443
+./logs/cf_quic_3.log:74:2026-12-04T11:01:50Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity" connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_3.log:76:2026-12-04T11:01:51Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_3.log:77:2026-12-04T11:01:52Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax10 protocol=quic
+./logs/cf_quic_3.log:101:2026-12-04T12:59:52Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_3.log:102:2026-12-04T12:59:52Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_4.log:1:2026-12-04T08:50:12Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_quic_4.log:2:2026-12-04T08:50:12Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_quic_4.log:7:2026-12-04T08:50:12Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_quic_4.log:11:2026-12-04T08:50:12Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_quic_4.log:16:2026-12-04T08:50:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_4.log:18:2026-12-04T08:50:13Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_quic_4.log:19:2026-12-04T08:50:13Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_4.log:20:2026-12-04T08:50:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_4.log:21:2026-12-04T08:50:14Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax08 protocol=quic
+./logs/cf_quic_4.log:22:2026-12-04T08:50:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_4.log:23:2026-12-04T08:50:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_4.log:24:2026-12-04T08:50:15Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_4.log:25:2026-12-04T08:50:16Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_4.log:30:2026-12-04T08:50:18Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_4.log:31:2026-12-04T08:50:18Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_4.log:32:2026-12-04T08:50:18Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_4.log:33:2026-12-04T08:50:18Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_4.log:34:2026-12-04T08:50:18Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_4.log:35:2026-12-04T08:50:18Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_4.log:36:2026-12-04T08:50:18Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+./logs/cf_quic_4.log:38:2026-12-04T08:50:18Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+./logs/cf_quic_4.log:40:2026-12-04T08:50:18Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=6cf39fdd-019a-4b70-a60d-5e6211caea32 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_4.log:41:2026-12-04T08:50:18Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=6cf39fdd-019a-4b70-a60d-5e6211caea32 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_4.log:42:2026-12-04T08:50:18Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=6cf39fdd-019a-4b70-a60d-5e6211caea32 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_4.log:43:2026-12-04T08:50:18Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=6cf39fdd-019a-4b70-a60d-5e6211caea32 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_4.log:44:2026-12-04T08:50:18Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=6cf39fdd-019a-4b70-a60d-5e6211caea32 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_4.log:45:2026-12-04T08:50:18Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=6cf39fdd-019a-4b70-a60d-5e6211caea32 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_4.log:46:2026-12-04T08:50:18Z INF precheck component="Cloudflare API" details="API is reachable" run_id=6cf39fdd-019a-4b70-a60d-5e6211caea32 status=pass target=api.cloudflare.com:443
+./logs/cf_quic_4.log:99:2026-12-04T13:06:12Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_4.log:100:2026-12-04T13:06:12Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_4.log:115:2026-12-04T14:18:49Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_4.log:116:2026-12-04T14:18:49Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_4.log:126:2026-12-04T15:03:07Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_4.log:129:2026-12-04T15:03:29Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_4.log:130:2026-12-04T15:03:29Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=quic
+./logs/cf_quic_4.log:131:2026-12-04T15:03:58Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_4.log:134:2026-12-04T15:04:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_4.log:135:2026-12-04T15:04:07Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_5.log:1:2026-12-04T08:50:12Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_quic_5.log:2:2026-12-04T08:50:12Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_quic_5.log:7:2026-12-04T08:50:12Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_quic_5.log:11:2026-12-04T08:50:12Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_quic_5.log:16:2026-12-04T08:50:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_5.log:18:2026-12-04T08:50:12Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_5.log:19:2026-12-04T08:50:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_5.log:20:2026-12-04T08:50:13Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+./logs/cf_quic_5.log:21:2026-12-04T08:50:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_5.log:22:2026-12-04T08:50:14Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_quic_5.log:23:2026-12-04T08:50:14Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=quic
+./logs/cf_quic_5.log:28:2026-12-04T08:50:14Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_5.log:29:2026-12-04T08:50:14Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_5.log:30:2026-12-04T08:50:14Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_5.log:31:2026-12-04T08:50:14Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_5.log:32:2026-12-04T08:50:14Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_5.log:33:2026-12-04T08:50:14Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_5.log:34:2026-12-04T08:50:14Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+./logs/cf_quic_5.log:36:2026-12-04T08:50:14Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+./logs/cf_quic_5.log:38:2026-12-04T08:50:14Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=4e55db91-c370-4972-8682-4e90f2b29b2a status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_5.log:39:2026-12-04T08:50:14Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=4e55db91-c370-4972-8682-4e90f2b29b2a status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_5.log:40:2026-12-04T08:50:14Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=4e55db91-c370-4972-8682-4e90f2b29b2a status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_5.log:41:2026-12-04T08:50:14Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=4e55db91-c370-4972-8682-4e90f2b29b2a status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_5.log:42:2026-12-04T08:50:14Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=4e55db91-c370-4972-8682-4e90f2b29b2a status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_5.log:43:2026-12-04T08:50:14Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=4e55db91-c370-4972-8682-4e90f2b29b2a status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_5.log:44:2026-12-04T08:50:14Z INF precheck component="Cloudflare API" details="API is reachable" run_id=4e55db91-c370-4972-8682-4e90f2b29b2a status=pass target=api.cloudflare.com:443
+./logs/cf_quic_5.log:46:2026-12-04T08:50:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_5.log:47:2026-12-04T08:50:15Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax08 protocol=quic
+./logs/cf_quic_5.log:97:2026-12-04T12:57:29Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_5.log:98:2026-12-04T12:57:29Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_5.log:99:2026-12-04T13:00:00Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_5.log:100:2026-12-04T13:00:00Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_6.log:1:2026-12-04T08:50:12Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_quic_6.log:2:2026-12-04T08:50:12Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+./logs/cf_quic_6.log:7:2026-12-04T08:50:12Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_quic_6.log:11:2026-12-04T08:50:12Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_quic_6.log:16:2026-12-04T08:50:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_6.log:18:2026-12-04T08:50:13Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_6.log:19:2026-12-04T08:50:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_6.log:20:2026-12-04T08:50:13Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_quic_6.log:25:2026-12-04T08:50:13Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_6.log:26:2026-12-04T08:50:13Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_6.log:27:2026-12-04T08:50:13Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_6.log:28:2026-12-04T08:50:13Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_6.log:29:2026-12-04T08:50:13Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_6.log:30:2026-12-04T08:50:13Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_6.log:31:2026-12-04T08:50:13Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+./logs/cf_quic_6.log:33:2026-12-04T08:50:13Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+./logs/cf_quic_6.log:35:2026-12-04T08:50:13Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=0c65b95e-f43a-4f7c-9017-fea26896016f status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_6.log:36:2026-12-04T08:50:13Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=0c65b95e-f43a-4f7c-9017-fea26896016f status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_6.log:37:2026-12-04T08:50:13Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=0c65b95e-f43a-4f7c-9017-fea26896016f status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_6.log:38:2026-12-04T08:50:13Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=0c65b95e-f43a-4f7c-9017-fea26896016f status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_6.log:39:2026-12-04T08:50:13Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=0c65b95e-f43a-4f7c-9017-fea26896016f status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_6.log:40:2026-12-04T08:50:13Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=0c65b95e-f43a-4f7c-9017-fea26896016f status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_6.log:41:2026-12-04T08:50:13Z INF precheck component="Cloudflare API" details="API is reachable" run_id=0c65b95e-f43a-4f7c-9017-fea26896016f status=pass target=api.cloudflare.com:443
+./logs/cf_quic_6.log:43:2026-12-04T08:50:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_6.log:44:2026-12-04T08:50:14Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_6.log:45:2026-12-04T08:50:14Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+./logs/cf_quic_6.log:46:2026-12-04T08:50:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_6.log:47:2026-12-04T08:50:15Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_6.log:98:2026-12-04T13:01:22Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_6.log:99:2026-12-04T13:01:22Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_6.log:106:2026-12-04T13:31:27Z ERR  error="stream 109 canceled by remote with error code 0" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_6.log:107:2026-12-04T13:31:27Z ERR Request failed error="stream 109 canceled by remote with error code 0" connIndex=2 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_6.log:108:2026-12-04T13:31:30Z ERR  error="stream 113 canceled by remote with error code 0" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_6.log:109:2026-12-04T13:31:30Z ERR Request failed error="stream 113 canceled by remote with error code 0" connIndex=2 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_6.log:110:2026-12-04T13:31:36Z ERR  error="stream 117 canceled by remote with error code 0" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_6.log:111:2026-12-04T13:31:36Z ERR Request failed error="stream 117 canceled by remote with error code 0" connIndex=2 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:1:2026-12-05T04:36:01Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_quic_chroot.log:6:2026-12-05T04:36:01Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_quic_chroot.log:10:2026-12-05T04:36:01Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_quic_chroot.log:15:2026-12-05T04:36:01Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:17:2026-12-05T04:36:02Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+./logs/cf_quic_chroot.log:18:2026-12-05T04:36:02Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:19:2026-12-05T04:36:02Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_quic_chroot.log:24:2026-12-05T04:36:02Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_chroot.log:25:2026-12-05T04:36:02Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_chroot.log:26:2026-12-05T04:36:02Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_chroot.log:27:2026-12-05T04:36:02Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_chroot.log:28:2026-12-05T04:36:02Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_chroot.log:29:2026-12-05T04:36:02Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_chroot.log:30:2026-12-05T04:36:02Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+./logs/cf_quic_chroot.log:32:2026-12-05T04:36:02Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+./logs/cf_quic_chroot.log:34:2026-12-05T04:36:02Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_chroot.log:35:2026-12-05T04:36:02Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_chroot.log:36:2026-12-05T04:36:02Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_chroot.log:37:2026-12-05T04:36:02Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_chroot.log:38:2026-12-05T04:36:02Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_chroot.log:39:2026-12-05T04:36:02Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_chroot.log:40:2026-12-05T04:36:02Z INF precheck component="Cloudflare API" details="API is reachable" run_id=77b21ee1-2a10-4d33-a917-a136e3efd806 status=pass target=api.cloudflare.com:443
+./logs/cf_quic_chroot.log:42:2026-12-05T04:36:02Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+./logs/cf_quic_chroot.log:43:2026-12-05T04:36:03Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:44:2026-12-05T04:36:04Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:45:2026-12-05T04:36:04Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=quic
+./logs/cf_quic_chroot.log:46:2026-12-05T04:36:05Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax07 protocol=quic
+./logs/cf_quic_chroot.log:47:2026-12-05T04:36:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:48:2026-12-05T04:36:05Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_chroot.log:49:2026-12-05T04:36:06Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=5 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:50:2026-12-05T04:36:07Z INF Registered tunnel connection connIndex=5 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+./logs/cf_quic_chroot.log:51:2026-12-05T04:36:07Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=6 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:52:2026-12-05T04:36:07Z INF Registered tunnel connection connIndex=6 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_chroot.log:68:2026-12-05T05:52:32Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=5 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:69:2026-12-05T05:52:32Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=5 dest=https://<GATEWAY_HOST>/favicon.ico?v=2.0 event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:70:2026-12-05T05:52:35Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=4 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:71:2026-12-05T05:52:35Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=4 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:86:2026-12-05T07:01:07Z ERR  error="stream 21 canceled by remote with error code 0" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:87:2026-12-05T07:01:07Z ERR Request failed error="stream 21 canceled by remote with error code 0" connIndex=1 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:98:2026-12-05T07:51:51Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:99:2026-12-05T07:51:51Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:100:2026-12-05T07:53:57Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:101:2026-12-05T07:53:57Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:103:2026-12-05T07:56:04Z ERR  error="stream 233 canceled by remote with error code 0" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:104:2026-12-05T07:56:04Z ERR Request failed error="stream 233 canceled by remote with error code 0" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:105:2026-12-05T07:58:12Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:106:2026-12-05T07:58:12Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:107:2026-12-05T08:00:06Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:40564->127.0.0.1:18080: write tcp 127.0.0.1:40564->127.0.0.1:18080: use of closed network connection" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:108:2026-12-05T08:00:06Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:40564->127.0.0.1:18080: write tcp 127.0.0.1:40564->127.0.0.1:18080: use of closed network connection" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:110:2026-12-05T08:02:45Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:45470->127.0.0.1:18080: write tcp 127.0.0.1:45470->127.0.0.1:18080: use of closed network connection" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:111:2026-12-05T08:02:45Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:45470->127.0.0.1:18080: write tcp 127.0.0.1:45470->127.0.0.1:18080: use of closed network connection" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:112:2026-12-05T08:02:48Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:113:2026-12-05T08:02:48Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:114:2026-12-05T08:02:49Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:115:2026-12-05T08:02:49Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:117:2026-12-05T08:08:26Z ERR  error="stream 265 canceled by remote with error code 0" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:118:2026-12-05T08:08:26Z ERR Request failed error="stream 265 canceled by remote with error code 0" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:119:2026-12-05T08:09:20Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:51800->127.0.0.1:18080: write tcp 127.0.0.1:51800->127.0.0.1:18080: use of closed network connection" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:120:2026-12-05T08:09:20Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:51800->127.0.0.1:18080: write tcp 127.0.0.1:51800->127.0.0.1:18080: use of closed network connection" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:121:2026-12-05T08:09:22Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:122:2026-12-05T08:09:22Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:124:2026-12-05T08:11:31Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:125:2026-12-05T08:11:31Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:126:2026-12-05T08:13:13Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:127:2026-12-05T08:13:13Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:128:2026-12-05T08:15:19Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:129:2026-12-05T08:15:19Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:131:2026-12-05T08:16:30Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:46284->127.0.0.1:18080: write tcp 127.0.0.1:46284->127.0.0.1:18080: use of closed network connection" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:132:2026-12-05T08:16:30Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: readfrom tcp 127.0.0.1:46284->127.0.0.1:18080: write tcp 127.0.0.1:46284->127.0.0.1:18080: use of closed network connection" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:135:2026-12-05T08:26:12Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:136:2026-12-05T08:26:12Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:137:2026-12-05T08:28:19Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:138:2026-12-05T08:28:19Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:139:2026-12-05T08:30:04Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:140:2026-12-05T08:30:04Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:143:2026-12-05T08:37:14Z ERR  error="stream 325 canceled by remote with error code 0" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:144:2026-12-05T08:37:14Z ERR Request failed error="stream 325 canceled by remote with error code 0" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:202:2026-12-05T13:23:39Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:205:2026-12-05T13:23:48Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:206:2026-12-05T13:23:48Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax07 protocol=quic
+./logs/cf_quic_chroot.log:209:2026-12-05T13:34:12Z WRN Serve tunnel error error="datagram manager error: Application error 0x0 (remote)" connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:211:2026-12-05T13:34:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:212:2026-12-05T13:34:16Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+./logs/cf_quic_chroot.log:234:2026-12-05T15:20:58Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity" connIndex=5 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:236:2026-12-05T15:21:07Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=5 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:240:2026-12-05T15:21:25Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=5 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:241:2026-12-05T15:21:30Z INF Registered tunnel connection connIndex=5 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+./logs/cf_quic_chroot.log:253:2026-12-05T16:20:43Z WRN Serve tunnel error error="datagram manager error: Application error 0x0 (remote)" connIndex=6 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:256:2026-12-05T16:21:01Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=6 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:257:2026-12-05T16:21:02Z INF Registered tunnel connection connIndex=6 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_chroot.log:259:2026-12-05T16:22:23Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=5 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:262:2026-12-05T16:22:32Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=5 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:263:2026-12-05T16:22:32Z INF Registered tunnel connection connIndex=5 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+./logs/cf_quic_chroot.log:264:2026-12-05T16:25:15Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:267:2026-12-05T16:25:21Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:268:2026-12-05T16:25:23Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=quic
+./logs/cf_quic_chroot.log:277:2026-12-05T17:03:10Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:278:2026-12-05T17:03:10Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:279:2026-12-05T17:05:18Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:282:2026-12-05T17:05:31Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:283:2026-12-05T17:05:31Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+./logs/cf_quic_chroot.log:287:2026-12-05T17:16:23Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=4 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:290:2026-12-05T17:16:35Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:291:2026-12-05T17:16:35Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_chroot.log:377:2026-12-06T00:26:04Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:378:2026-12-06T00:26:04Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:379:2026-12-06T00:26:07Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:380:2026-12-06T00:26:07Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:381:2026-12-06T00:26:16Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:382:2026-12-06T00:26:16Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:384:2026-12-06T00:26:26Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:385:2026-12-06T00:26:26Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:18080: connect: connection refused" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:387:2026-12-06T00:31:56Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:388:2026-12-06T00:31:56Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:389:2026-12-06T00:32:24Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:390:2026-12-06T00:32:24Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:393:2026-12-06T00:45:20Z ERR  error="stream 281 canceled by remote with error code 0" connIndex=6 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:394:2026-12-06T00:45:20Z ERR Request failed error="stream 281 canceled by remote with error code 0" connIndex=6 dest=https://<GATEWAY_HOST>/v1/chat/completions event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:399:2026-12-06T01:29:07Z INF Starting tunnel tunnelID=<UUID>
+./logs/cf_quic_chroot.log:404:2026-12-06T01:29:07Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+./logs/cf_quic_chroot.log:408:2026-12-06T01:29:07Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+./logs/cf_quic_chroot.log:413:2026-12-06T01:29:07Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:415:2026-12-06T01:29:08Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_chroot.log:416:2026-12-06T01:29:08Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:417:2026-12-06T01:29:08Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\",\"service\":\"http://127.0.0.1:18080\"},{\"service\":\"http_status:404\"}],\"warp-routing\":{\"enabled\":false}}" version=8
+./logs/cf_quic_chroot.log:422:2026-12-06T01:29:08Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_chroot.log:423:2026-12-06T01:29:08Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+./logs/cf_quic_chroot.log:424:2026-12-06T01:29:08Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_chroot.log:425:2026-12-06T01:29:08Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+./logs/cf_quic_chroot.log:426:2026-12-06T01:29:08Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_chroot.log:427:2026-12-06T01:29:08Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+./logs/cf_quic_chroot.log:428:2026-12-06T01:29:08Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+./logs/cf_quic_chroot.log:430:2026-12-06T01:29:08Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+./logs/cf_quic_chroot.log:432:2026-12-06T01:29:08Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_chroot.log:433:2026-12-06T01:29:08Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_chroot.log:434:2026-12-06T01:29:08Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_chroot.log:435:2026-12-06T01:29:08Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_chroot.log:436:2026-12-06T01:29:08Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region1.v2.argotunnel.com
+./logs/cf_quic_chroot.log:437:2026-12-06T01:29:08Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=region2.v2.argotunnel.com
+./logs/cf_quic_chroot.log:438:2026-12-06T01:29:08Z INF precheck component="Cloudflare API" details="API is reachable" run_id=59e3ab47-3547-47ed-b488-6ea576a2e247 status=pass target=api.cloudflare.com:443
+./logs/cf_quic_chroot.log:440:2026-12-06T01:29:08Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+./logs/cf_quic_chroot.log:441:2026-12-06T01:29:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:442:2026-12-06T01:29:09Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax05 protocol=quic
+./logs/cf_quic_chroot.log:443:2026-12-06T01:29:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:444:2026-12-06T01:29:10Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+./logs/cf_quic_chroot.log:445:2026-12-06T01:29:11Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:446:2026-12-06T01:29:11Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/cf_quic_chroot.log:447:2026-12-06T01:29:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=5 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:448:2026-12-06T01:29:12Z INF Registered tunnel connection connIndex=5 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=quic
+./logs/cf_quic_chroot.log:449:2026-12-06T01:29:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=6 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:450:2026-12-06T01:29:13Z INF Registered tunnel connection connIndex=6 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+./logs/cf_quic_chroot.log:456:2026-12-06T01:55:04Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:457:2026-12-06T01:55:04Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:458:2026-12-06T01:55:15Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+./logs/cf_quic_chroot.log:459:2026-12-06T01:55:15Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+./logs/cf_quic_chroot.log:475:2026-12-06T03:09:20Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=4 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:477:2026-12-06T03:09:31Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+./logs/cf_quic_chroot.log:478:2026-12-06T03:09:33Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+./logs/clean_build_mem.log:86:2026-12-05T23:17:50+00:00 anon=7577518080
+./logs/fadv_compact.log:3834:14:17:15 cur=11059118080
+./logs/fadv_q4.log:1083:04:32:28 cur=10380718080 file=6033170432
+./logs/fadv_q4.log:4503:14:15:17 cur=11138957312 file=6180806656
+./logs/fadv_q4.log:4504:14:15:27 cur=11231567872 file=6180806656
+./logs/fadv_q4.log:4505:14:15:37 cur=11416563712 file=6180806656
+./logs/fadv_q4.log:4506:14:15:47 cur=11599171584 file=6180806656
+./logs/fadv_q4.log:4507:14:15:58 cur=11690373120 file=6180806656
+./logs/fadv_q4.log:4508:14:16:08 cur=11690582016 file=6180806656
+./logs/fadv_q4.log:8048:00:19:40 cur=13401518080 file=7719546880
+./logs/fadv_q4.log:8201:00:46:07 cur=16639180800 file=7252668416
+./logs/fadv_strata.log:3763:12:32:42 cur=17177518080 file=9219731456
+./logs/fadv_strata.log:4021:13:16:27 cur=11609518080 file=6739865600
+./logs/fadv_strata.log:4368:14:15:13 cur=11137765376 file=6180806656
+./logs/fadv_strata.log:4369:14:15:23 cur=11139678208 file=6180806656
+./logs/fadv_strata.log:4370:14:15:33 cur=11321151488 file=6180806656
+./logs/fadv_strata.log:4371:14:15:43 cur=11507056640 file=6180806656
+./logs/fadv_strata.log:4372:14:15:54 cur=11689775104 file=6180806656
+./logs/fadv_strata.log:4373:14:16:04 cur=11690475520 file=6180806656
+./logs/fadv_strata.log:7678:23:39:01 cur=16959180800 file=10976178176
+./logs/launch_det.log:4:mem_guard on: anon>9GiB -> TERM/KILL pgid 53201 (sshd/cloudflared untouched)
+./logs/launch_int8_1m.log:4:mem_guard on: anon>7GiB -> TERM/KILL pgid 12916 (sshd/cloudflared untouched)
+./logs/mem.log:4501:10:39:09 cur=14114254848 anon=6070554624 file=7846318080 file_dirty=4698112 
+./logs/mem.log:4503:10:39:14 cur=13943697408 anon=5892063232 file=7854338048 file_dirty=12718080 
+./logs/mem.log:4961:10:55:14 cur=5930434560 anon=831180800 file=4922241024 file_dirty=4096 
+./logs/mem.log:5255:11:05:29 cur=7124815872 anon=1518886912 file=5418033152 file_dirty=25518080 
+./logs/mem.log:5256:11:05:31 cur=7130382336 anon=1525551104 file=5418033152 file_dirty=25518080 
+./logs/mem.log:6092:11:34:39 cur=17178173440 anon=1218080768 file=15735590912 file_dirty=0 
+./logs/mem.log:6441:11:46:48 cur=11763118080 anon=2950709248 file=8621723648 file_dirty=0 
+./logs/mem.log:6485:11:48:20 cur=11763118080 anon=2950938624 file=8621723648 file_dirty=0 
+./logs/mem.log:6558:11:50:53 cur=11763118080 anon=2950508544 file=8621821952 file_dirty=0 
+./logs/mem.log:8066:12:43:28 cur=11763118080 anon=2949316608 file=8622813184 file_dirty=0 
+./logs/mem.log:8526:12:59:29 cur=17177034752 anon=4492718080 file=12474609664 file_dirty=0 
+./logs/mem.log:8832:13:10:09 cur=17177518080 anon=7139491840 file=9818931200 file_dirty=0 
+./logs/mem.log:9003:13:16:06 cur=17178312704 anon=7487918080 file=9471504384 file_dirty=0 
+./logs/mem.log:11079:14:28:31 cur=17177518080 anon=9257156608 file=7695740928 file_dirty=0 
+./logs/mem1m.log:2122:10:06:33 cur=17177518080 file=12952436736 anon=4045295616
+./logs/mem1m.log:2255:10:11:12 cur=17177518080 file=12261527552 anon=4733849600
+./logs/mem1m.log:3057:10:39:09 cur=14114168832 file=7846318080 anon=6070554624
+./logs/mem1m.log:3517:10:55:14 cur=5930131456 file=4922241024 anon=831180800
+./logs/mem1m.log:4648:11:34:39 cur=17177907200 file=15735590912 anon=1218080768
+./logs/mem1m.log:4934:11:44:36 cur=11763118080 file=8621723648 anon=2950172672
+./logs/mem1m.log:7082:12:59:29 cur=17177116672 file=12474609664 anon=4492718080
+./logs/mem1m.log:7150:13:01:51 cur=17177518080 file=10954346496 anon=6008905728
+./logs/mem1m.log:7559:13:16:06 cur=17178472448 file=9471504384 anon=7487918080
+./logs/mem1m.log:8912:14:03:19 cur=17177518080 file=7698452480 anon=9254989824
+./logs/mem1m.log:9713:14:31:13 cur=17177518080 file=7695736832 anon=9257037824
+./logs/qapi.log:1:{"time":"2026-12-06T01:28:33.336049261Z","level":"WARN","msg":"bbr unavailable","current":"cubic","err":null,"kernel_msg":"sysctl: setting key \"net.ipv4.tcp_congestion_control\", ignoring: Read-only file system","hint":"host must load the bbr module and expose writable /proc/sys; QUIC tunnel traffic does not use TCP CC"}
+./logs/qapi.log:2:{"time":"2026-12-06T01:28:33.337468164Z","level":"INFO","msg":"skystar relay listening","addr":"127.0.0.1:18080","upstream":"http://127.0.0.1:8080","vendor":"qwen4","model":"qwen4-35b-a3b-ud-q4_k_xl","context":1048576,"max_slots":1}
+./logs/qapi.log:77:{"time":"2026-12-06T01:44:43.709662085Z","level":"INFO","msg":"client left; upstream generation cancelled","rid":"qapi-7b6dea6b467efa9cc1faa994"}
+./logs/qapi.log:86:{"time":"2026-12-06T01:46:38.423278668Z","level":"INFO","msg":"client left; upstream generation cancelled","rid":"qapi-52cd0798386ef7dbb3b1d66e"}
+./logs/qapi_alt.log:1:{"time":"2026-12-05T08:30:57.089494877Z","level":"WARN","msg":"bbr unavailable","current":"cubic","err":null,"kernel_msg":"sysctl: setting key \"net.ipv4.tcp_congestion_control\", ignoring: Read-only file system","hint":"host must load the bbr module and expose writable /proc/sys; QUIC tunnel traffic does not use TCP CC"}
+./logs/qapi_alt.log:2:{"time":"2026-12-05T08:30:57.090419864Z","level":"INFO","msg":"skystar relay listening","addr":"127.0.0.1:18081","upstream":"http://127.0.0.1:8080","vendor":"qwen3.8-flash-iq3s","model":"qwen4-35b-a3b-ud-q4_k_xl","context":1048576,"max_slots":1}
+./logs/quality_loop3.json:2:  "base": "http://127.0.0.1:18080",
+./logs/quality_loop3.json:11:      "detail": "{\"model\":\"qwen4-35b-a3b-ud-q4_k_xl\",\"service\":\"qapi\",\"status\":\"ok\",\"uptime_s\":144}\n"
+./logs/quality_loop3.log:2:  "base": "http://127.0.0.1:18080",
+./logs/quality_loop3.log:11:      "detail": "{\"model\":\"qwen4-35b-a3b-ud-q4_k_xl\",\"service\":\"qapi\",\"status\":\"ok\",\"uptime_s\":144}\n"
+./scripts/launch.sh:81:echo "mem_guard on: anon>${ANON_LIMIT_GIB}GiB -> TERM/KILL pgid $PG (sshd/cloudflared untouched)"
+./scripts/mem_guard.sh:2:# Kill a target process group when cgroup anon exceeds LIMIT bytes. Leaves sshd/qapi/cloudflared alive.

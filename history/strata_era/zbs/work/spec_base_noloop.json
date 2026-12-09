@@ -1,0 +1,1 @@
+{"tag":"base_noloop","extra":[],"env":{},"prompt":"/tmp/p180_long_l1.json","drop":["--loop-adapter","--loop-passes","--loop-coda"],"ckey":{"qwen4_loop":"","loop_direct_t1":false}}

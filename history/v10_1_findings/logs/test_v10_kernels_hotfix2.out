@@ -1,0 +1,32 @@
+=== Testing /opt/qwen4_sm80_ops_v10.so ===
+  [PASS] bf16_down_null M=1                 cos=1.000000119 maxdiff=1.78814e-07
+  [PASS] bf16_down_full_t2 M=1              cos=1.000000119 maxdiff=1.78814e-07
+  [PASS] bf16_down_full_sa M=1              cos=1.000000119 maxdiff=1.78814e-07
+  [PASS] bf16_down_null M=4                 cos=1.000000000 maxdiff=4.76837e-07
+  [PASS] bf16_down_full_t2 M=4              cos=1.000000000 maxdiff=4.76837e-07
+  [PASS] bf16_down_full_sa M=4              cos=1.000000000 maxdiff=2.38419e-07
+  [PASS] bf16_down_null M=64                cos=1.000000119 maxdiff=3.57628e-07
+  [PASS] bf16_down_full_t2 M=64             cos=1.000000119 maxdiff=3.57628e-07
+  [PASS] bf16_down_full_sa M=64             cos=1.000000000 maxdiff=2.38419e-07
+  [PASS] fp8_down_t2_vs_dq M=4              cos=1.000000119 maxdiff=4.17233e-07
+  [PASS] fp8_down_sa_vs_bf16_wi M=4         cos=1.000000119 maxdiff=1.19209e-07
+  [PASS] bf16_up_v10 M=4                    cos=1.000000119 maxdiff=0
+  [PASS] combine_B_nullnorm M=4             cos=1.000000119 maxdiff=0 (1ulp_boundary=0/32768, gt1ulp=0)
+  [PASS] combine_B_res M=4                  cos=1.000000119 maxdiff=0 (1ulp_boundary=0/32768, gt1ulp=0)
+  [PASS] combine_B_norm M=4                 cos=1.000000000 maxdiff=0
+  [PASS] combine_C_nullnorm M=4             cos=1.000000119 maxdiff=1.90735e-06 (1ulp_boundary=0/32768, gt1ulp=0)
+  [PASS] bf16_up_v10 M=64                   cos=1.000000000 maxdiff=0.000976562
+  [PASS] combine_B_nullnorm M=64            cos=0.999999881 maxdiff=0.015625 (1ulp_boundary=12/524288, gt1ulp=0)
+  [PASS] combine_B_res M=64                 cos=0.999999881 maxdiff=0.015625 (1ulp_boundary=12/524288, gt1ulp=0)
+  [PASS] combine_B_norm M=64                cos=1.000000000 maxdiff=0.015625
+  [PASS] combine_C_nullnorm M=64            cos=0.999999881 maxdiff=0.000976562 (1ulp_boundary=5/524288, gt1ulp=0)
+  [PASS] shape_guard HC=5 -> rc=-1
+  [PASS] moe_dp4a_smallm M=1
+  [PASS] moe_dp4a_smallm M=4
+  [PASS] moe_dp4a_smallm M=64
+  [BENCH] hc_mix_bf16_v10 (down+4xILP up) M=4 latency = 29.95 us (112x = 3.35 ms)
+  [PASS] py_hc_mix_combine_B_nullnorm       cos=0.999999881 maxdiff=0.015625 (1ulp_boundary=12/524288, gt1ulp=0)
+  [PASS] py_hc_mix_combine_B_norm           cos=1.000000000 maxdiff=0.015625
+  [PASS] py_hc_mix_combine_C_norm           cos=1.000000000 maxdiff=0.000976562
+  [PASS] python hc_mix.py wrapper & ctypes argtypes verified live!
+ALL_V10_KERNELS_PASS

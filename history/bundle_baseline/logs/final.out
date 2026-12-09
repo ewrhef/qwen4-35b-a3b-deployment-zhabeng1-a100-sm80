@@ -1,0 +1,22 @@
+=== FINAL LOCK 00:30:21 ===
+launched tag=final alg=none
+READY 75s
+health=200
+77940 MiB, 117.95 W
+anon=4857876480
+oom_kill 0
+[2026-12-07 00:31:34 PID84644] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 00:31:39 PID84644] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.37 GB
+[2026-12-07 00:31:34 PID84644] Mamba Cache is allocated. max_mamba_cache_size: 80, conv_state size: 0.16GB, ssm_state size: 3.32GB 
+[2026-12-07 00:31:34 PID84644] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 00:31:39 PID84644] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.37 GB
+{"model_path": "/opt/models/qwen4-int8-loop2", "tokenizer_path": "/opt/models/qwen4-int8-loop2", "tokenizer_mode": "auto", "tokenizer_backend": "huggingface", "tokenizer_worker_num": 1, "detokenizer_worker_num": 1, "skip_tokenizer_init": false, "load_format": "auto", "model_loader_extra_config": "{\"enable_multithread_load\": false}", "trust_remote_code": true, "context_length": 1048576, "is_embed
+PREFILL 1024: prompt=628 ttft=0.49s -> 1289 tok/s
+PREFILL 4096: prompt=2330 ttft=0.32s -> 7376 tok/s
+PREFILL 8192: prompt=4634 ttft=0.64s -> 7242 tok/s
+DECODE ctx=2637 gen=400 ttft=0.32s tps=75.72264312289981
+CONC n=4 wall=4.00s agg=128.0 tok/s per=[45.2, 63.1, 63.5, 63.6]
+CONC n=8 wall=6.26s agg=163.7 tok/s per=[25.1, 31.4, 39.4, 39.4, 52.6, 52.6, 52.9, 52.9]
+CONC n=16 wall=10.33s agg=198.2 tok/s per=[14.0, 15.7, 17.5, 17.5, 19.7, 19.7, 22.6, 22.6, 26.4, 31.9, 31.9, 40.4, 40.4, 47.2, 47.2, 47.3]
+GPU: 80522, 64, 144.10, 1410
+=== FINAL DONE 00:32:12 ===

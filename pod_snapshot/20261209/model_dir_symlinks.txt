@@ -1,0 +1,84 @@
+=== ls -laR (depth 3) ===
+drwxr-xr-x       4096 /opt/models/qwen4-int8-loop2 -> 
+lrwxrwxrwx         56 /opt/models/qwen4-int8-loop2/model-w8a8-00001.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00001.safetensors
+lrwxrwxrwx         56 /opt/models/qwen4-int8-loop2/model-w8a8-00003.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00003.safetensors
+lrwxrwxrwx         56 /opt/models/qwen4-int8-loop2/model-w8a8-00005.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00005.safetensors
+lrwxrwxrwx         56 /opt/models/qwen4-int8-loop2/model-w8a8-00007.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00007.safetensors
+lrwxrwxrwx         56 /opt/models/qwen4-int8-loop2/model-w8a8-00008.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00008.safetensors
+lrwxrwxrwx         56 /opt/models/qwen4-int8-loop2/model-w8a8-00004.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00004.safetensors
+lrwxrwxrwx         56 /opt/models/qwen4-int8-loop2/model-w8a8-00006.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00006.safetensors
+lrwxrwxrwx         56 /opt/models/qwen4-int8-loop2/model-w8a8-00002.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00002.safetensors
+lrwxrwxrwx         66 /opt/models/qwen4-int8-loop2/ngram-model-00001-of-00033.safetensors -> /opt/models/qwen4-int8-loop/ngram-model-00001-of-00033.safetensors
+lrwxrwxrwx         66 /opt/models/qwen4-int8-loop2/ngram-model-00009-of-00033.safetensors -> /opt/models/qwen4-int8-loop/ngram-model-00009-of-00033.safetensors
+lrwxrwxrwx         66 /opt/models/qwen4-int8-loop2/ngram-model-00002-of-00033.safetensors -> /opt/models/qwen4-int8-loop/ngram-model-00002-of-00033.safetensors
+lrwxrwxrwx         66 /opt/models/qwen4-int8-loop2/ngram-model-00010-of-00033.safetensors -> /opt/models/qwen4-int8-loop/ngram-model-00010-of-00033.safetensors
+lrwxrwxrwx         66 /opt/models/qwen4-int8-loop2/ngram-model-00003-of-00033.safetensors -> /opt/models/qwen4-int8-loop/ngram-model-00003-of-00033.safetensors
+lrwxrwxrwx         62 /opt/models/qwen4-int8-loop2/model-w8a8-00009.safetensors -> /opt/models/qwen4-int8-loop2/model-w8a8-00009-c93e.safetensors
+lrwxrwxrwx         66 /opt/models/qwen4-int8-loop2/ngram-model-00004-of-00033.safetensors -> /opt/models/qwen4-int8-loop/ngram-model-00004-of-00033.safetensors
+lrwxrwxrwx         66 /opt/models/qwen4-int8-loop2/ngram-model-00005-of-00033.safetensors -> /opt/models/qwen4-int8-loop/ngram-model-00005-of-00033.safetensors
+lrwxrwxrwx         66 /opt/models/qwen4-int8-loop2/ngram-model-00008-of-00033.safetensors -> /opt/models/qwen4-int8-loop/ngram-model-00008-of-00033.safetensors
+lrwxrwxrwx         66 /opt/models/qwen4-int8-loop2/ngram-model-00006-of-00033.safetensors -> /opt/models/qwen4-int8-loop/ngram-model-00006-of-00033.safetensors
+lrwxrwxrwx         44 /opt/models/qwen4-int8-loop2/tokenizer-compat -> /opt/models/qwen4-int8-loop/tokenizer-compat
+lrwxrwxrwx         56 /opt/models/qwen4-int8-loop2/model.safetensors.index.json -> /opt/models/qwen4-int8-loop/model.safetensors.index.json
+lrwxrwxrwx         42 /opt/models/qwen4-int8-loop2/tiktoken.model -> /opt/models/qwen4-int8-loop/tiktoken.model
+lrwxrwxrwx         45 /opt/models/qwen4-int8-loop2/encoding_qwen4.py -> /opt/models/qwen4-int8-loop/encoding_qwen4.py
+lrwxrwxrwx         47 /opt/models/qwen4-int8-loop2/processing_qwen4.py -> /opt/models/qwen4-int8-loop/processing_qwen4.py
+lrwxrwxrwx         49 /opt/models/qwen4-int8-loop2/tokenization_qwen4.py -> /opt/models/qwen4-int8-loop/tokenization_qwen4.py
+lrwxrwxrwx         66 /opt/models/qwen4-int8-loop2/ngram-model-00007-of-00033.safetensors -> /opt/models/qwen4-int8-loop/ngram-model-00007-of-00033.safetensors
+lrwxrwxrwx         42 /opt/models/qwen4-int8-loop2/awq_stats.json -> /opt/models/qwen4-int8-loop/awq_stats.json
+lrwxrwxrwx         35 /opt/models/qwen4-int8-loop2/LICENSE -> /opt/models/qwen4-int8-loop/LICENSE
+lrwxrwxrwx         45 /opt/models/qwen4-int8-loop2/qwen4_detector.py -> /opt/models/qwen4-int8-loop/qwen4_detector.py
+lrwxrwxrwx         47 /opt/models/qwen4-int8-loop2/README-tokenizer.md -> /opt/models/qwen4-int8-loop/README-tokenizer.md
+lrwxrwxrwx         49 /opt/models/qwen4-int8-loop2/tokenizer_config.json -> /opt/models/qwen4-int8-loop/tokenizer_config.json
+lrwxrwxrwx         37 /opt/models/qwen4-int8-loop2/README.md -> /opt/models/qwen4-int8-loop/README.md
+lrwxrwxrwx         42 /opt/models/qwen4-int8-loop2/.gitattributes -> /opt/models/qwen4-int8-loop/.gitattributes
+lrwxrwxrwx         52 /opt/models/qwen4-int8-loop2/preprocessor_config.json -> /opt/models/qwen4-int8-loop/preprocessor_config.json
+lrwxrwxrwx         58 /opt/models/qwen4-int8-loop2/video_preprocessor_config.json -> /opt/models/qwen4-int8-loop/video_preprocessor_config.json
+lrwxrwxrwx         72 /opt/models/qwen4-int8-loop2/ngram-extra-model-00011-of-00033.safetensors -> /opt/models/qwen4-int8-loop/ngram-extra-model-00011-of-00033.safetensors
+lrwxrwxrwx         50 /opt/models/qwen4-int8-loop2/generation_config.json -> /opt/models/qwen4-int8-loop/generation_config.json
+lrwxrwxrwx         49 /opt/models/qwen4-int8-loop2/processor_config.json -> /opt/models/qwen4-int8-loop/processor_config.json
+lrwxrwxrwx         46 /opt/models/qwen4-int8-loop2/configuration.json -> /opt/models/qwen4-int8-loop/configuration.json
+-rw-r--r--       5842 /opt/models/qwen4-int8-loop2/config.json -> 
+lrwxrwxrwx         36 /opt/models/qwen4-int8-loop2/chat_template.jinja -> tokenizer-compat/chat_template.jinja
+-rw------- 3635957800 /opt/models/qwen4-int8-loop2/model-w8a8-00009-c93e.safetensors -> 
+
+=== symlink -> realpath ===
+/opt/models/qwen4-int8-loop2/model-w8a8-00001.safetensors -> /opt/models/qwen4-int8-w8a8/model-w8a8-00001.safetensors
+/opt/models/qwen4-int8-loop2/model-w8a8-00003.safetensors -> /opt/models/qwen4-int8-w8a8/model-w8a8-00003.safetensors
+/opt/models/qwen4-int8-loop2/model-w8a8-00005.safetensors -> /opt/models/qwen4-int8-w8a8/model-w8a8-00005.safetensors
+/opt/models/qwen4-int8-loop2/model-w8a8-00007.safetensors -> /opt/models/qwen4-int8-w8a8/model-w8a8-00007.safetensors
+/opt/models/qwen4-int8-loop2/model-w8a8-00008.safetensors -> /opt/models/qwen4-int8-w8a8/model-w8a8-00008.safetensors
+/opt/models/qwen4-int8-loop2/model-w8a8-00004.safetensors -> /opt/models/qwen4-int8-w8a8/model-w8a8-00004.safetensors
+/opt/models/qwen4-int8-loop2/model-w8a8-00006.safetensors -> /opt/models/qwen4-int8-w8a8/model-w8a8-00006.safetensors
+/opt/models/qwen4-int8-loop2/model-w8a8-00002.safetensors -> /opt/models/qwen4-int8-w8a8/model-w8a8-00002.safetensors
+/opt/models/qwen4-int8-loop2/ngram-model-00001-of-00033.safetensors -> /opt/models/qwen4-int8-w8a8/ngram-model-00001-of-00033.safetensors
+/opt/models/qwen4-int8-loop2/ngram-model-00009-of-00033.safetensors -> /opt/models/qwen4-int8-w8a8/ngram-model-00009-of-00033.safetensors
+/opt/models/qwen4-int8-loop2/ngram-model-00002-of-00033.safetensors -> /opt/models/qwen4-int8-w8a8/ngram-model-00002-of-00033.safetensors
+/opt/models/qwen4-int8-loop2/ngram-model-00010-of-00033.safetensors -> /opt/models/qwen4-int8-w8a8/ngram-model-00010-of-00033.safetensors
+/opt/models/qwen4-int8-loop2/ngram-model-00003-of-00033.safetensors -> /opt/models/qwen4-int8-w8a8/ngram-model-00003-of-00033.safetensors
+/opt/models/qwen4-int8-loop2/model-w8a8-00009.safetensors -> /opt/models/qwen4-int8-loop2/model-w8a8-00009-c93e.safetensors
+/opt/models/qwen4-int8-loop2/ngram-model-00004-of-00033.safetensors -> /opt/models/qwen4-int8-w8a8/ngram-model-00004-of-00033.safetensors
+/opt/models/qwen4-int8-loop2/ngram-model-00005-of-00033.safetensors -> /opt/models/qwen4-int8-w8a8/ngram-model-00005-of-00033.safetensors
+/opt/models/qwen4-int8-loop2/ngram-model-00008-of-00033.safetensors -> /opt/models/qwen4-int8-w8a8/ngram-model-00008-of-00033.safetensors
+/opt/models/qwen4-int8-loop2/ngram-model-00006-of-00033.safetensors -> /opt/models/qwen4-int8-w8a8/ngram-model-00006-of-00033.safetensors
+/opt/models/qwen4-int8-loop2/tokenizer-compat -> /opt/models/qwen4-int8-w8a8/tokenizer-compat
+/opt/models/qwen4-int8-loop2/model.safetensors.index.json -> /opt/models/qwen4-int8-w8a8/model.safetensors.index.json
+/opt/models/qwen4-int8-loop2/tiktoken.model -> /opt/models/qwen4-int8-w8a8/tiktoken.model
+/opt/models/qwen4-int8-loop2/encoding_qwen4.py -> /opt/models/qwen4-int8-w8a8/encoding_qwen4.py
+/opt/models/qwen4-int8-loop2/processing_qwen4.py -> /opt/models/qwen4-int8-w8a8/processing_qwen4.py
+/opt/models/qwen4-int8-loop2/tokenization_qwen4.py -> /opt/models/qwen4-int8-w8a8/tokenization_qwen4.py
+/opt/models/qwen4-int8-loop2/ngram-model-00007-of-00033.safetensors -> /opt/models/qwen4-int8-w8a8/ngram-model-00007-of-00033.safetensors
+/opt/models/qwen4-int8-loop2/awq_stats.json -> /opt/models/qwen4-int8-w8a8/awq_stats.json
+/opt/models/qwen4-int8-loop2/LICENSE -> /opt/models/qwen4-int8-w8a8/LICENSE
+/opt/models/qwen4-int8-loop2/qwen4_detector.py -> /opt/models/qwen4-int8-w8a8/qwen4_detector.py
+/opt/models/qwen4-int8-loop2/README-tokenizer.md -> /opt/models/qwen4-int8-w8a8/README-tokenizer.md
+/opt/models/qwen4-int8-loop2/tokenizer_config.json -> /opt/models/qwen4-int8-w8a8/tokenizer_config.json
+/opt/models/qwen4-int8-loop2/README.md -> /opt/models/qwen4-int8-w8a8/README.md
+/opt/models/qwen4-int8-loop2/.gitattributes -> /opt/models/qwen4-int8-w8a8/.gitattributes
+/opt/models/qwen4-int8-loop2/preprocessor_config.json -> /opt/models/qwen4-int8-w8a8/preprocessor_config.json
+/opt/models/qwen4-int8-loop2/video_preprocessor_config.json -> /opt/models/qwen4-int8-w8a8/video_preprocessor_config.json
+/opt/models/qwen4-int8-loop2/ngram-extra-model-00011-of-00033.safetensors -> /opt/models/qwen4-int8-w8a8/ngram-extra-model-00011-of-00033.safetensors
+/opt/models/qwen4-int8-loop2/generation_config.json -> /opt/models/qwen4-int8-w8a8/generation_config.json
+/opt/models/qwen4-int8-loop2/processor_config.json -> /opt/models/qwen4-int8-w8a8/processor_config.json
+/opt/models/qwen4-int8-loop2/configuration.json -> /opt/models/qwen4-int8-w8a8/configuration.json
+/opt/models/qwen4-int8-loop2/chat_template.jinja -> /opt/models/qwen4-int8-w8a8/tokenizer-compat/chat_template.jinja

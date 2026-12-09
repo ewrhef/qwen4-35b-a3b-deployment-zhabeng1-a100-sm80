@@ -1,0 +1,62 @@
+The current user does not have permission to change clocks for GPU 00000000:8E:00.0.
+Terminating early due to previous errors.
+[PRECHECK] real flash_attn 2.8.3 at /opt/sglang-venv/lib/python3.11/site-packages/flash_attn/__init__.py
+[v11.1] launched tag=v11_nomtp_glm54 alg=none steps=3 draft=4 kv=fp8_e5m2 min_kv=1048576 radix=1 replayssm=1 humming=auto post_verify_graph=0 mtp_idx_share=0 wide_draft=0 prof_cg=0 parsers=qwen3/qwen3_coder
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+k2r_v11.sh: line 125: 16747 Killed                  setsid env HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 SGLANG_QWEN4_LOOPUS_CKPT=/opt/sglang-loopus/adapter/loopus_adapter.pt CUDA_HOME=/usr/local/cuda-12.8 SGLANG_OPT_USE_TILELANG_MHC_PRE=0 SGLANG_OPT_USE_TILELANG_MHC_POST=0 SGLANG_OPT_USE_TILELANG_INDEXER=0 SGLANG_QWEN4_LOOP_K=2 PATH=/opt/sglang-venv/bin:/opt/conda/bin:$PATH /opt/sglang-venv/bin/python -m sglang.launch_server --model-path "${MODEL:-/opt/models/qwen4-int8-loop2}" --trust-remote-code --host 127.0.0.1 --port 30000 --context-length "$CTX" --mem-fraction-static "$MF" --kv-cache-dtype "$KV" --no-ple-offload-embedding --disable-shared-experts-fusion --disable-prefill-cuda-graph --enable-multimodal --cuda-graph-max-bs-decode "$MAXBS" $CGBSARG --chunked-prefill-size "$CPP" --max-prefill-tokens "$MPT" $MRRARG --model-loader-extra-config '{"enable_multithread_load": false}' --reasoning-parser "$REASONING_PARSER" --tool-call-parser "$TOOL_CALL_PARSER" $RADIX_ARG $FRONTIER_ARGS $OVERRIDE_ARGS $SPEC $EXTRA > "$LOG" 2>&1 < /dev/null
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+DIED 105s
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 1106, in init_tp_model_worker
+    self.tp_worker = TpModelWorker(**worker_kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/tp_worker.py", line 322, in __init__
+    self._init_model_runner()
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/tp_worker.py", line 490, in _init_model_runner
+    self._model_runner = ModelRunner(
+                         ^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner.py", line 536, in __init__
+    self.initialize()
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner.py", line 760, in initialize
+    self.load_model()
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner.py", line 1421, in load_model
+    loaded = load_model_with_memory_saver(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner_components/load_model_utils.py", line 438, in load_model_with_memory_saver
+    model = loader.load_model(
+            ^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_loader/loader.py", line 1058, in load_model
+    self.load_weights_and_postprocess(
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_loader/loader.py", line 1068, in load_weights_and_postprocess
+    DefaultModelLoader.postprocess_weights(model, target_device)
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_loader/loader.py", line 1127, in postprocess_weights
+    quant_method.process_weights_after_loading(module)
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/quantization/kv_cache.py", line 52, in process_weights_after_loading
+    if layer.k_scale > 0.0 and layer.v_scale > 0.0:
+       ^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+
+[2026-12-08 22:00:23] Received sigquit from a child process. It usually means the child failed.
+[2026-12-08 22:00:23] kill_process_tree called: parent_pid=16747, include_parent=True, pid=16747

@@ -1,0 +1,17 @@
+PASS health :: health=200 info_len=1464
+PASS tool_weather_single :: name=get_weather args={"city": "Paris"}
+PASS tool_weather_zh :: name=get_weather args={"city": "北京"}
+PASS tool_search :: name=web_search args={"query": "Strata engine benchmarks"}
+PASS tool_calc :: name=calculator args={"expression": "17*23"}
+PASS tool_multiturn :: name=get_weather args={"city": "Paris"}
+PASS tool_no_call :: content='1 + 1 = 2'
+FAIL markup_weather :: calls=['get_weather'] content=''
+PASS markup_search :: name=web_search args={"query": "Strata engine benchmarks"}
+PASS markup_calc :: name=calculator args={"expression": "17*23"}
+PASS markup_zh :: name=get_weather args={"city": "上海"}
+FAIL markup_parallel :: tool_call_count=0
+FAIL code_binary_search :: exec failed: name 'binary_search' is not defined
+FAIL code_closure :: len=0
+PASS math_17x23 :: content=''
+FAIL identity :: content=''
+RESULT 11/16 -> /opt/logs/quality_v9_fp8.json

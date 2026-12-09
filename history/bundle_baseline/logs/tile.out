@@ -1,0 +1,17 @@
+=== TILE 01:02:36 ===
+launched tag=tile alg=none
+READY 80s
+health=200
+77940 MiB, 86.45 W
+anon=4865437696
+oom_kill 0
+[2026-12-07 01:03:48 PID89767] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 01:03:55 PID89767] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.37 GB
+2
+warmed
+PREFILL 4096: prompt=2311 ttft=0.27s -> 8514 tok/s
+PREFILL 8192: prompt=4598 ttft=0.56s -> 8178 tok/s
+PREFILL 30720: prompt=17107 ttft=9.49s -> 1802 tok/s
+DECODE ctx=2608 gen=400 ttft=0.30s tps=62.61515842520854
+GPU: 81218, 67, 148.65, 1410
+=== TILE DONE 01:04:23 ===

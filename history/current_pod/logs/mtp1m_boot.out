@@ -1,0 +1,14 @@
+launched tag=mtp1m alg=NEXTN
+k2r.sh: line 36: 163387 Killed                  setsid env HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 SGLANG_QWEN4_LOOPUS_CKPT=/opt/sglang-loopus/adapter/loopus_adapter.pt CUDA_HOME=/usr/local/cuda-12.8 SGLANG_OPT_USE_TILELANG_MHC_PRE=0 SGLANG_OPT_USE_TILELANG_MHC_POST=0 SGLANG_OPT_USE_TILELANG_INDEXER=0 SGLANG_QWEN4_LOOP_K=2 PATH=/opt/sglang-venv/bin:$PATH /opt/sglang-venv/bin/python -m sglang.launch_server --model-path ${MODEL:-/opt/models/qwen4-int8-loop2} --trust-remote-code --host 127.0.0.1 --port 30000 --context-length "$CTX" --mem-fraction-static "$MF" --kv-cache-dtype "$KV" --no-ple-offload-embedding --disable-shared-experts-fusion --disable-prefill-cuda-graph --enable-multimodal --cuda-graph-max-bs-decode "$MAXBS" --chunked-prefill-size "$CPP" --max-prefill-tokens "$MPT" $MRRARG --model-loader-extra-config '{"enable_multithread_load": false}' --reasoning-parser qwen3 --tool-call-parser qwen3_coder $SPEC $EXTRA > "$LOG" 2>&1 < /dev/null
+DIED 95s
+health=000
+0 MiB, 91.48 W
+anon=21028864
+oom_kill 0
+Traceback (most recent call last):
+ImportError: cannot import name 'Qwen4ExpForCausalLMNextN' from 'sglang.srt.models.qwen4_exp' (/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_exp.py)
+[2026-12-07 11:37:33 PID163530] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1016768, K size: 6.79 GB, V size: 6.79 GB
+[2026-12-07 11:37:33 PID163530] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1016768, K size: 0.48 GB, V size: 0.48 GB
+[2026-12-07 11:37:44 PID163530] Scheduler hit an exception: Traceback (most recent call last):
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 79.44 GiB of which 12.44 MiB is free. Process 4098304 has 79.42 GiB memory in use. Of the allocated memory 78.55 GiB is allocated by PyTorch, with 94.50 MiB allocated in private pools (e.g., CUDA Graphs), and 131.92 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Traceback (most recent call last):

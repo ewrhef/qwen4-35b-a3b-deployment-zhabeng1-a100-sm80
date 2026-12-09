@@ -1,0 +1,16 @@
+--- /data/control/qsa_indexer.py.bak.detdecode	2026-12-06 03:42:24.247047281 +0000
++++ /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qsa/qsa_indexer.py	2026-12-07 02:32:27.135408737 +0000
+@@ -536,11 +536,13 @@
+     ) -> torch.Tensor:
+         # fast_topk (k = 512) writes 0..length-1 for rows that fit k without reading
+         # their scores, and never reads past a row's length.
++        import os as _os
+         use_fast_topk = (
+             not _is_npu
+             and q.is_cuda
+             and self.block_topk == 512
+             and not is_batch_invariant_mode_enabled()
++            and _os.environ.get("QSA_DECODE_TOPK_TORCH", "0") != "1"
+         )
+         logits = qsa_mqa_decode(
+             q,

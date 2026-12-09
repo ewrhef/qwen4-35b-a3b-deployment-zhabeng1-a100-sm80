@@ -1,0 +1,31 @@
+launched tag=v6_fp4_new alg=NEXTN
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+READY 110s
+health=200
+76431 MiB, 73.14 W
+anon=7062749184
+oom_kill 0
+[2026-12-07 17:23:16 PID213437] KV Cache is allocated. dtype: torch.float4_e2m1fn_x2, #tokens: 1048576, K size: 3.94 GB, V size: 3.94 GB
+[2026-12-07 17:23:16 PID213437] KV Cache is allocated. dtype: torch.float4_e2m1fn_x2, #tokens: 1048576, K size: 0.28 GB, V size: 0.28 GB
+[2026-12-07 17:23:38 PID213437] max_total_num_tokens=1048576, chunked_prefill_size=16384, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=5.35 GB

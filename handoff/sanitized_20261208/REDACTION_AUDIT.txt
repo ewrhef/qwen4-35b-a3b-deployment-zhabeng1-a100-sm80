@@ -1,0 +1,57 @@
+=== Qwen4-A100 Sanitized Handoff Security & Redaction Audit ===
+Total audited files (before this manifest): 38
+Result: 0_LEAKS_VERIFIED
+
+Excluded sensitive files (not packaged):
+  - start_a100_named_tunnel.sh (SSH keys, tunnel domain, Cloudflare token paths)
+  - start_qapi.sh (internal relay binary & gateway flags)
+  - verify_qapi_public.py (public gateway domain & client probe)
+  - env_snapshot_20261208.txt (node hostname, GPU serial/UUID, network/process snapshot; replaced by 01_ENV_AND_MODEL_SPECS.md)
+  - snapshot_to_data.sh / bootstrap_from_data.sh (container-specific operational scripts)
+
+Redaction replacement counts across copied history/code files:
+  - admin_key: 2
+  - gateway_bin: 3
+  - legacy_dir: 2
+  - public_url: 4
+  - uuid: 2
+
+Included files (38 total):
+  - 00_HANDOFF_BRIEF.md
+  - 01_ENV_AND_MODEL_SPECS.md
+  - code_to_review_and_optimize/cuda/qwen4_sm80_ops_v10.cu
+  - code_to_review_and_optimize/moe_configs/E=256,N=1024,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True.json
+  - code_to_review_and_optimize/scripts/apply_loopus_port.py
+  - code_to_review_and_optimize/scripts/autotune_moe_v10.py
+  - code_to_review_and_optimize/scripts/bench_v10_all.py
+  - code_to_review_and_optimize/scripts/diag_v10_ground_truth.py
+  - code_to_review_and_optimize/scripts/k2r_v10.sh
+  - code_to_review_and_optimize/scripts/patch_ring_v10.py
+  - code_to_review_and_optimize/scripts/probe_fp4_kv_sm80.py
+  - code_to_review_and_optimize/scripts/probe_humming_sm80.py
+  - code_to_review_and_optimize/scripts/run_quality_16.py
+  - code_to_review_and_optimize/scripts/run_quality_16_nothink.py
+  - code_to_review_and_optimize/scripts/serve_v10_fp8_baseline.sh
+  - code_to_review_and_optimize/scripts/serve_v10_peak_fp4.sh
+  - code_to_review_and_optimize/scripts/test_v10_kernels.py
+  - code_to_review_and_optimize/scripts/verify_mtp_equiv.py
+  - code_to_review_and_optimize/sglang_patches/eagle_worker_v2.py
+  - code_to_review_and_optimize/sglang_patches/fused_moe_triton_config.py
+  - code_to_review_and_optimize/sglang_patches/hc_mix.py
+  - code_to_review_and_optimize/sglang_patches/hyperconnection.py
+  - code_to_review_and_optimize/sglang_patches/kv_cache_hook.py
+  - code_to_review_and_optimize/sglang_patches/model_runner.py
+  - code_to_review_and_optimize/sglang_patches/qsa_indexer.py
+  - code_to_review_and_optimize/sglang_patches/qsa_kernel.py
+  - code_to_review_and_optimize/sglang_patches/qwen4_fast_int8.py
+  - code_to_review_and_optimize/sglang_patches/qwen4_humming_moe.py
+  - code_to_review_and_optimize/sglang_patches/qwen4_loopus_port.py
+  - code_to_review_and_optimize/sglang_patches/qwen_sparse_attn_backend.py
+  - code_to_review_and_optimize/sglang_patches/w8a8_int8.py
+  - history_reports/01_workbench_baseline_sanitized.md
+  - history_reports/02_v6_final_report_sanitized.md
+  - history_reports/03_v7_final_report_sanitized.md
+  - history_reports/04_postmortem_fa2_sanitized.md
+  - history_reports/05_boot1b_index_sanitized.md
+  - history_reports/06_model_config.json
+  - REDACTION_AUDIT.txt

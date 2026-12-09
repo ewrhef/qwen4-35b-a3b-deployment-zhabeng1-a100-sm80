@@ -1,0 +1,17 @@
+PASS dense.bfloat16.M1.K2048.bias0 {"bad_elements": 0, "gain": 1.0, "max_abs": 0.0, "relative_l2": 0.0, "rms": 1.6615482292638561}
+PASS dense.float32.M1.K2048.bias0 {"bad_elements": 0, "gain": 1.0000000146460664, "max_abs": 6.064980726527835e-07, "relative_l2": 9.59997501369397e-08, "rms": 1.6613553519823896}
+PASS dense.bfloat16.M1.K2048.bias1 {"bad_elements": 0, "gain": 1.0, "max_abs": 0.0, "relative_l2": 0.0, "rms": 1.6277879932449886}
+PASS dense.float32.M1.K2048.bias1 {"bad_elements": 0, "gain": 1.0000000114612781, "max_abs": 6.064980726527835e-07, "relative_l2": 9.857334969413248e-08, "rms": 1.6289587921771667}
+PASS dense.bfloat16.M2.K2048.bias0 {"bad_elements": 0, "gain": 1.0, "max_abs": 0.0, "relative_l2": 0.0, "rms": 1.8996754457110618}
+PASS dense.float32.M2.K2048.bias0 {"bad_elements": 0, "gain": 0.9999999814388365, "max_abs": 4.818899506098262e-07, "relative_l2": 7.357632388102683e-08, "rms": 1.900351108435741}
+PASS dense.bfloat16.M2.K2048.bias1 {"bad_elements": 0, "gain": 1.0, "max_abs": 0.0, "relative_l2": 0.0, "rms": 1.9338634755855522}
+PASS dense.float32.M2.K2048.bias1 {"bad_elements": 0, "gain": 0.9999999848189796, "max_abs": 4.818899506098262e-07, "relative_l2": 7.230368477130879e-08, "rms": 1.934428067251658}
+PASS dense.bfloat16.M3.K2048.bias0 {"bad_elements": 0, "gain": 1.0, "max_abs": 0.0, "relative_l2": 0.0, "rms": 2.085108284382351}
+PASS dense.float32.M3.K2048.bias0 {"bad_elements": 0, "gain": 1.0000000088942689, "max_abs": 5.668613294318448e-07, "relative_l2": 6.90792335162798e-08, "rms": 2.0865366559144864}
+PASS dense.bfloat16.M3.K2048.bias1 {"bad_elements": 0, "gain": 1.0, "max_abs": 0.0, "relative_l2": 0.0, "rms": 2.1266676736919727}
+PASS dense.float32.M3.K2048.bias1 {"bad_elements": 0, "gain": 1.000000008404966, "max_abs": 5.668613294318448e-07, "relative_l2": 6.668169893593994e-08, "rms": 2.1284041013116464}
+PASS dense.bfloat16.M4.K2048.bias0 {"bad_elements": 0, "gain": 1.0, "max_abs": 0.0, "relative_l2": 0.0, "rms": 1.7740659323015497}
+PASS dense.float32.M4.K2048.bias0 {"bad_elements": 0, "gain": 0.9999999978694781, "max_abs": 4.941400759683745e-07, "relative_l2": 7.854781431319915e-08, "rms": 1.773034485634178}
+PASS dense.bfloat16.M4.K2048.bias1 {"bad_elements": 0, "gain": 1.0, "max_abs": 0.0, "relative_l2": 0.0, "rms": 1.763649504229753}
+PASS dense.float32.M4.K2048.bias1 {"bad_elements": 0, "gain": 0.9999999976723476, "max_abs": 4.941400759683745e-07, "relative_l2": 7.975248288332125e-08, "rms": 1.763177646859451}
+AssertionError: dense quant contract: elementwise tolerance exceeded: {'max_abs': 0.001953125, 'relative_l2': 7.226075792672983e-05, 'rms': 1.7571395643309, 'gain': 1.0000007346338395, 'bad_elements': 1}

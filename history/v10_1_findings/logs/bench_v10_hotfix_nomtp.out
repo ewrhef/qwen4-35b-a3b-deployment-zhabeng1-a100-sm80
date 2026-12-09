@@ -1,0 +1,25 @@
+=== [0] Warmup (1x short + 1x 8K) ===
+
+=== [1] Single-stream Decode (Synthetic 512 + Real Chinese + Real Code) ===
+  [BS1_SYNTH] median=109.4 t/s (runs=[109.4, 109.4, 108.4], accept_len=None)
+  [BS1_REAL_ZH] median=115.0 t/s (runs=[115.0, 115.0, 115.0], accept_len=None)
+  [BS1_REAL_CODE] median=115.2 t/s (runs=[115.2, 115.2, 115.2], accept_len=None)
+
+=== [2] Concurrency Scaling ===
+  [C4] median=299.3 t/s (runs=[298.5, 299.3, 301.7], accept_len=None)
+  [C8] median=407.7 t/s (runs=[408.9, 407.7, 405.8], accept_len=None)
+  [C16] median=580.7 t/s (runs=[580.7, 581.5, 578.5], accept_len=None)
+  [C32] median=570.1 t/s (runs=[570.1, 571.4, 569.7], accept_len=None)
+
+=== [3] 7-Point Warm Prefill Curve ===
+  [Prefill    1024] e2e=0.254s -> 4,036.0 tok/s
+  [Prefill    4096] e2e=0.339s -> 12,080.8 tok/s
+  [Prefill    8192] e2e=0.638s -> 12,831.5 tok/s
+    -> 8K MFU: 111.5 TFLOPS | 21.85% (vs 510.3T) | 17.87% (vs 624T)
+  [Prefill   32768] e2e=2.766s -> 11,848.1 tok/s
+  [Prefill   90000] e2e=8.039s -> 11,195.4 tok/s
+  [Prefill  176000] e2e=16.603s -> 10,600.5 tok/s
+  [Prefill 1000000] e2e=177.233s -> 5,642.3 tok/s
+
+SAVED: /opt/logs/bench_v10_hotfix_nomtp.json
+SYS: {'gpu_csv': '77683, 104.12, 1410, 1593', 'anon': '4.71 GiB', 'oom_kill': '0'}

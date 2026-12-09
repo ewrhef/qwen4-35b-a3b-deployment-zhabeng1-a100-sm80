@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雨夜 · 便利店街角</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#070912;}
+  #app{display:block;width:100vw;height:100vh;cursor:grab;}
+  #app:active{cursor:grabbing;}
+</style>
+</head>
+<body>
+<canvas id="app"></canvas>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
+
+/* ---------- 基础 ---------- */
+const canvas = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:false, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0f1c);
+scene.fog = new THREE.Fog(0x0b0f1c, 30, 82);
+
+const camera = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, 0.1, 500);
+camera.position.set(13.5, 10.5, 15.5);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.6, 0.4);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 5; controls.maxDistance = 42;
+controls.maxPolarAngle = Math.PI*0.49; controls.minPolarAngle = 0.12;
+controls.autoRotate = true; controls.autoRotateSpeed = 0.35;
+controls.addEventListener('start', ()=> controls.autoRotate=false);
+
+/* ---------- 灯光（暖室内 + 冷夜景对比） ---------- */
+scene.add(new THREE.HemisphereLight(0x5a6b9c, 0x1b1626, 0.55));
+scene.add(new THREE.AmbientLight(0x2b3350, 0.28));
+const moon = new THREE.DirectionalLight(0xbcc9f0, 0.42); moon.position.set(-14,18,-9); scene.add(moon);
+const storeLight = new THREE.PointLight(0xffcf87, 1.7, 20, 2.0); storeLight.position.set(0,2.7,0.6); scene.add(storeLight);
+const signLight = new THREE.PointLight(0xff5b7f, 1.1, 13, 2.0); signLight.position.set(0,3.3,-1.6); scene.add(signLight);
+
+/* ---------- 卡通色阶 ---------- */
+const toon = new THREE.DataTexture(new Uint8Array([64,64,64,255,112,112,112,255,160,160,160,255,208,208,208,255,255,255,255,255]),5,1);
+toon.minFilter=toon.magFilter=THREE.NearestFilter; toon.wrapS=toon.wrapT=THREE.ClampToEdgeWrapping; toon.needsUpdate=true;
+const gradientMap = toon;
+function mat(color, opts={}){ return new THREE.MeshToonMaterial(Object.assign({color, gradientMap}, opts)); }
+
+/* ---------- 通用几何 ---------- */
+const box=(w,h,d,m,x=0,y=0,z=0,rz=0,rx=0,ry=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);return o;};
+const cyl=(rt,rb,h,m,x=0,y=0,z=0,seg=16)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);return o;};
+const sph=(r,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),m);o.position.set(x,y,z);return o;};
+const boxGeo=(w,h,d)=>{const p=new THREE.Shape();p.moveTo(-w/2,-h/2);p.lineTo(w/2,-h/2);p.lineTo(w/2,h/2);p.lineTo(-w/2,h/2);p.closePath();return new THREE.ExtrudeGeometry(p,{depth:d,bevelEnabled:false});};
+const boxGeo.center=undefined;
+function boxMesh(w,h,d,m,x=0,y=0,z=0,rz=0,rx=0,ry=0){
+  const g=boxGeo(w,h,d); g.center();
+  const o=new THREE.Mesh(g,m); o.position.set(x,y,z); o.rotation.set(rx,ry,rz); return o;
+}
+function add(parent, ...m){ m.forEach(x=>parent.add(x)); return parent; }
+function shadow(o){ o.castShadow=true; o.receiveShadow=true; return o; }
+function shadowAll(g){ g.traverse(o=>{ if(o.isMesh){o.castShadow=true;o.receiveShadow=true;} }); return g; }
+
+/* ---------- 手绘描边（卡通） ---------- */
+const EDGE_VERT = `varying vec3 vP; varying vec3 vN; void main(){ vP=position; vN=normal; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_Position=projectionMatrix*mv; }`;
+const EDGE_FRAG = `
+uniform vec3 uColor; uniform float uOpacity; uniform float uThreshold; uniform float uScale;
+uniform sampler2D tDiffuse; varying vec3 vP; varying vec3 vN;
+float edgeFactor(vec2 s){
+  vec2 dir=vec2(s.x>0.5?-1.0:1.0, s.y>0.5?-1.0:1.0);
+  vec2 t=texture2D(tDiffuse, s+dir*uScale).rg-tex2dRg(tDiffuse,s);
+  float d=max(t.r,t.g); return max(d,uThreshold);
+}
+void main(){
+  vec3 p=vP; p.z=p.z*0.5+0.5; vec2 s=p.xy/p.z;
+  float n=max(abs(dot(vN,normalize(vec3(0.0,0.0,1.0)))),max(edgeFactor(s-vec2(uScale)),edgeFactor(s+vec2(uScale))));
+  float a=clamp(n*2.0,0.0,1.0)*uOpacity;
+  gl_FragColor=vec4(uColor, a);
+}`;
+const EDGE = { uColor:{value:new THREE.Color(0x241830)}, uOpacity:{value:0.92}, uThreshold:{value:0.13}, uScale:{value:0.0024} };
+const outlinePass = new OutlinePass(new THREE.Vector2(innerWidth,innerHeight), scene, null, EDGE);
+outlinePass.edgeThickness=1.2; outlinePass.visibleEdgeColor.set(0x241830); outlinePass.hiddenEdgeColor.set(0x160d22); outlinePass.pulsePeriod=0;
+
+/* ---------- 后处理 ---------- */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(outlinePass);
+const finalPass = new ShaderPass({
+  uniforms: { tDiffuse:{value:null}, uTime:{value:0}, uVignette:{value:0.5}, uGlow:{value:0.14} },
+  vertexShader:`varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:`
+    uniform sampler2D tDiffuse; uniform float uTime; uniform float uVignette; uniform float uGlow; varying vec2 vUv;
+    void main(){
+      vec4 c=texture2D(tDiffuse,vUv);
+      vec2 v=vUv-0.5; float vig=smoothstep(1.0,0.35,length(v)); c.rgb*=mix(1.0,vig,uVignette);
+      vec3 warm=vec3(1.0,0.85,0.55), cold=vec3(0.55,0.68,1.0);
+      c.rgb+=(warm-cold)*pow(max(c.r-c.b,0.0),1.5)*uGlow;
+      float g=fract(sin(dot(vUv,vec2(12.9898,78.233)))*43758.5453);
+      c.rgb+=(g-0.5)*0.03;
+      gl_FragColor=c;
+    }`
+});
+composer.addPass(finalPass);
+const smaa = new SMAAPass(innerWidth*renderer.getPixelRatio(), innerHeight*renderer.getPixelRatio());
+composer.addPass(smaa);
+
+/* =================================================================
+   场景搭建
+================================================================== */
+const groundMat = mat(0x242a3a, {emissive:0x0a0e1a, emissiveIntensity:0.4});
+const concrete = mat(0x525a70, {emissive:0x0a0c14, emissiveIntensity:0.28});
+const concreteLt = mat(0x5d6579, {emissive:0x0a0c14, emissiveIntensity:0.3});
+
+/* 地面（正方形底座） */
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(22,22), groundMat);
+ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+scene.add(box(22.7,0.22,22.7, concrete, 0,-0.11,0));           // 底座
+scene.add(box(22.7,0.22,22.7, mat(0x2c3347), 0,-0.34,0));       // 底座台阶
+
+/* 街道铺装（L 形） */
+scene.add(box(22,0.03,8, concrete, 0,0.015,4));
+scene.add(box(8,0.03,14, concrete, 4,0.015,0));
+
+/* 路缘 */
+const curbMat = mat(0x6c7590);
+scene.add(box(22,0.2,0.25, curbMat, 0,0.1,7.9));
+scene.add(box(0.25,0.2,14, curbMat, 7.9,0.1,0));
+scene.add(box(0.25,0.2,8, curbMat, -7.9,0.1,4));
+
+/* 排水沟 */
+const drainMat = mat(0x161a26, {emissive:0x050710, emissiveIntensity:0.4});
+scene.add(box(22,0.05,0.32, drainMat, 0,0.028,7.6));
+scene.add(box(0.32,0.05,14, drainMat, 7.6,0.028,0));
+
+/* 停车位（便利店前） */
+const parkMat = mat(0x5a6379, {emissive:0x0a0c14, emissiveIntensity:0.3});
+scene.add(box(5.5,0.02,2.4, parkMat, -2.4,0.03,5.2));
+for(let i=0;i<4;i++){ scene.add(box(0.06,0.02,2.4, mat(0x9aa2b8), -4.4+i*1.35,0.04,5.2)); }
+
+/* 斑马线（跨东西街道） */
+const zebraMat = mat(0x9aa2b8, {emissive:0x0a0c14, emissiveIntensity:0.3});
+for(let i=0;i<7;i++) scene.add(box(0.5,0.02,3.2, zebraMat, 8.3+i*0.75,0.04,0.6));
+
+/* 街角护栏（东北角） */
+const guardMat = mat(0x3577a8, {emissive:0x0a2038, emissiveIntensity:0.5});
+const guard = new THREE.Group();
+[-0.9,0.9].forEach(x=> guard.add(cyl(0.05,0.06,0.5, guardMat, 8.9+x,0.25,7.9)));
+guard.add(box(2.0,0.09,0.12, guardMat, 8.9,0.5,7.9));
+guard.add(box(0.12,0.09,2.0, guardMat, 8.9,0.5,8.9));
+scene.add(shadowAll(guard));
+
+/* 小巷入口（西墙） */
+const alley = new THREE.Group();
+alley.add(box(0.4,3.4,10, mat(0x2b3350,{emissive:0x0a0e1a,emissiveIntensity:0.4}), -11.3,1.7,0));
+alley.add(box(0.4,0.3,10, mat(0x333d5c), -11.3,3.3,0));
+alley.add(box(0.4,2.6,2.4, mat(0x1a1f30,{emissive:0x070a14,emissiveIntensity:0.6}), -11.3,1.5,-4));
+alley.add(box(0.15,0.09,2.4, mat(0x2a3148), -11.08,0.42,-4));
+scene.add(shadowAll(alley));
+
+/* 路牌 */
+const signPole = mat(0x454e63);
+const streetSign = new THREE.Group();
+streetSign.add(cyl(0.04,0.05,2.4, signPole, 0,1.2,0));
+streetSign.add(box(1.4,0.28,0.05, mat(0x2f7d5f,{emissive:0x0a2018,emissiveIntensity:0.4}), 0.4,2.2,0));
+streetSign.add(box(1.2,0.28,0.05, mat(0x315f8a,{emissive:0x0a1830,emissiveIntensity:0.4}), 0.3,1.9,0));
+streetSign.position.set(7.5,0,5.6); scene.add(shadowAll(streetSign));
+
+/* 路灯 */
+const lamp = new THREE.Group();
+const poleMat = mat(0x3a4258);
+lamp.add(cyl(0.09,0.14,3.4, poleMat, 0,1.7,0));
+lamp.add(box(1.0,0.16,0.16, poleMat, 0,3.4,0));
+const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.18,16,12), mat(0xfff3d0,{emissive:0xffe6b0,emissiveIntensity:1.6}));
+lampBulb.position.set(0,3.28,0); lamp.add(lampBulb);
+const lampLight = new THREE.PointLight(0xffdca0, 0.9, 12, 2.0); lampLight.position.set(0,3.2,0); lamp.add(lampLight);
+lamp.position.set(7.0,0,-5.0); scene.add(shadowAll(lamp));
+
+/* 交通信号灯（巷口） */
+const tLight = new THREE.Group();
+tLight.add(cyl(0.06,0.08,3.2, poleMat, 0,1.6,0));
+tLight.add(box(0.5,1.0,0.3, mat(0x14182a), 0,3.0,0));
+const tR = new THREE.Mesh(new THREE.SphereGeometry(0.11,14,10), mat(0x2a1010)); tR.position.set(0,3.3,0.16);
+const tY = new THREE.Mesh(new THREE.SphereGeometry(0.11,14,10), mat(0x2a2210)); tY.position.set(0,3.0,0.16);
+const tG = new THREE.Mesh(new THREE.SphereGeometry(0.11,14,10), mat(0x0e2416)); tG.position.set(0,2.7,0.16);
+tLight.add(tR,tY,tG); tLight.position.set(9.6,0,-2.0); scene.add(shadowAll(tLight));
+function setTraffic(p){ tR.material.emissive.setHex(0xff4030); tY.material.emissive.setHex(0xffd24a); tG.material.emissive.setHex(0x38ff70);
+  tR.material.emissiveIntensity=0; tY.material.emissiveIntensity=0; tG.material.emissiveIntensity=0;
+  const b={r:tR,y:tY,g:tG}[p]; b.material.emissiveIntensity=1.5; }
+
+/* 电线杆 + 电线 */
+const util = new THREE.Group();
+const wood = mat(0x5a4636, {emissive:0x0e0a06,emissiveIntensity:0.3});
+util.add(cyl(0.1,0.13,7.2, wood, 0,3.6,0));
+util.add(box(0.7,0.14,0.34, wood, 0,6.6,0));
+util.add(box(0.5,0.14,0.34, wood, 0,6.3,0));
+[0.0,-0.02].forEach(()=>{});
+for(let i=0;i<3;i++){ util.add(box(0.12,0.12,0.2, mat(0x8a8f9a), -0.3+i*0.3,6.6,0)); util.add(box(0.12,0.12,0.2, mat(0x8a8f9a), -0.3+i*0.3,6.3,0)); }
+util.position.set(9.5,0,4.5); scene.add(shadowAll(util));
+const wireMat = new THREE.LineBasicMaterial({color:0x1a1e2c, transparent:true, opacity:0.55});
+function wire(x1,y1,z1,x2,y2,z2){ const g=new THREE.BufferGeometry(); g.setFromPoints([new THREE.Vector3(x1,y1,z1),new THREE.Vector3(x2,y2,z2)]); const l=new THREE.Line(g,wireMat); scene.add(l); }
+wire(9.5,6.6,4.5, 7.0,5.4,-2.0); wire(9.5,6.6,4.5, 7.0,5.0,-5.0); wire(9.5,6.3,4.5, 7.0,5.1,-3.0);
+
+/* 公告栏（巷口东墙） */
+const bulletin = new THREE.Group();
+bulletin.add(box(0.5,1.2,0.1, mat(0x5a4636,{emissive:0x0e0a06,emissiveIntensity:0.3}), 0,1.4,0));
+bulletin.add(box(0.36,1.0,0.06, mat(0x3a3226), 0,1.4,0.04));
+bulletin.add(box(0.3,0.5,0.02, mat(0xcfe0ff,{emissive:0x9fb8e8,emissiveIntensity:0.5}), -0.06,1.6,0.08));
+bulletin.add(box(0.3,0.5,0.02, mat(0xffd0a0,{emissive:0xe0a060,emissiveIntensity:0.5}), 0.07,1.1,0.08));
+bulletin.position.set(11.28,0,2.0); bulletin.rotation.y=Math.PI/2; scene.add(shadowAll(bulletin));
+
+/* 垃圾桶 */
+const bin = new THREE.Group();
+bin.add(cyl(0.32,0.26,0.75, mat(0x2f7a6a,{emissive:0x0a201a,emissiveIntensity:0.5}), 0,0.37,0));
+bin.add(cyl(0.34,0.34,0.08, mat(0x28604f), 0,0.78,0));
+bin.add(box(0.14,0.3,0.14, mat(0xc94f4f,{emissive:0x300a0a,emissiveIntensity:0.5}), 0,0.4,0.28));
+bin.position.set(1.4,0,-3.2); scene.add(shadowAll(bin));
+
+/* 雨伞架 */
+const umbrellaStand = new THREE.Group();
+umbrellaStand.add(cyl(0.4,0.45,0.12, mat(0x6a7080), 0,0.06,0));
+umbrellaStand.add(cyl(0.32,0.32,0.5, mat(0x4a5060), 0,0.35,0));
+const umbColors=[0x2f6f9a,0xc94f6a,0x4f9a5a,0xd0a040,0x8a5aa0];
+for(let i=0;i<5;i++){ const a=i/5*Math.PI*2; umbrellaStand.add(box(0.09,0.5,0.09, mat(umbColors[i],{emissive:0x0a0a14,emissiveIntensity:0.4}), Math.cos(a)*0.18,0.85,Math.sin(a)*0.18).rotation.set(0.05,0,-0.06)); }
+umbrellaStand.position.set(-3.4,0,-3.4); scene.add(shadowAll(umbrellaStand));
+
+/* 自行车（靠东墙） */
+const bike = new THREE.Group();
+const tire = mat(0x181c28), frameC = mat(0x3a80b0,{emissive:0x0a2030,emissiveIntensity:0.5});
+function wheel(x,z){ const g=new THREE.Group(); const tireM=new THREE.Mesh(new THREE.TorusGeometry(0.32,0.03,10,24),tire); g.add(tireM); g.add(box(0.04,0.5,0.04,frameC,0,0,0).rotation.z=0.3); g.position.set(x,0.32,z); return g; }
+bike.add(wheel(-0.5,0), wheel(0.5,0));
+bike.add(box(0.7,0.05,0.05, frameC, 0,0.42,0).rotation.z=-0.15);
+bike.add(box(0.05,0.22,0.05, frameC, 0.35,0.55,0).rotation.z=0.35);
+bike.add(box(0.2,0.05,0.05, frameC, -0.5,0.6,0));
+bike.add(box(0.05,0.12,0.05, frameC, -0.5,0.66,0));
+bike.add(box(0.06,0.12,0.06, frameC, 0.55,0.56,0));
+bike.position.set(11.0,0,1.4); bike.rotation.y=-0.4; scene.add(shadowAll(bike));
+
+/* 空调外机（便利店侧墙） */
+const ac = new THREE.Group();
+ac.add(box(0.9,0.7,0.5, mat(0x9aa0ad), 0,0,0));
+ac.add(box(0.7,0.6,0.06, mat(0x767c88), 0.26,0,0));
+for(let i=0;i<5;i++) ac.add(box(0.6,0.05,0.05, mat(0x565c68), 0.28,-0.25+i*0.12,0));
+ac.add(cyl(0.06,0.06,0.28, mat(0x7a808d), 0,0,0.28));
+ac.position.set(3.62,2.6,2.2); scene.add(shadowAll(ac));
+
+/* ---------- 便利店（主体） ---------- */
+const store = new THREE.Group();
+const wallMat = mat(0xdfe4ee, {emissive:0x0e1018, emissiveIntensity:0.35});
+const wallTrim = mat(0xb7c0d6);
+const glassMat = new THREE.MeshToonMaterial({ color:0x33425f, gradientMap, transparent:true, opacity:0.3, emissive:0x283a58, emissiveIntensity:0.55, roughness:0.4 });
+const glassMat.center();
+
+/* 外壳 */
+store.add(box(6.4,3.0,5.2, wallMat, 0,1.5,0));
+store.add(box(6.7,0.24,5.5, wallTrim, 0,3.06,0));
+store.add(box(6.4,0.28,5.2, mat(0x8b93a8), 0,0.14,0));
+/* 屋檐雨棚 */
+store.add(box(7.0,0.14,1.9, mat(0x9fb4d8,{emissive:0x18243a,emissiveIntensity:0.4}), 0,3.24,-2.1));
+[-3.1,3.1].forEach(x=> store.add(box(0.12,0.9,0.12, mat(0x828ba0), x,2.7,-3.0)));
+/* 正面（南）玻璃橱窗 + 自动门 */
+store.add(box(2.2,2.4,0.14, glassMat, -1.9,1.5,-2.63));
+store.add(box(2.2,2.4,0.14, glassMat,  1.9,1.5,-2.63));
+store.add(box(0.16,2.4,0.2, mat(0x7a8298), -0.85,1.5,-2.63));
+store.add(box(0.16,2.4,0.2, mat(0x7a8298),  0.85,1.5,-2.63));
+store.add(box(0.14,2.4,0.18, mat(0x9aa2b4), 0.02,1.5,-2.63)); // 中缝
+/* 自动门玻璃 */
+const door = new THREE.Group();
+const doorGlass = new THREE.MeshToonMaterial({color:0x3a4c6a, gradientMap, transparent:true, opacity:0.32, emissive:0x2f425f, emissiveIntensity:0.5});
+door.add(box(0.78,2.3,0.08, doorGlass, 0,1.5,-2.62));
+door.add(box(0.8,0.1,0.1, mat(0x6a7288), 0,2.62,-2.62));
+door.add(box(0.8,0.1,0.1, mat(0x6a7288), 0,0.3,-2.62));
+door.position.set(0,0,0); store.add(door);
+/* 门垫 */
+store.add(box(1.1,0.05,0.9, mat(0xc24848,{emissive:0x240808,emissiveIntensity:0.4}), 0,0.03,-2.9));
+/* 侧面玻璃（西） */
+store.add(box(0.14,2.4,3.6, glassMat, -3.23,1.5,0));
+store.add(box(0.16,2.4,0.3, mat(0x7a8298), -3.23,1.5,-1.9));
+store.add(box(0.16,2.4,0.3, mat(0x7a8298), -3.23,1.5,1.9));
+store.add(box(0.16,2.4,0.3, mat(0x7a8298), -3.23,1.5,0));
+store.position.set(0,0,-1.2); scene.add(shadowAll(store));
+const doorWorld = new THREE.Vector3();
+store.updateMatrixWorld(); door.getWorldPosition(doorWorld);
+
+/* 便利店招牌 */
+const sign = new THREE.Group();
+const signBody = box(3.6,0.7,0.12, mat(0x10142a), 0,0,0); sign.add(signBody);
+const signFace = box(3.4,0.5,0.03, mat(0xff3d6e,{emissive:0xff2a5a,emissiveIntensity:1.3}), 0,0,0.06); sign.add(signFace);
+const signGlow = new THREE.PointLight(0xff4a6a, 1.1, 8, 2.0); signGlow.position.set(0,0,0.6); sign.add(signGlow);
+sign.add(box(0.5,0.1,0.06, mat(0xffffff,{emissive:0xffffff,emissiveIntensity:0.8}), 1.2,0.05,0.08)); // 小灯
+sign.position.set(0,3.55,-2.9); scene.add(shadowAll(sign));
+
+/* 店内陈设（透过玻璃可见，暖亮） */
+const interior = new THREE.Group();
+interior.add(box(5.8,0.06,4.6, mat(0xf3f0e6,{emissive:0x3a3428,emissiveIntensity:0.4}), 0,0.04,0));
+const shelfMat = mat(0x2f7d5f,{emissive:0x0a2018,emissiveIntensity:0.5});
+function shelf(x,z,w,d){ const g=new THREE.Group(); g.add(box(w,1.9,d, mat(0x3a4152), 0,0.95,0));
+  for(let i=0;i<4;i++) g.add(box(w-0.2,0.04,d-0.2, mat(0x6a7288), 0,0.4+i*0.42,0));
+  g.position.set(x,0,z); return g; }
+interior.add(shelf(-1.6,-1.4,3.4,0.8), shelf(-1.6,0.6,3.4,0.8), shelf(0.8,-1.4,2.2,0.8));
+/* 货架上的商品小色块 */
+const itemCols=[0xff5b7f,0x4f9ad8,0x52c97a,0xf5c04a,0xc778d8,0xf08a3a,0x48c0d8,0xe6e6e6,0xff9e6b,0x8a9fe6];
+function goods(g,x,z,w,d,y){ for(let i=0;i<7;i++){ const m=box(0.24,0.22,0.22, mat(itemCols[(i+x*3)|0&9],{emissive:itemCols[(i+x*3)|0&9],emissiveIntensity:0.35}), x-w/2+w*(i/6),y,z); g.add(m);} }
+goods(interior,-1.6,-1.4,3.4,0.8,0.42); goods(interior,-1.6,-1.4,3.4,0.8,0.84);
+goods(interior,-1.6,0.6,3.4,0.8,0.42); goods(interior,0.8,-1.4,2.2,0.8,0.42);
+/* 饮料柜（发光） */
+const fridge = new THREE.Group();
+fridge.add(box(2.2,2.2,0.7, mat(0x1a1f30), 0,1.1,0));
+fridge.add(box(2.0,1.8,0.05, mat(0xa8e8ff,{emissive:0x4ac8ff,emissiveIntensity:0.9}), 0,1.2,-0.36));
+fridge.add(box(1.9,1.7,0.05, mat(0x1a2238), 0,1.2,-0.3));
+for(let i=0;i<3;i++) fridge.add(box(1.9,0.05,0.05, mat(0x8b93a8), 0,0.6+i*0.5,-0.29));
+for(let i=0;i<6;i++) fridge.add(box(0.2,0.34,0.2, mat(itemCols[i%10],{emissive:itemCols[i%10],emissiveIntensity:0.5}), -0.75+i*0.3,0.8,-0.28));
+fridge.position.set(2.5,0,-1.0); interior.add(shadowAll(fridge));
+/* 收银台 */
+const reg = new THREE.Group();
+reg.add(box(1.4,1.1,0.6, mat(0x2b3148), 0,0.55,0));
+reg.add(box(1.5,0.06,0.7, mat(0x7a8298), 0,1.12,0));
+reg.add(box(0.6,0.3,0.1, mat(0x1a1f30), 0.2,1.28,0.1)); // 显示器
+reg.add(box(0.4,0.05,0.3, mat(0x4a5060), -0.3,1.14,0)); // 键盘
+reg.position.set(2.4,0,1.2); interior.add(shadowAll(reg));
+/* 咖啡机 */
+const coffee = new THREE.Group();
+coffee.add(box(0.6,0.8,0.5, mat(0x8a90a0), 0,0.4,0));
+coffee.add(box(0.5,0.1,0.4, mat(0x2a3040), 0,0.85,0));
+coffee.add(box(0.1,0.15,0.05, mat(0xff3d6e,{emissive:0xff2a5a,emissiveIntensity:1.0}), 0.2,0.7,0.28));
+coffee.position.set(1.7,0,1.2); interior.add(coffee);
+/* 杂志架 */
+const mag = new THREE.Group();
+mag.add(box(0.7,1.1,0.3, mat(0x4a5060), 0,0.55,0));
+for(let i=0;i<5;i++) mag.add(box(0.5,0.06,0.2, mat(itemCols[(i+3)%10]), 0,0.3+i*0.16,0.14));
+mag.position.set(2.7,0,-0.2); interior.add(mag);
+/* 便当/饭团展示（发光冷柜） */
+const deli = new THREE.Group();
+deli.add(box(1.6,0.9,0.6, mat(0x1a1f30), 0,0.45,0));
+deli.add(box(1.4,0.6,0.04, mat(0xffe6c0,{emissive:0xffcf87,emissiveIntensity:0.9}), 0,0.5,-0.28));
+deli.add(box(1.3,0.5,0.04, mat(0x2a3040), 0,0.5,-0.24));
+for(let i=0;i<4;i++) deli.add(box(0.24,0.2,0.16, mat(0xf0e0c0), -0.45+i*0.3,0.4,-0.2));
+deli.position.set(0.2,0,1.6); interior.add(deli);
+/* 关东煮柜台 */
+const oden = new THREE.Group();
+oden.add(box(1.2,1.0,0.5, mat(0x3a4152), 0,0.5,0));
+oden.add(box(1.0,0.1,0.4, mat(0x5a6379), 0,1.05,0));
+oden.add(box(0.9,0.3,0.05, mat(0xffd9a0,{emissive:0xff9a3a,emissiveIntensity:0.9}), 0,0.7,-0.22));
+oden.add(sph(0.06, mat(0x8a5a3a), -0.2,0.6,-0.2)); oden.add(sph(0.06, mat(0xc04a3a), 0.1,0.6,-0.2));
+oden.position.set(-0.6,0,1.6); interior.add(shadowAll(oden));
+/* 店内灯箱 */
+interior.add(box(1.4,0.5,0.12, mat(0xfff0d0,{emissive:0xffe0a0,emissiveIntensity:1.1}), 0.8,2.2,-2.05));
+interior.add(box(1.0,0.5,0.12, mat(0xc8e6ff,{emissive:0x8fd0ff,emissiveIntensity:1.0}), -1.4,2.2,-2.05));
+/* 后场门 */
+interior.add(box(0.7,1.7,0.05, mat(0x3a4152), 2.8,0.9,1.9));
+interior.add(sph(0.05, mat(0x9aa2b4), 2.6,0.9,1.86));
+/* 地面导视 */
+for(let i=0;i<3;i++) interior.add(box(0.2,0.02,1.0, mat(0xffe07a,{emissive:0x9a8a30,emissiveIntensity:0.5}), -1.4+i*1.4,0.08,-0.5));
+/* 储物柜 */
+for(let i=0;i<3;i++) interior.add(box(0.5,1.4,0.4, mat(0x6a7288), -2.5,0.7,0.9+i*0.44));
+interior.position.copy(store.position);
+scene.add(shadowAll(interior));
+/* 店内暖光 */
+const storeLight2 = new THREE.PointLight(0xffd9a0, 1.4, 10, 2.0); storeLight2.position.set(0,2.6,-1.2); scene.add(storeLight2);
+
+/* 自动门开合逻辑（数据） */
+let doorT=0.0, doorOpen=true; // 1 = 开，0 = 关
+
+/* ---------- 湿润地面积水 & 反光 ---------- */
+const puddleMat = new THREE.ShaderMaterial({
+  uniforms:{ uTime:{value:0}, uA:{value:new THREE.Vector2(0.8,4.4,1.4)}, uB:{value:new THREE.Vector2(4.6,4.0,0.9)}, uC:{value:new THREE.Vector2(7.2,1.0,0.8)} },
+  transparent:true, depthWrite:false,
+  vertexShader:`varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:`
+    uniform float uTime; varying vec2 vUv;
+    vec2 uA,uB,uC; void main(){
+      float r=0.0, s=0.0;
+      for(float i=0.0;i<3.0;i++){
+        float t=i/3.0; vec2 uv=mix(mix(uA.xy,uB.xy,t),mix(uA.zy,uC.zy,t),0.0);
+        float d=distance(vUv,uv); float sp=(uTime*(0.4+t*0.15))%1.0;
+        float a=smoothstep(0.16,0.0,abs(d-sp*0.55)); float b=smoothstep(0.22,0.0,abs(d-sp*0.42));
+        r+=a*(1.0-t*0.4); s+=b*(1.0-t*0.4);
+      }
+      vec3 col=mix(vec3(0.10,0.12,0.20),vec3(0.9,0.6,0.35),clamp(r*1.6,0.0,1.0));
+      col+=vec3(0.3,0.45,0.9)*clamp(s*1.2,0.0,1.0)*0.6;
+      float alpha=clamp(r*0.55+s*0.5,0.0,0.5);
+      gl_FragColor=vec4(col,alpha);
+    }`
+});
+const puddle = new THREE.Mesh(new THREE.PlaneGeometry(21,21), puddleMat);
+puddle.rotation.x=-Math.PI/2; puddle.position.y=0.05; puddle.renderOrder=2; scene.add(puddle);
+
+/* ---------- 雨 ---------- */
+const dropCount = 700;
+const dropGeo = new THREE.BufferGeometry();
+const dPos = new Float32Array(dropCount*3), dVel = new Float32Array(dropCount), dLen = new Float32Array(dropCount);
+for(let i=0;i<dropCount;i++){ dPos[i*3]=(Math.random()-0.5)*24; dPos[i*3+1]=Math.random()*14; dPos[i*3+2]=(Math.random()-0.5)*24; dVel[i]=6+Math.random()*4; dLen[i]=0.2+Math.random()*0.3; }
+dropGeo.setAttribute('position', new THREE.BufferAttribute(dPos,3));
+const drops = new THREE.LineSegments(dropGeo, new THREE.LineBasicMaterial({color:0x9fb8e0, transparent:true, opacity:0.35, blending:THREE.AdditiveBlending, depthWrite:false}));
+drops.frustumCulled=false; scene.add(drops);
+
+/* 屋檐滴水 */
+const dripMat = new THREE.MeshToonMaterial({color:0xa8c8f0, gradientMap, transparent:true, opacity:0.7});
+const drips=[]; const dripSpots=[[-3.1,3.15,-4.2],[3.1,3.15,-4.2],[0,3.15,-4.2]];
+dripSpots.forEach(p=>{ const d=new THREE.Mesh(new THREE.SphereGeometry(0.04,10,8), dripMat); d.position.set(p[0],p[1],p[2]); d.userData.v=0.2+Math.random()*0.3; scene.add(d); drips.push(d); });
+
+/* 雨水沿玻璃滑落 */
+const slideMat = new THREE.MeshToonMaterial({color:0xa8c8f0, gradientMap, transparent:true, opacity:0.55});
+const sliders=[];
+[[-1.9,-2.66],[1.9,-2.66],[0.35,-2.66],[-3.2,-1.0],[-3.2,0.8]].forEach((p,i)=>{
+  const s=new THREE.Mesh(new THREE.CapsuleGeometry(0.02,0.3,4,8), slideMat);
+  s.position.set(p[0],1.0+i*0.2,p[1]); s.userData.spd=0.4+Math.random()*0.5; s.userData.off=i*0.7;
+  sliders.push(s); scene.add(s);
+});
+
+/* ---------- 交互提示（极轻，鼠标悬停时浮现） ---------- */
+const hint=document.createElement('div');
+hint.textContent='拖拽旋转 · 滚轮缩放';
+hint.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);font:12px/1 system-ui;color:#8a93ad;letter-spacing:2px;opacity:0;transition:opacity .6s;pointer-events:none;';
+document.body.appendChild(hint); setTimeout(()=>hint.style.opacity=1,400); setTimeout(()=>hint.style.opacity=0,6000);
+
+/* ---------- 动画 ---------- */
+const clock = new THREE.Clock();
+let trafficT=0;
+function animate(){
+  requestAnimationFrame(animate);
+  const dt=Math.min(clock.getDelta(),0.05); const t=clock.elapsedTime;
+  finalPass.uniforms.uTime.value=t; puddleMat.uniforms.uTime.value=t;
+
+  /* 雨滴 */
+  const pos=dropGeo.attributes.position.array;
+  for(let i=0;i<dropCount;i++){ pos[i*3+1]-=dVel[i]*dt; if(pos[i*3+1]<0.05){ pos[i*3+1]=12+Math.random()*2; pos[i*3]=(Math.random()-0.5)*24; pos[i*3+2]=(Math.random()-0.5)*24; } }
+  dropGeo.attributes.position.needsUpdate=true;
+
+  /* 屋檐滴水 */
+  drips.forEach(d=>{ d.userData.v+=dt*2.4; const y=3.15-d.userData.v; d.position.y=y; if(y<0.02){ d.userData.v=0; d.position.y=3.15; } });
+
+  /* 玻璃滑水 */
+  sliders.forEach(s=>{ s.userData.off+=dt*s.userData.spd; let y=2.7-(s.userData.off%1.8); s.position.y=y; s.material.opacity=0.55*Math.sin((y/2.3)*Math.PI); });
+
+  /* 自动门开合 */
+  const cycle=(t%9.5);
+  if(cycle<0.5){ doorT+=(0-doorT)*Math.min(1,dt*4); doorOpen=false; }
+  else if(cycle<3.0){ doorT+=(1-doorT)*Math.min(1,dt*4); doorOpen=true; }
+  else if(cycle<8.8){ doorT+=(0-doorT)*Math.min(1,dt*4); doorOpen=false; }
+  else { doorT+=(1-doorT)*Math.min(1,dt*4); doorOpen=true; }
+  const open=doorT*0.85;
+  door.children[0].position.x=-open; door.children[1].position.x=-open*0.15; door.children[2].position.x=-open;
+
+  /* 招牌 / 灯箱闪烁 */
+  signGlow.intensity = 1.0 + Math.sin(t*7)*0.12 + (Math.random()<0.02?0.5:0);
+  signFace.material.emissiveIntensity = 1.25 + Math.sin(t*7)*0.15;
+  storeLight.intensity = 1.6 + Math.sin(t*1.3)*0.15;
+  storeLight2.intensity = 1.3 + Math.sin(t*1.7)*0.12;
+  lampLight.intensity = 0.85 + Math.sin(t*2.1)*0.08;
+
+  /* 交通信号灯 */
+  trafficT+=dt;
+  const tt=trafficT%12;
+  if(tt<5) setTraffic('g'); else if(tt<7) setTraffic('y'); else setTraffic('r');
+
+  controls.update();
+  composer.render();
+}
+animate();
+
+/* ---------- 尺寸自适应 ---------- */
+addEventListener('resize', ()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight);
+  outlinePass.resolution.x=innerWidth; outlinePass.resolution.y=innerHeight;
+});
+</script>
+</body>
+</html>

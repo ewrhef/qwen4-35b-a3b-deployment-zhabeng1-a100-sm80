@@ -1,0 +1,15 @@
+{"time":"2026-11-04T13:01:00.846530484+08:00","level":"WARN","msg":"bbr unavailable","current":"unknown","err":"exec: \"sysctl\": executable file not found in $PATH","kernel_msg":"","hint":"host must load the bbr module and expose writable /proc/sys; QUIC tunnel traffic does not use TCP CC"}
+{"time":"2026-11-04T13:01:00.847405317+08:00","level":"INFO","msg":"skystar relay listening","addr":"127.0.0.1:18080","upstream":"http://127.0.0.1:18000","vendor":"自然算力计算机科技工作室","model":"coder390","context":524288,"max_slots":1}
+{"time":"2026-11-04T13:01:00.848979917+08:00","level":"INFO","msg":"warmup ok","model":"coder390","ms":2}
+{"time":"2026-11-04T13:01:01.372014903+08:00","level":"INFO","msg":"brand injected into system message"}
+{"time":"2026-11-04T13:01:01.414192117+08:00","level":"INFO","msg":"proxy start","method":"POST","path":"/v1/chat/completions","req_bytes":186,"ip":"127.0.0.1","ip_src":"remote","rid":"req_3b9a48e724857f4d7cab4a75","effort":"","ua":"curl/8.5.0"}
+{"time":"2026-11-04T13:01:01.455252524+08:00","level":"INFO","msg":"proxy","method":"POST","path":"/v1/chat/completions","status":200,"bytes":298,"dur_ms":41,"ttft_ms":40,"rid":"req_3b9a48e724857f4d7cab4a75","req_bytes":186,"effort":"","summary_mode":false,"sse_gzip":false,"ip":"127.0.0.1","ip_src":"remote","cf_country":"","ua":"curl/8.5.0"}
+{"time":"2026-11-04T13:01:01.46071031+08:00","level":"INFO","msg":"brand injected into system message"}
+{"time":"2026-11-04T13:01:01.502187547+08:00","level":"INFO","msg":"proxy start","method":"POST","path":"/v1/chat/completions","req_bytes":193,"ip":"127.0.0.1","ip_src":"remote","rid":"req_fdaa9d52cd17ef39705eb477","effort":"","ua":"curl/8.5.0"}
+{"time":"2026-11-04T13:01:01.543222895+08:00","level":"INFO","msg":"proxy","method":"POST","path":"/v1/chat/completions","status":200,"bytes":298,"dur_ms":40,"ttft_ms":40,"rid":"req_fdaa9d52cd17ef39705eb477","req_bytes":193,"effort":"","summary_mode":false,"sse_gzip":false,"ip":"127.0.0.1","ip_src":"remote","cf_country":"","ua":"curl/8.5.0"}
+{"time":"2026-11-04T13:01:01.551693573+08:00","level":"INFO","msg":"brand injected into system message"}
+{"time":"2026-11-04T13:01:01.59319219+08:00","level":"INFO","msg":"proxy start","method":"POST","path":"/v1/chat/completions","req_bytes":200,"ip":"127.0.0.1","ip_src":"remote","rid":"req_02f1823fc321ca60200de5f9","effort":"","ua":"curl/8.5.0"}
+{"time":"2026-11-04T13:01:06.634319826+08:00","level":"INFO","msg":"proxy","method":"POST","path":"/v1/chat/completions","status":200,"bytes":525,"dur_ms":5041,"ttft_ms":3000,"rid":"req_02f1823fc321ca60200de5f9","req_bytes":200,"effort":"","summary_mode":false,"sse_gzip":true,"ip":"127.0.0.1","ip_src":"remote","cf_country":"","ua":"curl/8.5.0"}
+{"time":"2026-11-04T13:01:06.750933351+08:00","level":"INFO","msg":"brand injected into system message"}
+{"time":"2026-11-04T13:01:07.102605587+08:00","level":"WARN","msg":"prompt does not fit","prompt_tokens":1333374,"pool":738240}
+{"time":"2026-11-04T13:01:07.122681663+08:00","level":"INFO","msg":"shutting down"}

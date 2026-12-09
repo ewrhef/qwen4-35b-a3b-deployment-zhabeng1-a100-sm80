@@ -1,0 +1,45 @@
+# 相对 BUNDLE_A100_Qwen4_20261207.tar.gz 的差异清单
+
+基线包共 570 个文件。本增量包的全部文件均为本轮新增产物；基线中不存在同名文件，因此没有“覆盖基线原文件”的情况。
+
+## 新增源码/二进制
+
+- kernel/qwen4_sm80_ops_v6.cu
+- kernel/qwen4_sm80_ops_v6.so
+
+## 新增部署补丁（基线只有 .diff 片段，没有这些完整文件）
+
+- patches/qwen_sparse_attn_backend.py
+- patches/qwen4_fast_int8.py
+- patches/hc_mix.py
+- patches/hyperconnection.py
+- patches/kv_cache_hook.py
+- patches/w8a8_int8.py
+- patches/flash_attn/__init__.py
+
+## 新增启动/测试
+
+- scripts/serve_v6_fp8.sh
+- scripts/serve_v6_fp4_new.sh
+- scripts/serve_v6_dflash.sh
+- scripts/serve_v6_dflash4.sh
+- tests/test_v6_kernels.py
+- tests/perf_probe_v6.py
+- tests/run_quality_16.py
+
+## 新增实测/报告
+
+- docs/Qwen4_A100_v7_FINAL.md
+- logs/perf_probe_v6.json
+- logs/quality_k2_sglang.json
+- logs/sglang_v6_fp4_new.log
+- logs/v6_fp4_fa2s_boot.out
+- logs/v6_kernel_test_group.out
+- README_DELTA.md
+- MANIFEST.sha256（本包内所有文件的 sha256）
+- CHANGED_VS_BUNDLE.txt（本清单）
+
+## 未包含
+
+- 基线包中未改动的 570 个文件全部不包含。
+- QAPI 网关二进制/脚本属于上一阶段产物，不在本引擎增量包内。

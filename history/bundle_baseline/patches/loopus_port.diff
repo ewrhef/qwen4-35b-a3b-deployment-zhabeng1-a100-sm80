@@ -1,0 +1,68 @@
+--- /data/control/qwen4_loopus_port.py.bak.20261206	2026-12-06 17:20:11.560500811 +0000
++++ /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_loopus_port.py	2026-12-06 17:20:11.634212889 +0000
+@@ -242,36 +242,51 @@
+         """Merge the shared core LoRA into the p=0 modules (all passes alias them)."""
+         merged = 0
+ 
+-        def add_delta(w: torch.Tensor, row0: int, key: str):
++        def add_delta(m, row0: int, key: str):
++            w = m.weight
++            sc = getattr(m, "weight_scale", None)
+             A = self._lora[f"{key}.lora_A"].to(w.device, torch.float32)
+             B = self._lora[f"{key}.lora_B"].to(w.device, torch.float32)
+             d = (B @ A) * self.lora_scale
+-            if w.dtype != torch.bfloat16:
+-                raise RuntimeError(f"LoopUS merge needs BF16 weight for {key}, got {w.dtype}")
+-            w.data[row0: row0 + d.shape[0]].add_(d.to(torch.bfloat16))
++            n = d.shape[0]
++            if w.dtype == torch.bfloat16:
++                w.data[row0: row0 + n].add_(d.to(torch.bfloat16))
++                return
++            if w.dtype == torch.int8 and sc is not None:
++                rows = slice(row0, row0 + n)
++                wdeq = w.data[rows].float() * sc.data[rows].float()
++                wdeq = wdeq + d
++                amax = wdeq.abs().amax(dim=1, keepdim=True)
++                ns = (amax / 127.0).clamp(min=1e-8)
++                w.data[rows] = torch.round(wdeq / ns).clamp(-127, 127).to(torch.int8)
++                sc.data[rows] = ns.to(sc.data.dtype)
++                return
++            raise RuntimeError(
++                f"LoopUS merge unsupported weight for {key}: dtype={w.dtype} "
++                f"scale={None if sc is None else sc.dtype}")
+ 
+         for lid in range(self.loop_start, self.loop_end + 1):
+             layer = layers[lid]
+             p = f"base.model.layers.{lid}"
+             se = layer.mlp.shared_expert
+             inter = self._lora[f"{p}.mlp.shared_expert.gate_proj.lora_B"].shape[0]
+-            add_delta(se.gate_up_proj.weight, 0, f"{p}.mlp.shared_expert.gate_proj")
+-            add_delta(se.gate_up_proj.weight, inter, f"{p}.mlp.shared_expert.up_proj")
+-            add_delta(se.down_proj.weight, 0, f"{p}.mlp.shared_expert.down_proj")
++            add_delta(se.gate_up_proj, 0, f"{p}.mlp.shared_expert.gate_proj")
++            add_delta(se.gate_up_proj, inter, f"{p}.mlp.shared_expert.up_proj")
++            add_delta(se.down_proj, 0, f"{p}.mlp.shared_expert.down_proj")
+             merged += 3
+             if hasattr(layer, "linear_attn"):
+                 qkv = self._lora[f"{p}.linear_attn.in_proj_qkv.lora_B"].shape[0]
+-                add_delta(layer.linear_attn.in_proj_qkvz.weight, 0, f"{p}.linear_attn.in_proj_qkv")
+-                add_delta(layer.linear_attn.in_proj_qkvz.weight, qkv, f"{p}.linear_attn.in_proj_z")
+-                add_delta(layer.linear_attn.out_proj.weight, 0, f"{p}.linear_attn.out_proj")
++                add_delta(layer.linear_attn.in_proj_qkvz, 0, f"{p}.linear_attn.in_proj_qkv")
++                add_delta(layer.linear_attn.in_proj_qkvz, qkv, f"{p}.linear_attn.in_proj_z")
++                add_delta(layer.linear_attn.out_proj, 0, f"{p}.linear_attn.out_proj")
+                 merged += 3
+             else:
+                 q = self._lora[f"{p}.self_attn.q_proj.lora_B"].shape[0]
+                 kk = self._lora[f"{p}.self_attn.k_proj.lora_B"].shape[0]
+-                add_delta(layer.qkv_proj.weight, 0, f"{p}.self_attn.q_proj")
+-                add_delta(layer.qkv_proj.weight, q, f"{p}.self_attn.k_proj")
+-                add_delta(layer.qkv_proj.weight, q + kk, f"{p}.self_attn.v_proj")
+-                add_delta(layer.o_proj.weight, 0, f"{p}.self_attn.o_proj")
++                add_delta(layer.qkv_proj, 0, f"{p}.self_attn.q_proj")
++                add_delta(layer.qkv_proj, q, f"{p}.self_attn.k_proj")
++                add_delta(layer.qkv_proj, q + kk, f"{p}.self_attn.v_proj")
++                add_delta(layer.o_proj, 0, f"{p}.self_attn.o_proj")
+                 merged += 4
+         self._lora.clear()
+         logger.info("[LoopUS] merged %d BF16 core LoRA deltas into L%d..L%d (scale=%.2f)",

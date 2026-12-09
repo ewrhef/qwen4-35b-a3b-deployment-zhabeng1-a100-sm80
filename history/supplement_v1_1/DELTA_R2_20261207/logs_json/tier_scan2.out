@@ -1,0 +1,28 @@
+=== TIERSCAN2 START 03:29:39 ===
+launched tag=t2_256_64_128 alg=none
+READY 80s
+health=200
+78503 MiB, 86.72 W
+anon=5039255552
+oom_kill 0
+[2026-12-07 03:30:52 PID109370] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 03:30:57 PID109370] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.31 GB
+PREFILL_EXACT 4096: tokens=4096 ttft=1.84s -> 2229 tok/s
+PREFILL_EXACT 8192: tokens=8192 ttft=0.68s -> 12076 tok/s
+saved /data/logs/prefill_t2_256_64_128.json
+PREFILL_EXACT 4096: tokens=4096 ttft=1.84s -> 2229 tok/s
+PREFILL_EXACT 8192: tokens=8192 ttft=0.68s -> 12076 tok/s
+launched tag=t2_128_64_128 alg=none
+READY 80s
+health=200
+78503 MiB, 86.72 W
+anon=5042384896
+oom_kill 0
+[2026-12-07 03:32:19 PID110092] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 03:32:24 PID110092] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.31 GB
+PREFILL_EXACT 4096: tokens=4096 ttft=1.47s -> 2785 tok/s
+PREFILL_EXACT 8192: tokens=8192 ttft=0.70s -> 11646 tok/s
+saved /data/logs/prefill_t2_128_64_128.json
+PREFILL_EXACT 4096: tokens=4096 ttft=1.47s -> 2785 tok/s
+PREFILL_EXACT 8192: tokens=8192 ttft=0.70s -> 11646 tok/s
+=== TIERSCAN2 DONE 03:32:35 ===

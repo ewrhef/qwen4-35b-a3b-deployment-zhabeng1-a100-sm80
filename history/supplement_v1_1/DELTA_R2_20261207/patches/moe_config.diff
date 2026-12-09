@@ -1,0 +1,11 @@
+--- /data/control/fused_moe_triton_config.py.bak2	2026-12-07 02:19:38.419260752 +0000
++++ /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe_triton_config.py	2026-12-07 02:19:38.485491068 +0000
+@@ -69,7 +69,7 @@
+     kernel on a given batch size bs, the closest batch size in the grid should
+     be picked and the associated configuration chosen to invoke the kernel.
+     """
+-    if get_exec().deterministic.enable_deterministic_inference:
++    if get_exec().deterministic.enable_deterministic_inference and os.environ.get("SGLANG_MOE_CONFIG_FORCE","0") != "1":
+         logger.warning(
+             "Deterministic inference is enabled, using default MoE kernel config."
+         )

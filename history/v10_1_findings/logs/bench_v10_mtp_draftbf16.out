@@ -1,0 +1,59 @@
+=== [0] Warmup (1x short + 1x 8K) ===
+
+=== [1] Single-stream Decode (Synthetic 512 + Real Chinese + Real Code) ===
+  [BS1_SYNTH] median=241.3 t/s (runs=[241.3, 241.4, 241.3], accept_len=3.85)
+  [BS1_REAL_ZH] median=152.3 t/s (runs=[152.3, 159.4, 152.2], accept_len=2.34)
+  [BS1_REAL_CODE] median=161.7 t/s (runs=[155.5, 161.7, 164.7], accept_len=2.49)
+
+=== [2] Concurrency Scaling ===
+  [C4] median=442.9 t/s (runs=[442.9, 522.9, 441.0], accept_len=3.88)
+  [C8] median=504.7 t/s (runs=[481.8, 504.7, 509.2], accept_len=3.46)
+  [C16] median=586.0 t/s (runs=[509.7, 589.6, 586.0], accept_len=3.5)
+  [C32] median=523.8 t/s (runs=[511.2, 523.8, 526.5], accept_len=3.47)
+
+=== [3] 7-Point Warm Prefill Curve ===
+  [Prefill    1024] e2e=0.266s -> 3,845.1 tok/s
+  [Prefill    4096] e2e=0.349s -> 11,729.2 tok/s
+  [Prefill    8192] e2e=0.658s -> 12,452.1 tok/s
+    -> 8K MFU: 108.2 TFLOPS | 21.2% (vs 510.3T) | 17.34% (vs 624T)
+Traceback (most recent call last):
+  File "/opt/sglang_a100/bench_v10_all.py", line 199, in <module>
+    main()
+  File "/opt/sglang_a100/bench_v10_all.py", line 181, in main
+    report["prefill"].append(run_prefill(p))
+                             ^^^^^^^^^^^^^^
+  File "/opt/sglang_a100/bench_v10_all.py", line 113, in run_prefill
+    res = gen_one({"input_ids": ids, "sampling_params": {"max_new_tokens": 1, "temperature": 0.0}}, timeout=3600)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang_a100/bench_v10_all.py", line 44, in gen_one
+    d, wall = post("/generate", payload, timeout=timeout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang_a100/bench_v10_all.py", line 31, in post
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 1352, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/http/client.py", line 1395, in getresponse
+    response.begin()
+  File "/opt/conda/lib/python3.11/http/client.py", line 325, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/http/client.py", line 294, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response

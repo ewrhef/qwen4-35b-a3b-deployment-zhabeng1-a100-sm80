@@ -1,0 +1,46 @@
+installed: /opt/qwen4_sm80_ops_v4.so
+installed: /opt/qwen4_sm80_ops_v6.so
+backup: /opt/sglang-venv/lib/python3.11/site-packages/flashinfer/data/include/flashinfer/sampling.cuh -> /opt/sglang-venv/lib/python3.11/site-packages/flashinfer/data/include/flashinfer/sampling.cuh.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/flashinfer/data/include/flashinfer/sampling.cuh
+backup: /opt/sglang-venv/lib/python3.11/site-packages/sglang/kernels/ops/gemm/hc_mix.py -> /opt/sglang-venv/lib/python3.11/site-packages/sglang/kernels/ops/gemm/hc_mix.py.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/kernels/ops/gemm/hc_mix.py
+backup: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/arg_groups/kv_cache_hook.py -> /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/arg_groups/kv_cache_hook.py.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/arg_groups/kv_cache_hook.py
+backup: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qsa/kernel.py -> /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qsa/kernel.py.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qsa/kernel.py
+backup: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qsa/qsa_indexer.py -> /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qsa/qsa_indexer.py.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qsa/qsa_indexer.py
+backup: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qwen_sparse_attn_backend.py -> /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qwen_sparse_attn_backend.py.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qwen_sparse_attn_backend.py
+backup: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/hyperconnection.py -> /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/hyperconnection.py.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/hyperconnection.py
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=1024,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True.json
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=1024,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True_down.json
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=2048,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True.json
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=2048,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True_down.json
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=512,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True.json
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=512,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True_down.json
+backup: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe_triton_config.py -> /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe_triton_config.py.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe_triton_config.py
+backup: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/quantization/w8a8_int8.py -> /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/quantization/w8a8_int8.py.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/quantization/w8a8_int8.py
+backup: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner.py -> /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner.py.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner.py
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_fast_int8.py
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_loopus_port.py
+backup: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/speculative/eagle_worker_v2.py -> /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/speculative/eagle_worker_v2.py.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/speculative/eagle_worker_v2.py
+backup: /opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py -> /opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py.bak.delta_v8_20261208
+installed: /opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py
+installed: /opt/sglang_a100/perf_probe_v6.py
+installed: /opt/sglang_a100/qwen4_sm80_ops_v4.cu
+installed: /opt/sglang_a100/qwen4_sm80_ops_v6.cu
+installed: /opt/sglang_a100/run_quality_16.py
+installed: /opt/sglang_a100/serve_mtp_1m.sh
+installed: /opt/sglang_a100/serve_v6_dflash.sh
+installed: /opt/sglang_a100/serve_v6_dflash4.sh
+installed: /opt/sglang_a100/serve_v6_fp4.sh
+installed: /opt/sglang_a100/serve_v6_fp4_new.sh
+installed: /opt/sglang_a100/serve_v6_fp8.sh
+installed: /opt/sglang_a100/test_v6_kernels.py
+APPLY_OK

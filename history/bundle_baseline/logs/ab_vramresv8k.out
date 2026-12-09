@@ -1,0 +1,21 @@
+[13:43:46] STATE=testing tag=vramresv8k extra=["--vram-reserve-mib","8192"]
+applied extra: ['--vram-reserve-mib', '8192']
+gpu_after_stop=431 MiB
+[13:44:20] ready_s=29
+http=200 wall=61.113224
+req_elapsed_s=61
+strata serve: prompt 179982 tokens = 0 reused + 179982 read in 58183 ms (3093.4 tok/s), 200 generated in 2421 ms (82.6 tok/s), drafts accepted 88 of 121, 6 checkpoints
+strata serve: resident RAM: 3.26 GiB of experts in RAM, 0 exchanged with the VRAM tier, 0 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 53194 blobs, files 0 blobs 21392.9 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 39982.7 MB from storage (434 major faults) for 21392.9 MB of expert reads
+anon 5237334016
+file 5769170944
+oom_kill 0
+[13:45:21] STATE=restoring
+[13:45:54] restored_ready_s=28
+RESTORED=28
+{"status": "ok", "max_context": 1048576, "model": "qwen4-35b-a3b-ud-q4_k_xl", "family": "qwen4", "images": true, "api_key": false, "image_generation": false, "loaded": true, "service": "strata"}
+{"context":1048576,"engine":"up","engine_ms":1,"inflight":0,"model":"qwen4-35b-a3b-ud-q4_k_xl","pool_tokens":0,"status":"ready","uptime_s":18884}
+
+[13:45:54] STATE=done
+DONE 2026-12-05T13:45:54

@@ -1,0 +1,378 @@
+diff --git a/docs/SETTINGS.md b/docs/SETTINGS.md
+index 5a6bf615897..8f5e9b904d6 100644
+--- a/docs/SETTINGS.md
++++ b/docs/SETTINGS.md
+@@ -34,6 +34,7 @@ Off unless you set them. The last column says where each one is described.
+ | `STRATA_BATCH_MTP` | on / off | NVIDIA and AMD, Intel Arc | [BATCHING.md](BATCHING.md) |
+ | `STRATA_BATCH_MTP_ATTN_SLOTS` | number | NVIDIA and AMD | - |
+ | `STRATA_BATCH_MTP_FUSED` | on / off | NVIDIA and AMD | - |
++| `STRATA_BATCH_MTP_WIDE` | on / off | NVIDIA and AMD | - |
+ | `STRATA_BATCH_QSA_STREAM_OPT` | on / off | NVIDIA and AMD | - |
+ | `STRATA_BATCH_SIDE_MIXER` | on / off | NVIDIA and AMD | - |
+ | `STRATA_BATCH_YIELD_CHUNKS` | number | NVIDIA and AMD | [BATCHING.md](BATCHING.md) |
+diff --git a/engine/include/strata/kernels/kv_stream.hpp b/engine/include/strata/kernels/kv_stream.hpp
+index a689675d19a..056759b4a30 100644
+--- a/engine/include/strata/kernels/kv_stream.hpp
++++ b/engine/include/strata/kernels/kv_stream.hpp
+@@ -92,7 +92,7 @@ void kv_stream_resolve(const KvStreamMap& m, const QsaAttnPools& slots, const Kv
+ /// Multi-slot grouped KV resolve: resolves up to kKvResolveMaxGroups distinct streamed slots in
+ /// one resolve launch (`grid = ng`) and one copy launch (`grid = (copy_x, ng)`). Every group in `g` MUST name a
+ /// distinct KvStreamMap (cross-slot disjointness) and satisfy `ntok[i] * max_pages_per_q <= map[i].n_slots`.
+-inline constexpr int kKvResolveMaxGroups = 8;
++inline constexpr int kKvResolveMaxGroups = kWindowMaxT;
+ struct KvResolveGroups {
+     KvStreamMap  map[kKvResolveMaxGroups] = {};
+     QsaAttnPools slots[kKvResolveMaxGroups] = {};
+diff --git a/engine/include/strata/kernels/qsa_decode_attn.hpp b/engine/include/strata/kernels/qsa_decode_attn.hpp
+index d7747ba487e..b3e7849e0bf 100644
+--- a/engine/include/strata/kernels/qsa_decode_attn.hpp
++++ b/engine/include/strata/kernels/qsa_decode_attn.hpp
+@@ -15,6 +15,7 @@
+ #pragma once
+ 
+ #include "strata/kernels/qsa.hpp"
++#include "strata/kernels/window_limits.hpp"
+ 
+ #include <cstdint>
+ 
+@@ -33,7 +34,7 @@ struct QsaAttnPools {
+ };
+ 
+ /// Batch windows: every query's own K/V pools - query z reads p[z] (z < n).  n = 0: the call's one `pools`.
+-inline constexpr int kAttnRowsMax = 8;
++inline constexpr int kAttnRowsMax = kWindowMaxT;
+ struct QsaAttnPoolsRows {
+     QsaAttnPools p[kAttnRowsMax];
+     int n = 0;
+diff --git a/engine/include/strata/kernels/qsa_select.hpp b/engine/include/strata/kernels/qsa_select.hpp
+index 8647bf34dbd..ab5a8d2a7bc 100644
+--- a/engine/include/strata/kernels/qsa_select.hpp
++++ b/engine/include/strata/kernels/qsa_select.hpp
+@@ -18,6 +18,7 @@
+ #pragma once
+ 
+ #include "strata/kernels/qsa.hpp"
++#include "strata/kernels/window_limits.hpp"
+ 
+ #include <cstdint>
+ 
+@@ -49,7 +50,7 @@ bool qsa_block_scores_slots(const float* const* pooled, const float* const* dead
+ /// Slot-grouped block scores: contiguous queries of the same slot share one read of that slot's
+ /// `pooled`/`dead` keys across all `ntok[g]` rows in a single launch (`grid = (256, ng)`), bitwise identical to
+ /// per-query `qsa_block_scores`. Sized well under Ampere sm_86's 4 KB pass-by-value kernel parameter limit.
+-inline constexpr int kScoreMaxGroups = 8;
++inline constexpr int kScoreMaxGroups = kWindowMaxT;
+ struct QsaScoreGroups {
+     const float* pooled[kScoreMaxGroups] = {};
+     const float* dead[kScoreMaxGroups] = {};
+diff --git a/engine/include/strata/kernels/verify_kernels.hpp b/engine/include/strata/kernels/verify_kernels.hpp
+index fd375a79a5e..ae945d7669b 100644
+--- a/engine/include/strata/kernels/verify_kernels.hpp
++++ b/engine/include/strata/kernels/verify_kernels.hpp
+@@ -48,15 +48,16 @@ void gdn_ab_multi(const float* x, const uint16_t* w_alpha, const uint16_t* w_bet
+ /// The recurrence + output norm for T tokens (h = (T, conv_channels) as q|k|v, gate/beta (T, h_v), z/y
+ /// (T, value_dim)).  With `n_keep == nullptr` the state is read and NOT written (verify); otherwise the first
+ /// *n_keep tokens are run and the state is written (commit; `y` may be scratch).  Bitwise `fused_gdn_step_norm`.
+-/// Batch windows: up to 8 slot groups in one launch - group i is rows [first[i], first[i] + ntok[i]) of the
++/// Batch windows: up to kVerifyMaxT slot groups in one launch - group i is rows [first[i], first[i] + ntok[i]) of the
+ /// window's buffers, recurring over its own slot's state[i] (and committing keep[i] tokens when keep is given).
+ struct GdnGroups {
+-    float* state[8] = {};
+-    const int32_t* keep[8] = {};
+-    int first[8] = {};
+-    int ntok[8] = {};
++    float* state[kVerifyMaxT] = {};
++    const int32_t* keep[kVerifyMaxT] = {};
++    int first[kVerifyMaxT] = {};
++    int ntok[kVerifyMaxT] = {};
+     int n = 0;
+ };
++static_assert(sizeof(GdnGroups) <= 2048, "sm_86 4KB kernel param limit");
+ /// gdn_step_norm_multi over several slots' groups at once (the generic kernel, grid.y = group; per group the
+ /// same arithmetic as one call each: bit-identical).  `commit`: every group keeps *keep[i] tokens, no outputs used.
+ void gdn_step_norm_groups(const GdnGroups& groups, const float* h, int conv_channels, const float* gate, const float* beta,
+diff --git a/engine/include/strata/program/batch_groups.hpp b/engine/include/strata/program/batch_groups.hpp
+index bca63e4ce98..fbbf9d83d46 100644
+--- a/engine/include/strata/program/batch_groups.hpp
++++ b/engine/include/strata/program/batch_groups.hpp
+@@ -18,11 +18,34 @@
+ #pragma once
+ 
+ #include <algorithm>
++#include <cstdint>
+ #include <cstdlib>
+ #include <cstring>
+ 
+ namespace strata::program::batch_groups {
+ 
++/// If piped drafting is unavailable, admissions may still run a plain batch window across all slots.
++inline int mtp_fallback_rows(int slots, int groups, int narrow, int wide) {
++    return groups > 1 ? std::max(narrow, std::min(slots, wide)) : narrow;
++}
++
++/// Opt-in wide DFlash2 can fill the whole verifier window; native MTP keeps its existing reservation.
++inline int wide_batch_rows(bool df2, int spec, int slots, int wide) {
++    return df2 ? wide : std::min(std::max(spec, 2 * slots), wide);
++}
++
++/// Limit each slot to proposals the drafter actually generated and to its remaining budgets.
++inline int df2_extra_rows(int spare, int active, int ordinal, int max_drafts, int configured_drafts,
++                          int64_t remaining_output, int64_t remaining_context, int requested_cap) {
++    if (active <= 0) return 0;
++    int want = spare / active + (ordinal < spare % active ? 1 : 0);
++    want = std::min(want, std::min(max_drafts, configured_drafts));
++    want = (int) std::min<int64_t>(want, std::max<int64_t>(0, remaining_output));
++    want = (int) std::min<int64_t>(want, std::max<int64_t>(0, remaining_context));
++    return std::min(want, requested_cap);
++}
++
++
+ /// STRATA_PIPE_ADAPT_EVERY=auto: the interval follows what the rounds find (pipe_adapt_next), from kPipeAdaptStart.
+ /// (The floor is where a fixed interval measured best on 2x RTX 3090 with two conversations whose experts do not all
+ /// fit beside the slots, so every round came back full: 16 lost to 32 by the rounds' own time, 64 was 3% behind.)
+@@ -41,6 +64,10 @@ inline int pipe_adapt_every(const char* value) {
+ /// An opt-in switch of the slot read (STRATA_SLOT_READ, STRATA_SLOT_READ_WIDE, STRATA_SLOT_READ_AHEAD): on only when set to something
+ /// that is not "0" (unset and empty are off).  The PRs #5866 / #5868 had the wide and ahead reads on unless "0".
+ inline bool switch_on(const char* value) { return value != nullptr && value[0] != '\0' && value[0] != '0'; }
++/// Preserve an explicit self-commit setting; otherwise an explicit pipeline request takes precedence over defaults.
++inline bool disable_default_self_commit(const char* piped, const char* self_commit) {
++    return switch_on(piped) && self_commit == nullptr;
++}
+ /// The wide read (a slot alone in its group takes the group's whole window) needs the slot read itself.
+ inline bool slot_read_wide_on(const char* slot_read, const char* wide) { return switch_on(slot_read) && switch_on(wide); }
+ /// The read ahead (the next window of a read goes behind the one in flight) needs the wide read.
+diff --git a/engine/src/core/verify.cpp b/engine/src/core/verify.cpp
+index a87f284ee92..0f87a03b0fd 100644
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -1999,7 +1999,7 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+                 }
+                 }
+                 // the recurrence from the untouched state over tokens [0, te); outputs only for this group's
+-                if (batch_rec_ && g_batch_gdn_groups && te - tb <= 8) {
++                if (batch_rec_ && g_batch_gdn_groups && te - tb <= strata::kernels::kVerifyMaxT) {
+                     strata::kernels::GdnGroups gg;
+                     for (int t = tb; t < te;) {
+                         const int first = t;
+@@ -4787,7 +4787,7 @@ bool Verifier::capture_commit_batch(const int* rows, int S, int hbase, std::stri
+                 if (!wnm) { ok = false; break; }
+                 // STRATA_BATCH_GDN_GROUPS=1: one-row groups (no --batch-mtp proposals) commit their recurrence
+                 // in one launch for all slots; the conv commits stay per slot
+-                bool one_row = S <= 8;
++                bool one_row = S <= strata::kernels::kVerifyMaxT;
+                 for (int t = 1; one_row && t < S; ++t) one_row = rows[t] != rows[t - 1];
+                 strata::kernels::GdnGroups gg;
+                 for (int t = 0; t < S;) {
+diff --git a/engine/src/kernels/batch_rows_parity.cpp b/engine/src/kernels/batch_rows_parity.cpp
+index 51a0554f03d..eeaa01d2728 100644
+--- a/engine/src/kernels/batch_rows_parity.cpp
++++ b/engine/src/kernels/batch_rows_parity.cpp
+@@ -148,7 +148,7 @@ void attn_case(int rows, bool int8) {
+         for (int64_t i = 0; i < pages; ++i) table[i] = (int32_t) i;
+         std::shuffle(table.begin(), table.end(), rng);   // each row's pool has its own page order
+         pl.page_table = up(table);
+-        const int64_t nkv = 900 + 641 * r + (r % 2) * 3;
++        const int64_t nkv = 900 + 641 * (r % 6) + (r % 2) * 3;
+         const int64_t w = k::qsa_selection_width(nkv, s);
+         std::vector<int32_t> all((size_t) nkv);
+         for (int64_t c = 0; c < nkv; ++c) all[c] = (int32_t) c;
+@@ -261,6 +261,7 @@ int main() {
+         attn_case(r, true);
+         attn_case(r, false);
+     }
++    if (k::kAttnRowsMax >= 16) { attn_case(16, true); attn_case(16, false); }
+     gdn_case({1}, false);
+     gdn_case({1, 1, 1, 1}, false);
+     gdn_case({2, 2, 2, 2}, false);
+@@ -269,6 +270,10 @@ int main() {
+     gdn_case({1}, true);
+     gdn_case({1, 1, 1, 1}, true);
+     gdn_case({1, 1, 1, 1, 1, 1, 1, 1}, true);
++    if (k::kVerifyMaxT >= 16) {
++        gdn_case(std::vector<int>(16, 1), false);
++        gdn_case(std::vector<int>(16, 1), true);
++    }
+     std::printf("%s\n", bad ? "batch_rows_parity: FAILED" : "batch_rows_parity: ok");
+     return bad ? 1 : 0;
+ }
+diff --git a/engine/src/kernels/cuda/verify_kernels.cu b/engine/src/kernels/cuda/verify_kernels.cu
+index 9980f57fb50..dc362bd4d12 100644
+--- a/engine/src/kernels/cuda/verify_kernels.cu
++++ b/engine/src/kernels/cuda/verify_kernels.cu
+@@ -1296,7 +1296,7 @@ void gdn_ab_multi(const float* x, const uint16_t* w_alpha, const uint16_t* w_bet
+ void gdn_step_norm_groups(const GdnGroups& groups, const float* h, int conv_channels, const float* gate, const float* beta,
+                           const float* z, const float* gamma, float eps, float* y, int h_k, int h_v, bool commit,
+                           void* stream) {
+-    if (groups.n < 1 || groups.n > 8 || !h || !gate || !beta || !z || !gamma || !y || h_k <= 0 || h_v % h_k) {
++    if (groups.n < 1 || groups.n > kVerifyMaxT || !h || !gate || !beta || !z || !gamma || !y || h_k <= 0 || h_v % h_k) {
+         std::fprintf(stderr, "gdn_step_norm_groups: invalid arguments\n");
+         std::exit(1);
+     }
+diff --git a/engine/src/program/batch_groups_test.cpp b/engine/src/program/batch_groups_test.cpp
+index acb30648def..6e1c44f2b2d 100644
+--- a/engine/src/program/batch_groups_test.cpp
++++ b/engine/src/program/batch_groups_test.cpp
+@@ -11,6 +11,7 @@
+ //   7. STRATA_PIPE_ADAPT_EVERY=auto: starts at kPipeAdaptStart; a round that moved nearly all it may halves the
+ //      interval, one that moved little doubles it, both within kPipeAdaptMin..kPipeAdaptMax.
+ #include "strata/program/batch_groups.hpp"
++#include "strata/core/batch_rows.hpp"
+ 
+ #include <cstdio>
+ 
+@@ -32,6 +33,27 @@ bg::Input in(int batch, int stages) {
+ 
+ int main() {
+     std::printf("batch_groups_test\n");
++    check(bg::disable_default_self_commit("1", nullptr) && !bg::disable_default_self_commit("1", "1") &&
++          !bg::disable_default_self_commit("1", "0") && !bg::disable_default_self_commit("0", nullptr),
++          "pipeline request respects explicit self-commit");
++    check(bg::mtp_fallback_rows(16, 2, 8, 16) == 16 && bg::mtp_fallback_rows(32, 2, 8, 16) == 16 &&
++          bg::mtp_fallback_rows(4, 1, 8, 16) == 8, "fallback verifier capacity");
++    int rows[16]; int64_t pos[16] = {};
++    for (int i = 0; i < 16; ++i) rows[i] = i;
++    const int fallback = bg::mtp_fallback_rows(16, 2, 8, 16);
++    check(!strata::core::batch_rows_error(rows, 16, pos, 16, fallback, 0, true, 16) &&
++          !strata::core::batch_rows_error(rows + 8, 8, pos, 16, fallback, 8, true, 16),
++          "fallback verifier and handoff accept admissions and the second group");
++    check(bg::wide_batch_rows(true, 8, 4, 16) == 16, "wide DF2: four slots can use all 16 rows");
++    check(bg::wide_batch_rows(false, 8, 4, 16) == 8, "wide native MTP retains its prior reservation");
++    check(bg::wide_batch_rows(true, 8, 4, 8) == 8, "narrow build stays at eight rows");
++    for (int slot = 0; slot < 4; ++slot)
++        check(bg::df2_extra_rows(12, 4, slot, 7, 7, 100, 100, 99) == 3, "T16 DF2: each of four slots gets three proposals");
++    check(bg::df2_extra_rows(12, 4, 0, 7, 1, 100, 100, 99) == 1, "DF2 cannot consume proposals its configured drafter did not make");
++    check(bg::df2_extra_rows(12, 4, 0, 7, 7, 2, 100, 99) == 2, "DF2 respects remaining output");
++    check(bg::df2_extra_rows(12, 4, 0, 7, 7, 100, 1, 99) == 1, "DF2 respects remaining context");
++    check(bg::df2_extra_rows(12, 4, 0, 7, 7, 100, 100, 0) == 0, "DF2 respects explicit cap");
++    check(bg::df2_extra_rows(12, 0, 0, 7, 7, 100, 100, 99) == 0, "DF2 handles no active slots");
+     check(bg::auto_groups(0, 4) == 1, "auto: no layer split, one group");
+     check(bg::auto_groups(1, 2) == 2 && bg::auto_groups(1, 4) == 2 && bg::auto_groups(1, 3) == 1,
+           "auto: two GPUs, 2 groups when the slots divide by 2");
+diff --git a/engine/src/program/generate.cpp b/engine/src/program/generate.cpp
+index cb4752323c8..1618df8013a 100644
+--- a/engine/src/program/generate.cpp
++++ b/engine/src/program/generate.cpp
+@@ -3743,6 +3743,15 @@ int main(int argc, char** argv) {
+     // pipe or a file is block-buffered, so a program that dies loses every line it had already printed - which
+     // turns "it crashed at step 7" into "it crashed somewhere", and the difference is a debugging session.
+     std::setvbuf(stdout, nullptr, _IONBF, 0);
++    // A requested pipelined MTP window needs deferred commits. Keep an explicit
++    // self-commit choice, but prevent architecture defaults from silently overriding the request.
++    if (strata::program::batch_groups::disable_default_self_commit(std::getenv("STRATA_PIPED_MTP"), std::getenv("STRATA_BATCH_SELF_COMMIT"))) {
++#if defined(_WIN32)
++        _putenv_s("STRATA_BATCH_SELF_COMMIT", "0");
++#else
++        setenv("STRATA_BATCH_SELF_COMMIT", "0", 0);
++#endif
++    }
+ #if defined(STRATA_USE_HIP) && defined(__linux__)
+     // #4866 (PR #4867): keep the kernel's NUMA scanner off the memory the GPU reads, before any thread is made or anything allocated
+     // (include/strata/platform/numa_balancing.hpp: it evicted the GPU queues for minutes per start on a two-socket host).  AMD only:
+@@ -8051,10 +8060,15 @@ int main(int argc, char** argv) {
+     // STRATA_PIPED_MTP, a group's rows: its slots, each its token and its proposals ((slots) * (1 + proposals), one slot
+     // per group = at most --spec rows).  A function, not a number: --batch (the slots that fit) and the groups are final
+     // only after this point, at the verifiers' init, and the plain value must stay what it was there.
++    auto batch_mtp_wide = [&] {
++        const char* v = std::getenv("STRATA_BATCH_MTP_WIDE");
++        return batch_mtp && !piped_mtp && stages.empty() && strata::kernels::kVerifyMaxT > strata::kernels::kVerifyNarrowT &&
++               v != nullptr && v[0] != '\0' && v[0] != '0';
++    };
+     auto batch_max_t = [&]() -> int {
+-        // (--batch-mtp and STRATA_PIPED_MTP draft with the draft layer's kernels, built for the narrow window: their windows
+-        // stay at most kVerifyNarrowT rows; only the plain batch windows are wide)
+-        if (batch_mtp && !piped_mtp) return (int) strata::kernels::kVerifyNarrowT;
++        if (batch_mtp_wide()) return strata::program::batch_groups::wide_batch_rows(batch_df2_wanted, o.spec, o.batch, (int) strata::kernels::kVerifyMaxT);
++        if (batch_mtp && !piped_mtp)
++            return strata::program::batch_groups::mtp_fallback_rows(o.batch, o.batch_groups, strata::kernels::kVerifyNarrowT, strata::kernels::kVerifyMaxT);
+         const int plain = std::max(o.spec, std::min(o.batch, (int) strata::kernels::kVerifyMaxT));
+         const int group_rows = (piped_mtp && o.batch_groups > 1 && o.batch > 0)
+             ? std::min<int>(strata::kernels::kVerifyNarrowT, pm_group_rows()) : 0;
+@@ -13341,7 +13355,7 @@ int main(int argc, char** argv) {
+         // prompt-lookup window longer than that (--lookup-max-t) the other)
+         const size_t kHistSlots = (size_t) kPenaltyWindowCap *
+             (size_t) (o.lookup_max_t > (int) strata::kernels::kVerifyNarrowT ? strata::kernels::kVerifyLongT
+-                      : o.batch > strata::kernels::kVerifyNarrowT ? strata::kernels::kVerifyMaxT : strata::kernels::kVerifyNarrowT);
++                      : o.batch > strata::kernels::kVerifyNarrowT || batch_mtp_wide() ? strata::kernels::kVerifyMaxT : strata::kernels::kVerifyNarrowT);
+         int32_t* d_hist = nullptr;
+         std::vector<int32_t> hist_stage(kHistSlots, -1);
+         const int hist_dev = last_st ? last_st->dev : -1;   // with the head: the last stage's device
+@@ -13421,7 +13435,7 @@ int main(int argc, char** argv) {
+             // (STRATA_PIPED_MTP: per slot its token and its drafts, pm_slot_rows(); a group's rows, pm_group_rows(), are
+             // more than its slots' with STRATA_SLOT_READ_WIDE)
+             const int hrows = piped_mtp ? std::max<int>(strata::kernels::kVerifyNarrowT, pm_group_rows() * std::max(1, o.batch_groups))
+-                            : !batch_mtp && o.batch_groups > 1 ? std::max<int>(strata::kernels::kVerifyNarrowT, o.batch)
++                            : o.batch_groups > 1 ? std::max<int>(strata::kernels::kVerifyNarrowT, o.batch)
+                             : !batch_mtp ? std::max<int>(strata::kernels::kVerifyNarrowT,
+                                                          std::min<int>(o.batch, strata::kernels::kVerifyMaxT))
+                                          : strata::kernels::kVerifyNarrowT;
+@@ -17255,8 +17269,7 @@ int main(int argc, char** argv) {
+             static size_t next_slot = 0;
+             // Each MTP slot uses two rows; rotate slots when more than four are active.
+             int A = 0;
+-            // (--batch-mtp: two rows a slot, at most kVerifyNarrowT; the plain windows hold up to kVerifyMaxT)
+-            const int win_cap = batch_mtp ? (int) strata::kernels::kVerifyNarrowT : (int) strata::kernels::kVerifyMaxT;
++            const int win_cap = batch_mtp ? batch_max_t() : (int) strata::kernels::kVerifyMaxT;
+             int nrow[strata::kernels::kVerifyMaxT] = {};   // the rows slot a (the a-th active) holds: its token and its drafts
+             // DFlash2 slots: the rows beyond one a slot are SPARE; they carry the slots' drafts, shared evenly in slot order (so the layout of a window
+             // depends on which slots are active, not on the drafts: the captured batch graphs are reused).  More slots than rows: no drafts, the slots
+@@ -17269,11 +17282,11 @@ int main(int argc, char** argv) {
+                 const int spare = std::max(0, win_cap - nact);
+                 for (int k = 0; k < nact && nact > 0; ++k) {
+                     const BSlot& q = bs[(size_t) act_ids[k]];
+-                    int want = spare / nact + (k < spare % nact ? 1 : 0);
+-                    want = std::min(want, (int) strata::core::Dflash2Drafter::kDrafts);
+-                    want = std::min<int>(want, (int) std::max<int64_t>(0, strata::core::slot_cap(q.max_new, q.hold) - q.produced - 1));
+-                    want = std::min<int>(want, (int) std::max<int64_t>(0, (int64_t) o.max_context - q.p - 2));
+-                    want = std::min(want, df2_cap);
++                    const int configured = (o.mtp_max_t > 0 ? std::min(o.mtp_max_t, o.spec) : o.spec) - 1;
++                    int want = strata::program::batch_groups::df2_extra_rows(
++                        spare, nact, k, (int) strata::core::Dflash2Drafter::kDrafts, configured,
++                        strata::core::slot_cap(q.max_new, q.hold) - q.produced - 1,
++                        (int64_t) o.max_context - q.p - 2, df2_cap);
+                     if (q.draft_ready && df2_conf > 0.0) {   // a draft row is worth its cost where the chain so far is likely: the product of the selector's probabilities
+                         double chain = 1.0;
+                         int keep_n = 0;
+diff --git a/terminal/data/settings-register.json b/terminal/data/settings-register.json
+index ac5562ae29a..8d052635148 100644
+--- a/terminal/data/settings-register.json
++++ b/terminal/data/settings-register.json
+@@ -2766,6 +2766,39 @@
+    "retire_after": "",
+    "retired_in": ""
+   },
++  {
++   "name": "STRATA_BATCH_MTP_WIDE",
++   "backends": [
++    "cuda-hip"
++   ],
++   "reads": [
++    {
++     "file": "engine/src/program/generate.cpp",
++     "line": 8064,
++     "backend": "cuda-hip",
++     "fn": "getenv"
++    }
++   ],
++   "parse": "string",
++   "default_state": null,
++   "code_default": null,
++   "engine_sets": [],
++   "engine_defaults": [],
++   "launch_files": [],
++   "launch_sets": [],
++   "launch_reads": [],
++   "doc_mentions": [],
++   "first_commit": null,
++   "first_date": null,
++   "since": null,
++   "last_commit": null,
++   "last_date": null,
++   "status": "opt-in",
++   "owner": "program",
++   "note": "Opt-in with STRATA_WINDOW_MAX_T=16: use wide serial batch-MTP or DFlash2 windows on one device; per-slot native MTP drafts remain narrow.",
++   "retire_after": "",
++   "retired_in": ""
++  },
+   {
+    "name": "STRATA_BATCH_QSA_STREAM_OPT",
+    "backends": [

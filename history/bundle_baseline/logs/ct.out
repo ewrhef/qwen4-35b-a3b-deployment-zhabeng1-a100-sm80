@@ -1,0 +1,10 @@
+A import ok
+B weights ok
+  M=1 kernel ok mean=420.0000
+  bitwise True
+  cosine=0.999780 rel=0.02095 max=44.0000
+  59.3 us/call -> 56L 3.32 ms ; BW 425 GB/s
+  M=16 kernel ok mean=476.0000
+  bitwise True
+  cosine=0.999791 rel=0.02045 max=65.0000
+  507.4 us/call -> 56L 28.41 ms ; BW 50 GB/s

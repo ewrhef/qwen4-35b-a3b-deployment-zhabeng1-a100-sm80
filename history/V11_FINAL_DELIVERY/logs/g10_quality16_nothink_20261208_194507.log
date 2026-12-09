@@ -1,0 +1,17 @@
+PASS health :: health=200 info_len=1425
+PASS tool_weather_single :: name=get_weather args={"city": "Paris"}
+PASS tool_weather_zh :: name=get_weather args={"city": "北京"}
+PASS tool_search :: name=web_search args={"query": "Strata engine benchmarks"}
+PASS tool_calc :: name=calculator args={"expression": "17*23"}
+PASS tool_multiturn :: name=get_weather args={"city": "Paris"}
+PASS tool_no_call :: content='2'
+FAIL markup_weather :: calls=['get_weather'] content='<tool_call>\n<function=get_weather>\n<parameter=city>\n巴黎\n</parameter>\n</function>\n</tool_call>'
+PASS markup_search :: name=web_search args={"query": "Strata engine benchmarks\n</parameter>\n</function>\n</tool_call>"}
+PASS markup_calc :: name=calculator args={"expression": "17*23\n</parameter>\n</function>\n</tool_call>"}
+PASS markup_zh :: name=get_weather args={"city": "上海\n</parameter>\n</function>\n</tool_call>"}
+PASS markup_parallel :: tool_call_count=2
+PASS code_binary_search :: len=293 asserts_ok
+PASS code_closure :: len=2351
+PASS math_17x23 :: content='391'
+PASS identity :: content='我是通义千问，由阿里巴巴集团研发的大语言模型。'
+RESULT 15/16 -> /opt/logs/quality_k2_sglang.json

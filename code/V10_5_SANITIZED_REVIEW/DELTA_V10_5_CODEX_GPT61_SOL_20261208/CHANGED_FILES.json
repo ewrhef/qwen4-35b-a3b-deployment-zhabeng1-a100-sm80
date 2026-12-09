@@ -1,0 +1,62 @@
+{
+  "package": "DELTA_V10_5_CODEX_GPT61_SOL_20261208",
+  "baseline": "review_v10_5/V10_4_REVIEW_BASELINE.zip",
+  "baseline_sha256": "f8aff430a1234b819c1760da9a7a4157e67a96cbd30df45b66a306dc88a06670",
+  "files": [
+    {
+      "path": "INDEPENDENT_REVIEW_20261208.md",
+      "sha256": "5ea2343b29f09f707325cfbea1e5b82728628ea955e27a7e7c9156747e4b7b36",
+      "bytes": 17325
+    },
+    {
+      "path": "code_to_review_and_optimize/scripts/bench_v10_all.py",
+      "sha256": "58fa4e896e59cbfec023ebdfd7f6361373ff874614e0e904a9f60db4af043faa",
+      "bytes": 38930
+    },
+    {
+      "path": "code_to_review_and_optimize/scripts/diag_v10_ground_truth.py",
+      "sha256": "a1c32caee16f3225a086a6a2b77ef6b086f942035b521eb94a200e3e8e64a235",
+      "bytes": 6412
+    },
+    {
+      "path": "code_to_review_and_optimize/scripts/probe_fp4_kv_sm80.py",
+      "sha256": "90ec2a53802c1062508b6efba3788f89ec53c425a0e851a84a37d46c8129478e",
+      "bytes": 22209
+    },
+    {
+      "path": "code_to_review_and_optimize/scripts/test_v10_kernels.py",
+      "sha256": "2881d7b3820f40daf3e15b2a3002306469b83f02499c4d6e2bdb683d56e7483a",
+      "bytes": 36123
+    },
+    {
+      "path": "code_to_review_and_optimize/scripts/verify_mtp_equiv.py",
+      "sha256": "bf82aa2810a0181a527e352a28f50be89fd329af864d7dc852e95719d2d86326",
+      "bytes": 17528
+    },
+    {
+      "path": "code_to_review_and_optimize/sglang_patches/qwen4_fast_int8.py",
+      "sha256": "894aa67feef2ce7d9d72819418442c6501f5b81abfb416330a7e767d89d26d7d",
+      "bytes": 21543
+    },
+    {
+      "path": "tests/test_bench_v105.py",
+      "sha256": "85291041f94b30573139bd94db5895bea752a7258bbd857d7a603856d267341e",
+      "bytes": 23025
+    },
+    {
+      "path": "tests/test_equivalence_v105.py",
+      "sha256": "2a26fcc2ff0b56f5209a39efc4436913a933cb77591b3576ba93d91c780ff298",
+      "bytes": 6713
+    },
+    {
+      "path": "tests/test_kernel_contracts_v105.py",
+      "sha256": "328fae9f8ce33c031cd5c999fced3960445dc21064d604d149ff0aaf1939e3fc",
+      "bytes": 14992
+    },
+    {
+      "path": "tests/test_runtime_v105.py",
+      "sha256": "7cc3d26d1d615f68e43fe6569a370a7231df4d621e2546af4418a3098d9b7686",
+      "bytes": 7257
+    }
+  ]
+}

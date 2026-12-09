@@ -1,0 +1,41 @@
+--- /data/control/fused_moe_triton_config.py.bak.20261206	2026-12-06 17:02:55.866980345 +0000
++++ /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe_triton_config.py	2026-12-06 17:03:24.805370734 +0000
+@@ -177,6 +177,28 @@
+     return None
+ 
+ 
++
++_MOE_FORCE_CACHE = None
++
++
++def _moe_force_cfg():
++    """Runtime override: if /tmp/moe_force.json exists, use it as the MoE cfg."""
++    global _MOE_FORCE_CACHE
++    try:
++        fp = "/tmp/moe_force.json"
++        if not os.path.exists(fp):
++            return None
++        st = os.stat(fp).st_mtime_ns
++        if _MOE_FORCE_CACHE is not None and _MOE_FORCE_CACHE[0] == st:
++            return _MOE_FORCE_CACHE[1]
++        cfg = json.load(open(fp))
++        _MOE_FORCE_CACHE = (st, cfg)
++        print("[MOE-FORCE] cfg=%s" % (cfg,), flush=True)
++        return cfg
++    except Exception:
++        return None
++
++
+ def get_default_config(
+     M: int,
+     E: int,
+@@ -187,6 +209,9 @@
+     is_marlin: bool,
+     block_shape: Optional[List[int]] = None,
+ ) -> Dict[str, int]:
++    _f = _moe_force_cfg()
++    if _f is not None:
++        return _f
+     if get_exec().deterministic.enable_deterministic_inference:
+         config = {
+             "BLOCK_SIZE_M": 64,

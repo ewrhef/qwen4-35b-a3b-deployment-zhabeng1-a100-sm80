@@ -1,0 +1,7 @@
+- `2026-12-08 21:55:19 +08` `[status]` STATUS_OK
+- `2026-12-08 22:45:21 +08` `[preflight]` PREFLIGHT_PASS gpu_free=81153MiB anon=20742144 oom_kill=0
+- `2026-12-08 22:49:26 +08` `[preflight]` PREFLIGHT_PASS gpu_free=81153MiB anon=136314880 oom_kill=0
+- `2026-12-08 23:37:07 +08` `[preflight]` PREFLIGHT_PASS gpu_free=81153MiB anon=21020672 oom_kill=0
+- `2026-12-09 00:00:19 +08` `[gate]` PREFLIGHT_PASS gpu_free=81153MiB anon=21073920 oom_kill=0
+- `2026-12-09 06:58:55 +08` `[gate]` REFUSE: GPU free=4678MiB < 8192MiB
+- `2026-12-09 18:20:36 +08` `[status]` STATUS_OK

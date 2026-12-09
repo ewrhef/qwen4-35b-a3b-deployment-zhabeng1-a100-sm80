@@ -1,0 +1,143 @@
+=== E1 deterministic-inference 16:23:47 ===
+launched tag=k2det3a alg=none
+READY 80s
+health=200
+77590 MiB, 86.18 W
+anon=4434563072
+oom_kill 0
+[2026-12-06 16:24:58 PID64000] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 699520, K size: 4.67 GB, V size: 4.67 GB
+[2026-12-06 16:25:04 PID64000] max_total_num_tokens=699520, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=21, context_len=1048576, available_gpu_mem=3.69 GB
+written /data/logs/det_E1.json {'n500': 455, 'n1990': 1797}
+=== E2 restart ===
+launched tag=k2det3b alg=none
+READY 80s
+health=200
+77590 MiB, 86.54 W
+anon=4436553728
+oom_kill 0
+[2026-12-06 16:26:42 PID64661] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 699520, K size: 4.67 GB, V size: 4.67 GB
+[2026-12-06 16:26:47 PID64661] max_total_num_tokens=699520, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=21, context_len=1048576, available_gpu_mem=3.69 GB
+written /data/logs/det_E2.json {'n500': 455, 'n1990': 1797}
+=== compare E1 vs E2 (deterministic-inference) ===
+n1990 ptok=1797 ids_equal=True max|dlogp|=0 first_diff=None ntok=48/48
+n500 ptok=455 ids_equal=True max|dlogp|=0 first_diff=None ntok=48/48
+BITWISE_IDENTICAL: True
+=== F1 no-cuda-graph ===
+launched tag=k2det4a alg=none
+DIED 5s
+health=000
+0 MiB, 66.46 W
+anon=19755008
+oom_kill 0
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/conda/lib/python3.11/http/client.py", line 1303, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/conda/lib/python3.11/http/client.py", line 1349, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/opt/conda/lib/python3.11/http/client.py", line 1298, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/conda/lib/python3.11/http/client.py", line 1058, in _send_output
+    self.send(msg)
+  File "/opt/conda/lib/python3.11/http/client.py", line 996, in send
+    self.connect()
+  File "/opt/conda/lib/python3.11/http/client.py", line 962, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/socket.py", line 863, in create_connection
+    raise exceptions[0]
+  File "/opt/conda/lib/python3.11/socket.py", line 848, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/sglang_a100/det_dump.py", line 25, in <module>
+    meta = post("/generate", d)["meta_info"]
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang_a100/det_dump.py", line 9, in post
+    return json.load(urllib.request.urlopen(r, timeout=t))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 1351, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+=== F2 restart ===
+launched tag=k2det4b alg=none
+DIED 5s
+health=000
+0 MiB, 66.20 W
+anon=19750912
+oom_kill 0
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/conda/lib/python3.11/http/client.py", line 1303, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/conda/lib/python3.11/http/client.py", line 1349, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/opt/conda/lib/python3.11/http/client.py", line 1298, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/conda/lib/python3.11/http/client.py", line 1058, in _send_output
+    self.send(msg)
+  File "/opt/conda/lib/python3.11/http/client.py", line 996, in send
+    self.connect()
+  File "/opt/conda/lib/python3.11/http/client.py", line 962, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/socket.py", line 863, in create_connection
+    raise exceptions[0]
+  File "/opt/conda/lib/python3.11/socket.py", line 848, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/sglang_a100/det_dump.py", line 25, in <module>
+    meta = post("/generate", d)["meta_info"]
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang_a100/det_dump.py", line 9, in post
+    return json.load(urllib.request.urlopen(r, timeout=t))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 1351, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+=== compare F1 vs F2 (no graph) ===
+Traceback (most recent call last):
+  File "/opt/sglang_a100/det_cmp.py", line 3, in <module>
+    A = json.load(open(sys.argv[1]))
+                  ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/logs/det_F1.json'
+=== DONE 16:27:30 ===

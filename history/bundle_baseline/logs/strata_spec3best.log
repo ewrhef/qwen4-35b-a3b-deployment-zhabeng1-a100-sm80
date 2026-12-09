@@ -1,0 +1,33 @@
+loading the model (the first start takes a minute or two) ...
+[strata] Drafting: MTP (DFlash2 is for Qwen3.8-Flash-Next only)
+[strata] Qwen4-35B-A3B: Loop (2 steps): thinks each word twice. Slower (about 40% fewer words per second while writing, prompt reading about half as fast), a little closer to the original model.
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the experts into RAM (about 24 GB) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (10240 experts, 19.92 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] loop_direct_t1: non-thinking requests (enable_thinking=false) run stock single-pass (loop_passes=1) unless overridden
+[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 1048576 tokens)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+[strata] done: 1 tokens in 0 s (no speed) (length, cancel=False)
+[strata] the reply reached max tokens while still thinking, so it has no answer: a thinking budget (reasoning_budget_tokens, in the request or in strata-<model>.json for every request) leaves room to answer
+[strata] reading the prompt: 7,861 of 110,054 tokens, 2 s so far
+[strata] reading the prompt: 15,722 of 110,054 tokens, 4 s so far
+[strata] reading the prompt: 23,583 of 110,054 tokens, 6 s so far
+[strata] reading the prompt: 31,444 of 110,054 tokens, 7 s so far
+[strata] reading the prompt: 39,305 of 110,054 tokens, 9 s so far
+[strata] reading the prompt: 47,166 of 110,054 tokens, 11 s so far
+[strata] reading the prompt: 55,027 of 110,054 tokens, 13 s so far
+[strata] reading the prompt: 62,888 of 110,054 tokens, 15 s so far
+[strata] reading the prompt: 70,749 of 110,054 tokens, 17 s so far
+[strata] reading the prompt: 78,610 of 110,054 tokens, 19 s so far
+[strata] reading the prompt: 86,471 of 110,054 tokens, 21 s so far
+[strata] reading the prompt: 94,332 of 110,054 tokens, 23 s so far
+[strata] reading the prompt: 102,193 of 110,054 tokens, 25 s so far
+[strata] reading the prompt: 110,050 of 110,054 tokens, 27 s so far
+[strata] done: 31 tokens in 28 s (101.2 tok/s) (stop, cancel=False)
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

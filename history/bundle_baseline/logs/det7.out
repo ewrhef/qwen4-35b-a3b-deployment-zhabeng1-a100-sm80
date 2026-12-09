@@ -1,0 +1,34 @@
+=== cold A 18:30:45 ===
+launched tag=det7A alg=none
+READY 80s
+health=200
+78072 MiB, 86.18 W
+anon=5383888896
+oom_kill 0
+[2026-12-06 18:31:58 PID81355] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1076672, K size: 7.19 GB, V size: 7.19 GB
+[2026-12-06 18:32:04 PID81355] max_total_num_tokens=1076672, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.29 GB
+[SITE] deterministic algorithms ON (warn_only)
+written /data/logs/det_D7A.json {'n500': 455, 'n1990': 1797}
+=== cold B 18:32:21 ===
+launched tag=det7B alg=none
+READY 80s
+health=200
+78028 MiB, 86.18 W
+anon=5333315584
+oom_kill 0
+[2026-12-06 18:33:35 PID82210] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1076672, K size: 7.19 GB, V size: 7.19 GB
+[2026-12-06 18:33:40 PID82210] max_total_num_tokens=1076672, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.29 GB
+[SITE] deterministic algorithms ON (warn_only)
+written /data/logs/det_D7B.json {'n500': 455, 'n1990': 1797}
+[SITE] deterministic algorithms ON (warn_only)
+n1990 ptok=1797 ids_equal=False max|dlogp|=2.45890313 first_diff=1 ntok=48/48
+n500 ptok=455 ids_equal=True max|dlogp|=0.0839524567 first_diff=4 ntok=48/48
+BITWISE_IDENTICAL: False
+[SITE] deterministic algorithms ON (warn_only)
+PREFILL 4096: prompt=2344 ttft=0.35s -> 6646 tok/s
+PREFILL 8192: prompt=4558 ttft=0.57s -> 7939 tok/s
+DECODE ctx=2622 gen=400 ttft=0.34s tps=64.19863915600193
+CONC n=4 wall=5.83s agg=137.1 tok/s per=[44.5, 53.4, 53.6, 53.6]
+CONC n=16 wall=13.22s agg=242.1 tok/s per=[16.9, 18.4, 20.0, 20.0, 22.0, 22.0, 24.4, 24.4, 27.3, 31.0, 31.0, 36.0, 36.0, 39.4, 39.4, 39.5]
+GPU: 80294, 100, 130.86, 1410
+=== DET7 DONE 18:34:29 ===

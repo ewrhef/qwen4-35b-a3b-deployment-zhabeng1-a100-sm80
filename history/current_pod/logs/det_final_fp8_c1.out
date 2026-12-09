@@ -1,0 +1,5 @@
+  n=455 ptok=455 ids0=[220, 16, 15] wall=0.42s
+  n=1797 ptok=1797 ids0=[1235, 220, 16] wall=0.53s
+  n=4056 ptok=4056 ids0=[220, 17, 15] wall=0.58s
+  n=8500 ptok=8500 ids0=[220, 16, 15] wall=1.95s
+written /data/logs/det_final_fp8_c1.json {'n455': 455, 'n1797': 1797, 'n4056': 4056, 'n8500': 8500}

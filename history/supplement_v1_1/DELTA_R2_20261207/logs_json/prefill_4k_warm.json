@@ -1,0 +1,35 @@
+[
+ {
+  "target": 4096,
+  "tokens": 4096,
+  "ttft": 0.4036035439930856,
+  "tps": 10148.572927472042,
+  "usage": {},
+  "meta_keys": {
+   "prompt_tokens": 4096,
+   "completion_tokens": 1
+  }
+ },
+ {
+  "target": 4096,
+  "tokens": 4096,
+  "ttft": 0.3749386318959296,
+  "tps": 10924.454434817782,
+  "usage": {},
+  "meta_keys": {
+   "prompt_tokens": 4096,
+   "completion_tokens": 1
+  }
+ },
+ {
+  "target": 8192,
+  "tokens": 8192,
+  "ttft": 0.674184184987098,
+  "tps": 12150.982153573912,
+  "usage": {},
+  "meta_keys": {
+   "prompt_tokens": 8192,
+   "completion_tokens": 1
+  }
+ }
+]

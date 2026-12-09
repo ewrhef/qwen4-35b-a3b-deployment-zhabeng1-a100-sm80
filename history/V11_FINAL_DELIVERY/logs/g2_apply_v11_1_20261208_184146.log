@@ -1,0 +1,81 @@
+=== [1/7] Installing V11.1 + Humming SM80 payload files from FILES.tsv ===
+Payload files installed.
+=== [2/7] Preparing persistent /data directories ===
+=== [3/7] Verifying LoopUS adapter & applying qwen4_exp.py + serving_chat.py hooks ===
+using already-installed /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_loopus_port.py
+hook already present in /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_exp.py
+</think> patch already present in /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/entrypoints/openai/serving_chat.py
+Linked /opt/models/qwen4-int8-loop2/chat_template.jinja
+=== [4/7] Applying idempotent pending-ring fix (#51009/#54413) & 5-file check ===
+PATCH_RING_V10_OK
+=== [5/7] Compiling /opt/qwen4_sm80_ops_v11.so + compat symlinks (v10/v8/v6) ===
+-rwxr-xr-x 1 root root 2.0M Dec  8 18:41 /opt/qwen4_sm80_ops_v11.so
+=== [6/7] Syntax checking patched Python files ===
+=== [7/7] Running V11 + V11.1 CPU unit tests & auditing Humming version ===
+test_v11_1_upgrades (unittest.loader._FailedTest.test_v11_1_upgrades) ... ERROR
+test_get_humming_block_m_probes_attributes_and_override (test_v11_humming_routing.V11HotPathAndScriptsTests.test_get_humming_block_m_probes_attributes_and_override) ... ok
+test_k2r_v11_and_start_qapi_contracts (test_v11_humming_routing.V11HotPathAndScriptsTests.test_k2r_v11_and_start_qapi_contracts) ... ok
+test_select_backend_for_m_fast_zero_stat_syscalls (test_v11_humming_routing.V11HotPathAndScriptsTests.test_select_backend_for_m_fast_zero_stat_syscalls) ... ok
+test_tier2_sglang_runner_receives_dispatch_output_in_smoke (test_v11_humming_routing.V11HotPathAndScriptsTests.test_tier2_sglang_runner_receives_dispatch_output_in_smoke) ... <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:3504: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:427: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  epi_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2391: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:103: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+ok
+test_loop_k2_id_dedup_when_orig_reclaimed (test_v11_humming_routing.V11LoopDedupAndNaNGuardTests.test_loop_k2_id_dedup_when_orig_reclaimed) ... ok
+test_nan_smoke_gate_rejects_and_preserves_weights (test_v11_humming_routing.V11LoopDedupAndNaNGuardTests.test_nan_smoke_gate_rejects_and_preserves_weights) ... ok
+test_categorize_and_summarize_events (test_v11_humming_routing.V11ProfilerCategorizeTests.test_categorize_and_summarize_events) ... ok
+test_ensure_humming_env_sets_cache_and_bounds_jobs (test_v11_humming_routing.V11RoutingTests.test_ensure_humming_env_sets_cache_and_bounds_jobs) ... ok
+test_routing_table_selection_and_w4_ownership (test_v11_humming_routing.V11RoutingTests.test_routing_table_selection_and_w4_ownership) ... ok
+test_unclamped_dp4a_max_m_and_modes (test_v11_humming_routing.V11RoutingTests.test_unclamped_dp4a_max_m_and_modes) ... ok
+
+======================================================================
+ERROR: test_v11_1_upgrades (unittest.loader._FailedTest.test_v11_1_upgrades)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_v11_1_upgrades
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/opt/sglang_a100/tests/test_v11_1_upgrades.py", line 18, in <module>
+    ROOT_DIR = SCRIPTS_DIR.parents[2] if (SCRIPTS_DIR.parents[2] / "payload").is_dir() else None
+                                          ~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/conda/lib/python3.11/pathlib.py", line 445, in __getitem__
+    raise IndexError(idx)
+IndexError: 2
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 7.105s
+
+FAILED (errors=1)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

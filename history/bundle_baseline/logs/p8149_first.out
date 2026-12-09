@@ -1,0 +1,23 @@
+23:58:03 START tag=first modes=180k short
+23:58:03 pre: gpu=44101 MiB anon=5402849280
+23:58:08 stopped: gpu=425 MiB
+23:58:37 new_ready
+{"status": "ok", "max_context": 1048576, "model": "qwen4-35b-a3b-ud-q4_k_xl", "family": "qwen4", "images": true, "api_key": false, "image_generation": false, "loaded": true, "service": "strata"}
+23:58:37 bench 180k
+{"mode": "180k", "ok": true, "wall": 61.14, "prompt": 179982, "completion": 200, "finish": "length", "content_len": 0}
+23:59:39 bench short
+{"mode": "short", "ok": true, "wall": 0.5, "prompt": 27, "completion": 20, "finish": "stop", "content_len": 2}
+23:59:39 --- new engine prompt lines ---
+strata serve: prompt 179982 tokens = 0 reused + 179982 read in 57423 ms (3134.3 tok/s), 200 generated in 3111 ms (64.3 tok/s), drafts accepted 22 of 66, 6 checkpoints
+strata serve: prompt 27 tokens = 0 reused + 27 read in 178 ms (151.8 tok/s), 20 generated in 276 ms (72.5 tok/s), drafts accepted 0 of 0, 1 checkpoints
+23:59:40 --- new engine errors ---
+strata verify: captured the 1-token window (upload no error, sync no error) in 18.7 ms
+strata verify: captured the 2-token window (upload no error, sync no error) in 9.0 ms
+strata verify: captured the 3-token window (upload no error, sync no error) in 13.6 ms
+strata verify: captured the 4-token window (upload no error, sync no error) in 60.8 ms
+strata verify: captured the 8-token window (upload no error, sync no error) in 107.6 ms
+23:59:45 test engine stopped, restoring production
+00:00:13 prod_restored_ready
+00:00:14 final: {"status": "ok", "max_context": 1048576, "model": "qwen4-35b-a3b-ud-q4_k_xl", "family": "qwen4", "images": true, "api_key": false, "image_generation": false, "loaded": true, "service": "strata"}
+00:00:14 post: gpu=44414 MiB anon=3910651904 oom=oom_kill 0
+00:00:14 DONE

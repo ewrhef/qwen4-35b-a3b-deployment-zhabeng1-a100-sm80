@@ -1,0 +1,21 @@
+[13:47:28] STATE=testing tag=pf32k extra=["--prefill","32768"]
+applied extra: ['--prefill', '32768']
+gpu_after_stop=431 MiB
+[13:48:04] ready_s=31
+http=200 wall=64.562894
+req_elapsed_s=64
+strata serve: prompt 179982 tokens = 0 reused + 179982 read in 61386 ms (2932.0 tok/s), 200 generated in 2570 ms (77.8 tok/s), drafts accepted 75 of 92, 6 checkpoints
+strata serve: resident RAM: 7.86 GiB of experts in RAM, 0 exchanged with the VRAM tier, 1563 blob reads from the file
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 37976 blobs, files 1563 blobs 52004.7 MB read (the GGUF in place)
+strata serve: file tier I/O this request: the OS read 73516.7 MB from storage (438 major faults) for 52004.7 MB of expert reads
+anon 6217875456
+file 10675671040
+oom_kill 0
+[13:49:09] STATE=restoring
+[13:49:41] restored_ready_s=28
+RESTORED=28
+{"status": "ok", "max_context": 1048576, "model": "qwen4-35b-a3b-ud-q4_k_xl", "family": "qwen4", "images": true, "api_key": false, "image_generation": false, "loaded": true, "service": "strata"}
+{"context":1048576,"engine":"up","engine_ms":1,"inflight":0,"model":"qwen4-35b-a3b-ud-q4_k_xl","pool_tokens":0,"status":"ready","uptime_s":19112}
+
+[13:49:42] STATE=done
+DONE 2026-12-05T13:49:42

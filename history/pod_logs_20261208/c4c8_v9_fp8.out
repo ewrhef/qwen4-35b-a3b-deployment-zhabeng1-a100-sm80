@@ -1,0 +1,2 @@
+C4: 1024 decode tok / 3.48s = 294.4 t/s per-stream 73.6
+C8: 2048 decode tok / 3.00s = 681.9 t/s per-stream 85.2

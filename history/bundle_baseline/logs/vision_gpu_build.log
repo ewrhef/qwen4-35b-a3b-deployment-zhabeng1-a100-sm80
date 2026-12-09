@@ -1,0 +1,20 @@
+[1/18] Building CXX object CMakeFiles/strata-vision.dir/strata_vision.cpp.o
+[2/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/gguf_lite.cpp.o
+[3/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/vit_geometry.cpp.o
+[4/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/image_resize.cpp.o
+[5/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/vit_ref.cpp.o
+[6/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/image_prep.cpp.o
+[7/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/own_reader.cpp.o
+[8/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/cpu_ops.cpp.o
+[9/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/vit_cpu.cpp.o
+[10/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/cpu_kernels_scalar.cpp.o
+[11/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/cpu_kernels_sse41.cpp.o
+[12/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/cpu_kernels_avx.cpp.o
+[13/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/cpu_kernels_avx2.cpp.o
+[14/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/cpu_kernels_neon.cpp.o
+[15/18] Building CXX object own/CMakeFiles/strata_vit_own.dir/cpu_kernels_avx512.cpp.o
+[16/18] Building CUDA object own/CMakeFiles/strata_vit_own.dir/vit_gpu.cu.o
+[17/18] Linking CXX static library own/libstrata_vit_own.a
+[18/18] Linking CXX executable bin/strata-vision
+RC=0
+-rwxr-xr-x 1 root root 816504 Dec  5 22:33 /opt/vision-gpu/bin/strata-vision

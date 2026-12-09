@@ -1,0 +1,32 @@
+=== restart 17:03:44 ===
+launched tag=moe1 alg=none
+READY 75s
+health=200
+77948 MiB, 110.88 W
+anon=4856389632
+oom_kill 0
+[2026-12-06 17:04:57 PID72995] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 699520, K size: 4.67 GB, V size: 4.67 GB
+[2026-12-06 17:05:02 PID72995] max_total_num_tokens=699520, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=21, context_len=1048576, available_gpu_mem=3.36 GB
+warmup ok
+--- base : none
+DECODE ctx=1490 gen=300 ttft=0.32s tps=78.63843053407085
+GPU: 78402, 100, 205.59, 1410
+--- A : {"BLOCK_SIZE_M":16,"BLOCK_SIZE_N":64,"BLOCK_SIZE_K":64,"GROUP_SIZE_M":1,"num_warps":4,"num_stages":3}
+DECODE ctx=1524 gen=300 ttft=0.83s tps=78.29411661588624
+GPU: 78402, 100, 224.75, 1410
+--- B : {"BLOCK_SIZE_M":16,"BLOCK_SIZE_N":32,"BLOCK_SIZE_K":128,"GROUP_SIZE_M":1,"num_warps":4,"num_stages":4}
+DECODE ctx=1515 gen=300 ttft=0.93s tps=78.35362142337807
+GPU: 78402, 100, 224.16, 1410
+--- C : {"BLOCK_SIZE_M":32,"BLOCK_SIZE_N":64,"BLOCK_SIZE_K":64,"GROUP_SIZE_M":1,"num_warps":8,"num_stages":4}
+DECODE ctx=1486 gen=300 ttft=0.78s tps=78.45152488717048
+GPU: 78402, 98, 233.88, 1410
+--- D : {"BLOCK_SIZE_M":64,"BLOCK_SIZE_N":32,"BLOCK_SIZE_K":128,"GROUP_SIZE_M":1,"num_warps":4,"num_stages":3}
+DECODE ctx=1493 gen=300 ttft=0.98s tps=78.46323857605579
+GPU: 78402, 100, 232.69, 1410
+--- E : {"BLOCK_SIZE_M":16,"BLOCK_SIZE_N":128,"BLOCK_SIZE_K":64,"GROUP_SIZE_M":1,"num_warps":8,"num_stages":4}
+DECODE ctx=1496 gen=300 ttft=0.84s tps=78.44410165948912
+GPU: 78402, 100, 229.18, 1410
+--- base again
+DECODE ctx=1525 gen=300 ttft=0.20s tps=78.22840819912287
+GPU: 78402, 100, 229.45, 1410
+=== DONE 17:05:41 ===

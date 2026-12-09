@@ -1,0 +1,5 @@
+[22:28:36] STATE=testing tag=r7mmq prompt=/tmp/p180_long_l2.json
+APPLIED extra=[] env={'STRATA_MMQ_KQ': '1'} drop=[] ckey={}
+gpu_after_stop=433 MiB
+[22:29:09] ready_s=28
+--prefill 8192 --loop-adapter /opt/models/qwen4-strata/Qwen4-35B-A3B-Loop.safetensors --loop-passes 2 

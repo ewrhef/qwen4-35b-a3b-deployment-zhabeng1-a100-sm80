@@ -1,0 +1,3 @@
+[HUMMING_AUDIT] current humming-kernels=0.1.18
+[HUMMING_AUDIT] Note: SM80 PRs #170/#180/#244/#248 are in humming-kernels >= 0.1.19/main.
+[HUMMING_AUDIT] Run 'UPGRADE_HUMMING=1 bash /opt/sglang_a100/upgrade_humming_sm80.sh' to upgrade safely with rollback.

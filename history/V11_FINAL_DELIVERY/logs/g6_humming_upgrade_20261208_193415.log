@@ -1,0 +1,18 @@
+[HUMMING_AUDIT] current humming-kernels=0.1.18
+[HUMMING_BACKUP] saved to /tmp/humming_wheel_bk_1796758456
+Requirement already satisfied: humming-kernels in /opt/sglang-venv/lib/python3.11/site-packages (0.1.18)
+Collecting humming-kernels
+  Downloading humming_kernels-0.1.20-cp310-abi3-manylinux_2_28_x86_64.whl.metadata (8.0 kB)
+Downloading humming_kernels-0.1.20-cp310-abi3-manylinux_2_28_x86_64.whl (616 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 616.4/616.4 kB 775.1 kB/s eta 0:00:00
+Installing collected packages: humming-kernels
+  Attempting uninstall: humming-kernels
+    Found existing installation: humming-kernels 0.1.18
+    Uninstalling humming-kernels-0.1.18:
+      Successfully uninstalled humming-kernels-0.1.18
+Successfully installed humming-kernels-0.1.20
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python3.11 -m pip install --upgrade pip
+HUMMING_IMPORT_OK /opt/sglang-venv/lib/python3.11/site-packages/humming/__init__.py
+[HUMMING_UPGRADE_OK] 0.1.18 -> 0.1.20

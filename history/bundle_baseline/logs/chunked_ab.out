@@ -1,0 +1,9 @@
+free_mib_before=36928
+== base rc=0 ==
+decode                   128 tokens in 1469.5 ms  ->  87.10 tok/s
+prefill                  8191 tokens in 3471.5 ms  ->  2359.49 tok/s  (time to first token 4767.8 ms)
+== chunked rc=0 ==
+decode                   128 tokens in 4540.9 ms  ->  28.19 tok/s
+prefill                  8191 tokens in 3529.0 ms  ->  2321.06 tok/s  (time to first token 4811.0 ms)
+free_mib_after=37282
+DONE

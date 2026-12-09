@@ -1,0 +1,11 @@
+launched tag=mtp1m alg=NEXTN
+READY 100s
+health=200
+78789 MiB, 73.21 W
+anon=5234905088
+oom_kill 0
+Traceback (most recent call last):
+ImportError: cannot import name 'Qwen4ExpForCausalLMNextN' from 'sglang.srt.models.qwen4_exp' (/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_exp.py)
+[2026-12-07 12:34:16 PID173294] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1048576, K size: 7.00 GB, V size: 7.00 GB
+[2026-12-07 12:34:16 PID173294] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1048576, K size: 0.50 GB, V size: 0.50 GB
+[2026-12-07 12:34:28 PID173294] max_total_num_tokens=1048576, chunked_prefill_size=4096, max_prefill_tokens=4096, max_running_requests=16, context_len=1048576, available_gpu_mem=3.03 GB

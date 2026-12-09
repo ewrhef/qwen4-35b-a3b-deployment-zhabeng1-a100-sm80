@@ -1,0 +1,21 @@
+=== probe start 2026-12-06T00:11:32Z ===
+--- restore 2026-12-06T00:16:03Z ---
+restored_ready_s=30
+{"status": "ok", "max_context": 1048576, "model": "qwen4-35b-a3b-ud-q4_k_xl", "family": "qwen4", "images": true, "api_key": false, "image_generation": false, "loaded": true, "service": "strata"}
+{"context":1048576,"engine":"up","engine_ms":1,"inflight":0,"model":"qwen4-35b-a3b-ud-q4_k_xl","pool_tokens":1048576,"status":"ready","uptime_s":815}
+
+restored 2026-12-06T00:16:35Z
+idle confirmed 2026-12-06T00:18:26Z
+after_stop_gpu_mib=425
+df2_ready_s=30
+{"status": "ok", "max_context": 1048576, "model": "qwen4-35b-a3b-ud-q4_k_xl", "family": "qwen4", "images": true, "api_key": false, "image_generation": false, "loaded": true, "service": "strata"}
+request_file=359921 bytes
+http=200 total=41.451176
+wall_ms=41517
+--- engine report ---
+strata serve: prompt 173371 tokens = 173314 reused + 57 read in 255 ms (223.7 tok/s), 169 generated in 1649 ms (102.5 tok/s), drafts accepted 77 of 113, 6 checkpoints
+strata serve: prompt 44 tokens = 0 reused + 44 read in 206 ms (213.3 tok/s), 220 generated in 2070 ms (106.3 tok/s), drafts accepted 112 of 142, 1 checkpoints
+strata serve: prompt 70 tokens = 0 reused + 70 read in 257 ms (272.7 tok/s), 56 generated in 489 ms (114.4 tok/s), drafts accepted 32 of 43, 1 checkpoints
+--- response head ---
+{"id": "chatcmpl-3a7f10827455483d81b7d9a8", "object": "chat.completion", "created": 1796516340, "model": "qwen4-35b-a3b-ud-q4_k_xl", "choices": [{"index": 0, "message": {"role": "assistant", "content": "", "reasoning_content": "The user wants a detailed 300-word story about a robot learning to paint
+=== probe done 2026-12-06T00:19:41Z ===

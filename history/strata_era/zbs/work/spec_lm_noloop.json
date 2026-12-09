@@ -1,0 +1,1 @@
+{"tag":"lm_noloop4","extra":[],"env":{"STRATA_PREFILL_LAYER_MAJOR":"1"},"drop":["--loop-adapter","--loop-passes","--loop-coda"],"ckey":{"qwen4_loop":"","loop_direct_t1":false}}

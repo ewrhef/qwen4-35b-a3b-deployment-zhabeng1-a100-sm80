@@ -1,0 +1,89 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "passed": 14,
+  "total": 16,
+  "time": "2026-12-05T13:18:58Z",
+  "tests": [
+    {
+      "name": "health",
+      "pass": true,
+      "detail": "{\"status\": \"ok\", \"max_context\": 1048576, \"model\": \"qwen4-35b-a3b-ud-q4_k_xl\", \"family\": \"qwen4\", \"images\": true, \"api_key\": false, \"image_generation\": false, \"loaded\": true, \"service\": \"strata\"}"
+    },
+    {
+      "name": "tool_weather_single",
+      "pass": true,
+      "detail": "name=get_weather args={'city': 'Paris'}"
+    },
+    {
+      "name": "tool_weather_zh",
+      "pass": true,
+      "detail": "name=get_weather args={'city': '北京'}"
+    },
+    {
+      "name": "tool_search",
+      "pass": true,
+      "detail": "name=web_search args={'query': 'Strata engine benchmarks'}"
+    },
+    {
+      "name": "tool_calc",
+      "pass": true,
+      "detail": "name=calculator args={'expression': '17*23'}"
+    },
+    {
+      "name": "tool_multiturn",
+      "pass": true,
+      "detail": "name=get_weather args={'city': 'Paris'}"
+    },
+    {
+      "name": "tool_no_call",
+      "pass": true,
+      "detail": "content='1 + 1 equals 2.'"
+    },
+    {
+      "name": "markup_weather",
+      "pass": true,
+      "detail": "markup name='get_weather'"
+    },
+    {
+      "name": "markup_search",
+      "pass": true,
+      "detail": "markup name='web_search'"
+    },
+    {
+      "name": "markup_calc",
+      "pass": true,
+      "detail": "markup name='calculator'"
+    },
+    {
+      "name": "markup_zh",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content=''"
+    },
+    {
+      "name": "markup_parallel",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content=\"I don't have a `get_weather` tool available in this conversation — no tools are defined for me to call, so I can't emit those tool calls without inventing a schema and pretending to invoke something t\""
+    },
+    {
+      "name": "code_binary_search",
+      "pass": true,
+      "detail": "len=380 head='```python\\ndef binary_search(arr, target):\\n    \"\"\"Return the index of target in the ascending-sorted list arr, or -1 if a'"
+    },
+    {
+      "name": "code_closure",
+      "pass": true,
+      "detail": "len=475 head='A closure is a function that remembers variables from the enclosing scope it was defined in, even after that outer funct'"
+    },
+    {
+      "name": "math_17x23",
+      "pass": true,
+      "detail": "len=3 head='391'"
+    },
+    {
+      "name": "identity",
+      "pass": true,
+      "detail": "len=29 head='我是千问（Qwen），由阿里巴巴集团自主研发的大语言模型。'"
+    }
+  ]
+}

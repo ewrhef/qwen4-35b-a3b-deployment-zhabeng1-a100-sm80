@@ -1,0 +1,47 @@
+loading the vision encoder ...
+loading the model (the first start takes a minute or two) ...
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] drafting: DFlash2 alone (--draft dflash2, --draft-conf 0.1)
+[strata] drafting: draft vocabulary: draft_vocab.bin (the default)
+[strata] the config has a "vision" section but no --vision in its args: added --vision (run setup again with --vision to write them)
+[strata] Qwen4-35B-A3B: Loop (2 steps): thinks each word twice. Slower (about 40% fewer words per second while writing, prompt reading about half as fast), a little closer to the original model.
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the experts into RAM (about 24 GB) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (10240 experts, 19.92 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] loop_direct_t1: non-thinking requests (enable_thinking=false) run stock single-pass (loop_passes=1) unless overridden
+[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 1048576 tokens, images on)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+[strata] done: 39 tokens in 1 s (92.4 tok/s) (stop, cancel=False)
+[strata] done: 37 tokens in 1 s (93.0 tok/s) (stop, cancel=False)
+[strata] done: 60 tokens in 1 s (98.3 tok/s) (stop, cancel=False)
+[strata] writing a tool call: calculator: 52 of max 512 tokens, 81.8 tok/s, 1 s
+[strata] done: 55 tokens in 1 s (84.5 tok/s) (stop, cancel=False)
+[strata] done: 37 tokens in 1 s (97.4 tok/s) (stop, cancel=False)
+[strata] thinking: 78 of max 512 tokens, 113.1 tok/s, 1 s
+[strata] done: 92 tokens in 1 s (116.1 tok/s) (stop, cancel=False)
+[strata] thinking: 74 of max 512 tokens, 106.0 tok/s, 1 s
+[strata] done: 107 tokens in 1 s (108.2 tok/s) (stop, cancel=False)
+[strata] thinking: 64 of max 512 tokens, 107.4 tok/s, 1 s
+[strata] answering: 167 of max 512 tokens, 103.4 tok/s, 2 s
+[strata] done: 215 tokens in 3 s (99.9 tok/s) (stop, cancel=False)
+[strata] done: 77 tokens in 1 s (159.8 tok/s) (stop, cancel=False)
+[strata] answering: 64 of max 512 tokens, 99.6 tok/s, 1 s
+[strata] done: 78 tokens in 1 s (108.3 tok/s) (stop, cancel=False)
+[strata] done: 48 tokens in 1 s (114.1 tok/s) (stop, cancel=False)
+[strata] thinking: 105 of max 512 tokens, 145.4 tok/s, 1 s
+[strata] done: 288 tokens in 2 s (169.5 tok/s) (stop, cancel=False)
+[strata] thinking: 75 of max 512 tokens, 98.7 tok/s, 1 s
+[strata] answering: 187 of max 512 tokens, 105.7 tok/s, 2 s
+[strata] answering: 271 of max 512 tokens, 96.8 tok/s, 3 s
+[strata] answering: 378 of max 512 tokens, 99.3 tok/s, 4 s
+[strata] answering: 493 of max 512 tokens, 102.6 tok/s, 5 s
+[strata] done: 512 tokens in 5 s (104.2 tok/s) (length, cancel=False)
+[strata] done: 8 tokens in 0 s (72.2 tok/s) (stop, cancel=False)
+[strata] done: 23 tokens in 1 s (57.6 tok/s) (stop, cancel=False)
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

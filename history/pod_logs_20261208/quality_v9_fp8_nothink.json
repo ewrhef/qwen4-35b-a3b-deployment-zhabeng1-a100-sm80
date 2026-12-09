@@ -1,0 +1,88 @@
+{
+ "base": "http://127.0.0.1:30000",
+ "model": "qwen4-int8-loop2",
+ "passed": 15,
+ "total": 16,
+ "tests": [
+  {
+   "name": "health",
+   "pass": true,
+   "detail": "health=200 info_len=1464"
+  },
+  {
+   "name": "tool_weather_single",
+   "pass": true,
+   "detail": "name=get_weather args={\"city\": \"Paris\"}"
+  },
+  {
+   "name": "tool_weather_zh",
+   "pass": true,
+   "detail": "name=get_weather args={\"city\": \"北京\"}"
+  },
+  {
+   "name": "tool_search",
+   "pass": true,
+   "detail": "name=web_search args={\"query\": \"Strata engine benchmarks\"}"
+  },
+  {
+   "name": "tool_calc",
+   "pass": true,
+   "detail": "name=calculator args={\"expression\": \"17*23\"}"
+  },
+  {
+   "name": "tool_multiturn",
+   "pass": true,
+   "detail": "name=get_weather args={\"city\": \"Paris\"}"
+  },
+  {
+   "name": "tool_no_call",
+   "pass": true,
+   "detail": "content='1 + 1 = 2'"
+  },
+  {
+   "name": "markup_weather",
+   "pass": true,
+   "detail": "name=get_weather args={\"city\": \"Paris\"}"
+  },
+  {
+   "name": "markup_search",
+   "pass": true,
+   "detail": "name=web_search args={\"query\": \"Strata engine benchmarks\\n</parameter>\\n</function>\"}"
+  },
+  {
+   "name": "markup_calc",
+   "pass": true,
+   "detail": "name=calculator args={\"expression\": \"17*23\\n</parameter>\\n</function>\"}"
+  },
+  {
+   "name": "markup_zh",
+   "pass": true,
+   "detail": "name=get_weather args={\"city\": \"上海\\n</parameter>\\n</function>\"}"
+  },
+  {
+   "name": "markup_parallel",
+   "pass": false,
+   "detail": "tool_call_count=0"
+  },
+  {
+   "name": "code_binary_search",
+   "pass": true,
+   "detail": "len=294 asserts_ok"
+  },
+  {
+   "name": "code_closure",
+   "pass": true,
+   "detail": "len=2996"
+  },
+  {
+   "name": "math_17x23",
+   "pass": true,
+   "detail": "content='391'"
+  },
+  {
+   "name": "identity",
+   "pass": true,
+   "detail": "content='我是千问，由阿里巴巴集团自主研发的大语言模型，随时为你提供智能、精准的帮助。'"
+  }
+ ]
+}

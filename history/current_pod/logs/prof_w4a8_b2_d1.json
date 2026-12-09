@@ -1,0 +1,231 @@
+{
+ "tag": "w4a8_b2_d1",
+ "mode": "decode1",
+ "steps": 3,
+ "trace": "/data/logs/prof/1796642726.8523376-TP-0.trace.json.gz",
+ "total_kernel_us": 164449.20500000002,
+ "kernel_calls": 6879,
+ "top": [
+  [
+   "fused_moe_kernel",
+   59083.05500000002,
+   112
+  ],
+  [
+   "k_unpack_w4g64_to_i8row(uint2 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, signed char*, unsigned long, int)",
+   47495.353999999985,
+   112
+  ],
+  [
+   "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn",
+   7978.540000000002,
+   144
+  ],
+  [
+   "_ZN7cutlass6KernelINS_4gemm6kernel23GemmWithEpilogueVisitorINS1_11threadblock13MmaMultistageINS1_9GemmShapeILi128ELi128ELi64EEENS_9transform11threadblock28PredicatedTileAccessIteratorINS_11MatrixShapeILi128ELi64EEEaNS_6layout8RowMajorELi1ENS8_29PitchLinearWarpRakedThreadMapINS_16PitchLinearShapeILi64ELi128EEELi128ENSG_ILi4ELi8EEELi16EEENS_5ArrayIaLi16ELb0EEELb0ENSD_9NoPermuteEEENS9_25RegularTileAccessIteratorISC_aNSD_37RowMajorTensorOpMultiplicandCrosswiseILi8ELi64EEELi0ESJ_Li16EEELNS_4arch14CacheOperation4KindE1ENSA_INSB_ILi64ELi128EEEaNSD_11ColumnMajorELi0ESJ_SL_Lb0ESM_EENSO_ISV_aNSD_40ColumnMajorTensorOpMultiplicandCrosswiseILi8ELi64EEELi1ESJ_Li16EEELSU_1EiSE_NS4_9MmaPolicyINS1_4warp11MmaTensorOpINS6_ILi64ELi64ELi64EEEaSQ_aSZ_iSE_NS12_17MmaTensorOpPolicyINSS_3MmaINS6_ILi16ELi8ELi32EEELi32EaSE_aSW_iSE_NSS_21OpMultiplyAddSaturateEEENSB_ILi1ELi1EEEEELi1ELb0EbEENSB_ILi0ELi0EEES1D_Li1EEELi5ELNS1_23SharedMemoryClearOptionE0EbEENS_8epilogue11threadblock19EpilogueWithVisitorINS1I_27EpilogueVisitorPerRowPerColIS7_Li128ENS1I_22PredicatedTileIteratorINS1I_26OutputTileOptimalThreadMapINS1I_15OutputTileShapeILi128ELi8ELi2ELi1ELi1EEENS1N_ILi1ELi8ELi1ELi1ELi8EEELi128ELi8ELi16EEEfLb0ESM_Lb0EEENS1L_IS1Q_NS_10bfloat16_tELb0ESM_Lb0EEEifNS1H_6thread17LinearCombinationIS1S_Li8EffLNS1U_9ScaleType4KindE0ELNS_15FloatRoundStyleE2ES1S_EELb0EEES7_S1C_Li1ENS1H_4warp24FragmentIteratorTensorOpIS14_S17_iNSK_IiLi4ELb1EEESE_EENS21_25TileIteratorTensorOpMixedIS14_S17_iLi32ELi16ELi8ELi8ELb0EEENS1I_23SharedLoadIteratorMixedINS1Q_18CompactedThreadMapEiLi32ELi16ELi8ELi8ELb0EEENSB_ILi0ELi8EEELi2ELi1EEENS4_30GemmIdentityThreadblockSwizzleILi8EEEEEEEvNT_6ParamsE",
+   5467.428000000002,
+   194
+  ],
+  [
+   "void k_dense_dp4a_g64_fused_smem<1>(__nv_bfloat16 const*, signed char const*, float const*, __nv_bfloat16 const*, __nv_bfloat16*, int, int)",
+   2943.137,
+   388
+  ],
+  [
+   "ampere_bf16_s16816gemm_bf16_128x128_ldg8_f2f_stages_64x3_tn",
+   2160.4689999999987,
+   114
+  ],
+  [
+   "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+   2102.9790000000003,
+   60
+  ],
+  [
+   "void sglang::hc_combine_kernel<4l, 2048l, false, __nv_bfloat16>(sglang::HcCombineParams)",
+   2067.3529999999996,
+   112
+  ],
+  [
+   "_sparse_gqa_prefill",
+   1729.7569999999998,
+   14
+  ],
+  [
+   "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+   1528.4169999999997,
+   42
+  ],
+  [
+   "void sglang::grouped_gemma_rmsnorm_kernel<2048l, false, __nv_bfloat16>(sglang::GroupedGemmaRMSNormParams)",
+   1509.559000000002,
+   348
+  ],
+  [
+   "_per_token_quant_int8",
+   1475.1319999999985,
+   306
+  ],
+  [
+   "k_hc_up_v2",
+   1387.7730000000001,
+   226
+  ],
+  [
+   "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+   1358.0770000000002,
+   42
+  ],
+  [
+   "k_hc_down_v2",
+   1346.6889999999987,
+   226
+  ],
+  [
+   "triton_poi_fused_mean_mul_sigmoid_view_1",
+   1149.5440000000006,
+   113
+  ],
+  [
+   "chunk_fwd_kernel_o",
+   1128.674,
+   42
+  ],
+  [
+   "k_moe_w4a8_gate_up_fused(__nv_bfloat16 const*, uint2 const*, __nv_bfloat16 const*, void const*, __nv_bfloat16*, int, int)",
+   1067.8359999999998,
+   112
+  ],
+  [
+   "_sparse_gqa_chunk_prefill",
+   1062.7520000000002,
+   28
+  ],
+  [
+   "k_hc_combine_branch",
+   950.2680000000008,
+   224
+  ],
+  [
+   "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+   938.9050000000003,
+   130
+  ],
+  [
+   "_causal_conv1d_fwd_kernel",
+   862.5599999999997,
+   42
+  ],
+  [
+   "void k_dense_dp4a_g64<1, true>(signed char const*, float const*, signed char const*, float const*, __nv_bfloat16 const*, void*, int, int, int)",
+   853.886,
+   3
+  ],
+  [
+   "k_moe_w4a8_down_fused(__nv_bfloat16 const*, uint2 const*, __nv_bfloat16 const*, void const*, void const*, __nv_bfloat16*, int, int)",
+   848.4469999999999,
+   112
+  ],
+  [
+   "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, false, true, false, false, false, false, false>(sglang::ActivationParams)",
+   825.7579999999983,
+   224
+  ],
+  [
+   "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float>)",
+   770.9089999999993,
+   146
+  ],
+  [
+   "void moe_sum_reduce_warp_per_token_vec_kernel<8>(c10::BFloat16 const*, c10::BFloat16*, long, long, long, long, long, long, float)",
+   749.6649999999997,
+   56
+  ],
+  [
+   "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+   681.4359999999999,
+   56
+  ],
+  [
+   "recompute_w_u_fwd_kernel",
+   634.339,
+   42
+  ],
+  [
+   "_fused_gate_sigmoid_mul_add_kernel",
+   599.6840000000005,
+   168
+  ],
+  [
+   "_layer_norm_fwd_1pass_kernel",
+   591.5560000000002,
+   126
+  ],
+  [
+   "void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scoring)1, __nv_bfloat16, float, false, false, false, false, 1u>(sglang::moe::route_warp::Params)",
+   548.0589999999996,
+   168
+  ],
+  [
+   "void moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int, int, unsigned long, int*, bool, bool, int, int)",
+   538.7230000000003,
+   56
+  ],
+  [
+   "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+   526.208,
+   113
+  ],
+  [
+   "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+   479.71100000000007,
+   84
+  ],
+  [
+   "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)",
+   363.648,
+   48
+  ],
+  [
+   "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+   360.098,
+   99
+  ],
+  [
+   "_fused_qk_rmsnorm_rope_gate_kernel",
+   352.73499999999973,
+   42
+  ],
+  [
+   "fused_qkv_split_gdn_prefill_kernel",
+   337.986,
+   42
+  ],
+  [
+   "kernel_kernel",
+   307.77700000000004,
+   42
+  ]
+ ],
+ "runtime_ops": {
+  "cudaMemcpyAsync": 193,
+  "cudaLaunchKernel": 1852,
+  "cudaPointerGetAttributes": 1,
+  "cudaEventQuery": 43,
+  "cudaStreamIsCapturing": 60,
+  "cudaEventRecordWithFlags": 27,
+  "cudaStreamWaitEvent": 9,
+  "cudaStreamSynchronize": 7,
+  "cudaPeekAtLastError": 150,
+  "cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags": 34,
+  "cudaDeviceGetAttribute": 434,
+  "cudaLaunchKernelExC": 571,
+  "cudaOccupancyMaxActiveBlocksPerMultiprocessor": 148,
+  "cudaFuncSetAttribute": 194,
+  "cudaMemsetAsync": 2,
+  "cudaEventRecord": 3,
+  "cudaGraphLaunch": 2,
+  "cudaEventSynchronize": 2,
+  "cudaDeviceSynchronize": 1
+ }
+}

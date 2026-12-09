@@ -1,0 +1,44 @@
+profile started
+requests done 13.8s
+trace: /data/logs/prof/1796642726.8523376-TP-0.trace.json.gz 6.794027 MB
+
+== top kernels by total time ==
+  59083.1 us    112 calls     527.5 us/call  fused_moe_kernel
+  47495.4 us    112 calls     424.1 us/call  k_unpack_w4g64_to_i8row(uint2 const*, __nv_bfloat16 const*, __nv_bfloat16 const*, signed char*, 
+   7978.5 us    144 calls      55.4 us/call  ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn
+   5467.4 us    194 calls      28.2 us/call  _ZN7cutlass6KernelINS_4gemm6kernel23GemmWithEpilogueVisitorINS1_11threadblock13MmaMultistageINS1
+   2943.1 us    388 calls       7.6 us/call  void k_dense_dp4a_g64_fused_smem<1>(__nv_bfloat16 const*, signed char const*, float const*, __nv
+   2160.5 us    114 calls      19.0 us/call  ampere_bf16_s16816gemm_bf16_128x128_ldg8_f2f_stages_64x3_tn
+   2103.0 us     60 calls      35.0 us/call  ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn
+   2067.4 us    112 calls      18.5 us/call  void sglang::hc_combine_kernel<4l, 2048l, false, __nv_bfloat16>(sglang::HcCombineParams)
+   1729.8 us     14 calls     123.6 us/call  _sparse_gqa_prefill
+   1528.4 us     42 calls      36.4 us/call  chunk_gated_delta_rule_fwd_kkt_solve_kernel
+   1509.6 us    348 calls       4.3 us/call  void sglang::grouped_gemma_rmsnorm_kernel<2048l, false, __nv_bfloat16>(sglang::GroupedGemmaRMSNo
+   1475.1 us    306 calls       4.8 us/call  _per_token_quant_int8
+   1387.8 us    226 calls       6.1 us/call  k_hc_up_v2
+   1358.1 us     42 calls      32.3 us/call  chunk_gated_delta_rule_fwd_kernel_h_blockdim64
+   1346.7 us    226 calls       6.0 us/call  k_hc_down_v2
+   1149.5 us    113 calls      10.2 us/call  triton_poi_fused_mean_mul_sigmoid_view_1
+   1128.7 us     42 calls      26.9 us/call  chunk_fwd_kernel_o
+   1067.8 us    112 calls       9.5 us/call  k_moe_w4a8_gate_up_fused(__nv_bfloat16 const*, uint2 const*, __nv_bfloat16 const*, void const*, 
+TOTAL kernel 164449.2 us over 6879 calls
+
+== cuda runtime op counts (graph break indicator) ==
+  1852  cudaLaunchKernel
+   571  cudaLaunchKernelExC
+   434  cudaDeviceGetAttribute
+   194  cudaFuncSetAttribute
+   193  cudaMemcpyAsync
+   150  cudaPeekAtLastError
+   148  cudaOccupancyMaxActiveBlocksPerMultiprocessor
+    60  cudaStreamIsCapturing
+    43  cudaEventQuery
+    34  cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags
+    27  cudaEventRecordWithFlags
+     9  cudaStreamWaitEvent
+     7  cudaStreamSynchronize
+     3  cudaEventRecord
+     2  cudaMemsetAsync
+     2  cudaGraphLaunch
+
+written /data/logs/prof_w4a8_b2_d1.json

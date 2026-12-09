@@ -1,0 +1,8 @@
+launched tag=mtp1m alg=NEXTN
+DIED 15s
+health=000
+0 MiB, 62.62 W
+anon=20209664
+oom_kill 0
+Traceback (most recent call last):
+AssertionError: KV4 MHA expects attention_backend to be one of ['triton', 'torch_native', 'flex_attention', 'trtllm_mha'], but got fa3

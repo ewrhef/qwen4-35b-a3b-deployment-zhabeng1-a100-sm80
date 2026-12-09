@@ -1,0 +1,112 @@
+"""QSA decode attention for sm80 without FA2: a capture-safe varlen shim over torch SDPA.
+
+Why: `qwen_sparse_attn_backend._forward_paged_attention` gathers the selected K/V into a
+packed varlen buffer and then calls `flash_attn_varlen_func`.  `_resolve_flash_attn_varlen_func`
+prefers `flash_attn` (FA2) and only falls back to the vendored FA4 CuTe kernels when that
+import fails.  On this pod `flash_attn` is NOT installed and the CuTe kernels do not
+compile with the shipped cutlass-dsl (`pack_gqa.store_O` -> `crd2idx`), so decode could
+not even capture a CUDA graph.
+
+Contract of the caller (verified in the 1.0.0 source, lines 2110-2180):
+
+    q   : [Tq, H, D]                  Tq == batch (padded to the graph bucket)
+    k/v : [scratch, Hkv, D]           scratch == cuda_graph_max_tokens * topk (>= B*topk)
+    cu_seqlens_q : [B+1]  (0..B, one query row per request)
+    cu_seqlens_k : [B+1]  (prefix sum of the per-request valid window lengths -- NOT uniform:
+                           a request shorter than topk contributes fewer rows)
+    max_seqlen_q = 1, max_seqlen_k = topk, causal = True
+
+Two things this shim must never do:
+
+  * call ``.item()`` / ``.tolist()`` -- this runs inside CUDA graph capture, where any
+    device->host sync raises ``cudaErrorStreamCaptureUnsupported``;
+  * assume a uniform per-request window -- ``valid_counts`` really do differ, and the
+    decision would be frozen at capture time while the values change on every replay.
+
+So the window rows are gathered on the device from ``cu_seqlens_k`` and the padded
+positions are masked out.  With q_len == 1 the cost is B*Lmax*Hkv*D of gather per layer
+(tens of MB) plus one matmul, which is far below the attention itself.
+"""
+import logging
+
+import torch
+import torch.nn.functional as F
+
+logger = logging.getLogger(__name__)
+
+
+def _sdpa(query, key, value, scale, attn_mask=None):
+    """Explicit q_len==1 attention: matmul + masked softmax + matmul.
+
+    NOT torch SDPA on purpose.  Under CUDA graph replay SDPA may route to a backend that
+    owns a workspace/the cuDNN plan cache, and the same request then alternated between
+    two different continuations even with the whole prefix cached (measured: b63b93.. /
+    2865b37.. with cached_tokens=1984).  With one query row per request the attention is a
+    single dot-product row, so a hand-written version is both cheap and free of any
+    backend/capture interaction.
+    """
+    h, hkv = query.shape[1], key.shape[1]
+    if h != hkv:
+        key = key.repeat_interleave(h // hkv, dim=1)
+        value = value.repeat_interleave(h // hkv, dim=1)
+    scores = torch.matmul(query * scale, key.transpose(-1, -2))       # [B, H, Lq, Lk]
+    if attn_mask is not None:
+        scores = scores.masked_fill(~attn_mask, float("-inf"))
+    probs = torch.softmax(scores, dim=-1)
+    probs = torch.nan_to_num(probs, nan=0.0)
+    return torch.matmul(probs, value)
+
+
+def varlen_sdpa(q, k, v, cu_seqlens_q=None, cu_seqlens_k=None, max_seqlen_q=None,
+                max_seqlen_k=None, softmax_scale=None, causal=False, **kwargs):
+    kwargs.pop("return_attn_probs", None)
+    kwargs.pop("dropout_p", None)
+
+    H, D = q.shape[-2], q.shape[-1]
+    Hkv = k.shape[-2]
+    out = q.new_zeros((q.shape[0], H * D))
+    if cu_seqlens_q is None or cu_seqlens_k is None:
+        raise RuntimeError("varlen_sdpa: cu_seqlens_q/cu_seqlens_k are required")
+
+    B = int(cu_seqlens_q.numel() - 1)
+    if B <= 0 or q.shape[0] < B:
+        return out
+    Lmax = int(max_seqlen_k) if max_seqlen_k else max(1, k.shape[0] // B)
+
+    # device-side window gather: row i owns packed rows [cu_k[i], cu_k[i+1])
+    starts = cu_seqlens_k[:B].view(B, 1)
+    ends = cu_seqlens_k[1:B + 1].view(B, 1)
+    offs = torch.arange(Lmax, device=q.device, dtype=starts.dtype).view(1, Lmax)
+    idx = starts + offs
+    valid = idx < ends
+    safe = torch.where(valid, idx, torch.zeros_like(idx)).reshape(-1)
+
+    kp = k.index_select(0, safe).view(B, Lmax, Hkv, D)
+    vp = v.index_select(0, safe).view(B, Lmax, Hkv, D)
+
+    qq = q[:B].view(B, 1, H, D).permute(0, 2, 1, 3)
+    kk = kp.permute(0, 2, 1, 3)
+    vv = vp.permute(0, 2, 1, 3)
+    mask = valid.view(B, 1, 1, Lmax)
+    o = _sdpa(qq, kk, vv, softmax_scale, attn_mask=mask)
+    out[:B] = o.permute(0, 2, 1, 3).reshape(B, H * D)
+    return out
+
+
+def install() -> bool:
+    """Replace the QSA varlen resolver when FA2 is unavailable.  Idempotent."""
+    try:
+        import flash_attn  # noqa: F401
+        logger.info("[QSA-SDPA] real flash_attn is installed; shim not needed")
+        return False
+    except ImportError:
+        pass
+    from sglang.srt.layers.attention import qwen_sparse_attn_backend as qsa
+
+    if getattr(qsa, "_loopus_sdpa_shim", False):
+        return True
+    qsa._resolve_flash_attn_varlen_func = lambda: varlen_sdpa
+    qsa._loopus_sdpa_shim = True
+    logger.info("[QSA-SDPA] QSA decode varlen -> torch SDPA (device-side window gather, "
+                "capture-safe, no FA2/CuTe)")
+    return True

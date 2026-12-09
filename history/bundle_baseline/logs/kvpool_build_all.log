@@ -1,0 +1,31 @@
+BUILD_RC=0
+/opt/strata-src-kvpool/src/program/generate.cpp: In function 'void {anonymous}::usage()':
+/opt/strata-src-kvpool/src/program/generate.cpp:1468:88: warning: ' ' flag used with '%s' gnu_printf format [-Wformat=]
+ 1468 |                  "                       (STRATA_PREFILL_CPU_SHARE=0). Decode about 3% slower with the model mostly cached\n"
+      |                                                                                        ^
+/opt/strata-src-kvpool/src/program/generate.cpp:1468:88: warning: format '%s' expects a matching 'char*' argument [-Wformat=]
+ 1468 |                  "                       (STRATA_PREFILL_CPU_SHARE=0). Decode about 3% slower with the model mostly cached\n"
+      |                                                                                      ~~^
+      |                                                                                        |
+      |                                                                                        char*
+/opt/strata-src-kvpool/src/program/generate.cpp: In function 'int main(int, char**)':
+/opt/strata-src-kvpool/src/program/generate.cpp:9893:21: warning: unused variable 'lay' [-Wunused-variable]
+ 9893 |         const auto& lay = strata::kernels::cpu::expert_layout();
+      |                     ^~~
+/opt/strata-src-kvpool/src/program/generate.cpp:9919:21: warning: unused variable 'lay' [-Wunused-variable]
+ 9919 |         const auto& lay = strata::kernels::cpu::expert_layout();
+      |                     ^~~
+/opt/strata-src-kvpool/src/program/generate.cpp: In lambda function:
+/opt/strata-src-kvpool/src/program/generate.cpp:10053:29: warning: unused variable 'lay' [-Wunused-variable]
+10053 |                 const auto& lay = strata::kernels::cpu::expert_layout();
+      |                             ^~~
+/opt/strata-src-kvpool/src/program/generate.cpp: In lambda function:
+/opt/strata-src-kvpool/src/program/generate.cpp:19102:30: warning: unused variable 'w' [-Wunused-variable]
+19102 |                 const double w = (double) bt_windows, wall = std::chrono::duration<double, std::milli>(Clock::now() - bt_start).count();
+      |                              ^
+[146/151] Building CXX object CMakeFiles/strata_pf_own.dir/src/prefill/mmq_absent.cpp.o
+[147/151] Building CUDA object CMakeFiles/strata_pf_own.dir/src/prefill/moe_fused_iq_q36.cu.o
+[148/151] Linking CXX static library libstrata_pf_own.a
+[149/151] Linking CXX static library libstrata_prefill.a
+[150/151] Linking CXX static library libstrata_qwen35.a
+[151/151] Linking CXX executable strata

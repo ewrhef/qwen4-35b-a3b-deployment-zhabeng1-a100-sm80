@@ -1,0 +1,205 @@
+Incorrect Usage: flag provided but not defined: -metrics
+
+NAME:
+  cloudflared tunnel run - Proxy a local web server by running the given tunnel
+
+USAGE:
+  cloudflared tunnel [tunnel command options] run [subcommand options] [TUNNEL]
+
+DESCRIPTION:
+  Runs the tunnel identified by name or UUID, creating highly available connections
+  between your server and the Cloudflare edge. You can provide name or UUID of tunnel to run either as the
+  last command line argument or in the configuration file using "tunnel: TUNNEL".
+
+  This command requires the tunnel credentials file created when "cloudflared tunnel create" was run,
+  however it does not need access to cert.pem from "cloudflared login" if you identify the tunnel by UUID.
+  If you experience other problems running the tunnel, "cloudflared tunnel cleanup" may help by removing
+  any old connection records.
+
+
+TUNNEL COMMAND OPTIONS:
+   --config value           Specifies a config file in YAML format.
+   --origincert value       Path to the certificate generated for your origin when you run cloudflared login. [$TUNNEL_ORIGIN_CERT]
+   --autoupdate-freq value  Autoupdate frequency. Default is 24h0m0s. (default: 24h0m0s)
+   --no-autoupdate          Disable periodic check for updates, restarting the server with the new version. (default: false) [$NO_AUTOUPDATE]
+   --no-prechecks           Skip connectivity pre-checks at startup. (default: false) [$TUNNEL_NO_PRECHECKS]
+   --metrics value          Listen address for metrics reporting. If no address is passed cloudflared will try to bind to [localhost:20241 localhost:20242 localhost:20243 localhost:20244 localhost:20245].
+If all are unavailable, a random port will be used. Note that when running cloudflared from an virtual
+environment the default address binds to all interfaces, hence, it is important to isolate the host
+and virtualized host network stacks from each other (default: "localhost:0") [$TUNNEL_METRICS]
+   --pidfile value                                     Write the application's PID to this file after first successful connection. [$TUNNEL_PIDFILE]
+   --loglevel value                                    Application logging level {debug, info, warn, error, fatal}. At debug level cloudflared will log request URL, method, protocol, content length, as well as, all request and response headers. This can expose sensitive information in your logs. (default: "info") [$TUNNEL_LOGLEVEL]
+   --transport-loglevel value, --proto-loglevel value  DEPRECATED. No longer has any effect. (default: "info") [$TUNNEL_PROTO_LOGLEVEL, $TUNNEL_TRANSPORT_LOGLEVEL]
+   --logfile value                                     Save application log to this file for reporting issues. [$TUNNEL_LOGFILE]
+   --log-directory value                               Save application log to this directory for reporting issues. [$TUNNEL_LOGDIRECTORY]
+   --trace-output value                                Name of trace output file, generated when cloudflared stops. [$TUNNEL_TRACE_OUTPUT]
+   --output value                                      Output format for the logs (default, json) (default: "default") [$TUNNEL_MANAGEMENT_OUTPUT, $TUNNEL_LOG_OUTPUT]
+  
+SUBCOMMAND OPTIONS:
+  --credentials-file value, --cred-file value  Filepath at which to read/write the tunnel credentials [$TUNNEL_CRED_FILE]
+  --credentials-contents value                 Contents of the tunnel credentials JSON file to use. When provided along with credentials-file, this will take precedence. [$TUNNEL_CRED_CONTENTS]
+  --post-quantum, --pq                         When given creates an experimental post-quantum secure tunnel (default: false) [$TUNNEL_POST_QUANTUM]
+  --features value, -F value                   Opt into various features that are still being developed or tested.  (accepts multiple inputs)
+  --token value                                The Tunnel token. When provided along with credentials, this will take precedence. Also takes precedence over token-file [$TUNNEL_TOKEN]
+  --token-file value                           Filepath at which to read the tunnel token. When provided along with credentials, this will take precedence. [$TUNNEL_TOKEN_FILE]
+  --icmpv4-src value                           Source address to send/receive ICMPv4 messages. If not provided cloudflared will dial a local address to determine the source IP or fallback to 0.0.0.0. [$TUNNEL_ICMPV4_SRC]
+  --icmpv6-src value                           Source address and the interface name to send/receive ICMPv6 messages. If not provided cloudflared will dial a local address to determine the source IP or fallback to ::. [$TUNNEL_ICMPV6_SRC]
+  --max-active-flows value                     Overrides the remote configuration for max active private network flows (TCP/UDP) that this cloudflared instance supports (default: 0) [$TUNNEL_MAX_ACTIVE_FLOWS]
+  --dns-resolver-addrs value                   Overrides the dynamic DNS resolver resolution to use these address:port's instead.  (accepts multiple inputs) [$TUNNEL_DNS_RESOLVER_ADDRS]
+  --url URL                                    Connect to the local webserver at URL. (default: "http://localhost:8080") [$TUNNEL_URL]
+  --hello-world                                Run Hello World Server (default: false) [$TUNNEL_HELLO_WORLD]
+  --socks5 --url                               specify if this tunnel is running as a SOCK5 Server This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false) [$TUNNEL_SOCKS]
+  --disable-path-normalization                 Disable URL path normalization before matching ingress rules. Use this setting at your own risk.An unnormalized request path could bypass Cloudflare Access rules and reach a protected origin. (default: true) [$TUNNEL_DISABLE_PATH_NORMALIZATION]
+  --proxy-connect-timeout --url                HTTP proxy timeout for establishing a new connection This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 30s)
+  --proxy-tls-timeout --url                    HTTP proxy timeout for completing a TLS handshake This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 10s)
+  --proxy-tcp-keepalive --url                  HTTP proxy TCP keepalive duration This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 30s)
+  --proxy-no-happy-eyeballs --url              HTTP proxy should disable "happy eyeballs" for IPv4/v6 fallback This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false)
+  --proxy-keepalive-connections --url          HTTP proxy maximum keepalive connection pool size This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 100)
+  --proxy-keepalive-timeout --url              HTTP proxy timeout for closing an idle connection This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: 1m30s)
+  --proxy-connection-timeout value             DEPRECATED. No longer has any effect. (default: 1m30s)
+  --proxy-expect-continue-timeout value        DEPRECATED. No longer has any effect. (default: 1m30s)
+  --http-host-header --url                     Sets the HTTP Host header for the local webserver. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress [$TUNNEL_HTTP_HOST_HEADER]
+  --origin-server-name --url                   Hostname on the origin server certificate. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress [$TUNNEL_ORIGIN_SERVER_NAME]
+  --unix-socket value                          Path to unix socket to use instead of --url [$TUNNEL_UNIX_SOCKET]
+  --origin-ca-pool --url                       Path to the CA for the certificate of your origin. This option should be used only if your certificate is not signed by Cloudflare. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress [$TUNNEL_ORIGIN_CA_POOL]
+  --no-tls-verify --url                        Disables TLS verification of the certificate presented by your origin. Will allow any certificate from the origin to be accepted. Note: The connection from your machine to Cloudflare's Edge is still encrypted. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false) [$NO_TLS_VERIFY]
+  --no-chunked-encoding --url                  Disables chunked transfer encoding; useful if you are running a WSGI server. This flag only takes effect if you define your origin with --url and if you do not use ingress rules. The recommended way is to rely on ingress rules and define this property under `originRequest` as per https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file/ingress (default: false) [$TUNNEL_NO_CHUNKED_ENCODING]
+  --http2-origin                               Enables HTTP/2 origin servers. (default: false) [$TUNNEL_ORIGIN_ENABLE_HTTP2]
+  --bastion                                    Runs as jump host (default: false) [$TUNNEL_BASTION]
+  --proxy-address value                        Listen address for the proxy. (default: "127.0.0.1") [$TUNNEL_PROXY_ADDRESS]
+  --proxy-port value                           Listen port for the proxy. (default: 0) [$TUNNEL_PROXY_PORT]
+  --help, -h                                   show help (default: false)
+  
+2026-12-04T08:50:51Z INF Starting tunnel tunnelID=<UUID>
+2026-12-04T08:50:51Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
+2026-12-04T08:50:51Z INF Version 2026.12.0 (Checksum )
+2026-12-04T08:50:51Z INF GOOS: linux, GOVersion: go1.27.4, GoArch: amd64
+2026-12-04T08:50:51Z INF Settings: map[edge-ip-version:4 metrics:127.0.0.1:20243 no-autoupdate:true p:quic protocol:quic token-file:/tok]
+2026-12-04T08:50:51Z INF Generated Connector ID: <UUID>
+2026-12-04T08:50:51Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-04T08:50:51Z INF Initial protocol quic
+2026-12-04T08:50:51Z INF ICMP proxy will use <IP> as source for IPv4
+2026-12-04T08:50:51Z INF ICMP proxy will use fe80::c82d:afff:feb4:8747 in zone eth0 as source for IPv6
+2026-12-04T08:50:51Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="open /proc/sys/net/ipv4/ping_group_range: no such file or directory"
+2026-12-04T08:50:51Z WRN ICMP proxy feature is disabled error="cannot create ICMPv4 proxy: open /proc/sys/net/ipv4/ping_group_range: no such file or directory nor ICMPv6 proxy: bind: invalid argument"
+2026-12-04T08:50:51Z INF ICMP proxy will use <IP> as source for IPv4
+2026-12-04T08:50:51Z INF ICMP proxy will use fe80::c82d:afff:feb4:8747 in zone eth0 as source for IPv6
+2026-12-04T08:50:51Z INF Starting metrics server on 127.0.0.1:20243/metrics
+2026-12-04T08:50:51Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=<IP>
+2026-12-04T08:50:51Z ERR Failed to initialize DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T08:50:52Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+2026-12-04T08:50:52Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+2026-12-04T08:50:52Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+2026-12-04T08:50:52Z INF +-------------------------------------------------------------------------------------+
+2026-12-04T08:50:52Z INF |                               CONNECTIVITY PRE-CHECKS                               |
+2026-12-04T08:50:52Z INF +-------------------------------------------------------------------------------------+
+2026-12-04T08:50:52Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |
+2026-12-04T08:50:52Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-04T08:50:52Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-04T08:50:52Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-04T08:50:52Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-04T08:50:52Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-04T08:50:52Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-04T08:50:52Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-12-04T08:50:52Z INF |                                                                                     |
+2026-12-04T08:50:52Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-04T08:50:52Z INF +-------------------------------------------------------------------------------------+
+2026-12-04T08:50:52Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region1.v2.argotunnel.com
+2026-12-04T08:50:52Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region2.v2.argotunnel.com
+2026-12-04T08:50:52Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region1.v2.argotunnel.com
+2026-12-04T08:50:52Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region2.v2.argotunnel.com
+2026-12-04T08:50:52Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region1.v2.argotunnel.com
+2026-12-04T08:50:52Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=region2.v2.argotunnel.com
+2026-12-04T08:50:52Z INF precheck component="Cloudflare API" details="API is reachable" run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 status=pass target=api.cloudflare.com:443
+2026-12-04T08:50:52Z INF precheck complete hard_fail=false run_id=aa8b0b43-3d62-478c-afcb-ac31df74f9c5 suggested_protocol=quic
+2026-12-04T08:50:53Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=quic
+2026-12-04T08:50:53Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+2026-12-04T08:50:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+2026-12-04T08:50:54Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax11 protocol=quic
+2026-12-04T08:50:55Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax10 protocol=quic
+2026-12-04T08:55:51Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:00:51Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:05:51Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:10:51Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:15:51Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:20:51Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:25:51Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:30:51Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:35:51Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:40:51Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:45:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:50:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T09:55:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:00:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:05:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:10:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:15:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:20:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:25:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:30:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:35:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:40:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:45:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:50:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T10:55:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:00:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:05:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:10:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:15:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:20:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:25:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:30:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:35:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:40:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:45:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:50:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T11:55:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:00:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:05:52Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:10:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:15:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:20:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:25:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:30:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:35:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:40:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:45:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:50:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:55:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T12:59:05Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-04T12:59:05Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+2026-12-04T12:59:12Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-04T12:59:12Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+2026-12-04T12:59:33Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-04T12:59:33Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=3 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+2026-12-04T13:00:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T13:05:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T13:07:50Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-04T13:07:50Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+2026-12-04T13:10:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T13:15:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T13:20:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T13:25:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T13:30:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T13:35:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T13:40:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T13:45:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T13:50:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T13:55:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:00:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:05:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:10:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:15:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:20:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:25:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:30:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:35:53Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:40:54Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:45:54Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:50:54Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T14:55:54Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T15:00:54Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T15:05:54Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T15:10:54Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T15:15:54Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-04T15:20:54Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"

@@ -1,0 +1,37 @@
+{
+ "ttft_key": "first_token_latency",
+ "meta_keys": [
+  "api_server_dispatch_finish_ts",
+  "cached_tokens",
+  "cached_tokens_details",
+  "completion_tokens",
+  "dp_rank",
+  "e2e_latency",
+  "finish_reason",
+  "first_token_latency",
+  "forward_entry_time",
+  "id",
+  "num_retractions",
+  "other_queue",
+  "prefill_finished_time",
+  "prefill_latency",
+  "prompt_tokens",
+  "queue_time",
+  "reasoning_tokens",
+  "request_finished_ts",
+  "request_received_ts",
+  "response_sent_to_client_ts",
+  "storage_prefetch_wait",
+  "storage_staging_wait",
+  "weight_version",
+  "weight_versions"
+ ],
+ "bs1_decode_tps": [
+  224.4,
+  224.5
+ ],
+ "c16_tps_wall": 899.3,
+ "c16_wall": 4.54,
+ "c16_tps_stream": 1169.9,
+ "c16_e2e_max": 4.512
+}

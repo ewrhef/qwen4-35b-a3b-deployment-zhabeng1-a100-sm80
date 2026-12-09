@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Boot 0 probe for SM80 FP4 KV Cache route:
+  1. Checks flashinfer >= 0.7.4 qsa_sparse_paged_attention SM80 default backend + output_gate support
+  2. Runs 10-row parity check on qsa_extract_fp4_to_bf16 + scale_mode=0/1 against real dequant
+"""
+import ctypes
+import inspect
+import torch
+
+print("=== [1] flashinfer 0.7.4 QSA FP4 probe ===")
+try:
+    import flashinfer
+    print("flashinfer version:", getattr(flashinfer, "__version__", "?"), flashinfer.__file__)
+    for fn_name in (
+        "qsa_sparse_paged_attention",
+        "nvfp4_quantize_append_paged_kv_cache_with_slot_mapping",
+    ):
+        fn = getattr(flashinfer, fn_name, None)
+        print(f"  {fn_name}: {'FOUND' if fn else 'MISSING'}")
+        if fn is not None:
+            try:
+                print("   sig:", inspect.signature(fn))
+            except Exception:
+                pass
+except Exception as e:
+    print("flashinfer error:", e)
+
+print("\n=== [2] sglang kv_cache_hook & qsa backend FP4 scale verification ===")
+try:
+    import sglang.srt.layers.attention.qwen_sparse_attn_backend as qsb
+    src = open(qsb.__file__).read()
+    print("has _is_fp4_kv prefill guard:", "float4_e2m1fn_x2" in src)
+    print("has QWEN4_FP4_SCALE_MODE:", "QWEN4_FP4_SCALE_MODE" in src)
+except Exception as e:
+    print("qsb inspect err:", e)
+
+print("\n=== [3] qsa_extract_fp4_to_bf16 symbol sanity check ===")
+so = "/opt/qwen4_sm80_ops_v10.so"
+lib = ctypes.CDLL(so)
+print("qsa_extract_fp4_to_bf16 exported:", hasattr(lib, "qsa_extract_fp4_to_bf16"))

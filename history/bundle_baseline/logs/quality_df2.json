@@ -1,0 +1,89 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "passed": 11,
+  "total": 16,
+  "time": "2026-12-05T13:17:36Z",
+  "tests": [
+    {
+      "name": "health",
+      "pass": true,
+      "detail": "{\"status\": \"ok\", \"max_context\": 1048576, \"model\": \"qwen4-35b-a3b-ud-q4_k_xl\", \"family\": \"qwen4\", \"images\": true, \"api_key\": false, \"image_generation\": false, \"loaded\": true, \"service\": \"strata\"}"
+    },
+    {
+      "name": "tool_weather_single",
+      "pass": true,
+      "detail": "name=get_weather args={'city': 'Paris'}"
+    },
+    {
+      "name": "tool_weather_zh",
+      "pass": true,
+      "detail": "name=get_weather args={'city': '北京'}"
+    },
+    {
+      "name": "tool_search",
+      "pass": true,
+      "detail": "name=web_search args={'query': 'Strata engine benchmarks'}"
+    },
+    {
+      "name": "tool_calc",
+      "pass": true,
+      "detail": "name=calculator args={'expression': '17*23', 'calculator': '17*23 = 391'}"
+    },
+    {
+      "name": "tool_multiturn",
+      "pass": true,
+      "detail": "name=get_weather args={'city': 'Paris'}"
+    },
+    {
+      "name": "tool_no_call",
+      "pass": true,
+      "detail": "content='1 + 1 equals 2.'"
+    },
+    {
+      "name": "markup_weather",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content=\"I don't have a `get_weather` tool available in this conversation, and there's no tool definition provided for me to actually call.\""
+    },
+    {
+      "name": "markup_search",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content='I don\\'t have a `web_search` tool available in this environment, so I\\'ll return the search results.\\n\\n# Strata A100 — Technical…\\n\\nActually, there is no such thing as \"strata a100\". \"Strata A100\" most li'"
+    },
+    {
+      "name": "markup_calc",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content='17 * 23 = 391'"
+    },
+    {
+      "name": "markup_zh",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content=\"I don't have a `get_weather` tool available in this environment.\""
+    },
+    {
+      "name": "markup_parallel",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content=\"I don't have access to a `get_weather` tool or any available function in this environment.\""
+    },
+    {
+      "name": "code_binary_search",
+      "pass": true,
+      "detail": "len=434 head='```python\\nfrom typing import List\\n\\n\\ndef binary_search(arr: List[int], target: int) -> int:\\n    \"\"\"\\n    Perform binary se'"
+    },
+    {
+      "name": "code_closure",
+      "pass": true,
+      "detail": "len=1696 head='## Closures in Python\\n\\nA closure is a function object that remembers values in enclosing scopes even if they are not pre'"
+    },
+    {
+      "name": "math_17x23",
+      "pass": true,
+      "detail": "len=3 head='391'"
+    },
+    {
+      "name": "identity",
+      "pass": true,
+      "detail": "len=21 head='我是通义千问，阿里巴巴集团旗下的AI助手。'"
+    }
+  ]
+}

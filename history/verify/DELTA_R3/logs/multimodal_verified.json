@@ -1,0 +1,71 @@
+{
+ "image": {
+  "question": "图里的黑色大字写了什么？最上面横条和最下面横条分别是什么颜色？请简短回答。",
+  "meta": {
+   "bytes": 11555
+  },
+  "resp": {
+   "usage": {
+    "prompt_tokens": 347,
+    "total_tokens": 444,
+    "completion_tokens": 97,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "image_tokens": 300
+    },
+    "reasoning_tokens": 71,
+    "completion_tokens_details": {
+     "reasoning_tokens": 71
+    }
+   },
+   "content": "黑色大字：A100-OK739；最上横条红色，最下横条蓝色。",
+   "reasoning": "用户询问图中黑色大字内容，以及最上、最下横条颜色。观察图像：中间白色区域左侧有黑色文字“A100-OK739”，这是唯一的黑色大字。顶部横条为红色，底部横条为蓝色。需简短回答，直接给出文字内容和颜色即可，无需冗长解释。",
+   "latency": 1.36
+  },
+  "ok_text": true,
+  "ok_colors": true
+ },
+ "video": {
+  "question": "这段视频的背景颜色先后出现了哪三种颜色？白色方块在做什么运动？请简短回答。",
+  "meta": {
+   "bytes": 4836,
+   "frames": 24,
+   "fps": 12
+  },
+  "resp": {
+   "usage": {
+    "prompt_tokens": 276,
+    "total_tokens": 370,
+    "completion_tokens": 94,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "video_tokens": 216
+    },
+    "reasoning_tokens": 77,
+    "completion_tokens_details": {
+     "reasoning_tokens": 77
+    }
+   },
+   "content": "背景颜色依次为：红、绿、蓝。白色方块向右水平移动。",
+   "reasoning": "用户询问视频背景颜色的先后顺序以及白色方块的运动方式。我需要观察三帧图像。第一帧背景是红色，第二帧是绿色，第三帧是蓝色，所以背景颜色依次为红、绿、蓝。白色方块的位置：第一帧在左侧，第二帧在中间偏右，第三帧在右侧，说明它在向右水平移动。需要简",
+   "latency": 1.35
+  },
+  "ok_colors": true,
+  "ok_motion": true
+ },
+ "text_ref": {
+  "usage": {
+   "prompt_tokens": 29,
+   "total_tokens": 79,
+   "completion_tokens": 50,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 20,
+   "completion_tokens_details": {
+    "reasoning_tokens": 20
+   }
+  },
+  "content": "你好！我是千问，由阿里巴巴集团研发的大语言模型，可以帮你解答问题、创作内容、分析信息，也能陪你聊天。",
+  "reasoning": "The user is asking me to introduce myself in one sentence. I should be concise and clear.",
+  "latency": 0.67
+ }
+}

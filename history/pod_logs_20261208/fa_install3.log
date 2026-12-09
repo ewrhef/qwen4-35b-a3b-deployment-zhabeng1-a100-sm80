@@ -1,0 +1,36 @@
+Processing /opt/build/flash_attn-2.8.3
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: torch in /opt/sglang-venv/lib/python3.11/site-packages (from flash_attn==2.8.3) (2.14.1)
+Requirement already satisfied: einops in /opt/sglang-venv/lib/python3.11/site-packages (from flash_attn==2.8.3) (0.8.2)
+Requirement already satisfied: filelock in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (4.3.3)
+Requirement already satisfied: typing-extensions>=4.10.0 in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (4.16.0)
+Requirement already satisfied: setuptools>=77.0.3 in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (84.2.1)
+Requirement already satisfied: sympy>=1.13.3 in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (3.6.1)
+Requirement already satisfied: jinja2 in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (2026.9.0)
+Requirement already satisfied: cuda-toolkit==13.0.3 in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (<IP>)
+Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (13.5.0)
+Requirement already satisfied: nvidia-cudnn-cu13==<IP> in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (<IP>)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.1 in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (0.8.1)
+Requirement already satisfied: nvidia-nccl-cu13==2.30.7 in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (2.30.7)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (3.4.5)
+Requirement already satisfied: triton~=3.8.0 in /opt/sglang-venv/lib/python3.11/site-packages (from torch->flash_attn==2.8.3) (3.8.0)
+Requirement already satisfied: nvidia-cublas==<IP>.* in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (<IP>)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (13.0.88)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (13.0.96)
+Requirement already satisfied: nvidia-cufft==<IP>.* in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (<IP>)
+Requirement already satisfied: nvidia-nvjitlink<14,>=13.0.88 in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (13.5.79)
+Requirement already satisfied: nvidia-cufile==<IP>.* in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (<IP>)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (13.0.85)
+Requirement already satisfied: nvidia-curand==<IP>.* in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (<IP>)
+Requirement already satisfied: nvidia-cusolver==<IP>.* in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (<IP>)
+Requirement already satisfied: nvidia-cusparse==<IP>.* in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (<IP>)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flash_attn==2.8.3) (13.0.85)
+Requirement already satisfied: cuda-pathfinder>=1.4.2 in /opt/sglang-venv/lib/python3.11/site-packages (from cuda-bindings<14,>=13.0.3->torch->flash_attn==2.8.3) (1.9.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/sglang-venv/lib/python3.11/site-packages (from sympy>=1.13.3->torch->flash_attn==2.8.3) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/sglang-venv/lib/python3.11/site-packages (from jinja2->torch->flash_attn==2.8.3) (3.0.4)
+Building wheels for collected packages: flash_attn
+  Building wheel for flash_attn (pyproject.toml): started
+  Building wheel for flash_attn (pyproject.toml): still running...

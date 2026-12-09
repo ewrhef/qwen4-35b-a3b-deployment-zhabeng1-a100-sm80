@@ -1,0 +1,24 @@
+{
+ "meta_keys": [
+  "cached_tokens",
+  "cached_tokens_details",
+  "completion_tokens",
+  "dp_rank",
+  "e2e_latency",
+  "finish_reason",
+  "id",
+  "num_retractions",
+  "prompt_tokens",
+  "reasoning_tokens",
+  "response_sent_to_client_ts",
+  "weight_version",
+  "weight_versions"
+ ],
+ "bs1_decode_tps": [
+  106.7,
+  106.8,
+  106.6
+ ],
+ "c16_decode_tps": 924.8,
+ "c16_wall": 3.08
+}

@@ -1,0 +1,23 @@
+=== M1b: mamba bf16 + 80 slots + MRR16 18:15:06 ===
+launched tag=m1b alg=none
+READY 80s
+health=200
+77940 MiB, 86.18 W
+anon=4859756544
+oom_kill 0
+[2026-12-06 18:16:18 PID77637] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-06 18:16:24 PID77637] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.37 GB
+[2026-12-06 18:16:18 PID77637] Mamba Cache is allocated. max_mamba_cache_size: 80, conv_state size: 0.16GB, ssm_state size: 3.32GB 
+[2026-12-06 18:16:24 PID77637] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.37 GB
+--- warmup (JIT) ---
+warm n=40 0.9s
+warm n=900 1.2s
+warm n=2200 1.1s
+--- bench ---
+PREFILL 4096: prompt=2307 ttft=0.47s -> 4909 tok/s
+PREFILL 8192: prompt=4637 ttft=0.62s -> 7452 tok/s
+DECODE ctx=2603 gen=400 ttft=0.31s tps=75.65284541207724
+CONC n=4 wall=5.15s agg=155.5 tok/s per=[49.5, 62.3, 62.5, 62.5]
+CONC n=16 wall=12.12s agg=264.0 tok/s per=[18.2, 20.0, 21.8, 21.8, 23.9, 23.9, 26.6, 26.6, 30.4, 34.7, 40.5, 34.7, 40.5, 44.8, 44.6, 44.6]
+GPU: 80178, 100, 142.91, 1410
+=== DONE 18:17:00 ===

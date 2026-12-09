@@ -1,0 +1,36 @@
+=== DP4AP START 03:55:54 ===
+launched tag=dp4ap alg=none
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+READY 75s
+health=200
+78129 MiB, 116.44 W
+anon=5072322560
+oom_kill 0
+[2026-12-07 03:57:05 PID114693] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1075840, K size: 7.18 GB, V size: 7.18 GB
+[2026-12-07 03:57:11 PID114693] max_total_num_tokens=1075840, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.67 GB
+prefill-only(1 tok): wall=0.261s keys_ttft=['e2e_latency']
+bs1 rep0: wall=2.318 e2e=2.314 ttft=0.255 -> decode 77.2 t/s
+bs1 rep1: wall=2.320 e2e=2.315 ttft=0.255 -> decode 77.2 t/s
+bs1 rep2: wall=2.322 e2e=2.317 ttft=0.255 -> decode 77.1 t/s
+C16: 2544 decode tok / (3.92s - ttft 0.25s) = 693.7 t/s per-stream 43.4
+saved /data/logs/perf_probe2.json {"meta_keys": ["cached_tokens", "cached_tokens_details", "completion_tokens", "dp_rank", "e2e_latency", "finish_reason", "id", "num_retractions", "prompt_tokens", "reasoning_tokens", "response_sent_to_client_ts", "weight_version", "weight_versions"], "bs1_decode_tps": [77.2, 77.2, 77.1], "c16_decode_tps": 693.7, "c16_wall": 3.92}
+  n=455 ptok=455 ids0=[220, 16, 15] wall=0.84s
+  n=1797 ptok=1797 ids0=[1235, 220, 16] wall=1.03s
+  n=4056 ptok=4056 ids0=[220, 16, 15] wall=1.10s
+  n=8500 ptok=8500 ids0=[220, 16, 15] wall=1.69s
+written /data/logs/det_DPA.json {'n455': 455, 'n1797': 1797, 'n4056': 4056, 'n8500': 8500}
+=== DP4AP DONE 03:57:31 ===

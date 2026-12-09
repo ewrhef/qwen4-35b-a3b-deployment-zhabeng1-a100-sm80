@@ -1,0 +1,32 @@
+=== G1 radix-off 16:30:25 ===
+launched tag=k2det5a alg=none
+READY 75s
+health=200
+78284 MiB, 116.44 W
+anon=4855701504
+oom_kill 0
+[2026-12-06 16:31:36 PID65544] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 699520, K size: 4.67 GB, V size: 4.67 GB
+[2026-12-06 16:31:41 PID65544] max_total_num_tokens=699520, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=105, context_len=1048576, available_gpu_mem=3.03 GB
+written /data/logs/det_G1.json {'n500': 455, 'n1990': 1797}
+=== G2 restart ===
+launched tag=k2det5b alg=none
+READY 75s
+health=200
+78284 MiB, 103.79 W
+anon=4853092352
+oom_kill 0
+[2026-12-06 16:33:03 PID66257] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 699520, K size: 4.67 GB, V size: 4.67 GB
+[2026-12-06 16:33:08 PID66257] max_total_num_tokens=699520, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=105, context_len=1048576, available_gpu_mem=3.03 GB
+written /data/logs/det_G2.json {'n500': 455, 'n1990': 1797}
+=== compare G1 vs G2 (radix off) ===
+n1990 ptok=1797 ids_equal=False max|dlogp|=2.31905226 first_diff=2 ntok=48/48
+n500 ptok=455 ids_equal=True max|dlogp|=0.156528711 first_diff=2 ntok=48/48
+BITWISE_IDENTICAL: False
+=== bench radix-off ===
+PREFILL 4096: prompt=2320 ttft=0.50s -> 4598 tok/s
+PREFILL 8192: prompt=4642 ttft=0.51s -> 9106 tok/s
+DECODE ctx=2610 gen=400 ttft=0.31s tps=75.32394873861418
+CONC n=4 wall=5.26s agg=152.2 tok/s per=[48.1, 60.3, 60.5, 60.5]
+CONC n=16 wall=12.32s agg=259.8 tok/s per=[17.8, 19.6, 21.3, 21.3, 23.4, 23.4, 25.8, 25.8, 28.8, 32.7, 32.7, 37.7, 37.7, 41.4, 41.4, 43.1]
+GPU: 80530, 100, 151.78, 1410
+=== DONE 16:33:42 ===

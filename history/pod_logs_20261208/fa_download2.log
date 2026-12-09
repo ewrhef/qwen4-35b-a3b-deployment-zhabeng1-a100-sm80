@@ -1,0 +1,9 @@
+Collecting flash-attn==2.8.3
+  Using cached flash_attn-2.8.3.tar.gz (8.4 MB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Saved ./flash_attn-2.8.3.tar.gz
+Successfully downloaded flash-attn
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python3.11 -m pip install --upgrade pip

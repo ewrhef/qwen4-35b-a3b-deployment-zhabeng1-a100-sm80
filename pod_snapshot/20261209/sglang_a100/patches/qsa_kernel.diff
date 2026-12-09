@@ -1,0 +1,12 @@
+--- /data/control/qsa_kernel.py.bak.20261206	2026-12-06 18:12:03.544306121 +0000
++++ /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qsa/kernel.py	2026-12-06 18:12:03.611458010 +0000
+@@ -39,7 +39,8 @@
+ 
+ def _qsa_topk_torch_on(logits: torch.Tensor) -> bool:
+     import os
+-    return os.environ.get("QSA_TOPK_TORCH", "1") == "1" and logits.shape[0] <= 64
++    lim = int(os.environ.get("QSA_TOPK_TORCH_MAX_ROWS", "64"))
++    return os.environ.get("QSA_TOPK_TORCH", "1") == "1" and logits.shape[0] <= lim
+ 
+ 
+ def _qsa_topk_torch(logits, starts, lengths, topk):

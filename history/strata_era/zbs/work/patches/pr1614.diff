@@ -1,0 +1,3221 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 46ebf034aa2..ce9e960c1d2 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -584,7 +584,8 @@ if(STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP)
+     src/core/remote_expert_opt.cu
+     src/core/expert_cache.cpp src/core/native_head.cpp src/core/native_dense.cpp src/core/verify.cpp src/core/mtp.cpp src/core/dflash2.cpp
+     src/core/conversation_snapshot.cpp src/core/conversation_state.cpp src/core/conversation_memory.cpp src/core/peer_experts.cpp
+-    src/core/arch_defaults.cpp src/core/nv_defaults.cpp src/core/vmm.cpp src/core/conversation_file.cpp)
++    src/core/arch_defaults.cpp src/core/nv_defaults.cpp src/core/vmm.cpp src/core/conversation_file.cpp
++    src/core/kv_chunks.cpp src/core/kv_pool.cpp)
+   target_include_directories(strata_engine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+   target_link_libraries(strata_engine PUBLIC strata_core strata_kernels strata_kernels_cpu ${_strata_gpu_runtime_target})
+   if(STRATA_BUILD_TESTS AND STRATA_ENABLE_CUDA AND NOT STRATA_HIP_GFX906)
+@@ -601,6 +602,13 @@ if(STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP)
+     add_test(NAME exchange_storage_test COMMAND exchange_storage_test)
+     set_tests_properties(exchange_storage_test PROPERTIES TIMEOUT 60)
+   endif()
++  # the shared KV pool's logic (--kv-pool-tokens): chunk tables, the piece walk, who gives way - no GPU, no CUDA
++  if(STRATA_BUILD_TESTS AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/core/kv_chunks_test.cpp")
++    add_executable(kv_chunks_test tests/core/kv_chunks_test.cpp src/core/kv_chunks.cpp)
++    target_include_directories(kv_chunks_test PRIVATE include)
++    add_test(NAME kv_chunks_test COMMAND kv_chunks_test)
++    set_tests_properties(kv_chunks_test PROPERTIES TIMEOUT 60)
++  endif()
+ 
+   # available_host_bytes(): MemAvailable, cgroup limits and the operator's --memory-limit-mib cap on fixture directories
+   # - no GPU, no CUDA
+diff --git a/docs/BATCHING.md b/docs/BATCHING.md
+index 6e7b58d3925..557e05ebb9b 100644
+--- a/docs/BATCHING.md
++++ b/docs/BATCHING.md
+@@ -144,7 +144,8 @@ where the experts do not all fit, 16 slots cost the single-user speed (see docs
+ 
+ Every slot's session takes VRAM that the expert cache would otherwise hold: 0.56 GiB at a 32K context with 8-bit
+ KV, more with a longer context unless the KV cache streams (`--kv-resident`: then only the attention's 32K window
+-stays in VRAM, and each slot's whole KV cache takes pinned RAM - 1.6 GB at 128K). On a card whose experts mostly run
++stays in VRAM, and each slot's whole KV cache takes pinned RAM - 1.6 GB at 128K - unless `--kv-pool-tokens` makes the
++sessions share one pool, below). On a card whose experts mostly run
+ on the CPU, a batch also reads about as many distinct experts as the requests one by one (different conversations
+ route to different experts), so the gain is in **latency** (nobody waits for a whole answer), and a request alone
+ runs slower (the smaller expert cache): 11-24 % on a 12 GB card, see the measurements below.
+@@ -156,6 +157,147 @@ card, 4 from 32 GB or on a split such as 2 x 16 GB; IQ3_S needs 32 GB or a split
+ card alone) it stays at one at a time and setup says: "parallel N reduces waiting for several users but costs
+ about 10-25% speed per request on this card". `--parallel N` is honoured as asked either way.
+ 
++### One pinned KV pool for the lanes (`--kv-pool-tokens`)
++
++With KV streaming (`--kv-resident`) the whole KV cache of every session lives in pinned RAM, so the main session and
++each slot pin the **full** `--max-context` even when their conversations are short: at 262,144 cells and 8-bit KV that is
++about 3.1 GiB each, 15.5 GiB for four slots and the main session. `--kv-pool-tokens N` pins N cells per QSA layer
++**once** (about 12.7 KB a cell with `--kv int8`: 524,288 cells are 6.2 GiB), and a session holds only the 4,096-cell
++chunks its conversation has reached.
++
++```
++"args": [ ..., "--batch", "4", "--max-context", "262144", "--kv", "int8", "--kv-resident", "32768",
++           "--kv-pool-tokens", "524288" ]
++```
++
++- N must hold one whole context (`--max-context`) and needs `--kv-resident` with a context longer than the resident
++  cells; the engine refuses it otherwise at start. It works on one GPU and across the cards of a layer split: each
++  card pins its own QSA layers' share of the pool, and a conversation's chunks are the same on every card.
++- A conversation moves between the main session and a slot (a request admitted into a slot, a slot handing its
++  conversation back to the solo path) by **exchanging chunks**, not copying them: 52-79 ms for 140-151K tokens
++  against ~1.0-1.1 s copied (PR #1011, single RTX 4090); the pool never holds a conversation twice. A prompt read that
++  gives way to a short request (`BYIELD`) still copies.
++  The conversation's **checkpoint chain** (root, periodic and last-turn checkpoints) moves with its chunks, since a
++  checkpoint is only usable beside the K/V below it: a slot that takes a conversation keeps all of them, and a
++  conversation handed back to the solo path brings them along. Without that, a client that changes its last
++  question (or re-renders its history) in a later turn finds no checkpoint below the change and reads everything again.
++  What a changed last question needs, measured with two lanes on 2 x RTX 3080 20 GB: it resumes from the deepest
++  **periodic** checkpoint (one every `--prompt-cache-every` read tokens, 16,384 by default) below the change, so an edit
++  below the first periodic checkpoint reuses nothing (a 30k-token prompt: 0 on both lanes; a 60k one: 31,232), and the
++  idle lane's parked image has to fit `--conversation-cache-mib`. At about 133k tokens per lane the default 4096 is
++  enough: both lanes reuse 118,784 tokens and the first token comes after 24.5 s and 13.3 s instead of 142 s and 53 s
++  (engine <IP> plus the pool and the separately proposed slot choice that counts a prompt sharing three quarters of
++  a slot's tokens as that conversation's next turn; without that rule the changed request can take the other lane's slot
++  and these figures do not apply).
++  At 256k per lane both lanes reuse (225,792 tokens; the same older setup, not re-measured on 0.2.0-beta) only with
++  `--conversation-cache-mib` of at least 4528 (one parked
++  image with its 6 checkpoints; 4608 tested); at 4096 one lane reads its 256k again. Each cached slot now keeps up to
++  `--prompt-cache` (6) checkpoints, about 0.7 GB of host RAM per slot; they are moved from the main session, not
++  copied. A turn that only appends to the history needs none of this (133k per lane: 133,287 and 133,306 tokens
++  reused).
++- **When the pool is full**, in this order: an idle slot's cached conversation gives its K/V back (a slot holding
++  nothing worth keeping first, then the one used longest ago, a prompt read that gave way last - and nobody at all when
++  every idle slot together would not cover what is needed); then a **new request is refused** (`ERR KV pool full`:
++  the server answers **503 with `Retry-After: 10`**, `error.code: "kv_pool_full"`; in a stream the error event carries
++  that code, and on `/v1/messages` it is an `overloaded_error`, which Anthropic's clients retry); and a **decoding lane
++  that cannot grow ends** with `finish_reason: "length"` and `"truncated": true` (llama.cpp's field).
++- `GET /metrics` shows the pool as `live.kv_pool`: `cells` in all, `free`, `main` (cells the main session holds) and
++  `slots` (one count per slot), updated whenever a chunk moves. A request refused for a full pool is not in a slot:
++  it did not start.
++- The slot sessions borrow the main session's RoPE table (64 MiB each at 262K); without the pool each keeps its own.
++- The MTP drafter's K/V ring (the solo drafter's, and each `--batch-mtp` slot drafter's on a layer split) is not in the
++  pool: it keeps its own pinned-RAM copy, as without the pool.
++- Without `--kv-pool-tokens` nothing changes: each session pins its own copy, as before.
++- The conversation cache (`--conversation-cache-mib`, parked conversations in ordinary RAM) and the session files
++  (`SAVE`/`RESTORE`, single-session only) read and write the K/V through the same chunk tables; a restore reserves its
++  chunks first and is refused (retryable) when the lanes hold the pool.
++
++Measured on 2 x RTX 3080 20 GB (PCIe 3.0, no NVLink), a layer split, UD-Q4_K_XL, with
++`--max-context 262144 --kv int8 --kv-resident 32768 --kv-pool-tokens 524288`.
++
++On 0.2.0-beta (upstream main `e88ee39d` = `v0.2.0-beta-12`, engine <IP>; binary `strata-w14` = branch
++`pr/kv-pool-144` up to commit `eeaf7b3c`, the same binary in every arm, only `--kv-pool-tokens 524288` present or
++removed; `"parallel": 2`, `--batch-mtp` with `STRATA_BATCH_MTP_SERIAL=1`, a 90 GiB container, 0.2.0 defaults left on in
++all arms; 3 restarts with the pool, 3 without for the memory and short-context rows). The serve layer in these runs had
++no `pick_slot` rule beyond main's own turn-start rule (#2518): every appended turn is a request whose prefix is exactly
++one lane's history, so no run here depends on it. The branch's last commit (`9a5dcb4b`) adds a guard that matters only
++with `STRATA_SLOT_CKPT_MOVE=1` and a pool; that variable was not set and the guard was not exercised.
++
++Two lanes of about 256k tokens (245k-token needle prompts, 256,09x tokens each), then an appended turn on both lanes at
++once (300 tokens out), then a short appended question on each lane:
++
++| | with the pool | without the pool |
++|---|---|---|
++| Moving a ~256k conversation between its parked place and a slot | 0.36-0.5 s (`moved`, a chunk-table swap) | 3.5-5.2 s (`copied`) |
++| First token of the appended short question (both lanes) | 1.1-1.2 s | 2.3-6.7 s |
++| Both lanes decoding an appended turn (aggregate) | 59.1 and 61.5 tok/s | 25.5 and 37.7 tok/s |
++| Host memory guard (stops the engine below 1.5 GiB host `MemAvailable`) | never fired | stopped the engine twice |
++| Same at ~133k per lane: move time | 0.1-0.25 s | 0.9-2.0 s (one start) |
++
++Every request reused 256,098-256,434 tokens and read 28-31 in both arms; the difference is the cost of moving the
++conversation. All needle checks of the requests that completed were correct. The pool arms are two starts; of the three
++no-pool starts one completed the 256k run, one was stopped by the host guard during the appended turn, and one completed
++the first read, the appended turn and the first short question and was stopped during the second: **the no-pool 256k
++timings are one full run and two partial ones**, and they were taken while the host had 1.1-1.8 GiB available and no
++free swap, which may add to the copy times (pool arms: host minimum 2.0-5.6 GiB). The two guard stops were a stop by the
++guard, not the kernel's out-of-memory killer, and both happened without the pool. The 133k follow-up runs of those two
++starts therefore have no data.
++
++| Memory, two lanes, idle after load (3 starts each) | with the pool | without the pool |
++|---|---|---|
++| `MemAvailable` (mean) | 14.5 GiB | 11.4 GiB (3.2 GiB less) |
++| Lowest `MemAvailable` during the run (mean) | 10.4 GiB | 7.6 GiB |
++| Pinned shared memory | 71.8 GiB | 74.9 GiB (3.06 GiB more; 5 comparable starts) |
++
++The pool is 6.24 GiB for 524,288 cells whatever the number of lanes (start log: `KV pool: 524288 cells shared by the
++sessions and the stages of the layer split, 6.24 GiB of pinned RAM`). Speed on short context did not change: one
++stream 84.5 tok/s with the pool against 81.9 (means of the medians of three starts each), two streams 93.7 against 89.8,
++prompt reads at 25k / 51k / 104k within 1-3%. The +3-4% is smaller than the round-to-round spread (58-103 tok/s), so
++there is no speed claim: the pool is a memory and long-context lane-handling feature, not a decode-speed one.
++
++Three lanes with the pool (`"parallel": 3`, three conversations of about 104k tokens, 312K tokens in the 524,288-cell
++pool, two starts): all started, every needle was right, 13.1-13.2 GiB `MemAvailable` idle, 8.3-8.6 GiB at the run
++minimum, slot moves 89-326 ms, 72.4 and 69.7 tok/s aggregate for the appended turn on three lanes. Three lanes without
++the pool were **not run** (the two-lane no-pool run was already at 7.4-7.9 GiB minimum `MemAvailable`; about 3.1 GiB more
++per slot would have reached the 4 GiB abort line), so this shows that a third lane fits with the pool, not that it fails
++without it. All on one box (2 x RTX 3080 20 GB, 220 W). The move-time ratio was about 8x at 133k per lane and about
++10x at 256k, so the gain is a long-context one (the no-pool side at 133k is one start).
++
++Older measurement, engine 0.1.41: pool against per-session buffers, the same binary with and without
++`--kv-pool-tokens` (our patches including the pool; `"parallel": 2`, `--batch-mtp`, a 90 GiB container; 3 restarts
++with the pool, 2 without, each restart measured separately):
++
++| | with the pool | without the pool |
++|---|---|---|
++| Pinned shared memory while serving | 72.0-72.2 GiB | 75.1 GiB (3.1 GiB more) |
++| Lowest `MemAvailable` | 11.1-12.2 GiB | 8.0 GiB |
++| Two streams decoding together (aggregate, median) | 89.2 tok/s (n=60) | 87.7 tok/s (n=40) |
++| One stream decoding (median) | 81.7 tok/s (n=72) | 82.5 tok/s (n=48) |
++| Prompt read at 25k / 51k / 104k tokens (the last pool restart against both restarts without) | 2048 / 2200 / 2638 tok/s | 2050 and 1980 / 2169 and 2202 / 2661 and 2655 tok/s |
++
++The engine accepted both layouts without a warning, and the expert caches came out the same size to within a few
++slots (4,209-4,211 on the second card; 4,136 in one restart with the pool). The two-stream
++difference is 1.7% (95% interval 0% to 3.6%) in favour of the pool and lies within the 2-3% spread of the same
++configuration across restarts: no change in speed was measured, in either direction. The 3.1 GiB is what the arithmetic
++gives for two slots and the main session: three sessions of 262,144 cells are 1.5 times the pool's 524,288 cells
++(6.24 GiB). Each further slot adds about that much without the pool and nothing with it (arithmetic; the 0.2.0-beta
++runs above ran three slots with the pool only, none without it).
++
++Pool behaviour, measured earlier on engine <IP> plus the pool (one run each):
++
++| | |
++|---|---|
++| Pinned for the pool | 6.24 GiB for 524,288 cells (both stages together) |
++| Two lanes (`"parallel": 2`), each up to 262,144 tokens | share the one pool |
++| Four lanes (`"parallel": 4`), four concurrent 133,865-token prompts (556K tokens against the 524K pool, a 233K conversation already held) | all answered 200, each lane returned its own needle; the "KV pool full: slot N gives back its cached conversation" path ran |
++| A 134K-token conversation moved between the main session and a slot | about 0.2 s (chunk-table swap, no copy) |
++
++Not measured: on engine 0.1.41 the move time and the pool-full paths (the comparison above did not exercise them); on
++0.2.0-beta the pool-full paths (no run filled the pool: no `kv_pool_full` line in the logs), three or more slots
++without the pool, two lanes beyond 256k, four or more lanes, a single 512K conversation (it needs
++`--rope-scaling yarn --rope-scale 2`), HIP, SYCL, three or more cards, and `STRATA_SLOT_CKPT_MOVE=1` or
++`STRATA_SLOT_COPY_DIRECT` end to end.
++
+ ## How the server uses the slots
+ 
+ - **One request alone** runs on the usual solo path (verify windows with MTP drafts): the fastest single stream.
+@@ -180,9 +322,10 @@ about 10-25% speed per request on this card". `--parallel N` is honoured as aske
+   half as long is waiting, the server sends `BYIELD`; at its next chunk boundary the long read stops, the part read
+   so far is copied into a slot, the short request is admitted, and the long one then goes on from its slot with the
+   same chunks (at most twice per request).
+-- **Each slot is a conversation cache.** A finished slot keeps what it holds (the prompt, the answer, and the
+-  checkpoint at the prompt's last turn boundary); the next turn of that conversation goes to that slot and the
+-  engine copies its state back (50-60 ms for a short conversation) instead of reading the history again - also for
++- **Each slot is a conversation cache.** A finished slot keeps what it holds (the prompt, the answer, and its
++  checkpoints: all of its chain with `--kv-pool-tokens`, otherwise the one at the prompt's last turn boundary); the
++  next turn of that conversation goes to that slot and the engine copies its state back (50-60 ms for a short
++  conversation) instead of reading the history again - also for
+   a client that drops the reply's thinking from the history (the checkpoint matches up to the new turn). A new
+   conversation takes an empty slot, else the one used longest ago.
+ - Slots are assigned so that consecutive requests land in different pipeline groups (`--batch-groups`).
+@@ -512,6 +655,13 @@ several chats that alternate, come back without reading their history again. Mea
+ two long conversations alternating through the HTTP server: the first turns took 3.9 s and 5.7 s to the first token
+ (their prompts read), the follow-ups 0.53 s and 0.46 s.
+ 
++With the shared KV pool (`--kv-pool-tokens`) a solo conversation moves into its slot when admitted (the main
++session keeps nothing of it), and a parked conversation's K/V is captured through the pool's chunk table and
++restored through the same table into chunks the returning request has reserved. The K/V a restore kept for the
++next parking belongs to the conversation it came from: when the session gives its conversation up, that retained
++storage is dropped, so a parked image never carries another conversation's bytes. This combination is reviewed
++and CPU-tested (`conversation_cache_test`); it has not yet been measured on GPUs.
++
+ ## Testing
+ 
+ Four scripts drive a built engine or a running server; each exits non-zero on a failure. `serve/test_parallel.py`
+diff --git a/docs/DETAILS.md b/docs/DETAILS.md
+index 43538ddca37..a406749112b 100644
+--- a/docs/DETAILS.md
++++ b/docs/DETAILS.md
+@@ -220,6 +220,20 @@ request: [SOURCE_INSTALL.md](SOURCE_INSTALL.md#build-from-git-on-linux-to-try-a-
+ `STRATA_KV_HOST_REGISTER=1` forces the KV host copy to be pinned with `cudaHostRegister` (the order WSL2 uses
+ automatically); `0` forces `cudaHostAlloc` first.
+ 
++**One KV pool for all the sessions (`--kv-pool-tokens N`, with `--kv-resident`; ported from PR #1011 by xdbxdbx):**
++KV streaming pins the whole context's K/V per session, so `--batch` slots plus the main session pin (slots + 1) x the
++context (15.5 GiB for four slots at 262,144 cells, 8-bit KV). With the pool, N cells per QSA layer are pinned once
++(524,288 cells: 6.2 GiB) and a session holds only the 4,096-cell chunks its conversation has reached; a conversation
++moves between the main session and a slot by swapping chunks (its checkpoint chain moves with them, so a prompt with an
++edited last message still resumes from a periodic checkpoint: both lanes of two 133k conversations reuse 118,784 tokens
++(engine <IP>, with a separately proposed slot choice that is not in this change; not re-measured on 0.2.0-beta);
++at 256k per lane that needs `--conversation-cache-mib` of at least 4528), and when the pool is full an idle slot's cached
++conversation gives way, then a new request is refused (HTTP 503, `Retry-After`, `kv_pool_full`) or a decoding lane ends
++`length` with `"truncated": true`. It works across a layer split. Measured on 0.2.0-beta (engine <IP>, 2 x RTX 3080,
++two lanes of about 256k, same binary with and without the flag): a conversation moves in 0.36-0.5 s instead of 3.5-5.2 s
++copied, 3.2 GiB more `MemAvailable` at idle, no change in short-context speed. Details, the behaviour when it is full
++and what was not measured: docs/BATCHING.md.
++
+ ### Low-RAM modes (chosen by setup)
+ 
+ Normally all of a model's experts are copied into RAM (23-50 GB, pinned) and the GPU holds a copy of the most-used ones.
+@@ -640,6 +654,12 @@ stage. Parked snapshots are not kept across restarts; session files are. `STRATA
+ retention for diagnostics. The Monitor tab's **Conversation cache** card shows parked, restored and evicted counts and the
+ prompt tokens the cache gave back; `/metrics` has the same under `"conversation_cache"`.
+ 
++The K/V retained after a restore belongs to the conversation it was restored from: the engine remembers that
++conversation's tokens and pictures, and a later parking may only reuse the bytes of the prefix two conversations
++actually share. When the session gives its conversation up - it moved into a batch slot (the shared KV pool,
++`--kv-pool-tokens`), the request was cancelled, the session was reset - the retained K/V is dropped with it
++instead of waiting to be mistaken for another conversation's.
++
+ ### Session files (disk)
+ 
+ The conversation the engine holds can be saved to a file and restored later, also after a restart of the same engine version,
+diff --git a/docs/MULTI_GPU.md b/docs/MULTI_GPU.md
+index 36b35a81b59..843113e593f 100644
+--- a/docs/MULTI_GPU.md
++++ b/docs/MULTI_GPU.md
+@@ -103,8 +103,10 @@ share is probed on its own link. A `--pcie-frac` you give applies to every card
+ 
+ **What each card holds**
+ 
+-- Every card: a copy of the dense weights, its own session state (the KV cache of the full context), its verify window, its
+-  prompt-path buffers, and an expert cache for its layers filled from the expert profile.
++- Every card: a copy of the dense weights, its own session state (the KV cache of the full context; with `--kv-resident
++  --kv-pool-tokens N` only the attended window in VRAM, and the K/V of its QSA layers in one pinned pool shared by the
++  main session and the `--batch` slots, see docs/BATCHING.md), its verify window, its prompt-path buffers, and an expert
++  cache for its layers filled from the expert profile.
+ - The last card: also the output head and the draft layer (about 0.8 GB).
+ - Host RAM: the expert arena once, shared by all cards. The CPU pool computes whatever no card holds.
+ 
+@@ -212,7 +214,8 @@ the Qwen layer split described above. On four Radeon AI PRO R9700 cards it reach
+ 
+ - Every card needs compute capability 7.5 (RTX 20 or newer), unless you opt into the CUDA 12 engine for older cards.
+ - Works across cards: images (`--vision`), control vectors, KV streaming (`--kv-resident`) and mid-prompt checkpoints
+-  (`--prompt-cache-every`). Each card keeps its own part.
++  (`--prompt-cache-every`). Each card keeps its own part. `--kv-pool-tokens N` shares one pinned K/V pool between the
++  sessions of all cards (one chunk table per conversation, a copy on each card).
+ - The older helper-GPU caches (`--expert-cache-device1..3`, [SECOND_GPU.md](SECOND_GPU.md)) take the visible GPUs no stage runs on.
+   A weak helper can make decoding slower, because its per-layer round trip costs more than the CPU pool needs for those experts.
+ - `--mmap-experts` needs a canonical pack (`experts.bin`); a native (IQ) pack says so at start.
+diff --git a/include/strata/core/conversation_cache.hpp b/include/strata/core/conversation_cache.hpp
+index b2e6a74f778..99ced35e6e7 100644
+--- a/include/strata/core/conversation_cache.hpp
++++ b/include/strata/core/conversation_cache.hpp
+@@ -155,6 +155,25 @@ inline bool conversation_checkpoints_merge(ConversationCheckpointSplit&& split,
+     return true;
+ }
+ 
++/// --kv-pool-tokens: a conversation changes lane (the main session <-> a batch slot) by moving its K/V chunks, so its
++/// running-state checkpoints must change lane with them - a checkpoint is only usable beside the K/V cells below it.
++/// Moves the checkpoints of `from` whose tokens are a prefix of `ids` onto the back of `to`, in their order; the others
++/// stay in `from` (the caller drops them).  Text only: a checkpoint with a picture is not carried (a slot never caches
++/// a conversation with pictures).  Returns how many moved.
++inline size_t conversation_checkpoints_carry(std::vector<ConversationCheckpoint>& from, const std::vector<int32_t>& ids,
++                                             std::vector<ConversationCheckpoint>& to) {
++    size_t moved = 0;
++    std::vector<ConversationCheckpoint> rest;
++    for (auto& c : from) {
++        const bool prefix = !c.ids.empty() && c.ids.size() <= ids.size() && c.imgs.empty() &&
++                            std::equal(c.ids.begin(), c.ids.end(), ids.begin());
++        if (prefix) { to.push_back(std::move(c)); ++moved; }
++        else rest.push_back(std::move(c));
++    }
++    from = std::move(rest);
++    return moved;
++}
++
+ struct SavedConversation {
+     // Runtime compatibility only; NOT a model/weights identity or disk schema.
+     std::array<int64_t, 18> geometry{};
+@@ -198,6 +217,29 @@ int64_t conversation_prefix(const ConversationCheckpoint& c, const std::vector<T
+     return (int64_t) n;
+ }
+ 
++/// The leading cells two conversations provably share: equal token ids, and equal image keys wherever either
++/// carries one below that length (an image changes the K/V of every cell from its start on). The K/V bytes of
++/// the cells below the result are the same in both conversations of one model - what neither rewrote stays
++/// interchangeable storage. Both image lists are in `start` order, as the engine keeps them.
++inline int64_t conversation_shared_prefix(const std::vector<int32_t>& a, const std::vector<ConversationImageKey>& a_imgs,
++                                          const std::vector<int32_t>& b, const std::vector<ConversationImageKey>& b_imgs) {
++    int64_t n = (int64_t) std::min(a.size(), b.size());
++    int64_t i = 0;
++    while (i < n && a[(size_t) i] == b[(size_t) i]) ++i;
++    n = i;
++    // the images below the token bound must agree; the first disagreement cuts the prefix at its start
++    size_t ja = 0, jb = 0;
++    while (ja < a_imgs.size() || jb < b_imgs.size()) {
++        const bool below_a = ja < a_imgs.size() && a_imgs[ja].start < n;
++        const bool below_b = jb < b_imgs.size() && b_imgs[jb].start < n;
++        if (!below_a && !below_b) break;
++        if (below_a && below_b && a_imgs[ja] == b_imgs[jb]) { ++ja; ++jb; continue; }
++        if (below_a) n = std::min(n, a_imgs[ja].start);
++        if (below_b) n = std::min(n, b_imgs[jb].start);
++    }
++    return n;
++}
++
+ class ConversationCache {
+ public:
+     struct Match {
+@@ -215,7 +257,7 @@ class ConversationCache {
+     /// with one long conversation spends the cache on the side requests and evicts the long one (oldest first) -
+     /// exactly the reuse it wanted.  0 parks every conversation, whatever its size.
+     bool wants(int64_t tokens) const { return min_tokens_ <= 0 || tokens >= min_tokens_; }
+-    size_t bytes() const { return bytes_ + reuse_.bytes(); }
++    size_t bytes() const { return bytes_ + reuse_.bytes() + reuse_identity_bytes(); }
+     size_t size() const { return entries_.size(); }
+     size_t evictions() const { return evictions_; }
+     // the longest parked conversation, in tokens (--kv-grow keeps the K/V that long while it could be restored)
+@@ -228,19 +270,44 @@ class ConversationCache {
+     // Retain only the restored K/V buffers, not duplicate running checkpoints.
+     // This optimization never evicts a parked conversation to make itself fit.
+     // `stage_kv`: with a layer split, the later stages' restored K/V (one per stage), retained with the first's.
++    // `ids`/`imgs`: the conversation these bytes belong to (the session's live tokens and image keys at the
++    // restore).  take_reuse() then only ever hands the buffers back for a conversation sharing their prefix, so
++    // the bytes of a DIFFERENT conversation can never be parked as this one's, whatever the caller's own
++    // bookkeeping did to the session in between.  Retained without an identity, the caller owns that instead.
+     void retain(std::vector<ConversationKv>&& kv, int64_t tokens,
+-                std::vector<std::vector<ConversationKv>>&& stage_kv = {}) {
+-        reuse_ = {};
++                std::vector<std::vector<ConversationKv>>&& stage_kv = {},
++                std::vector<int32_t> ids = {}, std::vector<ConversationImageKey> imgs = {}) {
++        drop_reuse();
+         ConversationKvReuse candidate{std::move(kv), tokens, tokens, {}};
+         for (auto& k : stage_kv) candidate.stages.push_back(ConversationKvReuse{std::move(k), tokens, tokens, {}});
+-        if (enabled() && candidate.bytes() <= budget_ - bytes_) reuse_ = std::move(candidate);
++        if (enabled() && candidate.bytes() <= budget_ - bytes_) {
++            reuse_ = std::move(candidate);
++            reuse_ids_ = std::move(ids);
++            reuse_imgs_ = std::move(imgs);
++        }
+     }
+     void limit_reuse(int64_t first_dirty) {
+         reuse_.unchanged_tokens = std::min(reuse_.unchanged_tokens, first_dirty);
+         for (auto& s : reuse_.stages) s.unchanged_tokens = std::min(s.unchanged_tokens, first_dirty);
+-        if (reuse_.unchanged_tokens <= 0) reuse_ = {};
++        if (reuse_.unchanged_tokens <= 0) drop_reuse();
++    }
++    // The retained K/V, bounded by the first rewrite (limit_reuse) AND - when it was retained with the identity
++    // of the conversation it was restored from - by the prefix that conversation and `ids`/`imgs` actually
++    // share: equal ids and equal image keys below it are what make those cells' bytes interchangeable.  Called
++    // with no conversation, it only drops the reuse (an image of one conversation is no image of another).
++    ConversationKvReuse take_reuse(const std::vector<int32_t>& ids = {},
++                                   const std::vector<ConversationImageKey>& imgs = {}) {
++        ConversationKvReuse out = std::exchange(reuse_, {});
++        const std::vector<int32_t> were = std::exchange(reuse_ids_, {});
++        const std::vector<ConversationImageKey> were_imgs = std::exchange(reuse_imgs_, {});
++        if (!were.empty()) {
++            const int64_t shared = conversation_shared_prefix(were, were_imgs, ids, imgs);
++            out.unchanged_tokens = std::min(out.unchanged_tokens, shared);
++            for (auto& s : out.stages) s.unchanged_tokens = std::min(s.unchanged_tokens, shared);
++            if (out.unchanged_tokens <= 0) out = {};
++        }
++        return out;
+     }
+-    ConversationKvReuse take_reuse() { return std::exchange(reuse_, {}); }
+     size_t retained_bytes() const { return reuse_.bytes(); }
+     bool can_fit(size_t incoming, size_t held = 0) const {
+         return enabled() && held <= budget_ && incoming <= budget_ - held &&
+@@ -323,7 +390,7 @@ class ConversationCache {
+                 if (stays(i)) { ++kept; kept_bytes += entries_[i].bytes(); }
+             if (kept >= slots_ || kept_bytes > budget_ - held - incoming) { guard_blocked_ = true; return false; }
+         }
+-        if (bytes() > budget_ - held - incoming) reuse_ = {};
++        if (bytes() > budget_ - held - incoming) drop_reuse();
+         while (!entries_.empty() && (entries_.size() >= slots_ || bytes_ > budget_ - held - incoming)) {
+             // the oldest entry that does not hold a pinned shared prefix leaves; with only pinned ones left the new
+             // image does not fit (the caller skips parking it - the pinned prefix is what the queries come back to)
+@@ -357,7 +424,7 @@ class ConversationCache {
+         entries_.clear();
+         serials_.clear();
+         bytes_ = 0;
+-        reuse_ = {};
++        drop_reuse();
+         return n;
+     }
+ 
+@@ -435,6 +502,11 @@ class ConversationCache {
+         entries_.erase(entries_.begin() + (std::ptrdiff_t) index);
+         serials_.erase(serials_.begin() + (std::ptrdiff_t) index);
+     }
++    void drop_reuse() { reuse_ = {}; reuse_ids_ = {}; reuse_imgs_ = {}; }
++    size_t reuse_identity_bytes() const {
++        return reuse_ids_.capacity() * sizeof(int32_t) + reuse_imgs_.capacity() * sizeof(ConversationImageKey);
++    }
++
+     size_t budget_ = 0, slots_ = 0, bytes_ = 0, evictions_ = 0, superseded_ = 0, borrowed_ = 0;
+     int64_t min_tokens_ = 0;   // --conversation-cache-min-tokens: 0 parks every conversation, whatever its size
+     std::deque<SavedConversation> entries_; // least recently active first
+@@ -442,6 +514,8 @@ class ConversationCache {
+     uint64_t next_serial_ = 1, guarded_ = 0;
+     bool guard_blocked_ = false;
+     ConversationKvReuse reuse_;
++    std::vector<int32_t> reuse_ids_;                        ///< the conversation `reuse_`'s bytes belong to
++    std::vector<ConversationImageKey> reuse_imgs_;          ///< (empty: retained without an identity)
+ };
+ 
+ } // namespace strata::core
+diff --git a/include/strata/core/kv_chunks.hpp b/include/strata/core/kv_chunks.hpp
+new file mode 100644
+index 00000000000..a5434f85347
+--- /dev/null
++++ b/include/strata/core/kv_chunks.hpp
+@@ -0,0 +1,60 @@
++// include/strata/core/kv_chunks.hpp - the shared KV pool's bookkeeping, without a byte of memory (--kv-pool-tokens).
++//
++// The pool (kv_pool.hpp) is `n_chunks` chunks of pinned K/V plus one spare TRASH chunk. A lane (a session: the main
++// one or a batch slot, on every stage of a layer split) owns a table, logical chunk -> pool chunk, and holds a prefix
++// of it: the first `held` entries are pool chunks handed out by `reserve`, the rest all name the trash chunk, so a
++// write past the reservation lands there instead of in another lane's cells and nothing reads it back.
++//
++// This class only decides which chunk is whose. It has no CUDA in it, so its rules (lowest chunk first, a failed
++// reserve changes nothing, shrink gives the tail back, swap exchanges two lanes' tables) are tested without a GPU.
++#pragma once
++
++#include <cstdint>
++#include <memory>
++#include <vector>
++
++namespace strata::core {
++
++class KvChunkMap {
++public:
++    using Lane = int;
++
++    /// `n_chunks` usable chunks, all free; the trash chunk is number `n_chunks`. Forgets every lane.
++    void init(int64_t n_chunks);
++    bool active() const { return n_chunks_ > 0; }
++
++    /// A lane whose table has `logical_chunks` entries, all on the trash chunk, nothing held.
++    Lane add_lane(int64_t logical_chunks);
++    int64_t lanes() const { return (int64_t) lanes_.size(); }
++
++    /// Backs the lane's chunks [0, need) (`need` is clamped to the table). False, with nothing changed, when the
++    /// free chunks do not cover the ones it lacks. True when it changed the table, `changed` says so.
++    bool reserve(Lane lane, int64_t need, bool* changed = nullptr);
++    /// The lane's chunks [keep, held) back to the pool (a fresh pool hands out chunk 0, 1, 2 ..; after that a chunk
++    /// freed is the next one handed out). True when it changed the table.
++    bool shrink(Lane lane, int64_t keep);
++    /// Exchanges two lanes' tables in place (same logical size): their buffers stay where they are, since
++    /// the kernels and the DMA movers hold pointers to them.
++    bool swap(Lane a, Lane b);
++
++    int64_t held(Lane lane) const { return lanes_[(size_t) lane]->held; }
++    int64_t logical(Lane lane) const { return (int64_t) lanes_[(size_t) lane]->table.size(); }
++    const int32_t* table(Lane lane) const { return lanes_[(size_t) lane]->table.data(); }
++    int64_t free_chunks() const { return (int64_t) free_.size(); }
++    int64_t n_chunks() const { return n_chunks_; }
++    int32_t trash() const { return (int32_t) n_chunks_; }
++    /// Counts the changes to the tables (the server reports the pool when it changes).
++    uint64_t version() const { return version_; }
++
++private:
++    struct LaneData {
++        std::vector<int32_t> table;   ///< fixed size: its address is part of the kernels' arguments
++        int64_t held = 0;
++    };
++    int64_t n_chunks_ = 0;
++    uint64_t version_ = 0;
++    std::vector<int32_t> free_;       ///< a stack: the next chunk to hand out is on top (a fresh pool: chunk 0)
++    std::vector<std::unique_ptr<LaneData>> lanes_;
++};
++
++}  // namespace strata::core
+diff --git a/include/strata/core/kv_pool.hpp b/include/strata/core/kv_pool.hpp
+new file mode 100644
+index 00000000000..d3c44a6f8ed
+--- /dev/null
++++ b/include/strata/core/kv_pool.hpp
+@@ -0,0 +1,107 @@
++// include/strata/core/kv_pool.hpp - one pinned host KV pool shared by every session (--kv-pool-tokens).
++//
++// With KV streaming (--kv-resident) every QSA layer of every session keeps the authoritative K/V of all its cells
++// in pinned host memory. Sized per session at the full context, N batch slots plus the main session pin
++// (N + 1) x the context's K/V although the conversations together rarely fill it. The pool pins `tokens` cells per
++// QSA layer once, and a session holds only the chunks its conversation has reached.
++//
++// A chunk is 1024 blocks (4096 cells). Chunk c of the pool is the same block range in every QSA layer's arrays,
++// so one table per session (logical chunk -> pool chunk, kv_stream.hpp's KvHostPools::chunk) serves all its
++// layers. Entries the session has not reserved point at a spare TRASH chunk: a write past the reservation lands
++// there instead of in another session's cells, and nothing reads it back.
++//
++// A layer split (one session per stage, each on its own GPU, each with its own QSA layers) shares the same chunk
++// numbers: a LANE is the main session or one batch slot across every stage. Its chunk table is one list; each
++// stage's session reads a copy of it in its own GPU's memory. Reserving, shrinking and swapping act on the lane,
++// named by any of its sessions.
++//
++// The pool only hands out and takes back chunks (kv_chunks.hpp decides which). Who gives way when it runs out is
++// the server loop's call (generate.cpp): an idle slot's cached conversation first, then the request that needs
++// the room.
++#pragma once
++
++#include "strata/core/kv_chunks.hpp"
++#include "strata/core/session.hpp"
++
++#include <cstdint>
++#include <memory>
++#include <string>
++#include <vector>
++
++namespace strata::core {
++
++class KvPool {
++public:
++    static constexpr int kChunkShift = 10;   ///< 1024 blocks per chunk
++
++    /// A stage of the layer split: a session carved for the stage's layers and the GPU it runs on (-1: the current
++    /// one). A single GPU is one stage.
++    struct StageRef {
++        const SessionState* ss = nullptr;
++        int device = -1;
++    };
++
++    /// Pins the pool for the streamed QSA layers of the stages' reference sessions (built with
++    /// qsa_set_kv_shared_host): `tokens` cells per layer, rounded up to whole chunks, plus the trash chunk.
++    bool init(const ModelGeometry& g, const std::vector<StageRef>& stages, int64_t tokens, std::string& error);
++    bool active() const { return map_.active(); }
++
++    /// Opens a lane with `ss` as its stage-0 session: gives the session's streamed QSA states the pool's arrays and
++    /// the lane's chunk table, everything pointed at the trash chunk. Before any graph that reads the states is
++    /// captured (they bake the pointers in).
++    bool attach(SessionState& ss, std::string& error);
++    /// The same for the lane's session on stage `stage` (after its stage-0 session `lane` was attached).
++    bool attach_stage(const SessionState& lane, SessionState& ss, size_t stage, std::string& error);
++
++    /// Closes the lane `ss` belongs to, giving its chunks back: before its sessions are destroyed.
++    void detach(const SessionState& ss);
++
++    /// Backs cells [0, cells) of the lane with pool chunks. False, with nothing changed, when the free chunks
++    /// do not cover it.
++    bool reserve(const SessionState& ss, int64_t cells);
++    /// Every chunk of the lane back to the pool.
++    void release(const SessionState& ss) { shrink(ss, 0); }
++    /// The lane's chunks past the one holding cell `cells - 1` back to the pool.
++    void shrink(const SessionState& ss, int64_t cells);
++    /// Exchanges the chunks of two lanes (the same context length): a conversation's K/V changes session without a
++    /// byte copied. Their VRAM residency maps still name the old blocks - reset both (kv_stream_reset).
++    bool swap(const SessionState& a, const SessionState& b);
++
++    int64_t reserved_cells(const SessionState& ss) const;
++    int64_t free_cells() const { return map_.free_chunks() * chunk_cells(); }
++    int64_t total_cells() const { return map_.n_chunks() * chunk_cells(); }
++    int64_t chunk_cells() const { return page_size_ << kChunkShift; }
++    uint64_t pinned_bytes() const { return pinned_bytes_; }
++    /// Counts the changes to the chunk tables (the server reports the pool when it changes).
++    uint64_t version() const { return map_.version(); }
++
++private:
++    /// One session of a lane: its copy of the lane's table, on its GPU.
++    struct Part {
++        const SessionState* ss = nullptr;
++        int device = -1;
++        int32_t* dev = nullptr;          ///< the kernels' copy (fixed address)
++    };
++    struct Lane {
++        KvChunkMap::Lane id = 0;
++        std::vector<Part> parts;         ///< by stage
++    };
++    Lane* find(const SessionState& ss);
++    const Lane* find(const SessionState& ss) const;
++    bool upload(const Lane& lane);
++    bool bind(Lane& lane, SessionState& ss, size_t stage, std::string& error);
++    void uploaded_or_die(const Lane& lane);
++
++    KvChunkMap map_;
++    int64_t page_size_ = 0;
++    uint64_t pinned_bytes_ = 0;
++    struct StageLayers {
++        int64_t qsa_ord0 = 0;
++        int device = -1;
++        std::vector<strata::kernels::KvHostPools> layers;   ///< by QSA ordinal - qsa_ord0
++    };
++    std::vector<StageLayers> stages_;
++    std::vector<std::unique_ptr<Lane>> lanes_;
++};
++
++}  // namespace strata::core
+diff --git a/include/strata/core/kv_pool_policy.hpp b/include/strata/core/kv_pool_policy.hpp
+new file mode 100644
+index 00000000000..97794f6a7c1
+--- /dev/null
++++ b/include/strata/core/kv_pool_policy.hpp
+@@ -0,0 +1,51 @@
++// include/strata/core/kv_pool_policy.hpp - who gives way when the shared KV pool is full (--kv-pool-tokens).
++//
++// Pure arithmetic on what each lane holds, so the order is tested without a GPU (tests/core/kv_chunks_test.cpp).
++// The server loop (generate.cpp, pool_reserve) fills in one KvPoolLane per batch slot and acts on the answer.
++#pragma once
++
++#include <algorithm>
++#include <cstdint>
++#include <vector>
++
++namespace strata::core {
++
++/// What the policy needs to know about one batch slot.
++struct KvPoolLane {
++    bool can_give = false;     ///< idle, not the slot this request reads from, and holding something
++    int rank = 0;              ///< 0: holds nothing worth keeping, 1: a cached conversation, 2: a prompt read that gave way
++    int64_t used = 0;          ///< when it last ended a request (smaller = longer ago)
++    int64_t held_cells = 0;    ///< what giving it back frees
++};
++
++/// The slots to give back, in this order, so that `want_cells` can be reserved for a lane that already holds
++/// `own_cells` while `free_cells` are free: lowest rank first, the one used longest ago first among equals, the lower
++/// slot number among those. False, with `victims` empty, when all the slots that can give way together would not
++/// cover it - then nothing is given back at all. True with no victims when the free cells already do.
++inline bool kv_pool_eviction_plan(int64_t free_cells, int64_t own_cells, int64_t want_cells,
++                                  const std::vector<KvPoolLane>& lanes, std::vector<int>& victims) {
++    victims.clear();
++    int64_t have = free_cells + own_cells;
++    if (have >= want_cells) return true;
++    std::vector<int> order;
++    int64_t could = have;
++    for (int b = 0; b < (int) lanes.size(); ++b)
++        if (lanes[(size_t) b].can_give) {
++            order.push_back(b);
++            could += lanes[(size_t) b].held_cells;
++        }
++    if (could < want_cells) return false;
++    std::stable_sort(order.begin(), order.end(), [&](int a, int b) {
++        const KvPoolLane& x = lanes[(size_t) a];
++        const KvPoolLane& y = lanes[(size_t) b];
++        return x.rank != y.rank ? x.rank < y.rank : x.used < y.used;
++    });
++    for (const int b : order) {
++        if (have >= want_cells) break;
++        victims.push_back(b);
++        have += lanes[(size_t) b].held_cells;
++    }
++    return true;
++}
++
++}  // namespace strata::core
+diff --git a/include/strata/core/layer.hpp b/include/strata/core/layer.hpp
+index 9e0361aca22..fd3910e35dc 100644
+--- a/include/strata/core/layer.hpp
++++ b/include/strata/core/layer.hpp
+@@ -306,6 +306,13 @@ int64_t qsa_kv_resident();
+ int64_t qsa_kv_resident_min();
+ /// Pinned host bytes the streamed states hold (their host copies).
+ uint64_t qsa_kv_host_bytes();
++/// A shared KV pool (kv_pool.hpp): a streamed state takes no host copy of its own, the pool attaches one. Set before
++/// initializing the sessions.
++void qsa_set_kv_shared_host(bool enabled);
++bool qsa_kv_shared_host();
++/// Pins `pages` blocks of host K/V in `st`'s format, device-mapped, and points `out`'s arrays into it (the layout
++/// of kv_stream.hpp). False when the driver refuses to pin.
++bool qsa_host_alloc(const ModelGeometry& g, const QsaState& st, int64_t pages, strata::kernels::KvHostPools& out);
+ /// Plan v0.3 P7: store K/V as INT8 with FP16 scales per 64 values (half the VRAM of FP16). Set before sizing and
+ /// initializing the session; default off until gate G-C accepts it.
+ void qsa_set_kv_int8(bool enabled);
+diff --git a/include/strata/core/session.hpp b/include/strata/core/session.hpp
+index 4d633205ea8..23737be460f 100644
+--- a/include/strata/core/session.hpp
++++ b/include/strata/core/session.hpp
+@@ -95,11 +95,16 @@ struct SessionState {
+ /// [layer_lo, layer_hi) carves only that range's per-layer state (a split stage runs a slice of the model);
+ /// the default full range is byte-identical to the old whole-model carve.  Pure arithmetic - safe to call for
+ /// a candidate range before anything is allocated, which is how the layer-split search prices a placement.
++///
++/// `borrow_rope` sizes a session whose QSA states all borrow another session's RoPE table (the batch slots: the
++/// table depends only on the context length, 64 MiB at 262K).
+ uint64_t session_bytes(const ModelGeometry& g, int64_t max_cells, int64_t k, int64_t layer_lo = 0,
+-                       int64_t layer_hi = -1);
++                       int64_t layer_hi = -1, bool borrow_rope = false);
+ /// Carves `base` (DEVICE memory) into `s`.  Returns the bytes used.  Same range convention as `session_bytes`.
++/// `share_rope` (a state on the same device, built for at least `max_cells`) gives every QSA state its RoPE table
++/// instead of building one; size the carve with `borrow_rope = true` then.
+ uint64_t session_init(const ModelGeometry& g, int64_t max_cells, int64_t k, void* base, SessionState& s,
+-                      int64_t layer_lo = 0, int64_t layer_hi = -1);
++                      int64_t layer_lo = 0, int64_t layer_hi = -1, const QsaState* share_rope = nullptr);
+ /// Before the memory `session_init` carved is freed: forgets what points into it from outside the session (the
+ /// rope kernels' registered angle table, #280), so a later session never rotates by freed memory.
+ void session_release(SessionState& s);
+diff --git a/include/strata/kernels/kv_stream.hpp b/include/strata/kernels/kv_stream.hpp
+index 8108795b82b..76b5759d7bb 100644
+--- a/include/strata/kernels/kv_stream.hpp
++++ b/include/strata/kernels/kv_stream.hpp
+@@ -23,12 +23,17 @@
+ #include "strata/kernels/qsa.hpp"
+ #include "strata/kernels/qsa_decode_attn.hpp"
+ 
++#include <cstddef>
+ #include <cstdint>
+ 
+ namespace strata::kernels {
+ 
+ /// The host copy of one layer's K/V: device-mapped pointers (UVA) into pinned memory, identity layout
+ /// `[block][kv_head][page_size][head_dim]`. All null when the layer is fully resident.
++///
++/// A shared KV pool (core/kv_pool.hpp) points every session's host copy at the same arrays and gives each session
++/// a chunk table: block b of the session is block `block(b)` of the arrays, where a chunk is `1 << chunk_shift`
++/// consecutive blocks. Without a table (`chunk == nullptr`) the layout is the identity, as above.
+ struct KvHostPools {
+     uint16_t* k_pool = nullptr;   ///< fp16 mode
+     uint16_t* v_pool = nullptr;
+@@ -38,7 +43,44 @@ struct KvHostPools {
+     uint16_t* v_scale = nullptr;
+     uint8_t* k_q4 = nullptr;      ///< q4_0 mode (kv_q4.hpp): block_q4_0 codes, 144 B per cell and head
+     uint8_t* v_q4 = nullptr;
++    const int32_t* chunk = nullptr;       ///< pool: logical chunk -> physical chunk, device memory (kernels read it)
++    const int32_t* chunk_host = nullptr;  ///< the same table in host memory (the DMA movers read it)
++    int chunk_shift = 0;                  ///< log2 of the blocks in a chunk
+     bool present() const { return k_pool != nullptr || k_q != nullptr || k_q4 != nullptr; }
++#if defined(__CUDACC__) || defined(__HIPCC__)
++    /// Block `b` of this session in the arrays (device code).
++    __device__ __forceinline__ long long block(long long b) const {
++        if (chunk == nullptr) return b;
++        return ((long long) chunk[b >> chunk_shift] << chunk_shift) | (b & ((1ll << chunk_shift) - 1));
++    }
++#endif
++    /// Block `b` of this session in the arrays (host code).
++    long long block_host(long long b) const {
++        if (chunk_host == nullptr) return b;
++        return ((long long) chunk_host[b >> chunk_shift] << chunk_shift) | (b & ((1ll << chunk_shift) - 1));
++    }
++    /// Consecutive blocks from `b` that stay consecutive in the arrays (to the end of b's chunk), at most `n`.
++    long long contiguous(long long b, long long n) const {
++        if (chunk_host == nullptr) return n;
++        const long long left = (1ll << chunk_shift) - (b & ((1ll << chunk_shift) - 1));
++        return left < n ? left : n;
++    }
++    /// Bytes [at, at + n) of one array as the session numbers them (block b at b * block_bytes), cut where a chunk
++    /// ends: f(offset in the array, bytes already given, piece length) for each piece, in order; false as soon as f
++    /// says false. Without a chunk table the bytes are one piece at `at`.
++    template <class F>
++    bool for_each_piece(std::size_t block_bytes, std::size_t at, std::size_t n, F&& f) const {
++        if (chunk_host == nullptr || block_bytes == 0) return n == 0 || f(at, std::size_t(0), n);
++        for (std::size_t done = 0; done < n;) {
++            const std::size_t pos = at + done, in = pos % block_bytes;
++            const long long b = (long long) (pos / block_bytes);
++            const std::size_t room = (std::size_t) contiguous(b, (long long) 1 << 40) * block_bytes - in;
++            const std::size_t len = room < n - done ? room : n - done;
++            if (!f((std::size_t) block_host(b) * block_bytes + in, done, len)) return false;
++            done += len;
++        }
++        return true;
++    }
+ };
+ 
+ /// The KV storage format, for the functions below that move whole blocks (`fmt`): fp16, int8 (+ scales), q4_0, and
+@@ -51,14 +93,18 @@ enum KvFormat : int { kKvF16 = 0, kKvInt8 = 1, kKvQ4 = 2, kKvHybrid = 3 };
+ /// staging pool) is written by the same calls that write its VRAM pools: K is "int8 whose V is K", V is "q4_0 whose
+ /// K is V" - the folded duplicate the hybrid appends already make (layer.cpp).  Both fields of a half point at the
+ /// same array on purpose: the kernels test the K-side pointer for presence and pick K or V per lane.
++/// The halves carry the session's chunk table too (a shared KV pool, core/kv_pool.hpp): without it a pooled K8V4
++/// layer's cells would land in the pool at their session block numbers, in other sessions' chunks.
+ inline KvHostPools kv_hybrid_k_half(const KvHostPools& h) {
+     KvHostPools r;
+     r.k_q = h.k_q; r.v_q = h.k_q; r.k_scale = h.k_scale; r.v_scale = h.k_scale;
++    r.chunk = h.chunk; r.chunk_host = h.chunk_host; r.chunk_shift = h.chunk_shift;
+     return r;
+ }
+ inline KvHostPools kv_hybrid_v_half(const KvHostPools& h) {
+     KvHostPools r;
+     r.k_q4 = h.v_q4; r.v_q4 = h.v_q4;
++    r.chunk = h.chunk; r.chunk_host = h.chunk_host; r.chunk_shift = h.chunk_shift;
+     return r;
+ }
+ 
+diff --git a/serve/server.py b/serve/server.py
+index 71a55e1f0f9..5482bd718cb 100644
+--- a/serve/server.py
++++ b/serve/server.py
+@@ -391,6 +391,21 @@ class ClientGone(Exception):
+     waiting for its turn): nothing is left to answer."""
+ 
+ 
++class PoolFull(ValueError):
++    """The engine's shared KV pool (--kv-pool-tokens) cannot hold another conversation now: the decoding lanes hold it.
++    Retryable - a 503 with Retry-After, not the 400 of a request that can never fit (that one is refused before the
++    engine sees it)."""
++
++
++POOL_FULL_PREFIX = "KV pool full"
++POOL_RETRY_S = 10
++
++
++def engine_error(msg: str) -> ValueError:
++    """The exception for an engine ERR line: PoolFull for the KV pool's refusal, else ValueError."""
++    return PoolFull(msg) if msg.startswith(POOL_FULL_PREFIX) else ValueError(msg)
++
++
+ class ModelBusy(RuntimeError):
+     """Explicit model controls must not interrupt active or queued requests."""
+ 
+@@ -1154,6 +1169,7 @@ def __init__(self, exe: str, args: list[str], cwd: str | None = None, log: str |
+         groups_run = int(self.info.get("batch_groups") or groups)
+         self.slot_gs = gs if groups > 1 and groups_run > 1 else 0
+         self.slot_q = [queue.Queue() for _ in range(self.batch)]
++        self.pool = None                                # the engine's last POOL line (--kv-pool-tokens)
+         self.slot_busy = [False] * self.batch
+         # #1603: who owns a busy flag.  slot_claims: slots a request of this server picked or reserved and has not
+         # given back; slot_releasing: slots handed to the background BDONE wait.  A busy slot in neither has no owner
+@@ -1211,6 +1227,14 @@ def _pump(self):
+                 if sample is not None and self.proc is proc:
+                     self.terminal_stage_sample = {**sample, "observed_monotonic": time.monotonic()}
+                 continue
++            if line.startswith("POOL "):                # --kv-pool-tokens: the shared KV pool's use, for /metrics
++                f = line.split()
++                try:
++                    self.pool = {"cells": int(f[1]), "free": int(f[2]), "main": int(f[3]),
++                                 "slots": [int(x) for x in f[4].split(",")] if f[4] != "-" else []}
++                except (IndexError, ValueError):
++                    pass
++                continue
+             if line.startswith(("BT ", "BDONE ")) and slot_q:   # --batch: a batch slot's own lines
+                 try:
+                     slot_q[int(line.split()[1])].put(line)
+@@ -1532,7 +1556,7 @@ def _control(self, cancel, on_token, stop_when=None, on_quiet=None):
+                     self._yielded = (int(f[1]), int(f[2]))
+             elif line.startswith("ERR"):
+                 self._ctl_erred = True                   # #1059: the engine refused it and is idle: no DONE follows
+-                raise ValueError(line[4:].strip())
++                raise engine_error(line[4:].strip())
+             if line.startswith("DONE") and self._ctl_mode == "solo":
+                 self._ctl_result = ("done", None)
+                 return
+@@ -1859,7 +1883,7 @@ def give_way():   # at a PP line, and between two far apart (the engine takes it
+                     if slot is None:
+                         finish = (self.last or {}).get("finish") if isinstance(self.last, dict) else None
+                         left = int(max_new) - len(out)
+-                        if cancel.is_set() or left <= 0 or finish in ("stop", "length") or (out and out[-1] in EOS_IDS):
++                        if cancel.is_set() or left <= 0 or finish in ("stop", "length", "pool") or (out and out[-1] in EOS_IDS):
+                             return
+                         if reused0 is None:
+                             reused0 = (self.last or {}).get("reused")
+@@ -2276,7 +2300,7 @@ def generate(self, ids, max_new, sampling, cancel, embeddings=None):
+                     return
+                 elif line.startswith("ERR"):
+                     done = True
+-                    raise ValueError(line[4:].strip())
++                    raise engine_error(line[4:].strip())
+         finally:
+             if not done:                                  # the consumer stopped early: stop the engine, drain to DONE
+                 if self.can_stop:
+@@ -4625,6 +4649,8 @@ def metrics(self, all_requests=False) -> dict:
+                 "tok_s_window_s": RATE_WINDOW_S if state == "generating" else None}
+         if state == "reading" and progress:
+             live["prompt_read"], live["prompt_total"] = progress
++        if getattr(self.engine, "pool", None):         # --kv-pool-tokens: cells in all, free, held by each session
++            live["kv_pool"] = self.engine.pool
+         par = int(getattr(self.engine, "batch", 0) or 0)
+         if par:                                         # #465: the requests running together, slot by slot
+             with self.status_lock:
+@@ -5147,6 +5173,7 @@ def cut(evs):
+         timings, before = None, None                    # this request's timings; the engine's `last` before it
+         recovery_count, reasoning_text, repeat_coverage = 0, "", 0.0
+         looped, next_loop_check = False, LOOP_CHECK_EVERY       # #728: reasoning that repeats whole passages
++        truncated = False
+         raw_ids = []                                    # every generated id (STRATA_DEBUG: dump raw model text)
+         emb, self.embeddings.path = getattr(self.embeddings, "path", None), None   # this run's to delete now
+         img_keys, self.embeddings.keys = getattr(self.embeddings, "keys", None), None
+@@ -5493,6 +5520,8 @@ def replica_selected(index: int) -> None:
+                         if st.get("busy") and not timed_out:
+                             last = request_stats(segments)          # only this request's own DONEs count
+                             started = st.get("started", time.time())
++                            # the engine's KV pool (--kv-pool-tokens) was full: ended short of what was asked
++                            truncated = last.get("finish") == "pool"
+                             cvec = (getattr(self.engine, "info", {}) or {}).get("cvec", 0)
+                             loaded = str(cvec) not in ("0", "", "None")
+                             hit_rate = round(last["hits"] / last["lookups"], 3) if last.get("lookups") else None
+@@ -5605,7 +5634,7 @@ def replica_selected(index: int) -> None:
+             yield "event", Event("content", stops.flush())     # the held tail was not a stop string after all
+         done = {"finish": finish, "completion_tokens": n, "reused": (timings or {}).get("cache_n", 0),
+                 "timings": timings, "reasoning_tokens": thinking_n,
+-                "reasoning_recoveries": recovery_count}
++                "reasoning_recoveries": recovery_count, "truncated": truncated}
+         if stops is not None and stops.hit is not None:
+             done["stop_sequence"] = stops.hit
+         yield "done", done
+@@ -5892,6 +5921,8 @@ def chunk(delta, finish=None):
+                              "prompt_tokens_details": {"cached_tokens": x.get("reused") or 0}}
+             if x.get("timings"):
+                 last["timings"] = x["timings"]          # llama.cpp's field: the speed its clients show
++            if x.get("truncated"):
++                last["truncated"] = True                # llama.cpp's field: ended short of what was asked
+             yield last
+ 
+ 
+@@ -5938,6 +5969,8 @@ def openai_collect(chunks) -> dict:
+            "usage": last["usage"]}
+     if last.get("timings"):
+         out["timings"] = last["timings"]
++    if last.get("truncated"):
++        out["truncated"] = True
+     return out
+ 
+ 
+@@ -6846,6 +6879,13 @@ def _post(self):
+                 print(f"[strata] 503: {e}", flush=True)
+                 self._json(503, responses_error_body(str(e), "server_error") if path == "/v1/responses"
+                            else {"error": {"type": "server_error", "message": str(e)}})
++            except PoolFull as e:                            # retryable: the pool frees as the lanes finish
++                retry = {"Retry-After": str(POOL_RETRY_S)}
++                if path == "/v1/responses":
++                    self._json(503, responses_error_body(str(e), "server_error", code="kv_pool_full"), retry)
++                else:
++                    self._json(503, {"error": {"type": "server_error", "code": "kv_pool_full", "message": str(e)}},
++                               retry)
+             except ValueError as e:
+                 print(f"[strata] 400 invalid request: {e}", flush=True)
+                 if path == "/v1/responses":
+@@ -7199,6 +7239,8 @@ def _openai(self, req):
+                 self.wfile.write(b"data: " + json.dumps(err).encode() + b"\n\ndata: [DONE]\n\n")
+             except ValueError as e:                          # the engine's ERR after the stream started: the
+                 err = {"error": {"type": "server_error", "message": str(e)}}   # headers are sent, so no 400 now
++                if isinstance(e, PoolFull):                  # nor a 503: the code and the wait go in the event
++                    err["error"].update(code="kv_pool_full", retry_after=POOL_RETRY_S)
+                 self._note(error=err["error"])
+                 self.wfile.write(b"data: " + json.dumps(err).encode() + b"\n\ndata: [DONE]\n\n")
+ 
+@@ -7269,6 +7311,9 @@ def events():
+                                                                 code="server_error"))
+                 except EngineNonFinite as e:                 # #879, twice: not the request's fault
+                     return self._json(503, responses_error_body(str(e), "server_error", code="server_error"))
++                except PoolFull as e:
++                    return self._json(503, responses_error_body(str(e), "server_error", code="kv_pool_full"),
++                                      {"Retry-After": str(POOL_RETRY_S)})
+                 except ValueError as e:                      # the engine's ERR line
+                     return self._json(500, responses_error_body(str(e), "server_error", code="server_error"))
+                 return self._json(200, result)
+@@ -7304,7 +7349,7 @@ def send(e):
+             except StructuredOutputError as e:
+                 self._responses_failed(asm, str(e), "structured_output_failed", send)
+             except ValueError as e:                          # the engine's ERR after the stream started
+-                self._responses_failed(asm, str(e), "server_error", send)
++                self._responses_failed(asm, str(e), "kv_pool_full" if isinstance(e, PoolFull) else "server_error", send)
+ 
+         def _responses_failed(self, asm, message, code, send):
+             e = asm.failed(message, code)
+@@ -7428,7 +7473,9 @@ def _anthropic(self, req):
+                 self._note(error=err["error"])
+                 self.wfile.write(b"event: error\ndata: " + json.dumps(err).encode() + b"\n\n")
+             except ValueError as e:                          # the engine's ERR after the stream started
+-                err = {"type": "error", "error": {"type": "api_error", "message": str(e)}}
++                # the KV pool's refusal is Anthropic's overloaded_error: its clients retry that one
++                kind = "overloaded_error" if isinstance(e, PoolFull) else "api_error"
++                err = {"type": "error", "error": {"type": kind, "message": str(e)}}
+                 self._note(error=err["error"])
+                 self.wfile.write(b"event: error\ndata: " + json.dumps(err).encode() + b"\n\n")
+ 
+diff --git a/serve/test_kv_pool.py b/serve/test_kv_pool.py
+new file mode 100644
+index 00000000000..869f81770ae
+--- /dev/null
++++ b/serve/test_kv_pool.py
+@@ -0,0 +1,256 @@
++"""serve/test_kv_pool.py - the server's side of the shared KV pool (--kv-pool-tokens): the engine's "KV pool full" refusal
++is a retryable 503 (with Retry-After) on every API, a decoding lane the pool ended is reported truncated, the engine's
++POOL line reaches /metrics as live.kv_pool, and an ERR ends the request at once (mock engines: no GPU, no pack).
++
++    python -m unittest serve.test_kv_pool -v
++"""
++from __future__ import annotations
++
++import json
++import queue
++import sys
++import threading
++import unittest
++import urllib.error
++import urllib.request
++from pathlib import Path
++from types import SimpleNamespace
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from serve.frontend import ChatTemplate  # noqa: E402
++from serve.server import (POOL_RETRY_S, ByteTokenizer, MockEngine, PoolFull, Service, StrataEngine,  # noqa: E402
++                          engine_error, serve)
++
++ROOT = Path(__file__).resolve().parents[1]
++CTX = 4096
++POOL_MSG = "KV pool full: the decoding lanes hold all 524288 cells of --kv-pool-tokens; try again when one finishes"
++
++
++class RefusingEngine(MockEngine):
++    """The engine answers ERR KV pool full to the request: before any token (`beat` False, the headers are not sent yet) or
++    after a prompt-progress heartbeat (`beat` True: the stream has begun)."""
++
++    def __init__(self, *a, beat=False, message=POOL_MSG, **kw):
++        super().__init__(*a, **kw)
++        self.beat, self.message = beat, message
++
++    def generate(self, ids, max_new, sampling, cancel, embeddings=None):
++        if self.beat:
++            yield None
++        raise engine_error(self.message)
++
++
++class DoneEngine(MockEngine):
++    """The mock engine whose `last` comes from a DONE line, as StrataEngine parses it."""
++
++    def __init__(self, *a, done_lines=(), **kw):
++        super().__init__(*a, **kw)
++        self.done_lines = list(done_lines)
++
++    def generate(self, ids, max_new, sampling, cancel, embeddings=None):
++        try:
++            yield from super().generate(ids, max_new, sampling, cancel, embeddings)
++        finally:
++            StrataEngine._parse_done(self, self.done_lines.pop(0))
++
++
++def start(engine_cls, **kw):
++    tok = ByteTokenizer()
++    svc = Service(engine_cls(tok, "ok", max_context=CTX, **kw), tok, ChatTemplate(ROOT / "serve/chat_template.jinja"))
++    httpd = serve(svc, port=0)
++    return svc, httpd, f"http://127.0.0.1:{httpd.server_address[1]}"
++
++
++def post(base, path, body):
++    req = urllib.request.Request(base + path, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
++    try:
++        with urllib.request.urlopen(req, timeout=30) as r:
++            return r.status, dict(r.headers), r.read().decode()
++    except urllib.error.HTTPError as e:
++        with e:
++            return e.code, dict(e.headers), e.read().decode()
++
++
++MSGS = [{"role": "user", "content": "hi"}]
++
++
++class ErrorMapping(unittest.TestCase):
++    def test_pool_full_is_its_own_exception(self):
++        e = engine_error(POOL_MSG)
++        self.assertIsInstance(e, PoolFull)
++        self.assertIsInstance(e, ValueError)          # old handlers that catch ValueError still see it
++        self.assertEqual(str(e), POOL_MSG)
++
++    def test_other_refusals_stay_plain(self):
++        for msg in ("bad request: max_new", "the KV pool is full", "context exceeded", "", "kv pool full"):
++            e = engine_error(msg)
++            self.assertNotIsInstance(e, PoolFull, msg)
++            self.assertIsInstance(e, ValueError)
++
++
++class RefusedBeforeTheStream(unittest.TestCase):
++    """The pool's refusal reaches the client as 503 + Retry-After + code kv_pool_full; a prompt that can never fit is
++    still a 400 (the server refuses that one itself, before the engine)."""
++
++    def setUp(self):
++        self.svc, self.httpd, self.base = start(RefusingEngine)
++
++    def tearDown(self):
++        self.httpd.shutdown()
++        self.httpd.server_close()
++
++    def check_503(self, code, headers, text):
++        self.assertEqual(code, 503, text)
++        self.assertEqual(headers.get("Retry-After"), str(POOL_RETRY_S))
++        return json.loads(text)
++
++    def test_chat_completions(self):
++        body = self.check_503(*post(self.base, "/v1/chat/completions", {"model": "m", "messages": MSGS, "max_tokens": 20}))
++        self.assertEqual(body["error"]["code"], "kv_pool_full")
++        self.assertEqual(body["error"]["type"], "server_error")
++        self.assertIn("KV pool full", body["error"]["message"])
++
++    def test_anthropic_messages(self):
++        body = self.check_503(*post(self.base, "/v1/messages", {"model": "m", "messages": MSGS, "max_tokens": 20}))
++        self.assertEqual(body["error"]["code"], "kv_pool_full")
++
++    def test_responses_not_streamed(self):
++        body = self.check_503(*post(self.base, "/v1/responses", {"model": "m", "input": "hi", "max_output_tokens": 20}))
++        self.assertEqual(body["error"]["code"], "kv_pool_full")
++
++    def test_a_plain_engine_refusal_is_not_retryable(self):
++        svc, httpd, base = start(RefusingEngine, message="something else refused it")
++        try:
++            code, headers, text = post(base, "/v1/chat/completions", {"model": "m", "messages": MSGS, "max_tokens": 20})
++        finally:
++            httpd.shutdown()
++            httpd.server_close()
++        self.assertEqual(code, 400, text)
++        self.assertNotIn("Retry-After", headers)
++
++    def test_a_prompt_longer_than_the_context_is_a_400_not_a_503(self):
++        # a budget that cannot fit is refused before the engine sees it (main shortens it by default, fit_max_tokens:
++        # the strict setting is what this checks)
++        self.svc.fit_max_tokens = False
++        code, headers, text = post(self.base, "/v1/chat/completions",
++                                   {"model": "m", "messages": MSGS, "max_tokens": CTX * 2})
++        self.assertEqual(code, 400, text)
++        self.assertNotIn("Retry-After", headers)
++
++
++class RefusedInTheStream(unittest.TestCase):
++    """After the first heartbeat the headers are out: the refusal is an error event that says what it is."""
++
++    def setUp(self):
++        self.svc, self.httpd, self.base = start(RefusingEngine, beat=True)
++
++    def tearDown(self):
++        self.httpd.shutdown()
++        self.httpd.server_close()
++
++    def test_chat_completions_event(self):
++        code, _, text = post(self.base, "/v1/chat/completions", {"model": "m", "messages": MSGS, "max_tokens": 20, "stream": True})
++        self.assertEqual(code, 200)
++        event = next(json.loads(l[6:]) for l in text.splitlines() if l.startswith("data: {") and '"error"' in l)
++        self.assertEqual(event["error"]["code"], "kv_pool_full")
++        self.assertEqual(event["error"]["retry_after"], POOL_RETRY_S)
++        self.assertTrue(text.rstrip().endswith("data: [DONE]"))
++
++    def test_anthropic_event_is_overloaded(self):
++        code, _, text = post(self.base, "/v1/messages", {"model": "m", "messages": MSGS, "max_tokens": 20, "stream": True})
++        self.assertEqual(code, 200)
++        self.assertIn("event: error", text)
++        event = json.loads(text.split("event: error\ndata: ", 1)[1].split("\n", 1)[0])
++        self.assertEqual(event["error"]["type"], "overloaded_error")
++
++    def test_responses_event_carries_the_code(self):
++        code, _, text = post(self.base, "/v1/responses", {"model": "m", "input": "hi", "max_output_tokens": 20, "stream": True})
++        self.assertEqual(code, 200)
++        self.assertIn("kv_pool_full", text)
++        self.assertIn("response.failed", text)
++
++    def test_a_refusal_in_a_stream_is_not_an_overloaded_error_when_it_is_another_error(self):
++        svc, httpd, base = start(RefusingEngine, beat=True, message="verify: layer 31 never rang")
++        try:
++            _, _, text = post(base, "/v1/messages", {"model": "m", "messages": MSGS, "max_tokens": 20, "stream": True})
++        finally:
++            httpd.shutdown()
++            httpd.server_close()
++        self.assertIn('"api_error"', text)
++        self.assertNotIn("overloaded_error", text)
++
++
++class TruncatedByThePool(unittest.TestCase):
++    """A decoding lane the full pool cannot grow ends with finish "pool": the API says "length" and truncated: true
++    (llama.cpp's field); a request that ended by itself has no such field."""
++
++    def test_truncated_flag(self):
++        svc, httpd, base = start(DoneEngine, done_lines=["DONE 4 20 40.0 30.0 pool", "DONE 4 20 40.0 30.0 stop",
++                                                        "DONE 4 20 40.0 30.0 pool"])
++        try:
++            code, _, text = post(base, "/v1/chat/completions", {"model": "m", "messages": MSGS, "max_tokens": 1})
++            self.assertEqual(code, 200, text)
++            out = json.loads(text)
++            self.assertEqual(out["choices"][0]["finish_reason"], "length")
++            self.assertIs(out.get("truncated"), True)
++            code, _, text = post(base, "/v1/chat/completions", {"model": "m", "messages": MSGS, "max_tokens": 1})
++            self.assertNotIn("truncated", json.loads(text))
++            code, _, text = post(base, "/v1/chat/completions",
++                                 {"model": "m", "messages": MSGS, "max_tokens": 1, "stream": True})
++            self.assertEqual(code, 200)
++            self.assertIn('"truncated": true', text)
++        finally:
++            httpd.shutdown()
++            httpd.server_close()
++
++
++class PoolLine(unittest.TestCase):
++    """The engine's `POOL <cells> <free> <main> <slot>,<slot>,...` line is kept for /metrics and never reaches a request."""
++
++    def pump(self, lines):
++        eng = StrataEngine.__new__(StrataEngine)
++        eng.proc = SimpleNamespace(stdout=iter(lines), terminate=lambda: None, poll=lambda: None)
++        eng.lines = queue.Queue()
++        eng.slot_q = [queue.Queue() for _ in range(4)]
++        eng.pool = None
++        eng.ended = False
++        eng.last_err = None
++        eng._pump()
++        return eng
++
++    def test_pool_line_is_parsed_and_not_forwarded(self):
++        eng = self.pump(["POOL 524288 507904 4096 0,8192,4096,0\n", "T 5\n", "DONE 1 2 3.0 4.0 stop\n"])
++        self.assertEqual(eng.pool, {"cells": 524288, "free": 507904, "main": 4096, "slots": [0, 8192, 4096, 0]})
++        got = []
++        while True:
++            line = eng.lines.get_nowait()
++            if line is None:
++                break
++            got.append(line)
++        self.assertEqual(got, ["T 5\n", "DONE 1 2 3.0 4.0 stop\n"])
++
++    def test_no_slots_and_the_last_line_wins(self):
++        eng = self.pump(["POOL 8192 8192 0 -\n", "POOL 8192 4096 4096 -\n"])
++        self.assertEqual(eng.pool, {"cells": 8192, "free": 4096, "main": 4096, "slots": []})
++
++    def test_a_garbled_line_changes_nothing(self):
++        eng = self.pump(["POOL 8192 4096 4096 -\n", "POOL 8192\n", "POOL x y z -\n"])
++        self.assertEqual(eng.pool["free"], 4096)
++
++    def test_metrics_shows_it(self):
++        svc, httpd, base = start(MockEngine)
++        try:
++            svc.engine.pool = {"cells": 8192, "free": 4096, "main": 4096, "slots": [0, 0]}
++            with urllib.request.urlopen(base + "/metrics", timeout=10) as r:
++                live = json.loads(r.read())["live"]
++            self.assertEqual(live["kv_pool"]["free"], 4096)
++            svc.engine.pool = None
++            with urllib.request.urlopen(base + "/metrics", timeout=10) as r:
++                self.assertNotIn("kv_pool", json.loads(r.read())["live"])
++        finally:
++            httpd.shutdown()
++            httpd.server_close()
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/src/core/conversation_cache_test.cpp b/src/core/conversation_cache_test.cpp
+index a21c0d7fee0..aee73b0fa0f 100644
+--- a/src/core/conversation_cache_test.cpp
++++ b/src/core/conversation_cache_test.cpp
+@@ -502,6 +502,38 @@ int main() {
+         auto none = conversation_checkpoints_split({}, 3);
+         check(conversation_checkpoints_merge(std::move(none), back) && back.empty(), "no checkpoints: nothing to do");
+     }
++    {
++        // --kv-pool-tokens: the chain moves with the K/V - every checkpoint that is a prefix of the conversation
++        // goes, in order; one of another conversation (or one past it) stays behind for the caller to drop
++        auto ck = [](std::vector<int32_t> ids, uint64_t used) {
++            ConversationCheckpoint c;
++            c.ids = std::move(ids);
++            c.used = used;
++            c.gdn.assign(8, 7);
++            return c;
++        };
++        std::vector<ConversationCheckpoint> from;
++        from.push_back(ck({1, 2}, 1));
++        from.push_back(ck({1, 2, 3, 4}, 2));
++        from.push_back(ck({1, 2, 9, 9}, 3));         // another branch
++        from.push_back(ck({1, 2, 3, 4, 5, 6, 7}, 4));  // past the conversation
++        from.push_back(ck({1, 2, 3, 4, 5}, 5));        // the whole conversation: a prefix
++        std::vector<ConversationCheckpoint> to;
++        to.push_back(ck({1}, 0));                      // what the receiver already holds stays first
++        check(conversation_checkpoints_carry(from, {1, 2, 3, 4, 5}, to) == 3, "carry: three checkpoints are prefixes");
++        check(to.size() == 4 && to[0].used == 0 && to[1].used == 1 && to[2].used == 2 && to[3].used == 5,
++              "carry: they arrive in order after what was there");
++        check(from.size() == 2 && from[0].used == 3 && from[1].used == 4, "carry: the others stay");
++        check(to[3].gdn.size() == 8 && to[3].gdn[0] == 7, "carry: the running state moved with it");
++        ConversationCheckpoint pic = ck({1, 2}, 6);
++        pic.imgs.push_back({1, 77});
++        std::vector<ConversationCheckpoint> with_picture, out;
++        with_picture.push_back(std::move(pic));
++        check(conversation_checkpoints_carry(with_picture, {1, 2, 3}, out) == 0 && out.empty(),
++              "carry: a checkpoint with a picture is not carried");
++        std::vector<ConversationCheckpoint> none, sink;
++        check(conversation_checkpoints_carry(none, {1, 2}, sink) == 0 && sink.empty(), "carry: nothing to move");
++    }
+     {
+         // the later stages' retained K/V, kept with the first stage's and limited together
+         auto kv = [](size_t n) {
+@@ -558,5 +590,60 @@ int main() {
+         check(tiny.put(std::move(p2)), "a pinned one fits an empty cache");
+         check(!tiny.put(image({7,8,9})) && tiny.size() == 1, "nothing else fits beside it: parking is refused, the pin stays");
+     }
++    {
++        // the retained reuse image belongs to the conversation it was restored from.  The production bug: with
++        // --kv-pool-tokens a solo request's conversation moved into a batch slot and the session forgot it, the
++        // retained K/V stayed behind, the next request resumed ANOTHER conversation from a different slot, and
++        // that one's next park reused the first conversation's bytes as its own unchanged prefix.
++        auto kv = [](size_t n) { std::vector<ConversationKv> v(1); v[0].k.resize(n, 1); return v; };
++        ConversationCache cache(1 << 20, 4);
++        const std::vector<int32_t> root = {1, 2, 3, 4};              // the system prompt both share
++        const std::vector<int32_t> conv_a = {1, 2, 3, 4, 5, 6, 7, 8};
++        const std::vector<int32_t> conv_b = {1, 2, 3, 4, 9, 10};
++        cache.retain(kv(100), int64_t(conv_a.size()), {}, conv_a);   // A restored, then parked again
++        cache.limit_reuse(int64_t(conv_b.size()));                   // the session now holds B: limit_reuse alone
++        auto r = cache.take_reuse(conv_b, {});                       // would keep A's bytes for B's first 6 cells
++        check(!r.kv.empty() && r.unchanged_tokens == 4,
++              "a park of another conversation reuses only the prefix the two share");
++        cache.retain(kv(100), int64_t(conv_a.size()), {}, conv_a);
++        auto gone = cache.take_reuse();   // the park early-returned: the session holds no conversation at all
++        check(gone.kv.empty() && cache.retained_bytes() == 0, "asking for the reuse with no conversation drops it");
++        cache.retain(kv(100), int64_t(conv_a.size()), {}, conv_a);
++        std::vector<int32_t> grown = conv_a;
++        grown.push_back(9);
++        r = cache.take_reuse(grown, {});
++        check(r.unchanged_tokens == 8, "the same conversation, continued, keeps its retained prefix");
++        cache.retain(kv(100), 8, {}, conv_a);
++        cache.limit_reuse(5);
++        r = cache.take_reuse(conv_a, {});
++        check(r.unchanged_tokens == 5, "the first rewrite still bounds the reuse");
++        cache.retain(kv(100), 8, {}, conv_a);
++        cache.retain(kv(100), 6, {}, conv_b);   // B restored: its bytes, B's identity
++        r = cache.take_reuse(conv_a, {});
++        check(r.unchanged_tokens == 4, "retaining another conversation replaces the identity with it");
++        std::vector<std::vector<ConversationKv>> stage_kv;
++        stage_kv.push_back(kv(50));
++        cache.retain(kv(100), 8, std::move(stage_kv), conv_a);
++        r = cache.take_reuse(conv_b, {});
++        check(r.stages.size() == 1 && r.stages[0].unchanged_tokens == 4,
++              "a later stage's reuse is bounded by the shared prefix too");
++        // the pictures: equal placeholder tokens over different pixels share only the cells before the picture
++        const std::vector<ConversationImageKey> img_a{{2, 111}}, img_b{{2, 222}};
++        cache.retain(kv(100), 4, {}, root, img_a);
++        r = cache.take_reuse(root, img_b);
++        check(r.unchanged_tokens == 2, "the same tokens under different pixels stop at the picture");
++        cache.retain(kv(100), 4, {}, root, img_a);
++        r = cache.take_reuse(root, {});
++        check(r.unchanged_tokens == 2, "a conversation without the picture reuses nothing past its start");
++        cache.retain(kv(100), 4, {}, root, img_a);
++        r = cache.take_reuse(root, img_a);
++        check(r.unchanged_tokens == 4, "the same tokens and the same pixels keep everything");
++        check(conversation_shared_prefix({1, 2, 3}, {}, {1, 2}, {}) == 2, "shared prefix: the shorter prefix");
++        check(conversation_shared_prefix({1, 2, 3}, {}, {1, 9, 3}, {}) == 1, "shared prefix: to the first difference");
++        check(conversation_shared_prefix({1, 2}, {{1, 5}}, {1, 2}, {{1, 5}}) == 2, "shared prefix: equal pictures pass");
++        ConversationCache budgeted(1 << 20, 4);
++        budgeted.retain(kv(100), 8, {}, conv_a);
++        check(budgeted.bytes() > budgeted.retained_bytes(), "the retained identity counts against the budget");
++    }
+     std::printf("conversation_cache_test: %d checks passed\n", checks);
+ }
+diff --git a/src/core/conversation_snapshot.cpp b/src/core/conversation_snapshot.cpp
+index 76e69b5fbf6..f8108cbac1c 100644
+--- a/src/core/conversation_snapshot.cpp
++++ b/src/core/conversation_snapshot.cpp
+@@ -4,6 +4,7 @@
+ #include "conversation_copy.hpp"
+ #include <cuda_runtime.h>
+ 
++#include <algorithm>
+ #include <array>
+ #include <cstring>
+ #include <limits>
+@@ -119,6 +120,16 @@ bool transfer(void* dst, const void* src, size_t n, std::string& error) {
+     error = std::string("conversation snapshot copy: ") + cudaGetErrorString(e);
+     return false;
+ }
++
++// Bytes [at, at + n) of K/V array `i` (pools() order) in the state's memory: `f(state_offset, done, len)` for each
++// piece. A shared KV pool keeps a session's host blocks in chunks (kv_stream.hpp), so a piece ends where a chunk
++// ends; without one the bytes are one piece at `at`. `total` and `cells` size the array: bytes per block from them.
++template <class F>
++bool each_piece(int kv_mode, const strata::kernels::KvHostPools& host, size_t i, size_t total, int64_t cells,
++                int64_t page_size, size_t at, size_t n, F&& f) {
++    if (i >= 4 || kv_mode == 0 || host.chunk_host == nullptr || cells <= 0) return f(at, size_t(0), n);
++    return host.for_each_piece(total / size_t(cells / page_size), at, n, f);
++}
+ } // namespace
+ 
+ bool conversation_kv_capture_bytes(const ConversationKv& image, const QsaState& st, const ModelGeometry& g,
+@@ -173,7 +184,9 @@ bool conversation_kv_save(ConversationKv& image, const QsaState& st, const Model
+         if (keep > dst[i]->size()) { error = "conversation snapshot: missing reusable prefix"; return false; }
+         dst[i]->resize(sizes[i]);
+         if (!dst[i]->visit(keep, sizes[i] - keep, [&](uint8_t* p, size_t n, size_t at) {
+-                return transfer(p, src[i] ? static_cast<const uint8_t*>(src[i]) + at : nullptr, n, error);
++                return each_piece(st.kv_mode, st.host, i, sizes[i], l.cells, l.page_size, at, n, [&](size_t off, size_t done, size_t len) {
++                    return transfer(p + done, src[i] ? static_cast<const uint8_t*>(src[i]) + off : nullptr, len, error);
++                });
+             })) return false;
+         if (reused_bytes) *reused_bytes += keep;
+     }
+@@ -241,8 +254,25 @@ bool conversation_kv_copy(const QsaState& from, const QsaState& to, const ModelG
+     for (size_t i = 0; i < sizes.size(); ++i) {
+         if (!sizes[i]) continue;
+         if (!src[i] || !dst[i]) { error = "conversation snapshot: missing state buffer"; return false; }
+-        const cudaError_t e = conversation_detail::copy_nonblocking(dst[i], src[i], sizes[i], queued);
+-        if (e != cudaSuccess) { error = std::string("conversation snapshot direct copy: ") + cudaGetErrorString(e); return false; }
++        // A shared KV pool keeps each session's host blocks in its own chunks: copy block runs that are one piece on
++        // both sides. Without a pool (and for the indexer rows) it is one piece at the same offset.
++        const bool chunked = i < 4 && (from.host.chunk_host != nullptr || to.host.chunk_host != nullptr) &&
++                             from.kv_mode != 0 && to.kv_mode != 0 && lf.cells > 0;
++        if (!chunked) {
++            const cudaError_t e = conversation_detail::copy_nonblocking(dst[i], src[i], sizes[i], queued);
++            if (e != cudaSuccess) { error = std::string("conversation snapshot direct copy: ") + cudaGetErrorString(e); return false; }
++            continue;
++        }
++        const long long n_blocks = (long long) (lf.cells / lf.page_size);
++        const size_t block = sizes[i] / (size_t) n_blocks;
++        for (long long b = 0; b < n_blocks;) {
++            const long long run = std::min(from.host.contiguous(b, n_blocks - b), to.host.contiguous(b, n_blocks - b));
++            const cudaError_t e = conversation_detail::copy_nonblocking(
++                static_cast<uint8_t*>(dst[i]) + (size_t) to.host.block_host(b) * block,
++                static_cast<const uint8_t*>(src[i]) + (size_t) from.host.block_host(b) * block, (size_t) run * block, queued);
++            if (e != cudaSuccess) { error = std::string("conversation snapshot direct copy: ") + cudaGetErrorString(e); return false; }
++            b += run;
++        }
+     }
+     if (queued && to.kv_mode != 0) {
+         const cudaError_t e = conversation_detail::order_after_queued();
+@@ -258,7 +288,10 @@ bool conversation_kv_restore(const ConversationKv& image, const QsaState& st, co
+     const auto dst = pools(st);
+     for (size_t i = 0; i < src.size(); ++i)
+         if (!src[i]->visit(0, src[i]->size(), [&](const uint8_t* p, size_t n, size_t at) {
+-                return transfer(static_cast<uint8_t*>(dst[i]) + at, p, n, error);
++                return each_piece(st.kv_mode, st.host, i, src[i]->size(), image.cells, image.page_size, at, n,
++                                  [&](size_t off, size_t done, size_t len) {
++                    return transfer(static_cast<uint8_t*>(dst[i]) + off, p + done, len, error);
++                });
+             })) return false;
+     return refresh_residency(st, g, upto, error);
+ }
+@@ -279,7 +312,10 @@ bool conversation_kv_restore_prefix(const ConversationKv& image, const QsaState&
+     const auto dst = pools(st);
+     for (size_t i = 0; i < src.size(); ++i)
+         if (!src[i]->visit(0, sizes[i], [&](const uint8_t* p, size_t n, size_t at) {
+-                return transfer(static_cast<uint8_t*>(dst[i]) + at, p, n, error);
++                return each_piece(st.kv_mode, st.host, i, src[i]->size(), image.cells, image.page_size, at, n,
++                                  [&](size_t off, size_t done, size_t len) {
++                    return transfer(static_cast<uint8_t*>(dst[i]) + off, p + done, len, error);
++                });
+             })) return false;
+     return refresh_residency(st, g, upto, error);
+ }
+@@ -303,9 +339,17 @@ bool conversation_kv_source(SessionKvSource& out, const QsaState& st, const Mode
+     const auto src = pools(st);
+     const auto sizes = s.sizes;
+     auto why = std::make_shared<std::string>();
+-    s.read = [src, sizes, why](size_t part, size_t offset, void* dst, size_t n) {
++    // a shared KV pool keeps a streamed state's blocks in chunks: the file's bytes are read piece by piece
++    const int kv_mode = st.kv_mode;
++    const strata::kernels::KvHostPools host = st.host;
++    const int64_t cells = l.cells, page_size = l.page_size;
++    s.read = [src, sizes, why, kv_mode, host, cells, page_size](size_t part, size_t offset, void* dst, size_t n) {
+         if (part >= 5 || offset > sizes[part] || n > sizes[part] - offset) { *why = "K/V read out of range"; return false; }
+-        return transfer(dst, src[part] ? static_cast<const uint8_t*>(src[part]) + offset : nullptr, n, *why);
++        return each_piece(kv_mode, host, part, sizes[part], cells, page_size, offset, n,
++                          [&](size_t off, size_t done, size_t len) {
++            return transfer(static_cast<uint8_t*>(dst) + done, src[part] ? static_cast<const uint8_t*>(src[part]) + off : nullptr,
++                            len, *why);
++        });
+     };
+     s.error = [why] { return *why; };
+     out = std::move(s);
+@@ -334,7 +378,10 @@ bool conversation_kv_verify(const ConversationKv& image, const QsaState& st, con
+     const auto authoritative = pools(st);
+     for (size_t i = 0; i < saved.size(); ++i)
+         if (!saved[i]->visit(0, saved[i]->size(), [&](const uint8_t* p, size_t n, size_t at) {
+-                return compare(static_cast<const uint8_t*>(authoritative[i]) + at, p, n, true);
++                return each_piece(st.kv_mode, st.host, i, saved[i]->size(), image.cells, image.page_size, at, n,
++                                  [&](size_t off, size_t done, size_t len) {
++                    return compare(static_cast<const uint8_t*>(authoritative[i]) + off, p + done, len, true);
++                });
+             })) return false;
+     if (st.kv_mode == 2 && image.cells > 0) {
+         const auto resident = pools(st, true);
+diff --git a/src/core/conversation_snapshot_test.cpp b/src/core/conversation_snapshot_test.cpp
+index 074a3ae9dd9..b410547e1b3 100644
+--- a/src/core/conversation_snapshot_test.cpp
++++ b/src/core/conversation_snapshot_test.cpp
+@@ -3,6 +3,7 @@
+ #include "strata/kernels/kv_q4.hpp"
+ #include <cuda_runtime.h>
+ 
++#include <algorithm>
+ #include <array>
+ #include <chrono>
+ #include <cstdio>
+@@ -12,6 +13,7 @@
+ #include <string>
+ #include <cstdlib>
+ #include <limits>
++#include <memory>
+ #include <vector>
+ 
+ using namespace strata::core;
+@@ -89,11 +91,48 @@ struct Fixture {
+             kv_ring_table(st.page_table,st.n_pages,st.n_slots,nullptr);
+         }
+     }
++    // --kv-pool-tokens: the host copy of a streamed state lives in chunks of a pool shared with other states: block b of
++    // this state is block (table[b >> 2] << 2 | b & 3) of the arrays (KvHostPools::chunk_host)
++    static constexpr int kLanes = 3, kShift = 2;
++    std::vector<int32_t> table;
++    void make_pooled(Fixture* owner, int lane) {
++        auto& h = state.host;
++        if (owner == nullptr) {   // the pool: kLanes states' worth of blocks, in every host array
++            const size_t n = size_t(kLanes);
++            if (h.k_pool) { alloc(h.k_pool, sizes[0]*n, true); alloc(h.v_pool, sizes[1]*n, true); }
++            if (h.k_q4) { alloc(h.k_q4, sizes[0]*n, true); alloc(h.v_q4, sizes[1]*n, true); }
++            if (h.k_q) {
++                alloc(h.k_q, sizes[0]*n, true); alloc(h.v_q, sizes[1]*n, true);
++                alloc(h.k_scale, sizes[2]*n, true); alloc(h.v_scale, sizes[3]*n, true);
++            }
++        } else {
++            h = owner->state.host;
++        }
++        if (h.k_pool) { sources[0] = h.k_pool; sources[1] = h.v_pool; }
++        if (h.k_q4) { sources[0] = h.k_q4; sources[1] = h.v_q4; }
++        if (h.k_q) { sources[0] = h.k_q; sources[1] = h.v_q; sources[2] = h.k_scale; sources[3] = h.v_scale; }
++        table.resize(size_t(state.n_pages) >> kShift);
++        for (size_t c = 0; c < table.size(); ++c) table[c] = int32_t(c * kLanes + size_t(lane));   // interleaved: no two chunks adjacent
++        h.chunk_host = table.data();
++        h.chunk_shift = kShift;
++    }
++    // bytes [off, off + n) of array i of THIS state, written where its chunk table puts them
++    void put(size_t i, size_t off, const uint8_t* p, size_t n) {
++        if (table.empty() || i >= 4) { cuda_check(cudaMemcpy(static_cast<uint8_t*>(sources[i])+off,p,n,cudaMemcpyDefault)); return; }
++        const size_t block = sizes[i] / size_t(state.n_pages);
++        for (size_t done = 0; done < n;) {
++            const size_t pos = off + done, b = pos / block, in = pos % block;
++            const size_t len = std::min(block - in, n - done);
++            const size_t phys = (size_t(table[b >> kShift]) << kShift | (b & ((1u << kShift) - 1))) * block + in;
++            cuda_check(cudaMemcpy(static_cast<uint8_t*>(sources[i])+phys,p+done,len,cudaMemcpyDefault));
++            done += len;
++        }
++    }
+     void fill(uint8_t salt) {
+         for (size_t i=0;i<sources.size();++i) {
+             std::vector<uint8_t> data(sizes[i]);
+             for (size_t j=0;j<data.size();++j) data[j]=(uint8_t)(salt+i*31+j*7+j/257);
+-            if (!data.empty()) cuda_check(cudaMemcpy(sources[i],data.data(),data.size(),cudaMemcpyDefault));
++            if (!data.empty()) put(i,0,data.data(),data.size());
+         }
+     }
+     void fill_after(uint8_t salt, int64_t first_dirty) {
+@@ -305,9 +344,18 @@ void full_session(int fmt, int mode, int experts) {
+ int main() {
+     int devices=0;
+     if (cudaGetDeviceCount(&devices)!=cudaSuccess || !devices) return 77;
+-    for (int fmt : std::array<int,4>{kKvF16,kKvInt8,kKvQ4,3}) for (int mode : {0,1,2}) {
+-        if (fmt==3 && mode!=0) continue;
++    for (int fmt : std::array<int,4>{kKvF16,kKvInt8,kKvQ4,3}) for (int mode_id : {0,1,2,3}) {
++        // mode_id 3: a streamed state whose host copy is a chunk of a pool shared with `other` (--kv-pool-tokens)
++        const bool pooled = mode_id == 3;
++        const int mode = pooled ? 1 : mode_id;
++        if (fmt==3 && mode_id!=0) continue;
+         Fixture f(fmt,mode);
++        std::unique_ptr<Fixture> other;
++        if (pooled) {
++            f.make_pooled(nullptr,0);
++            other = std::make_unique<Fixture>(fmt,mode);
++            other->make_pooled(&f,1);
++        }
+         if (fmt==3) {
+             std::string err;
+             ConversationKv invalid;
+@@ -344,6 +392,26 @@ int main() {
+             check(equal(a,restored),"A/B/A byte-exact K/V and indexer state");
+             uint64_t fingerprint = 0;
+             check(conversation_kv_verify(a,f.state,f.g,upto,index,fingerprint,err),"verify restored authoritative and resident bytes without rewriting them");
++            if (pooled) {
++                // a second state in the same pool, its chunks interleaved with f's (--kv-pool-tokens): the direct copy
++                // between two chunk tables, a neighbour's writes, and a prefix restore all go through the tables
++                ConversationKv theirs, after, want, got;
++                other->fill(99);
++                check(conversation_kv_copy(f.state,other->state,f.g,upto,index,err,false),"direct copy between two pooled states");
++                cuda_check(cudaDeviceSynchronize());
++                check(conversation_kv_save(theirs,other->state,f.g,upto,index,err) && equal(a,theirs),
++                      "the direct copy between two pooled states is byte-exact");
++                other->fill(55);
++                check(conversation_kv_save(after,f.state,f.g,upto,index,err) && equal(a,after),
++                      "a neighbour's writes do not reach this state's chunks");
++                const int64_t part = upto / 2;
++                if (part > 0) {
++                    check(conversation_kv_restore_prefix(a,other->state,f.g,upto,part,index,err),"prefix restore into a pooled state");
++                    cuda_check(cudaDeviceSynchronize());
++                    check(conversation_kv_save(want,f.state,f.g,part,index,err) && conversation_kv_save(got,other->state,f.g,part,index,err) &&
++                          equal(want,got),"the prefix restored through the chunk table equals the source's prefix");
++                }
++            }
+             {
+                 // disk save streams the same bytes as a captured image, without the host copy
+                 SessionKvSource src;
+diff --git a/src/core/kv_chunks.cpp b/src/core/kv_chunks.cpp
+new file mode 100644
+index 00000000000..257383dcf57
+--- /dev/null
++++ b/src/core/kv_chunks.cpp
+@@ -0,0 +1,62 @@
++// src/core/kv_chunks.cpp - see include/strata/core/kv_chunks.hpp.
++#include "strata/core/kv_chunks.hpp"
++
++#include <algorithm>
++
++namespace strata::core {
++
++void KvChunkMap::init(int64_t n_chunks) {
++    n_chunks_ = std::max<int64_t>(n_chunks, 0);
++    version_ = 0;
++    lanes_.clear();
++    free_.clear();
++    for (int64_t c = n_chunks_ - 1; c >= 0; --c) free_.push_back((int32_t) c);   // the lowest chunk is handed out first
++}
++
++KvChunkMap::Lane KvChunkMap::add_lane(int64_t logical_chunks) {
++    auto l = std::make_unique<LaneData>();
++    l->table.assign((size_t) std::max<int64_t>(logical_chunks, 0), trash());
++    lanes_.push_back(std::move(l));
++    return (Lane) lanes_.size() - 1;
++}
++
++bool KvChunkMap::reserve(Lane lane, int64_t need, bool* changed) {
++    if (changed != nullptr) *changed = false;
++    LaneData& l = *lanes_[(size_t) lane];
++    need = std::min<int64_t>(std::max<int64_t>(need, 0), (int64_t) l.table.size());
++    if (need <= l.held) return true;
++    if (need - l.held > (int64_t) free_.size()) return false;
++    for (; l.held < need; ++l.held) {
++        l.table[(size_t) l.held] = free_.back();
++        free_.pop_back();
++    }
++    ++version_;
++    if (changed != nullptr) *changed = true;
++    return true;
++}
++
++bool KvChunkMap::shrink(Lane lane, int64_t keep) {
++    LaneData& l = *lanes_[(size_t) lane];
++    keep = std::max<int64_t>(keep, 0);
++    if (l.held <= keep) return false;
++    for (int64_t c = l.held - 1; c >= keep; --c) {   // the tail's own order reversed: its first chunk is handed out first
++        free_.push_back(l.table[(size_t) c]);
++        l.table[(size_t) c] = trash();
++    }
++    l.held = keep;
++    ++version_;
++    return true;
++}
++
++bool KvChunkMap::swap(Lane a, Lane b) {
++    if (a == b) return false;
++    LaneData& la = *lanes_[(size_t) a];
++    LaneData& lb = *lanes_[(size_t) b];
++    if (la.table.size() != lb.table.size()) return false;
++    std::swap_ranges(la.table.begin(), la.table.end(), lb.table.begin());
++    std::swap(la.held, lb.held);
++    ++version_;
++    return true;
++}
++
++}  // namespace strata::core
+diff --git a/src/core/kv_pool.cpp b/src/core/kv_pool.cpp
+new file mode 100644
+index 00000000000..4d4bf938a89
+--- /dev/null
++++ b/src/core/kv_pool.cpp
+@@ -0,0 +1,179 @@
++// src/core/kv_pool.cpp - see include/strata/core/kv_pool.hpp.
++#include "strata/core/kv_pool.hpp"
++
++#include "strata/core/on_device.hpp"
++
++#include <cuda_runtime.h>
++
++#include <algorithm>
++#include <cstdio>
++#include <cstdlib>
++
++namespace strata::core {
++
++bool KvPool::init(const ModelGeometry& g, const std::vector<StageRef>& stages, int64_t tokens, std::string& error) {
++    if (stages.empty() || stages[0].ss == nullptr) { error = "kv pool: no session to size the pool by"; return false; }
++    page_size_ = strata::kernels::qsa_real_shapes().page_size;
++    const int64_t chunk = chunk_cells();
++    const int64_t n = (tokens + chunk - 1) / chunk;
++    if (n <= 0) { error = "kv pool: no tokens"; return false; }
++    const int64_t pages = (n + 1) << kChunkShift;   // + the trash chunk
++    const uint64_t before = qsa_kv_host_bytes();
++    stages_.clear();
++    lanes_.clear();
++    for (const StageRef& sr : stages) {
++        const SessionState& ref = *sr.ss;
++        StageLayers sl;
++        sl.qsa_ord0 = ref.qsa_ord0;
++        sl.device = sr.device;
++        sl.layers.assign((size_t) ref.qsa_alloc, strata::kernels::KvHostPools{});
++        const OnDevice on(sr.device);   // the stage's own context pins its arrays (portable: every GPU reaches them)
++        for (int64_t j = 0; j < ref.qsa_alloc; ++j) {
++            const QsaState& st = ref.qsa_states[ref.qsa_ord0 + j];
++            if (st.kv_mode != 1) continue;   // a layer kept whole in VRAM has no host copy
++            if (!qsa_host_alloc(g, st, pages, sl.layers[(size_t) j])) {
++                error = "kv pool: cannot pin the pool's K/V";
++                return false;
++            }
++        }
++        stages_.push_back(std::move(sl));
++    }
++    pinned_bytes_ = qsa_kv_host_bytes() - before;
++    map_.init(n);
++    return true;
++}
++
++KvPool::Lane* KvPool::find(const SessionState& ss) {
++    for (auto& l : lanes_)
++        for (const Part& p : l->parts)
++            if (p.ss == &ss) return l.get();
++    return nullptr;
++}
++const KvPool::Lane* KvPool::find(const SessionState& ss) const {
++    for (const auto& l : lanes_)
++        for (const Part& p : l->parts)
++            if (p.ss == &ss) return l.get();
++    return nullptr;
++}
++
++bool KvPool::upload(const Lane& lane) {
++    // From pageable memory the copy may still be landing when cudaMemcpy returns, and the kernels run on
++    // non-blocking streams that do not wait for it: the table is complete before the next launch reads it.
++    // An upload is rare: once per chunk (4096 cells) a session grows by, and when it gives chunks back.
++    const int32_t* table = map_.table(lane.id);
++    const size_t bytes = (size_t) map_.logical(lane.id) * sizeof(int32_t);
++    for (const Part& p : lane.parts) {
++        const OnDevice on(p.device);
++        if (cudaMemcpy(p.dev, table, bytes, cudaMemcpyHostToDevice) != cudaSuccess ||
++            cudaDeviceSynchronize() != cudaSuccess)
++            return false;
++    }
++    return true;
++}
++
++void KvPool::uploaded_or_die(const Lane& lane) {
++    if (upload(lane)) return;
++    std::fprintf(stderr, "strata: kv pool: chunk table upload failed\n");
++    std::exit(1);   // the kernels would write through a table the movers disagree with
++}
++
++bool KvPool::bind(Lane& lane, SessionState& ss, size_t stage, std::string& error) {
++    if (stage >= stages_.size()) { error = "kv pool: no such stage"; return false; }
++    const StageLayers& sl = stages_[stage];
++    if (ss.qsa_ord0 != sl.qsa_ord0 || ss.qsa_alloc != (int64_t) sl.layers.size()) {
++        error = "kv pool: the session's QSA layers differ from the pool's";
++        return false;
++    }
++    if (lane.parts.size() != stage) { error = "kv pool: a lane's stages attach in order"; return false; }
++    Part part;
++    part.ss = &ss;
++    part.device = sl.device;
++    {
++        const OnDevice on(sl.device);
++        const size_t bytes = (size_t) map_.logical(lane.id) * sizeof(int32_t);
++        if (cudaMalloc((void**) &part.dev, bytes) != cudaSuccess) {
++            error = "kv pool: cannot allocate a chunk table";
++            return false;
++        }
++    }
++    for (int64_t j = 0; j < ss.qsa_alloc; ++j) {
++        QsaState& st = ss.qsa_states[ss.qsa_ord0 + j];
++        if (st.kv_mode != 1) continue;
++        if (!sl.layers[(size_t) j].present()) { error = "kv pool: a streamed layer the pool has no K/V for"; return false; }
++        st.host = sl.layers[(size_t) j];
++        st.host.chunk = part.dev;
++        st.host.chunk_host = map_.table(lane.id);
++        st.host.chunk_shift = kChunkShift;
++    }
++    lane.parts.push_back(part);
++    if (!upload(lane)) {
++        lane.parts.pop_back();
++        error = "kv pool: cannot allocate a chunk table";
++        return false;
++    }
++    return true;
++}
++
++bool KvPool::attach(SessionState& ss, std::string& error) {
++    if (!active() || find(ss) != nullptr) { error = "kv pool: not initialized, or the session is attached already"; return false; }
++    auto lane = std::make_unique<Lane>();
++    lane->id = map_.add_lane((ss.max_cells + chunk_cells() - 1) / chunk_cells());
++    if (!bind(*lane, ss, 0, error)) return false;
++    lanes_.push_back(std::move(lane));
++    return true;
++}
++
++bool KvPool::attach_stage(const SessionState& head, SessionState& ss, size_t stage, std::string& error) {
++    Lane* lane = find(head);
++    if (lane == nullptr || find(ss) != nullptr) { error = "kv pool: no such lane, or the session is attached already"; return false; }
++    return bind(*lane, ss, stage, error);
++}
++
++void KvPool::detach(const SessionState& ss) {
++    shrink(ss, 0);
++    for (auto it = lanes_.begin(); it != lanes_.end(); ++it)
++        for (const Part& p : (*it)->parts)
++            if (p.ss == &ss) {
++                for (const Part& q : (*it)->parts) {   // the lane's tables are not needed any more
++                    const OnDevice on(q.device);
++                    (void) cudaFree(q.dev);
++                }
++                lanes_.erase(it);
++                return;
++            }
++}
++
++bool KvPool::reserve(const SessionState& ss, int64_t cells) {
++    Lane* lane = find(ss);
++    if (lane == nullptr) return false;
++    const int64_t chunk = chunk_cells();
++    bool changed = false;
++    if (!map_.reserve(lane->id, (std::max<int64_t>(cells, 0) + chunk - 1) / chunk, &changed)) return false;
++    if (changed) uploaded_or_die(*lane);
++    return true;
++}
++
++void KvPool::shrink(const SessionState& ss, int64_t cells) {
++    Lane* lane = find(ss);
++    if (lane == nullptr) return;
++    const int64_t chunk = chunk_cells();
++    if (map_.shrink(lane->id, (std::max<int64_t>(cells, 0) + chunk - 1) / chunk)) uploaded_or_die(*lane);
++}
++
++bool KvPool::swap(const SessionState& a, const SessionState& b) {
++    Lane* la = find(a);
++    Lane* lb = find(b);
++    if (la == nullptr || lb == nullptr || la == lb || la->parts.size() != lb->parts.size() ||
++        !map_.swap(la->id, lb->id))
++        return false;
++    uploaded_or_die(*la);
++    uploaded_or_die(*lb);
++    return true;
++}
++
++int64_t KvPool::reserved_cells(const SessionState& ss) const {
++    const Lane* lane = find(ss);
++    return lane != nullptr ? map_.held(lane->id) * chunk_cells() : 0;
++}
++
++}  // namespace strata::core
+diff --git a/src/core/layer.cpp b/src/core/layer.cpp
+index 273b2293ac3..9303ee93911 100644
+--- a/src/core/layer.cpp
++++ b/src/core/layer.cpp
+@@ -573,6 +573,7 @@ namespace {
+ // KV streaming (docs/kv-streaming-design.md): 0 keeps every cell in VRAM.
+ int64_t g_kv_resident = 0;
+ uint64_t g_kv_host_bytes = 0;
++bool g_kv_shared_host = false;
+ 
+ // The KV host copy: pinned and device-mapped. cudaHostAlloc is the default, but under WSL2 the driver caps what
+ // cudaHostAlloc(Mapped) may pin at about 1 GiB in all, while cudaHostRegister of ordinary memory is not capped there:
+@@ -770,6 +771,45 @@ void qsa_set_kv_resident(int64_t cells) { g_kv_resident = cells > 0 ? cells : 0;
+ int64_t qsa_kv_resident() { return g_kv_resident; }
+ int64_t qsa_kv_resident_min() { return 20480; }
+ uint64_t qsa_kv_host_bytes() { return g_kv_host_bytes; }
++void qsa_set_kv_shared_host(bool enabled) { g_kv_shared_host = enabled; }
++bool qsa_kv_shared_host() { return g_kv_shared_host; }
++
++bool qsa_host_alloc(const ModelGeometry& g, const QsaState& st, int64_t pages, strata::kernels::KvHostPools& out) {
++    const QsaShapes s = qsa_shapes(g);
++    const uint64_t hrows = (uint64_t) pages * s.n_head_kv * s.page_size;
++    const uint64_t q4_row = strata::kernels::kv_q4_bytes_per_head((int) s.head_dim);
++    const uint64_t bytes = (uint64_t) pages * strata::kernels::kv_block_bytes(s, qsa_kv_format(st)) + 4 * 256;
++    uint8_t* h = nullptr;
++    uint8_t* d = nullptr;
++    if ((h = kv_host_alloc(bytes)) == nullptr || cudaHostGetDevicePointer((void**) &d, h, 0) != cudaSuccess) {
++        // both cudaHostRegister and cudaHostAlloc were refused (kv_host_alloc): usually not enough free RAM
++        if (st.kv_mode == 1) std::fprintf(stderr, "strata: KV streaming: cannot pin %.2f GiB of RAM for a layer's KV copy "
++                                 "(%.2f GiB pinned so far): RAM or the driver refused to pin it - lower the context, "
++                                 "or run without --kv-resident\n", (double) bytes / 1073741824.0,
++                                 (double) g_kv_host_bytes / 1073741824.0);
++        return false;
++    }
++    g_kv_host_bytes += bytes;
++    Cursor hc{d};
++    out = strata::kernels::KvHostPools{};
++    if (st.kv_hybrid) {   // K8V4: the same three runs as the VRAM pools (kv_stream.cu, kKvHybrid)
++        out.k_q = hc.take<int8_t>(hrows * s.head_dim);
++        out.k_scale = hc.take<uint16_t>(hrows * (s.head_dim / strata::kernels::KV_Q8_GROUP));
++        out.v_q4 = hc.take<uint8_t>(hrows * q4_row);
++    } else if (st.kv_q4) {
++        out.k_q4 = hc.take<uint8_t>(hrows * q4_row);
++        out.v_q4 = hc.take<uint8_t>(hrows * q4_row);
++    } else if (st.kv_int8) {
++        out.k_q = hc.take<int8_t>(hrows * s.head_dim);
++        out.v_q = hc.take<int8_t>(hrows * s.head_dim);
++        out.k_scale = hc.take<uint16_t>(hrows * (s.head_dim / strata::kernels::KV_Q8_GROUP));
++        out.v_scale = hc.take<uint16_t>(hrows * (s.head_dim / strata::kernels::KV_Q8_GROUP));
++    } else {
++        out.k_pool = hc.take<uint16_t>(hrows * s.head_dim);
++        out.v_pool = hc.take<uint16_t>(hrows * s.head_dim);
++    }
++    return true;
++}
+ 
+ uint64_t qsa_state_bytes(const ModelGeometry& g, int64_t max_cells, bool with_rope, int64_t ring_cells) {
+     const QsaShapes s = qsa_shapes(g);
+@@ -900,41 +940,10 @@ uint64_t qsa_state_init(const ModelGeometry& g, int64_t max_cells, void* base, Q
+         return 0;   // the caller sees a zero byte count; a half-built state is worse than none
+     }
+     st.host_step[strata::kernels::kStepCount] = 0;
+-    // KV streaming: the authoritative K/V of every cell, pinned and device-mapped, in the identity layout
++    // KV streaming: the authoritative K/V of every cell, pinned and device-mapped, in the identity layout; with a
++    // shared KV pool a streamed state's copy is the pool's (KvPool::attach), the drafter's ring keeps its own
+     st.host = strata::kernels::KvHostPools{};
+-    if (p.mode != 0) {
+-        const uint64_t hrows = (uint64_t) pages * s.n_head_kv * s.page_size;
+-        const uint64_t bytes = (uint64_t) pages * strata::kernels::kv_block_bytes(s, qsa_kv_format(st)) + 4 * 256;
+-        uint8_t* h = nullptr;
+-        uint8_t* d = nullptr;
+-        if ((h = kv_host_alloc(bytes)) == nullptr ||
+-            cudaHostGetDevicePointer((void**) &d, h, 0) != cudaSuccess) {
+-            // both cudaHostRegister and cudaHostAlloc were refused (kv_host_alloc): usually not enough free RAM
+-            if (p.mode == 1) std::fprintf(stderr, "strata: KV streaming: cannot pin %.2f GiB of RAM for a layer's KV copy "
+-                                 "(%.2f GiB pinned so far): RAM or the driver refused to pin it - lower the context, "
+-                                 "or run without --kv-resident\n", (double) bytes / 1073741824.0,
+-                                 (double) g_kv_host_bytes / 1073741824.0);
+-            return 0;
+-        }
+-        g_kv_host_bytes += bytes;
+-        Cursor hc{d};
+-        if (st.kv_hybrid) {
+-            st.host.k_q = hc.take<int8_t>(hrows * s.head_dim);
+-            st.host.k_scale = hc.take<uint16_t>(hrows * (s.head_dim / strata::kernels::KV_Q8_GROUP));
+-            st.host.v_q4 = hc.take<uint8_t>(hrows * q4_row);
+-        } else if (st.kv_q4) {
+-            st.host.k_q4 = hc.take<uint8_t>(hrows * q4_row);
+-            st.host.v_q4 = hc.take<uint8_t>(hrows * q4_row);
+-        } else if (st.kv_int8) {
+-            st.host.k_q = hc.take<int8_t>(hrows * s.head_dim);
+-            st.host.v_q = hc.take<int8_t>(hrows * s.head_dim);
+-            st.host.k_scale = hc.take<uint16_t>(hrows * (s.head_dim / strata::kernels::KV_Q8_GROUP));
+-            st.host.v_scale = hc.take<uint16_t>(hrows * (s.head_dim / strata::kernels::KV_Q8_GROUP));
+-        } else {
+-            st.host.k_pool = hc.take<uint16_t>(hrows * s.head_dim);
+-            st.host.v_pool = hc.take<uint16_t>(hrows * s.head_dim);
+-        }
+-    }
++    if (p.mode != 0 && !(p.mode == 1 && g_kv_shared_host) && !qsa_host_alloc(g, st, pages, st.host)) return 0;
+     // THE ROPE TABLE IS BUILT ON THE HOST IN FLOAT64 and uploaded once, because the reference computes its
+     // frequencies in float64 and reproducing that on device means double-precision `pow`/`cos` that need not
+     // agree with the host's libm.  A table shorter than the sequence would have the rotation read past it.
+diff --git a/src/core/mtp.cpp b/src/core/mtp.cpp
+index f4b82b334ca..42c4d207945 100644
+--- a/src/core/mtp.cpp
++++ b/src/core/mtp.cpp
+@@ -349,6 +349,10 @@ bool MtpDrafter::load(const std::string& rt_dir, const ModelGeometry& g, Session
+     const bool kv_int8_was = qsa_kv_int8();
+     qsa_set_kv_hybrid(false);
+     if (kv_hybrid_was) qsa_set_kv_int8(true);   // the drafter under --kv k8v4: plain INT8
++    // a shared KV pool (--kv-pool-tokens) backs the sessions' layers only: a drafter streamed whole (no ring, the
++    // window covers the context) pins a host copy of its own
++    const bool shared_host_was = qsa_kv_shared_host();
++    qsa_set_kv_shared_host(false);
+     uint64_t sb = qsa_state_bytes(g, max_cells, false, ring);
+     if (cudaMalloc(&state_arena_, sb) != cudaSuccess) { err = "mtp: the K/V state does not fit"; return false; }
+     if (qsa_state_init(g, max_cells, state_arena_, st_, &ss.qsa_states[ss.qsa_primary()], ring) == 0) {
+@@ -364,6 +368,7 @@ bool MtpDrafter::load(const std::string& rt_dir, const ModelGeometry& g, Session
+     }
+     qsa_set_kv_int8(kv_int8_was);
+     qsa_set_kv_hybrid(kv_hybrid_was);
++    qsa_set_kv_shared_host(shared_host_was);
+     qsa_state_zero(st_, g, nullptr);
+     cudaDeviceSynchronize();
+     vram_ += sb;
+diff --git a/src/core/session.cpp b/src/core/session.cpp
+index 0a25df79d4f..c8b1211eb27 100644
+--- a/src/core/session.cpp
++++ b/src/core/session.cpp
+@@ -53,7 +53,8 @@ static uint64_t ple_hist_bytes() {
+     return (uint64_t) strata::kernels::NG_HIST * strata::kernels::NG_HC_DIM * sizeof(float);
+ }
+ 
+-uint64_t session_bytes(const ModelGeometry& g, int64_t max_cells, int64_t k, int64_t layer_lo, int64_t layer_hi) {
++uint64_t session_bytes(const ModelGeometry& g, int64_t max_cells, int64_t k, int64_t layer_lo, int64_t layer_hi,
++                       bool borrow_rope) {
+     if (layer_hi < 0 || layer_hi > g.n_layers) layer_hi = g.n_layers;
+     if (layer_lo < 0) layer_lo = 0;
+     // QSA layers are `l % interval == interval-1`, so exactly `bound / interval` of them live below `bound`
+@@ -64,9 +65,10 @@ uint64_t session_bytes(const ModelGeometry& g, int64_t max_cells, int64_t k, int
+     uint64_t n = 0;
+     n += gdn_buffers_bytes(g);
+     n += (uint64_t) gdn_n * gdn_state_floats(g) * 4;
+-    // One QSA state carries the RoPE table; the others borrow it (P7: 64 MiB per layer at 262K).
++    // One QSA state carries the RoPE table; the others borrow it (P7: 64 MiB per layer at 262K). A borrowing
++    // session carries none.
+     if (g.n_qsa_layers() > 0)
+-        n += qsa_state_bytes(g, max_cells, true) + (uint64_t) (q_n - 1) * qsa_state_bytes(g, max_cells, false);
++        n += qsa_state_bytes(g, max_cells, !borrow_rope) + (uint64_t) (q_n - 1) * qsa_state_bytes(g, max_cells, false);
+     n += qsa_buffers_bytes(g, max_cells);
+     n += moe_buffers_bytes(g, k);
+     n += block_buffers_bytes(g);
+@@ -75,7 +77,7 @@ uint64_t session_bytes(const ModelGeometry& g, int64_t max_cells, int64_t k, int
+ }
+ 
+ uint64_t session_init(const ModelGeometry& g, int64_t max_cells, int64_t k, void* base, SessionState& s,
+-                      int64_t layer_lo, int64_t layer_hi) {
++                      int64_t layer_lo, int64_t layer_hi, const QsaState* share_rope) {
+     if (layer_hi < 0 || layer_hi > g.n_layers) layer_hi = g.n_layers;
+     if (layer_lo < 0) layer_lo = 0;
+     uint8_t* p = (uint8_t*) base;
+@@ -105,7 +107,8 @@ uint64_t session_init(const ModelGeometry& g, int64_t max_cells, int64_t k, void
+     // same way, which is a coupling with nothing to gain.  Only the range's ordinals are initialized; the
+     // rest stay value-initialized nulls.  The FIRST ALLOCATED one (the session's primary, ordinal qsa_ord0)
+     // owns the RoPE table that the others - and the prefill staging identity, and the MTP drafter - borrow.
+-    const uint64_t first = qsa_state_bytes(g, max_cells, true), rest = qsa_state_bytes(g, max_cells, false);
++    // With `share_rope` the primary borrows too, from the other session.
++    const uint64_t first = qsa_state_bytes(g, max_cells, share_rope == nullptr), rest = qsa_state_bytes(g, max_cells, false);
+     s.qsa_state_arena = take(g.n_qsa_layers() > 0 ? first + (uint64_t) (s.qsa_alloc - 1) * rest : 0);
+     s.qsa_states = new QsaState[(size_t) g.n_qsa_layers()]();
+     s.qsa_buf_arena = take(qsa_buffers_bytes(g, max_cells));
+@@ -115,7 +118,7 @@ uint64_t session_init(const ModelGeometry& g, int64_t max_cells, int64_t k, void
+     // attention read null host pointers at the first request ("illegal memory access"), so the session fails here
+     for (int64_t j = 0; j < s.qsa_alloc; ++j)
+         if (qsa_state_init(g, max_cells, qp + (j == 0 ? 0 : first + (uint64_t) (j - 1) * rest),
+-                           s.qsa_states[s.qsa_ord0 + j], j == 0 ? nullptr : &s.qsa_states[s.qsa_ord0]) == 0)
++                           s.qsa_states[s.qsa_ord0 + j], j == 0 ? share_rope : &s.qsa_states[s.qsa_ord0]) == 0)
+             return 0;
+     qsa_buffers_init(g, max_cells, s.qsa_buf_arena, s.qsa_bufs);
+ 
+diff --git a/src/kernels/cuda/kv_q4.cu b/src/kernels/cuda/kv_q4.cu
+index 4c6c5441acb..daf6eb460d9 100644
+--- a/src/kernels/cuda/kv_q4.cu
++++ b/src/kernels/cuda/kv_q4.cu
+@@ -96,7 +96,8 @@ __device__ __forceinline__ void q4_store(uint8_t* pool, long long row, int b, in
+     if (lane < 16) blk->qs[lane] = byte;
+ }
+ 
+-// One block = one 32-value group of one KV head of K (plane 0) or V (plane 1) for token step_idx; 32 threads.
++// One block = one 32-value group of one KV head of K (plane 0) or V (plane 1) for token step_idx; 32 threads. KV
++// streaming: the VRAM page only if the block is resident (table >= 0), the host copy always when there is one.
+ __global__ void kv_append_q4_kernel(uint8_t* __restrict__ k_q4, uint8_t* __restrict__ v_q4,
+                                     const int32_t* __restrict__ table, const int32_t* __restrict__ step,
+                                     int step_stride, int planes,
+@@ -113,8 +114,8 @@ __global__ void kv_append_q4_kernel(uint8_t* __restrict__ k_q4, uint8_t* __restr
+     const long long page = (long long) table[pos / page_size];
+     if (page >= 0) q4_store(is_v ? v_q4 : k_q4, (page * kv_heads + h) * page_size + (pos % page_size), b, t, d, byte);
+     if (host.k_q4 != nullptr)
+-        q4_store(is_v ? host.v_q4 : host.k_q4, ((pos / page_size) * kv_heads + h) * page_size + (pos % page_size), b, t,
+-                 d, byte);
++        q4_store(is_v ? host.v_q4 : host.k_q4, (host.block(pos / page_size) * kv_heads + h) * page_size + (pos % page_size),
++                 b, t, d, byte);
+ }
+ 
+ // The prompt path: grid (T, kv_heads, groups), K then V; also into the staging pool (identity layout) when given.
+@@ -133,7 +134,10 @@ __global__ void kv_append_q4_batch_kernel(uint8_t* __restrict__ k_q4, uint8_t* _
+     const long long page = (long long) table[pos / page_size];
+     const long long row_id = ((pos / page_size) * kv_heads + h) * page_size + (pos % page_size);
+     if (page >= 0) q4_store(is_v ? v_q4 : k_q4, (page * kv_heads + h) * page_size + (pos % page_size), b, th, d, byte);
+-    if (host.k_q4 != nullptr) q4_store(is_v ? host.v_q4 : host.k_q4, row_id, b, th, d, byte);
++    if (host.k_q4 != nullptr) {
++        const long long hrow = (host.block(pos / page_size) * kv_heads + h) * page_size + (pos % page_size);
++        q4_store(is_v ? host.v_q4 : host.k_q4, hrow, b, th, d, byte);
++    }
+     if (stage.k_q4 != nullptr) q4_store(is_v ? stage.v_q4 : stage.k_q4, row_id, b, th, d, byte);
+ }
+ 
+diff --git a/src/kernels/cuda/kv_q8.cu b/src/kernels/cuda/kv_q8.cu
+index a03e171bec6..e323302d5f2 100644
+--- a/src/kernels/cuda/kv_q8.cu
++++ b/src/kernels/cuda/kv_q8.cu
+@@ -59,7 +59,7 @@ __global__ void kv_append_q8_kernel(int8_t* __restrict__ k_q, int8_t* __restrict
+         q = __float2int_rn(x / sf);
+         q = q < -127 ? -127 : (q > 127 ? 127 : q);
+     }
+-    // KV streaming: the host copy (identity layout) always, the VRAM page only if the block is resident
++    // KV streaming: the host copy always, the VRAM page only if the block is resident
+     const long long page = (long long) table[pos / page_size];
+     if (page >= 0) {
+         const long long row = (page * kv_heads + h) * page_size + (pos % page_size);
+@@ -67,7 +67,7 @@ __global__ void kv_append_q8_kernel(int8_t* __restrict__ k_q, int8_t* __restrict
+         if (t == 0) (is_v ? v_scale : k_scale)[row * groups + g] = sbits;
+     }
+     if (host.k_q != nullptr) {
+-        const long long row = ((pos / page_size) * kv_heads + h) * page_size + (pos % page_size);
++        const long long row = (host.block(pos / page_size) * kv_heads + h) * page_size + (pos % page_size);
+         (is_v ? host.v_q : host.k_q)[row * head_dim + g * KV_Q8_GROUP + t] = (int8_t) q;
+         if (t == 0) (is_v ? host.v_scale : host.k_scale)[row * groups + g] = sbits;
+     }
+diff --git a/src/kernels/cuda/kv_stream.cu b/src/kernels/cuda/kv_stream.cu
+index 209984b4ff1..1e6586b8e81 100644
+--- a/src/kernels/cuda/kv_stream.cu
++++ b/src/kernels/cuda/kv_stream.cu
+@@ -165,10 +165,10 @@ __global__ void __launch_bounds__(RT) resolve_kernel(KvStreamMap m, const int32_
+ }
+ 
+ // One block per missed block (grid-stride): copy its runs from the host copy into its slot, 16 B per thread.
+-__global__ void copy_kernel(KvStreamMap m, Runs r) {
++__global__ void copy_kernel(KvStreamMap m, Runs r, KvHostPools host) {
+     const int need = m.ctl[2];
+     for (int k = blockIdx.x; k < need; k += gridDim.x) {
+-        const long long b = m.miss_block[k], sl = m.miss_slot[k];
++        const long long b = host.block(m.miss_block[k]), sl = m.miss_slot[k];
+         for (int a = 0; a < r.n; ++a) {
+             const uint4* src = reinterpret_cast<const uint4*>(r.src[a] + b * r.len[a]);
+             uint4* dst = reinterpret_cast<uint4*>(r.dst[a] + sl * r.len[a]);
+@@ -229,7 +229,7 @@ void kv_stream_resolve(const KvStreamMap& m, const QsaAttnPools& slots, const Kv
+     }
+     resolve_kernel<<<1, RT, 0, (cudaStream_t) stream>>>(m, ids, steps, (int) n_q, (int) cap, (int) s.page_size);
+     check("resolve");
+-    copy_kernel<<<96, 128, 0, (cudaStream_t) stream>>>(m, runs_of(slots, host, fmt, s));
++    copy_kernel<<<96, 128, 0, (cudaStream_t) stream>>>(m, runs_of(slots, host, fmt, s), host);
+     check("copy");
+ }
+ 
+@@ -242,9 +242,11 @@ void kv_ring_restore(const QsaAttnPools& slots, const KvHostPools& host, int fmt
+                      int64_t n_slots, const QsaShapes& s, void* stream) {
+     const Runs r = runs_of(slots, host, fmt, s);
+     for (int64_t b = b0; b < b1;) {
+-        const int64_t sl = b % n_slots, run = std::min<int64_t>(b1 - b, n_slots - sl);   // up to the ring's end
++        // up to the ring's end and the end of the host chunk
++        const int64_t sl = b % n_slots, run = host.contiguous(b, std::min<int64_t>(b1 - b, n_slots - sl));
++        const int64_t hb = host.block_host(b);
+         for (int a = 0; a < r.n; ++a)
+-            if (cudaMemcpyAsync(r.dst[a] + sl * r.len[a], r.src[a] + b * r.len[a], (size_t) (run * r.len[a]),
++            if (cudaMemcpyAsync(r.dst[a] + sl * r.len[a], r.src[a] + hb * r.len[a], (size_t) (run * r.len[a]),
+                                 cudaMemcpyDefault, (cudaStream_t) stream) != cudaSuccess)
+                 check("ring restore");
+         b += run;
+@@ -255,20 +257,28 @@ void kv_stage_from_host(const QsaAttnPools& stage, const KvHostPools& host, int
+                         const QsaShapes& s, void* stream) {
+     if (n_blocks <= 0) return;
+     const Runs r = runs_of(stage, host, fmt, s);
+-    for (int a = 0; a < r.n; ++a)
+-        if (cudaMemcpyAsync(r.dst[a], r.src[a], (size_t) (n_blocks * r.len[a]), cudaMemcpyDefault,
+-                            (cudaStream_t) stream) != cudaSuccess)
+-            check("stage");
++    for (int64_t b = 0; b < n_blocks;) {   // one copy per host chunk
++        const int64_t run = host.contiguous(b, n_blocks - b), hb = host.block_host(b);
++        for (int a = 0; a < r.n; ++a)
++            if (cudaMemcpyAsync(r.dst[a] + b * r.len[a], r.src[a] + hb * r.len[a], (size_t) (run * r.len[a]),
++                                cudaMemcpyDefault, (cudaStream_t) stream) != cudaSuccess)
++                check("stage");
++        b += run;
++    }
+ }
+ 
+ void kv_unstage_to_host(const QsaAttnPools& stage, const KvHostPools& host, int fmt, int64_t b0, int64_t b1,
+                         const QsaShapes& s, void* stream) {
+     if (b1 <= b0) return;
+-    const Runs r = runs_of(stage, host, fmt, s);   // src: the host copy, dst: the staging pool (identity layout both)
+-    for (int a = 0; a < r.n; ++a)
+-        if (cudaMemcpyAsync((void*) (r.src[a] + b0 * r.len[a]), r.dst[a] + b0 * r.len[a], (size_t) ((b1 - b0) * r.len[a]),
+-                            cudaMemcpyDefault, (cudaStream_t) stream) != cudaSuccess)
+-            check("unstage");
++    const Runs r = runs_of(stage, host, fmt, s);   // src: the host copy, dst: the staging pool (identity layout)
++    for (int64_t b = b0; b < b1;) {                 // one copy per host chunk
++        const int64_t run = host.contiguous(b, b1 - b), hb = host.block_host(b);
++        for (int a = 0; a < r.n; ++a)
++            if (cudaMemcpyAsync((void*) (r.src[a] + hb * r.len[a]), r.dst[a] + b * r.len[a], (size_t) (run * r.len[a]),
++                                cudaMemcpyDefault, (cudaStream_t) stream) != cudaSuccess)
++                check("unstage");
++        b += run;
++    }
+ }
+ 
+ KvStreamCounters kv_stream_counters(const KvStreamMap& m) {
+diff --git a/src/kernels/cuda/qsa.cu b/src/kernels/cuda/qsa.cu
+index a635e81e0e2..aa277274240 100644
+--- a/src/kernels/cuda/qsa.cu
++++ b/src/kernels/cuda/qsa.cu
+@@ -128,7 +128,7 @@ __global__ void kv_append_kernel(uint16_t* __restrict__ k_pool, uint16_t* __rest
+     if (i >= kv_heads * head_dim) return;
+     const int h = i / head_dim, d = i - h * head_dim;
+     // `[page][kv_head][page_size][head_dim]`: one head's consecutive cells are contiguous inside a page.
+-    // KV streaming: the host copy (identity layout) always, the VRAM page only if the block is resident.
++    // KV streaming: the host copy always, the VRAM page only if the block is resident.
+     const long long page = (long long) table[pos / page_size];
+     if (page >= 0) {
+         const long long row = (page * kv_heads + h) * page_size + (pos % page_size);
+@@ -136,7 +136,7 @@ __global__ void kv_append_kernel(uint16_t* __restrict__ k_pool, uint16_t* __rest
+         v_pool[row * head_dim + d] = f16_from_f32(vcur[i]);
+     }
+     if (host.k_pool != nullptr) {
+-        const long long row = ((pos / page_size) * kv_heads + h) * page_size + (pos % page_size);
++        const long long row = (host.block(pos / page_size) * kv_heads + h) * page_size + (pos % page_size);
+         host.k_pool[row * head_dim + d] = f16_from_f32(kcur[i]);
+         host.v_pool[row * head_dim + d] = f16_from_f32(vcur[i]);
+     }
+diff --git a/src/prefill/kernels.cu b/src/prefill/kernels.cu
+index a4f56f10cf9..26022851f72 100644
+--- a/src/prefill/kernels.cu
++++ b/src/prefill/kernels.cu
+@@ -2169,7 +2169,7 @@ __global__ void gate_attn_kernel(const float* __restrict__ a, const float* __res
+ }
+ 
+ // one block per (token, kv head, 64-value group); 64 threads. KV streaming: the pool page only if the block is
+-// resident (table >= 0), and the host copy and the prompt path's staging pool (both identity layout) when given.
++// resident (table >= 0), and the host copy and the prompt path's staging pool (identity layout) when given.
+ __global__ void kv_append_kernel(const float* __restrict__ K, const float* __restrict__ V, int64_t pos0,
+                                  const int32_t* __restrict__ table, int64_t page_size, uint16_t* k_pool,
+                                  uint16_t* v_pool, int8_t* k_q, int8_t* v_q, uint16_t* k_scale, uint16_t* v_scale,
+@@ -2183,10 +2183,12 @@ __global__ void kv_append_kernel(const float* __restrict__ K, const float* __res
+     const int64_t page = table[pos / page_size];
+     const int64_t row = (page * 2 + kvh) * page_size + pos % page_size;
+     const int64_t row_id = ((pos / page_size) * 2 + kvh) * page_size + pos % page_size;
++    const int64_t hrow = host.k_pool != nullptr || host.k_q != nullptr
++                             ? (host.block(pos / page_size) * 2 + kvh) * page_size + pos % page_size : 0;
+     if (k_pool != nullptr) {
+         const uint16_t h = hf(x);
+         if (page >= 0) (is_v ? v_pool : k_pool)[row * 256 + d] = h;
+-        if (host.k_pool != nullptr) (is_v ? host.v_pool : host.k_pool)[row_id * 256 + d] = h;
++        if (host.k_pool != nullptr) (is_v ? host.v_pool : host.k_pool)[hrow * 256 + d] = h;
+         if (stage.k_pool != nullptr) (is_v ? stage.v_pool : stage.k_pool)[row_id * 256 + d] = h;
+         return;
+     }
+@@ -2205,8 +2207,8 @@ __global__ void kv_append_kernel(const float* __restrict__ K, const float* __res
+         if (threadIdx.x == 0) (is_v ? v_scale : k_scale)[row * 4 + g] = sb;
+     }
+     if (host.k_q != nullptr) {
+-        (is_v ? host.v_q : host.k_q)[row_id * 256 + d] = (int8_t) q;
+-        if (threadIdx.x == 0) (is_v ? host.v_scale : host.k_scale)[row_id * 4 + g] = sb;
++        (is_v ? host.v_q : host.k_q)[hrow * 256 + d] = (int8_t) q;
++        if (threadIdx.x == 0) (is_v ? host.v_scale : host.k_scale)[hrow * 4 + g] = sb;
+     }
+     if (stage.k_q != nullptr) {
+         (is_v ? stage.v_q : stage.k_q)[row_id * 256 + d] = (int8_t) q;
+diff --git a/src/program/generate.cpp b/src/program/generate.cpp
+index d381227de4c..2b7a5ed274f 100644
+--- a/src/program/generate.cpp
++++ b/src/program/generate.cpp
+@@ -41,6 +41,8 @@
+ #include "strata/core/layer.hpp"
+ #include "strata/core/layout.hpp"
+ #include "strata/core/session.hpp"
++#include "strata/core/kv_pool.hpp"
++#include "strata/core/kv_pool_policy.hpp"
+ #include "strata/core/weights.hpp"
+ #include "strata/kernels/gfx_arch.hpp"
+ #include "strata/kernels/cpu/expert.hpp"
+@@ -487,6 +489,7 @@ struct Options {
+     std::string kv = "fp16";           ///< plan v0.3 P7: KV storage, fp16 (default) or int8 (half the VRAM)
+     int64_t kv_resident = 0;           ///< KV streaming: resident cells per QSA layer (0: all in VRAM)
+     bool kv_grow = false;              ///< the elastic K/V (--kv-grow, STRATA_KV_GROW=1; kvg_ensure)
++    int64_t kv_pool_tokens = 0;        ///< KV streaming: one host pool of this many cells for all sessions (0: each its own)
+     std::string dump_residual;
+     /// The head input, `bb.mixed`.  It exists so the head can be SPLIT: steps 1-4 (the per-stream norm, the two
+     /// bf16 projections and the stream mean) recompute cheaply in Python, and only the 794 MB GEMV does not.
+@@ -840,6 +843,13 @@ void usage() {
+                  "                       cache holds the rest, giving slots back as the context grows (one GPU, with\n"
+                  "                       --expert-profile; STRATA_KV_GROW=1/0 also). Default: the whole --max-context\n"
+                  "                       allocated at start\n"
++                 "  --kv-pool-tokens N   with --kv-resident: the sessions (the batch slots and the main one) share\n"
++                 "                       one pinned K/V pool of N cells instead of each pinning the whole context;\n"
++                 "                       a conversation holds what it has reached, in steps of 4096 cells (across the\n"
++                 "                       stages of a layer split alike). N must hold one whole context. When it is\n"
++                 "                       full an idle slot's cached\n"
++                 "                       conversation gives way, then a new request is refused and a decoding\n"
++                 "                       lane ends with finish \"pool\" (the server: \"length\", truncated)\n"
+                  "  --stream-token       enqueue token work on the session stream (experimental)\n"
+                  "  --check-logits       copy and check all logits in the stream-token path\n"
+                  "  --gr-fp32-activations  experimental CUDA-oracle GR activation precision\n"
+@@ -2486,6 +2496,7 @@ int main(int argc, char** argv) {
+         else if (a == "--kv-resident") o.kv_resident = std::atoll(next("--kv-resident"));
+         else if (a == "--kv-grow") o.kv_grow = true;
+         else if (a == "--no-kv-grow") o.kv_grow = false;
++        else if (a == "--kv-pool-tokens") o.kv_pool_tokens = std::atoll(next("--kv-pool-tokens"));
+         else if (a == "--stream-token") o.stream_token = true;
+         else if (a == "--check-logits") o.check_logits = true;
+         else if (a == "--gr-fp32-activations") o.gr_fp32_activations = true;
+@@ -3207,6 +3218,17 @@ int main(int argc, char** argv) {
+         return 2;
+     }
+     strata::core::qsa_set_kv_resident(o.kv_resident);
++    if (o.kv_pool_tokens != 0) {
++        const char* bad = o.kv_pool_tokens < 0 ? "must be >= 0"
++                        : o.kv_resident <= 0 || o.max_context <= std::max(o.kv_resident, strata::core::qsa_kv_resident_min())
++                            ? "needs --kv-resident streaming (a context longer than the resident cells)"
++                        : o.kv_pool_tokens < o.max_context ? "must hold one whole context (--max-context)" : nullptr;
++        if (bad != nullptr) {
++            std::fprintf(stderr, "strata generate: --kv-pool-tokens %s\n", bad);
++            return 2;
++        }
++        strata::core::qsa_set_kv_shared_host(true);
++    }
+     // Prompt lookup (the suffix drafter, on by default): the MTP keeps its --spec windows and a lookup window may be
+     // up to 2 tokens longer; the draft policy (strata/spec/draft_policy.hpp) takes one only where it pays. Code
+     // edits +6-11%, ordinary text unchanged (bench/results/2026-09-27-spec). --suffix-draft 0 turns it off.
+@@ -5195,6 +5217,7 @@ int main(int argc, char** argv) {
+     // stage that runs [lb, le) carves only those layers' GDN rows and QSA pools - before the carve every stage
+     // held all 48 layers' state whatever layers it ran, which is the same disease the chunked-QSA-prefill PR
+     // fixed in llama.cpp: allocation sized by the whole model instead of the device's own work.
++    strata::core::KvPool kv_pool;   // --kv-pool-tokens: the sessions' shared host K/V
+     {
+         const strata::core::OnDevice on0(primary_device);   // STRATA_PRIMARY_DEVICE (upstream: a literal 0)
+         const int64_t hi0 = multi_gpu ? split_at[0] : -1;
+@@ -5225,7 +5248,7 @@ int main(int argc, char** argv) {
+             std::fprintf(stderr, "strata generate: session_init failed\n");
+             return 1;
+         }
+-        if (g.n_qsa_layers() > 0 && ss.qsa_states[ss.qsa_primary()].kv_mode == 1)
++        if (g.n_qsa_layers() > 0 && ss.qsa_states[ss.qsa_primary()].kv_mode == 1 && o.kv_pool_tokens <= 0)
+             std::fprintf(stderr, "strata generate: KV streaming: %lld of %lld cells per QSA layer in VRAM, the K/V in "
+                                  "%.2f GiB of pinned RAM\n",
+                          (long long) (ss.qsa_states[ss.qsa_primary()].n_slots * 4),
+@@ -5273,6 +5296,23 @@ int main(int argc, char** argv) {
+                              "%.2f GiB free\n", st.dev, (long long) st.lb, (long long) st.le,
+                      last ? " and the head" : "", (double) fb / 1073741824.0);
+     }
++    // --kv-pool-tokens: one pinned K/V pool for the main session, the batch slots and every stage of a layer split
++    // (each stage pins its own QSA layers' share, on its GPU's context; a lane's chunk table is the same on every stage)
++    if (o.kv_pool_tokens > 0) {
++        std::vector<strata::core::KvPool::StageRef> refs{{&ss, 0}};
++        for (const auto& st : stages) refs.push_back({&st->ss, st->dev});
++        bool ok = kv_pool.init(g, refs, o.kv_pool_tokens, err) && kv_pool.attach(ss, err);
++        for (size_t i = 0; ok && i < stages.size(); ++i) ok = kv_pool.attach_stage(ss, stages[i]->ss, i + 1, err);
++        if (!ok) {
++            std::fprintf(stderr, "strata generate: %s\n", err.c_str());
++            return 1;
++        }
++        // outside --serve one sequence runs, from the prompt to the context's end
++        if (!o.serve) (void) kv_pool.reserve(ss, o.max_context);
++        std::fprintf(stderr, "strata generate: KV pool: %lld cells shared by the sessions%s, %.2f GiB of pinned RAM\n",
++                     (long long) kv_pool.total_cells(), stages.empty() ? "" : " and the stages of the layer split",
++                     (double) kv_pool.pinned_bytes() / 1073741824.0);
++    }
+ 
+     // --batch: every stage carves o.batch more sessions like its own (same layer range and context), one per
+     // slot of the batch windows.  Before the expert cache is sized, so `--expert-cache auto` leaves them room.
+@@ -5397,12 +5437,20 @@ int main(int argc, char** argv) {
+             const int64_t lo = k == 0 ? 0 : stages[k - 1]->lb;
+             const int64_t hi = k == 0 ? (multi_gpu ? split_at[0] : -1) : stages[k - 1]->le;
+             const strata::core::OnDevice on_k(dev);
+-            const uint64_t bytes = strata::core::session_bytes(g, o.max_context, K, lo, hi);
++            // with --kv-pool-tokens the slots borrow the RoPE table of the session already on this device (the same
++            // context length); without it each slot keeps its own, as before, so the VRAM left to the expert cache and
++            // with it the output stay those of a build without the pool
++            const strata::core::SessionState& host_ss = k == 0 ? ss : stages[k - 1]->ss;
++            const strata::core::QsaState* rope = kv_pool.active() && g.n_qsa_layers() > 0 && host_ss.qsa_alloc > 0
++                                                     ? &host_ss.qsa_states[host_ss.qsa_primary()]
++                                                     : nullptr;
++            const uint64_t bytes = strata::core::session_bytes(g, o.max_context, K, lo, hi, rope != nullptr);
+             if (k == 0) bytes0 = bytes;
+             for (int b = 0; b < fit; ++b) {
+                 auto u = std::make_unique<strata::core::SessionState>();
+                 void* buf = nullptr;
+-                if (cudaMalloc(&buf, bytes) != cudaSuccess || strata::core::session_init(g, o.max_context, K, buf, *u, lo, hi) == 0) {
++                if (cudaMalloc(&buf, bytes) != cudaSuccess ||
++                    strata::core::session_init(g, o.max_context, K, buf, *u, lo, hi, rope) == 0) {
+                     cudaGetLastError();
+                     if (buf != nullptr) cudaFree(buf);
+                     size_t fb = 0, tb = 0;
+@@ -5413,6 +5461,11 @@ int main(int argc, char** argv) {
+                     fit = b;
+                     break;
+                 }
++                // --kv-pool-tokens: slot b is one lane across the stages (stage k's session joins stage 0's)
++                if (kv_pool.active() && !(k == 0 ? kv_pool.attach(*u, err) : kv_pool.attach_stage(*bslot_ss[0][(size_t) b], *u, k, err))) {
++                    std::fprintf(stderr, "strata generate: --batch: slot %d: %s\n", b, err.c_str());
++                    return 1;
++                }
+                 strata::core::session_zero(*u, g, nullptr, nullptr);
+                 bslot_ss[k].push_back(std::move(u));
+             }
+@@ -5422,10 +5475,15 @@ int main(int argc, char** argv) {
+             std::fprintf(stderr, "strata generate: --batch: %d slot sessions on CUDA%d (%.2f GiB each); %.2f GiB free\n",
+                          (int) bslot_ss[k].size(), dev, (double) bytes / 1073741824.0, (double) fb / 1073741824.0);
+         }
+-        for (auto& v : bslot_ss) if ((int) v.size() > fit) v.resize((size_t) fit);   // the same count on every stage
++        for (auto& v : bslot_ss)   // the same count on every stage; a dropped session leaves the pool's lanes
++            if ((int) v.size() > fit) {
++                for (size_t b = (size_t) fit; b < v.size(); ++b) kv_pool.detach(*v[b]);
++                v.resize((size_t) fit);
++            }
+         if (fit < 2) {
+             std::fprintf(stderr, "strata generate: WARNING: --batch is off: not two slot sessions fit (a smaller "
+                                  "--max-context or KV streaming, --kv-resident, makes them smaller)\n");
++            for (auto& v : bslot_ss) for (auto& u : v) kv_pool.detach(*u);
+             bslot_ss.clear();
+             o.batch = 0;
+         } else {
+@@ -9494,7 +9552,14 @@ int main(int argc, char** argv) {
+         // Save only on a switch/rewind, not on each continuing request. No graph
+         // addresses change: all parked images live in ordinary host vectors.
+         auto park_current_body = [&](size_t held) -> bool {
+-            if (!conversations.enabled() || !live_ok || live.empty()) return true;
++            if (!conversations.enabled() || !live_ok || live.empty()) {
++                // the retained reuse image describes the conversation the session held when it was restored.
++                // With nothing live to park (it moved into a batch slot, the request was cancelled, the session
++                // was reset), a later park would reuse its bytes for a DIFFERENT conversation: drop it here,
++                // where the session gives its conversation up, not at the next park
++                conversations.take_reuse();
++                return true;
++            }
+             // #2049: parking copies the outgoing conversation's running checkpoints and K/V into host memory, which
+             // is a silent stretch of the "request" stage; when the OS has paged that memory out it takes minutes.
+             // Named, so a stall report says "parking"; its copies beat (conversation_copy.hpp), so the watchdog
+@@ -9533,7 +9598,7 @@ int main(int argc, char** argv) {
+                 ~MergeBack() { if (on && !strata::core::conversation_checkpoints_merge(std::move(cs), checks)) checks.clear(); }
+             } merge_back{cs, checks, n_st > 0};
+             const strata::core::ConversationView view{live, live_imgs, n_st > 0 ? cs.stage0 : checks, cvec_cached};
+-            auto reuse = conversations.take_reuse();
++            auto reuse = conversations.take_reuse(live, live_imgs);   // only bytes of THIS conversation may be reused
+             std::vector<strata::core::ConversationKvReuse> stage_reuse = std::move(reuse.stages);
+             stage_reuse.resize(n_st);
+             reuse.stages.clear();
+@@ -11377,6 +11442,7 @@ int main(int argc, char** argv) {
+             // that state (a checkpoint, a parked conversation), so it is not kept as a cache when it ends
+             bool tainted = false;
+             ConvCheckpoint::PromptPlan partial_plan;   ///< --prefill-pipe: the segment it stopped in, read on in its chunks
++            int64_t used = 0;              ///< when it last ended a request (--kv-pool-tokens gives way oldest first)
+         };
+         std::vector<BSlot> bs((size_t) std::max(o.batch, 0));
+         // timing of the batch windows since the slots were last all idle (one stderr line then)
+@@ -11413,6 +11479,53 @@ int main(int argc, char** argv) {
+         int admit_slot = -1;               ///< the slot the request being read will continue in (BGEN)
+         long long admit_max_new = 0;
+         auto batch_on = [&] { for (const BSlot& b : bs) if (b.active) return true; return false; };
++        int64_t slot_clock = 0;
++        // --kv-pool-tokens: back cells [0, cells) of session `s` from the shared pool. When it is full idle slots give
++        // their K/V back: one holding nothing worth keeping first, then the cached conversation used longest ago, and
++        // last a prompt read that gave way (BYIELD; its request then reads the prompt from the start) - never `keep`
++        // (the slot this request reads from). False, with nothing given back, when all of them would not cover it.
++        auto pool_reserve = [&](const strata::core::SessionState& s, int64_t cells, int keep) -> bool {
++            if (!kv_pool.active() || kv_pool.reserve(s, cells)) return true;
++            const int64_t chunk = kv_pool.chunk_cells();
++            std::vector<strata::core::KvPoolLane> lanes(bs.size());
++            for (size_t b = 0; b < bs.size(); ++b) {
++                const BSlot& sl = bs[b];
++                const int64_t held = kv_pool.reserved_cells(*bslot_ss[0][b]);
++                lanes[b] = {!sl.active && (int) b != keep && &s != bslot_ss[0][b].get() && held > 0,
++                            sl.partial ? 2 : sl.cached ? 1 : 0, sl.used, held};
++            }
++            std::vector<int> victims;
++            if (!strata::core::kv_pool_eviction_plan(kv_pool.free_cells(), kv_pool.reserved_cells(s),
++                                                     (std::min(cells, s.max_cells) + chunk - 1) / chunk * chunk, lanes,
++                                                     victims))
++                return false;
++            for (const int victim : victims) {
++                BSlot& v = bs[(size_t) victim];
++                if (v.cached)
++                    std::fprintf(stderr, "strata batch: KV pool full: slot %d gives back %s (%lld tokens)\n", victim,
++                                 v.partial ? "a prompt read that gave way" : "its cached conversation",
++                                 (long long) v.ids.size());
++                v.cached = false;
++                v.partial = false;
++                v.ids.clear();
++                v.checks.clear();
++                kv_pool.release(*bslot_ss[0][(size_t) victim]);
++            }
++            return kv_pool.reserve(s, cells);
++        };
++        // --kv-pool-tokens: `POOL <cells> <free> <main> <slot 0>,<slot 1>,...` (cells held) whenever it changed - the
++        // server keeps the last one for /metrics
++        uint64_t pool_said = ~0ull;
++        auto pool_report = [&] {
++            if (!kv_pool.active() || kv_pool.version() == pool_said) return;
++            pool_said = kv_pool.version();
++            std::string held;
++            for (size_t b = 0; b < bs.size(); ++b)
++                held += (b ? "," : "") + std::to_string(kv_pool.reserved_cells(*bslot_ss[0][b]));
++            std::printf("POOL %lld %lld %lld %s\n", (long long) kv_pool.total_cells(), (long long) kv_pool.free_cells(),
++                        (long long) kv_pool.reserved_cells(ss), held.empty() ? "-" : held.c_str());
++            std::fflush(stdout);
++        };
+         auto try_next_line = [&](std::string& out) -> bool {
+             std::lock_guard<std::mutex> lk(in_mu);
+             if (in_lines.empty()) return false;
+@@ -11460,9 +11573,60 @@ int main(int argc, char** argv) {
+             if (!sync_all()) { e = "batch slot copy: device sync failed"; return false; }
+             return true;
+         };
+-        auto copy_to_slot = [&](int b, const std::vector<int32_t>& ids, std::string& e) -> bool {
++        // lane -1 is the main session, lane b batch slot b: its session on stage k (0 = CUDA0's)
++        auto lane_ss = [&](size_t k, int lane) -> strata::core::SessionState& {
++            return lane < 0 ? (k == 0 ? ss : stages[k - 1]->ss) : *bslot_ss[k][(size_t) lane];
++        };
++        // --kv-pool-tokens: the streamed layers' K/V of cells [0, upto) changes lane by exchanging the two lanes'
++        // pool chunks (one table for every stage), without a byte copied and without the pool holding the conversation
++        // twice. `from` gives back the chunks it receives. What the chunks do not carry - the indexer's pooled keys
++        // (VRAM, each stage's own) - is copied here; the VRAM residency of both lanes names blocks that moved, so both
++        // start over from the host. The caller copies the layers that do not stream.
++        auto pool_move = [&](int from_lane, int to_lane, int64_t upto, std::string& e) -> bool {
++            for (size_t k = 0; k <= stages.size(); ++k) {
++                const strata::core::OnDevice on_k(k == 0 ? 0 : stages[k - 1]->dev);
++                if (cudaDeviceSynchronize() != cudaSuccess) { e = "KV pool move: device sync failed"; return false; }
++            }
++            if (!kv_pool.swap(lane_ss(0, from_lane), lane_ss(0, to_lane))) {
++                e = "KV pool move: a session without a chunk table";
++                return false;
++            }
++            kv_pool.release(lane_ss(0, from_lane));
++            const int64_t rows = upto > 0 ? upto / strata::kernels::qsa_real_shapes().idx_block + 1 : 0;
++            for (size_t k = 0; k <= stages.size(); ++k) {
++                const strata::core::OnDevice on_k(k == 0 ? 0 : stages[k - 1]->dev);
++                const strata::core::SessionState& from = lane_ss(k, from_lane);
++                const strata::core::SessionState& to = lane_ss(k, to_lane);
++                for (int64_t j = 0; j < from.qsa_alloc; ++j) {
++                    const strata::core::QsaState& fs = from.qsa_states[from.qsa_ord0 + j];
++                    const strata::core::QsaState& ts = to.qsa_states[to.qsa_ord0 + j];
++                    if (fs.kv_mode != 1) continue;
++                    if (rows > std::min(fs.idx_pooled_rows, ts.idx_pooled_rows) ||
++                        (rows > 0 && cudaMemcpy(ts.idx_pooled, fs.idx_pooled, (size_t) rows * g.idx_key_dim * sizeof(float),
++                                                cudaMemcpyDeviceToDevice) != cudaSuccess)) {
++                        e = "KV pool move: indexer copy failed";
++                        return false;
++                    }
++                    strata::kernels::kv_stream_reset(fs.map, nullptr);
++                    strata::kernels::kv_stream_reset(ts.map, nullptr);
++                }
++                if (cudaDeviceSynchronize() != cudaSuccess) { e = "KV pool move: device sync failed"; return false; }
++            }
++            return true;
++        };
++        // the session a request just left behind (its prompt) -> slot b's sessions, on every stage. `move`: the main
++        // session gives the conversation up (with --kv-pool-tokens its streamed K/V moves, pool_move) - else it keeps it
++        auto copy_to_slot = [&](int b, const std::vector<int32_t>& ids, bool move, std::string& e) -> bool {
+             const int64_t upto = (int64_t) ids.size();
+-            if (slot_copy_direct) {
++            const bool moved = move && kv_pool.active();
++            if (moved) {
++                if (!pool_move(-1, b, upto, e)) return false;
++                kv_pool.shrink(*bslot_ss[0][(size_t) b], upto + 8);
++            } else if (kv_pool.active()) {   // the conversation, and the next windows' cells (each one grows it further)
++                if (!pool_reserve(*bslot_ss[0][(size_t) b], upto + 8, b)) { e = "the KV pool is full"; return false; }
++                kv_pool.shrink(*bslot_ss[0][(size_t) b], upto + 8);
++            }
++            if (slot_copy_direct && !moved) {   // with a pool the streamed K/V moves by chunks (pool_move), not by a copy
+                 if (!direct_slot_copy(true, b, ids, e)) return false;
+             } else
+             for (size_t k = 0; k < bslot_ss.size(); ++k) {
+@@ -11476,6 +11640,7 @@ int main(int argc, char** argv) {
+                     !strata::core::conversation_checkpoint_restore(ck, to, g, e))
+                     return false;
+                 for (int64_t j = 0; j < from.qsa_alloc; ++j) {
++                    if (moved && from.qsa_states[from.qsa_ord0 + j].kv_mode == 1) continue;   // the pool carried it
+                     strata::core::ConversationKv img;
+                     if (!strata::core::conversation_kv_save(img, from.qsa_states[from.qsa_ord0 + j], g, upto, true, e))
+                         return false;
+@@ -11503,11 +11668,15 @@ int main(int argc, char** argv) {
+         };
+         // slot b's sessions -> the main ones (the reverse of copy_to_slot): a request that continues the
+         // conversation an idle slot holds reads on from there.  Every stage, the same calls.
+-        // `at`: one of the slot's checkpoints - only the K/V up to it is copied and its state restored instead
++        // `at`: one of the slot's checkpoints - only the K/V up to it is copied and its state restored instead.
++        // --kv-pool-tokens: the streamed K/V moves (pool_move) and the slot is left holding nothing - the caller
++        // forgets its conversation
+         auto copy_from_slot = [&](int b, const ConvCheckpoint* at, std::string& e) -> bool {
+             const int64_t upto = at != nullptr ? (int64_t) at->ids.size() : (int64_t) bs[(size_t) b].ids.size();
+             if (at != nullptr && at->stage_parts.size() != stages.size()) { e = "a checkpoint without its stage parts"; return false; }
+-            if (slot_copy_direct && at == nullptr) {
++            const bool moved = kv_pool.active();
++            if (moved && !pool_move(b, -1, upto, e)) return false;
++            if (slot_copy_direct && at == nullptr && !moved) {   // with a pool the streamed K/V moves by chunks, not by a copy
+                 if (!direct_slot_copy(false, b, bs[(size_t) b].ids, e)) return false;
+             } else
+             for (size_t k = 0; k < bslot_ss.size(); ++k) {
+@@ -11526,6 +11695,7 @@ int main(int argc, char** argv) {
+                         return false;
+                 }
+                 for (int64_t j = 0; j < from.qsa_alloc; ++j) {
++                    if (moved && from.qsa_states[from.qsa_ord0 + j].kv_mode == 1) continue;   // the pool carried it
+                     strata::core::ConversationKv img;
+                     if (!strata::core::conversation_kv_save(img, from.qsa_states[from.qsa_ord0 + j], g, upto, true, e))
+                         return false;
+@@ -11557,6 +11727,24 @@ int main(int argc, char** argv) {
+             int rows[strata::kernels::kVerifyMaxT] = {};
+             int32_t tok[strata::kernels::kVerifyMaxT] = {}, outb[strata::kernels::kVerifyMaxT] = {};
+             int64_t pos[strata::kernels::kVerifyMaxT] = {};
++            // --kv-pool-tokens: every cell a lane's rows may write in this window must be backed (a write past the
++            // reservation lands in the pool's trash chunk and is lost). A lane the full pool cannot back ends, and its
++            // K/V goes back to the pool for the others.
++            for (int b = 0; b < (int) bs.size(); ++b) {
++                BSlot& sl = bs[(size_t) b];
++                if (!sl.active || pool_reserve(*bslot_ss[0][(size_t) b], sl.p + strata::kernels::kVerifyMaxT, -1))
++                    continue;
++                std::fprintf(stderr, "strata batch: KV pool full: slot %d ends at %lld tokens\n", b, (long long) sl.p);
++                std::printf("BDONE %d %lld pool %.1f\n", b, (long long) sl.produced,
++                            std::chrono::duration<double, std::milli>(Clock::now() - sl.t0).count());
++                std::fflush(stdout);
++                sl.active = false;
++                sl.cached = false;
++                sl.ids.clear();
++                sl.checks.clear();
++                sl.used = ++slot_clock;
++                kv_pool.release(*bslot_ss[0][(size_t) b]);
++            }
+             int first[strata::kernels::kVerifyMaxT] = {}, active[strata::kernels::kVerifyMaxT] = {};
+             static size_t next_slot = 0;
+             // Each MTP slot uses two rows; rotate slots when more than four are active.
+@@ -11686,6 +11874,11 @@ int main(int argc, char** argv) {
+                         std::printf("BDONE %d %lld %s %.1f\n", b, (long long) sl.produced, fin, ms);
+                         sl.active = false;
+                         sl.cached = o.prompt_cache > 0 && !sl.img && !sl.tainted;
++                        sl.used = ++slot_clock;
++                        if (!sl.cached) {   // holds nothing worth keeping: its checkpoints (up to --prompt-cache of them) go too
++                            sl.checks.clear();
++                            kv_pool.release(*bslot_ss[0][(size_t) b]);
++                        }
+                         break;
+                     }
+                     sl.x = y;
+@@ -11709,6 +11902,7 @@ int main(int argc, char** argv) {
+                     sl.draft_ready = true;
+                 }
+             }
++            pool_report();
+             std::fflush(stdout);
+             bt_emit += msd(w2, Clock::now());
+             if (adapt_run.th.joinable()) {
+@@ -12284,6 +12478,13 @@ int main(int argc, char** argv) {
+                         refuse("the K/V cannot grow to the saved conversation: no VRAM is left", strata::core::SessionError::memory);
+                         continue;
+                     }
++                    // --kv-pool-tokens: the file's cells need chunks in the main session's table (cells past its
++                    // reservation would be restored into the pool's trash chunk and lost)
++                    if (!pool_reserve(ss, (int64_t) image.live.ids.size() + 8, -1)) {
++                        refuse("the KV pool cannot hold the saved conversation: the decoding lanes hold the rest",
++                               strata::core::SessionError::memory);
++                        continue;
++                    }
+                     conversations.take_reuse();   // retained K/V described the outgoing session
+                     live_ok = false;
+                     // host -> device in synchronous copies of the whole state: one bounded allowance
+@@ -12667,7 +12868,8 @@ int main(int argc, char** argv) {
+                     const bool idle_source = !sl.active && sl.cached;
+                     // (an active slot only where the drafter's rows come along or are not drafted from: the copy
+                     // takes the main layers' cells, so the main drafter would keep another conversation's below it)
+-                    const bool active_source = sl.active && !sl.tainted && slot_ckpt_move_env() &&
++                    // (not with --kv-pool-tokens: the slot's chunks would move to the main session while it decodes)
++                    const bool active_source = sl.active && !sl.tainted && slot_ckpt_move_env() && !kv_pool.active() &&
+                                                (!use_mtp || batch_mtp || admit_slot >= 0);
+                     if (sl.cvec != want_cvec || !(idle_source || active_source)) continue;
+                     if (idle_source && (int64_t) sl.ids.size() > std::max(resume, slot_tokens) && starts_with(sl.ids, {})) {
+@@ -12682,6 +12884,21 @@ int main(int argc, char** argv) {
+                             slot_ck = &c;
+                         }
+                 }
++            const auto parked = conversations.best(ids, req_imgs, want_cvec);
++            if (parked.tokens > std::max(resume, slot_tokens)) slot_source = -1;
++            // --kv-pool-tokens: the main session reads the prompt and decodes past it (each window grows it further);
++            // refused here, before anything is parked or taken out of the conversation cache. A conversation coming
++            // back from a slot brings its chunks along (copy_from_slot), so that reservation waits until it has.
++            // "KV pool full" begins the line on purpose: the server answers it 503 with Retry-After.
++            auto pool_full = [&] {
++                std::printf("ERR KV pool full: the decoding lanes hold all %lld cells of --kv-pool-tokens; try again "
++                            "when one finishes\n", (long long) kv_pool.total_cells());
++                std::fflush(stdout);
++            };
++            if (slot_source < 0 && !pool_reserve(ss, n + 8, -1)) {
++                pool_full();
++                continue;
++            }
+             // #2228: a checkpoint or the live state whose TOKENS this prompt starts with, deeper than what is reused, but
+             // whose pictures differ (a picture is its grid and the hash of its embeddings: an image encoded again with
+             // other bits - another encoder start, a CPU encoder that is not bit-reproducible - no longer matches).  The
+@@ -12716,7 +12933,6 @@ int main(int argc, char** argv) {
+                                  k + 1, (long long) (k < now.size() ? now[k].start : -1));
+                 }
+             }
+-            const auto parked = conversations.best(ids, req_imgs, want_cvec);
+             std::optional<strata::core::SavedConversation> incoming;
+             // A checkpoint inside ANOTHER parked conversation (a sibling subagent's system prompt and tools, say) is
+             // borrowed: its K/V up to there and the checkpoint come over, and that conversation stays parked for its
+@@ -12824,6 +13040,7 @@ int main(int argc, char** argv) {
+                     from_live = false;
+                 } else {
+                     checks.clear();   // the main session's checkpoints were of the conversation it held before
++                    const bool slot_partial = bs[(size_t) slot_source].partial;   // (the branch below ends it)
+                     // a read that gave way, the same request again (into its own slot): on with it - its segments and
+                     // checkpoints as if it had not stopped
+                     if (slot_ck == nullptr && bs[(size_t) slot_source].partial && admit_slot == slot_source) {
+@@ -12835,24 +13052,34 @@ int main(int argc, char** argv) {
+                         bs[(size_t) slot_source].partial = false;
+                         bs[(size_t) slot_source].partial_plan = {};
+                     }
++                    // --kv-pool-tokens: the slot's K/V came back to the main session (copy_from_slot moved its chunks),
++                    // so its checkpoint chain comes with it - the slot is left holding nothing.  Without the pool the
++                    // slot stays a cache of its own and keeps its checkpoints.
++                    const bool carry_chain = kv_pool.active() && !slot_partial;
+                     if (slot_ck != nullptr) {
+                         live = slot_ck->ids;
+-                        if (slot_ckpt_move_env() && admit_slot == slot_source) {
+-                            // STRATA_SLOT_CKPT_MOVE: the slot this request continues in drops its checkpoints at the
+-                            // admission, so this one moves (and moves on into the slot then: moved_in)
+-                            std::vector<ConvCheckpoint>& sc = bs[(size_t) slot_source].checks;
+-                            const auto it = sc.begin() + (slot_ck - sc.data());
+-                            checks.push_back(std::move(*it));
+-                            sc.erase(it);
+-                            slot_ck = &checks.back();
+-                            moved_in = (int64_t) slot_ck->ids.size();
+-                        } else {
+-                            checks.push_back(*slot_ck);   // the main session's chain has it now
++                        if (!carry_chain) {
++                            if (slot_ckpt_move_env() && admit_slot == slot_source) {
++                                // STRATA_SLOT_CKPT_MOVE: the slot this request continues in drops its checkpoints at the
++                                // admission, so this one moves (and moves on into the slot then: moved_in)
++                                std::vector<ConvCheckpoint>& sc = bs[(size_t) slot_source].checks;
++                                const auto it = sc.begin() + (slot_ck - sc.data());
++                                checks.push_back(std::move(*it));
++                                sc.erase(it);
++                                slot_ck = &checks.back();
++                                moved_in = (int64_t) slot_ck->ids.size();
++                            } else {
++                                checks.push_back(*slot_ck);   // the main session's chain has it now
++                            }
+                         }
+-                        checks.back().used = ++check_clock;
+                     } else {
+                         live = bs[(size_t) slot_source].ids;
+                     }
++                    if (carry_chain)   // every checkpoint that is a prefix of what main holds now (slot_ck is not used after)
++                        strata::core::conversation_checkpoints_carry(bs[(size_t) slot_source].checks, live, checks);
++                    if (slot_ck != nullptr)
++                        for (ConvCheckpoint& c : checks)
++                            if (c.ids.size() == live.size()) c.used = ++check_clock;   // mounting through it is a use
+                     live_imgs.clear();
+                     resume = slot_tokens;
+                     from_live = true;
+@@ -12861,6 +13088,19 @@ int main(int argc, char** argv) {
+                                  slot_ck != nullptr ? "its turn checkpoint" : "all it holds",
+                                  std::chrono::duration<double, std::milli>(Clock::now() - t0).count());
+                 }
++                if (kv_pool.active()) {   // the slot's K/V went to the main session (or, failed, is lost with it)
++                    BSlot& sl = bs[(size_t) slot_source];
++                    sl.cached = false;
++                    sl.partial = false;
++                    sl.ids.clear();
++                    sl.checks.clear();
++                    kv_pool.release(*bslot_ss[0][(size_t) slot_source]);
++                    if (!pool_reserve(ss, n + 8, -1)) {   // refused; the main session keeps the conversation for a retry
++                        pool_report();
++                        pool_full();
++                        continue;
++                    }
++                }
+             }
+             // the elastic K/V: a parked conversation is restored whole, and it may be longer than this prompt
+             if (incoming && !kvg_ensure((int64_t) incoming->live.ids.size() + 256, kv_quiesce)) {
+@@ -12946,7 +13186,8 @@ int main(int argc, char** argv) {
+                 if (std::getenv("STRATA_SNAPSHOT_FULL_CAPTURE") == nullptr) {
+                     std::vector<std::vector<strata::core::ConversationKv>> stage_kv;   // every stage's, for its next park
+                     for (auto& si : incoming->stage_images) stage_kv.push_back(std::move(si.kv));
+-                    conversations.retain(std::move(incoming->kv), int64_t(live.size()), std::move(stage_kv));
++                    conversations.retain(std::move(incoming->kv), int64_t(live.size()), std::move(stage_kv),
++                                         live, live_imgs);   // these bytes belong to THIS conversation
+                 }
+                 incoming.reset(); // Running-state/checkpoint copies are no longer needed.
+                 lent_slot = -1;   // (the main session holds the parked conversation now)
+@@ -12983,6 +13224,10 @@ int main(int argc, char** argv) {
+                     return 1;
+                 }
+             }
++            // what the main session held past this request's reach (an earlier, longer conversation, parked above
++            // when it was worth keeping) goes back to the pool
++            kv_pool.shrink(ss, n + 8);
++            pool_report();
+             int64_t reread_to = -1;   // STRATA_CKPT_REREAD only: read [0, reread_to) again instead of restoring
+             if (resume == 0) {
+                 strata::core::session_zero(ss, g, nullptr, main_cs);
+@@ -13539,7 +13784,7 @@ int main(int argc, char** argv) {
+                     std::string ye;
+                     const auto ty = Clock::now();
+                     std::vector<int32_t> pre(ids.begin(), ids.begin() + q);
+-                    if (can && copy_to_slot(ys, pre, ye)) {
++                    if (can && copy_to_slot(ys, pre, false, ye)) {
+                         BSlot& sl = bs[(size_t) ys];
+                         sl = BSlot{};
+                         sl.ids = std::move(pre);
+@@ -14266,9 +14511,13 @@ int main(int argc, char** argv) {
+             // (with STRATA_IQ_MT_MIN=1 bit for bit; sampled requests with the same Philox draw per position).
+             bool pl_ran = false;
+             const bool pl_want = pipe && pl_pw >= 2 && pl_snap_ok;
++            // --kv-pool-tokens: the pipelined loop launches windows ahead of each other and does not reserve per window
++            // as the serial loop does, so it backs the whole context first (it runs without --batch: no slot to give way)
+             const char* pl_serial = !pl_want ? nullptr
+                                   : hist_n > 0 ? "repetition penalties (penalty_last_n)"
+-                                  : mtp.coupled() ? "coupled draft sampling" : nullptr;
++                                  : mtp.coupled() ? "coupled draft sampling"
++                                  : kv_pool.active() && !pool_reserve(ss, o.max_context, -1)
++                                      ? "a KV pool (--kv-pool-tokens) that cannot back the whole context" : nullptr;
+             if (pl_serial != nullptr) {   // said once per reason
+                 static std::set<std::string> said;
+                 if (said.insert(pl_serial).second)
+@@ -14957,6 +15206,11 @@ int main(int argc, char** argv) {
+                 const bool timed_round = !first_window;
+                 const Clock::time_point round0 = Clock::now();
+                 if (p + T > o.max_context) break;
++                if (!pool_reserve(ss, p + T, -1)) {   // --kv-pool-tokens: the lanes hold the rest of the pool
++                    std::fprintf(stderr, "strata serve: KV pool full: the request ends at %lld tokens\n", (long long) p);
++                    finish = "pool";   // a "length" the client did not ask for: the server flags it truncated
++                    break;
++                }
+                 window[0] = x;
+                 for (int i = 1; i < T_mtp; ++i)
+                     window[(size_t) i] = merged     ? (int32_t) ids[(size_t) (p + i)]
+@@ -15335,13 +15589,15 @@ int main(int argc, char** argv) {
+                     }
+                     return h;
+                 };
+-                // the cells [c0, c1) of one int8 K or V pool ([page][kv_head][page_size][head_dim]), bytes per value `w`
+-                auto hash_cells = [&](const void* pool, int64_t per_cell, int64_t c0, int64_t c1, uint64_t h) {
++                // the cells [c0, c1) of one int8 K or V pool ([page][kv_head][page_size][head_dim]), bytes per value `w`;
++                // `host` maps a page to its place in a shared KV pool (identity without one)
++                auto hash_cells = [&](const void* pool, int64_t per_cell, int64_t c0, int64_t c1, uint64_t h,
++                                      const strata::kernels::KvHostPools& host) {
+                     const int64_t ps = qs.page_size;
+                     for (int64_t pg = c0 / ps; pg * ps < c1; ++pg)
+                         for (int64_t hd = 0; hd < qs.n_head_kv; ++hd) {
+                             const int64_t a = std::max(c0, pg * ps) - pg * ps, e = std::min(c1, (pg + 1) * ps) - pg * ps;
+-                            const size_t off = (size_t) (((pg * qs.n_head_kv + hd) * ps + a) * per_cell);
++                            const size_t off = (size_t) (((host.block_host(pg) * qs.n_head_kv + hd) * ps + a) * per_cell);
+                             h = hash_dev((const uint8_t*) pool + off, (size_t) ((e - a) * per_cell), h);
+                         }
+                     return h;
+@@ -15394,10 +15650,12 @@ int main(int argc, char** argv) {
+                     h_pool = hash_dev(st.idx_pooled, (size_t) (L / qs.idx_block) * qs.idx_dim * 4, h_pool);
+                     h_pool_full = hash_dev(st.idx_pooled, (size_t) (L > 0 ? L / qs.idx_block + 1 : 0) * qs.idx_dim * 4,
+                                            h_pool_full);
+-                    // KV streaming: the host copy is the identity layout and holds every cell
++                    // KV streaming: the host copy holds every cell
++                    const strata::kernels::KvHostPools ident{};
++                    const strata::kernels::KvHostPools& map = st.kv_mode != 0 ? st.host : ident;
+                     for (const auto& [pool, w] : kv_arrays(st)) {
+-                        h_kv = hash_cells(pool, w, 0, L, h_kv);
+-                        h_stale = hash_cells(pool, w, L, end_cell, h_stale);
++                        h_kv = hash_cells(pool, w, 0, L, h_kv, map);
++                        h_stale = hash_cells(pool, w, L, end_cell, h_stale, map);
+                     }
+                 }
+                 uint64_t h_mtp = 1469598103934665603ull;
+@@ -15405,7 +15663,7 @@ int main(int argc, char** argv) {
+                     const strata::core::QsaState& ms = mtp.kv_state();
+                     const int64_t mL = std::min<int64_t>(L, ms.max_cells);
+                     for (const auto& [pool, w] : kv_arrays(ms))
+-                        if (pool != nullptr) h_mtp = hash_cells(pool, w, 0, mL, h_mtp);
++                        if (pool != nullptr) h_mtp = hash_cells(pool, w, 0, mL, h_mtp, ms.host);
+                 }
+                 if (!hash_ok) {
+                     std::printf("ERR reading state fingerprint\n");
+@@ -15454,10 +15712,18 @@ int main(int argc, char** argv) {
+                 bool cont = !cancelled && produced_n == 1 && admit_max_new > 1 && std::strcmp(finish, "length") == 0 &&
+                             (int64_t) live.size() == p;
+                 const auto tc0 = Clock::now();
+-                if (cont && !copy_to_slot(admit_slot, live, err)) {
++                if (cont && !copy_to_slot(admit_slot, live, true, err)) {
+                     std::fprintf(stderr, "strata serve: batch admission failed: %s\n", err.c_str());
+                     bs[(size_t) admit_slot].cached = false;   // its sessions may be half written
+                     cont = false;
++                    if (kv_pool.active()) {   // and the main session's K/V may have moved out
++                        kv_pool.release(*bslot_ss[0][(size_t) admit_slot]);
++                        kv_pool.release(ss);
++                        live.clear();
++                        live_imgs.clear();
++                        checks.clear();
++                        conversations.take_reuse();   // the retained K/V described the conversation that moved out
++                    }
+                 }
+                 const auto tc1 = Clock::now();
+                 if (cont) {
+@@ -15485,46 +15751,56 @@ int main(int argc, char** argv) {
+                     }
+                     sl.cvec = cvec_cached;
+                     sl.img = !live_imgs.empty();   // pictures: not matched again by tokens alone, so not cached
++                    // --kv-pool-tokens: the K/V moved with the conversation (copy_to_slot), so the slot takes the main
++                    // session's whole checkpoint chain - root, periodic and turn - not only the deepest one: a changed
++                    // last question (or a client that re-renders its history) resumes from the periodic ones, which the
++                    // main session cannot offer any more.  Without the pool the main session keeps its copy and parks it.
+                     const ConvCheckpoint* best = nullptr;
+                     size_t best_at = 0;   // its place in `checks` (STRATA_SLOT_CKPT_MOVE)
+-                    for (size_t i = 0; i < checks.size(); ++i) {
+-                        const ConvCheckpoint& c = checks[i];
+-                        if (c.ids.size() < live.size() && (best == nullptr || c.ids.size() > best->ids.size()) &&
+-                            std::equal(c.ids.begin(), c.ids.end(), live.begin())) {
+-                            best = &c;
+-                            best_at = i;
+-                        }
+-                    }
+-                    bool best_lent = false;
+-                    // STRATA_SLOT_CKPT_MOVE: the checkpoint this request mounted from another slot (that slot keeps it)
+-                    if (lent_slot >= 0 && lent_slot != admit_slot && (best == nullptr || (int64_t) best->ids.size() < resume))
+-                        for (const ConvCheckpoint& c : bs[(size_t) lent_slot].checks)
+-                            if ((int64_t) c.ids.size() == resume && c.ids.size() < live.size() &&
++                    bool best_lent = false, move_best = false;
++                    const auto tc3 = Clock::now();
++                    if (kv_pool.active()) {   // the chain moves whole; the checkpoint move/copy below is the no-pool path
++                        if (!sl.img) strata::core::conversation_checkpoints_carry(checks, live, sl.checks);
++                    } else {
++                        for (size_t i = 0; i < checks.size(); ++i) {
++                            const ConvCheckpoint& c = checks[i];
++                            if (c.ids.size() < live.size() && (best == nullptr || c.ids.size() > best->ids.size()) &&
+                                 std::equal(c.ids.begin(), c.ids.end(), live.begin())) {
+                                 best = &c;
+-                                best_lent = true;
++                                best_at = i;
++                            }
++                        }
++                        // STRATA_SLOT_CKPT_MOVE: the checkpoint this request mounted from another slot (that slot keeps it)
++                        if (lent_slot >= 0 && lent_slot != admit_slot && (best == nullptr || (int64_t) best->ids.size() < resume))
++                            for (const ConvCheckpoint& c : bs[(size_t) lent_slot].checks)
++                                if ((int64_t) c.ids.size() == resume && c.ids.size() < live.size() &&
++                                    std::equal(c.ids.begin(), c.ids.end(), live.begin())) {
++                                    best = &c;
++                                    best_lent = true;
++                                }
++                        // STRATA_SLOT_CKPT_MOVE: this request's own turn checkpoint (or the one it moved out of this slot)
++                        // moves into the slot; a pinned prefix, a root and any other the chain shares are copied as before
++                        move_best = slot_ckpt_move_env() && best != nullptr && !best_lent && !sl.img &&
++                                    !best->pinned && ((turn_at > 0 && (int64_t) best->ids.size() == turn_at) ||
++                                     (int64_t) best->ids.size() == moved_in);
++                        if (move_best) {
++                            sl.checks.push_back(std::move(checks[best_at]));
++                            checks.erase(checks.begin() + (std::ptrdiff_t) best_at);
++                        } else if (best != nullptr && !sl.img) {
++                            if (ckpt_pool.on()) {   // a copy into a dropped checkpoint's vectors (their pages are in)
++                                ConvCheckpoint c = ckpt_pool.take();
++                                c = *best;
++                                sl.checks.push_back(std::move(c));
++                            } else {
++                                sl.checks.push_back(*best);
+                             }
+-                    // STRATA_SLOT_CKPT_MOVE: this request's own turn checkpoint (or the one it moved out of this slot)
+-                    // moves into the slot; a pinned prefix, a root and any other the chain shares are copied as before
+-                    const bool move_best = slot_ckpt_move_env() && best != nullptr && !best_lent && !sl.img &&
+-                                           !best->pinned && ((turn_at > 0 && (int64_t) best->ids.size() == turn_at) ||
+-                                            (int64_t) best->ids.size() == moved_in);
+-                    const auto tc3 = Clock::now();
+-                    if (move_best) {
+-                        sl.checks.push_back(std::move(checks[best_at]));
+-                        checks.erase(checks.begin() + (std::ptrdiff_t) best_at);
+-                    } else if (best != nullptr && !sl.img) {
+-                        if (ckpt_pool.on()) {   // a copy into a dropped checkpoint's vectors (their pages are in)
+-                            ConvCheckpoint c = ckpt_pool.take();
+-                            c = *best;
+-                            sl.checks.push_back(std::move(c));
+-                        } else {
+-                            sl.checks.push_back(*best);
+                         }
+                     }
+                     const auto tc4 = Clock::now();
+-                    std::fprintf(stderr, "strata batch: slot %d takes %lld tokens (copied in %.1f ms)\n", admit_slot,
+-                                 (long long) live.size(), std::chrono::duration<double, std::milli>(tc4 - tc0).count());
++                    std::fprintf(stderr, "strata batch: slot %d takes %lld tokens (%s in %.1f ms; %zu checkpoint%s kept)\n",
++                                 admit_slot, (long long) live.size(), kv_pool.active() ? "moved" : "copied",
++                                 std::chrono::duration<double, std::milli>(tc4 - tc0).count(), sl.checks.size(),
++                                 sl.checks.size() == 1 ? "" : "s");
+                     if (trace) {   // STRATA_TRACE: the admission's phases (ms), from the drain before BGEN to this copy
+                         auto span = [](Clock::time_point a, Clock::time_point b) {
+                             return std::chrono::duration<double, std::milli>(b - a).count();
+@@ -15539,6 +15815,15 @@ int main(int argc, char** argv) {
+                                      prompt_ms - req_times.read_ms - req_times.windows_ms - ck, decode_ms, span(tc0, tc1),
+                                      span(tc1, tc2), span(tc3, tc4), move_best ? " (moved)" : "");
+                     }
++                    // --kv-pool-tokens: the slot holds the conversation now, and its next turn comes back from there;
++                    // the main session holds nothing of it (and what its checkpoints point at is gone)
++                    if (kv_pool.active()) {
++                        live.clear();
++                        live_imgs.clear();
++                        checks.clear();
++                        conversations.take_reuse();   // main holds nothing to park now; its retained K/V is another
++                                                      // conversation's (the slot's) and must not be reused for one
++                    }
+                 }
+                 std::printf("BADM %d %d\n", admit_slot, cont ? 1 : 0);
+                 if (trace && piped && cont) {
+@@ -15549,6 +15834,7 @@ int main(int argc, char** argv) {
+                 std::fflush(stdout);
+                 admit_slot = -1;
+             }
++            pool_report();
+             if (drive.routing != nullptr) std::fflush(drive.routing);   // the routing trace survives a crash and is watchable mid-session
+             // "12288 of 98179" when cancelled mid-read (#471), the rate from what was read
+             char read_txt[64];
+diff --git a/tests/core/kv_chunks_test.cpp b/tests/core/kv_chunks_test.cpp
+new file mode 100644
+index 00000000000..cfd18b37c1e
+--- /dev/null
++++ b/tests/core/kv_chunks_test.cpp
+@@ -0,0 +1,244 @@
++// CPU-only checks of the shared KV pool's logic (--kv-pool-tokens), no GPU and no CUDA:
++//   * KvChunkMap: a fresh pool hands out chunk 0, 1, 2 .., a failed reserve changes nothing, shrink gives the tail back, swap exchanges two
++//     lanes' tables in place, every chunk is free or held exactly once (a random walk), the rest of a table is trash;
++//   * KvHostPools::block_host / contiguous / for_each_piece: a session's block b lands in the table's chunk, and a byte
++//     range is cut where a chunk ends (every byte checked against the block mapping);
++//   * kv_pool_eviction_plan: who gives way when the pool is full, and that nothing is given back when it would not help.
++#include "strata/core/kv_chunks.hpp"
++#include "strata/core/kv_pool_policy.hpp"
++#include "strata/kernels/kv_stream.hpp"
++
++#include <algorithm>
++#include <cstdio>
++#include <cstdlib>
++#include <random>
++#include <set>
++#include <stdexcept>
++#include <string>
++#include <vector>
++
++using strata::core::KvChunkMap;
++using strata::core::KvPoolLane;
++using strata::kernels::KvHostPools;
++
++namespace {
++
++int failures = 0;
++#define CHECK(cond)                                                                                  \
++    do {                                                                                             \
++        if (!(cond)) {                                                                               \
++            std::fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond);                     \
++            ++failures;                                                                              \
++        }                                                                                            \
++    } while (0)
++
++std::vector<int32_t> table_of(const KvChunkMap& m, KvChunkMap::Lane l) {
++    return std::vector<int32_t>(m.table(l), m.table(l) + m.logical(l));
++}
++
++void chunk_map_basics() {
++    KvChunkMap m;
++    CHECK(!m.active());
++    m.init(8);
++    CHECK(m.active() && m.free_chunks() == 8 && m.trash() == 8);
++    const auto a = m.add_lane(4), b = m.add_lane(4), c = m.add_lane(6);
++    CHECK(table_of(m, a) == std::vector<int32_t>(4, 8));
++    CHECK(m.held(a) == 0);
++
++    bool changed = false;
++    CHECK(m.reserve(a, 3, &changed) && changed);
++    CHECK((table_of(m, a) == std::vector<int32_t>{0, 1, 2, 8}));   // the lowest chunks first
++    CHECK(m.held(a) == 3 && m.free_chunks() == 5);
++    const uint64_t v = m.version();
++    CHECK(m.reserve(a, 2, &changed) && !changed && m.version() == v);   // already held: nothing changes
++    CHECK(m.reserve(a, 3, &changed) && !changed);
++
++    CHECK(m.reserve(b, 2, &changed) && changed);
++    CHECK((table_of(m, b) == std::vector<int32_t>{3, 4, 8, 8}));
++
++    // not enough free chunks: false and nothing changed (not even partly)
++    const auto before_c = table_of(m, c);
++    const int64_t free_before = m.free_chunks();
++    const uint64_t ver_before = m.version();
++    CHECK(!m.reserve(c, 6, &changed) && !changed);   // needs 6, 3 are free
++    CHECK(table_of(m, c) == before_c && m.held(c) == 0 && m.free_chunks() == free_before && m.version() == ver_before);
++    CHECK(m.reserve(c, 3) && m.free_chunks() == 0);
++    CHECK(!m.reserve(b, 3));                                   // the pool is empty
++
++    // a request past the table is clamped to it
++    KvChunkMap n;
++    n.init(10);
++    const auto d = n.add_lane(3);
++    CHECK(n.reserve(d, 99) && n.held(d) == 3 && n.free_chunks() == 7);
++
++    // shrink gives the tail back (the table's entries past it name the trash chunk again)
++    CHECK(m.shrink(a, 1));
++    CHECK((table_of(m, a) == std::vector<int32_t>{0, 8, 8, 8}));
++    CHECK(m.held(a) == 1 && m.free_chunks() == 2);
++    CHECK(!m.shrink(a, 1) && !m.shrink(a, 5));   // nothing to give back
++    CHECK(m.reserve(b, 4));                      // b takes what a gave back (chunks 1 and 2)
++    CHECK((table_of(m, b) == std::vector<int32_t>{3, 4, 1, 2}));
++    CHECK(m.shrink(b, 0) && m.held(b) == 0 && table_of(m, b) == std::vector<int32_t>(4, 8) && m.free_chunks() == 4);
++    CHECK(m.reserve(a, 2) && m.held(a) == 2 && m.free_chunks() == 3);
++    CHECK(table_of(m, a)[0] == 0 && table_of(m, a)[1] >= 1 && table_of(m, a)[1] <= 4);   // one of b's
++
++    // swap: tables and held counts exchange, the buffers stay where they are
++    const int32_t* pa = m.table(a);
++    const int32_t* pc = m.table(c);
++    CHECK(!m.swap(a, a));
++    CHECK(!m.swap(a, c));   // different logical sizes
++    const auto e = m.add_lane(4);
++    CHECK(m.reserve(e, 1));
++    const auto ta = table_of(m, a), te = table_of(m, e);
++    const int64_t ha = m.held(a), he = m.held(e);
++    CHECK(m.swap(a, e));
++    CHECK(table_of(m, a) == te && table_of(m, e) == ta && m.held(a) == he && m.held(e) == ha);
++    CHECK(m.table(a) == pa && m.table(c) == pc);   // pointers the kernels hold are still valid
++}
++
++// every chunk is free or held by exactly one lane, and what a lane does not hold names the trash chunk
++void chunk_map_invariants(const KvChunkMap& m, const std::vector<KvChunkMap::Lane>& lanes) {
++    std::multiset<int32_t> seen;
++    int64_t held = 0;
++    for (const auto l : lanes) {
++        held += m.held(l);
++        for (int64_t i = 0; i < m.logical(l); ++i) {
++            const int32_t c = m.table(l)[i];
++            if (i < m.held(l)) {
++                CHECK(c >= 0 && c < m.n_chunks());
++                seen.insert(c);
++            } else {
++                CHECK(c == m.trash());
++            }
++        }
++    }
++    CHECK(held + m.free_chunks() == m.n_chunks());
++    for (int32_t c = 0; c < (int32_t) m.n_chunks(); ++c) CHECK(seen.count(c) <= 1);
++    CHECK((int64_t) seen.size() == held);
++}
++
++void chunk_map_random_walk() {
++    std::mt19937 rng(1011);
++    for (int round = 0; round < 20; ++round) {
++        KvChunkMap m;
++        m.init(1 + (int64_t) (rng() % 40));
++        std::vector<KvChunkMap::Lane> lanes;
++        const int n_lanes = 2 + (int) (rng() % 5);
++        for (int i = 0; i < n_lanes; ++i) lanes.push_back(m.add_lane(8));
++        for (int step = 0; step < 400; ++step) {
++            const auto l = lanes[rng() % lanes.size()];
++            switch (rng() % 4) {
++            case 0: {
++                const int64_t before_free = m.free_chunks(), held = m.held(l);
++                const int64_t need = (int64_t) (rng() % 10);
++                const int64_t want = std::min<int64_t>(std::max(need, held), 8);
++                const bool ok = m.reserve(l, need);
++                CHECK(ok == (want - held <= before_free));
++                if (!ok) CHECK(m.held(l) == held && m.free_chunks() == before_free);
++                break;
++            }
++            case 1: m.shrink(l, (int64_t) (rng() % 9)); break;
++            case 2: m.swap(l, lanes[rng() % lanes.size()]); break;
++            default: m.shrink(l, 0); break;
++            }
++            chunk_map_invariants(m, lanes);
++        }
++    }
++}
++
++// The reference for a session's byte p of an array with `bb` bytes per block, chunks of 1 << shift blocks.
++size_t mapped_byte(const std::vector<int32_t>& table, int shift, size_t bb, size_t p) {
++    const size_t block = p / bb, in = p % bb;
++    const size_t phys = ((size_t) table[block >> shift] << shift) | (block & ((1u << shift) - 1));
++    return phys * bb + in;
++}
++
++void host_pools_mapping() {
++    const std::vector<int32_t> table = {5, 2, 7};
++    KvHostPools h;
++    h.chunk_host = table.data();
++    h.chunk_shift = 2;   // 4 blocks per chunk
++    CHECK(h.block_host(0) == 20 && h.block_host(3) == 23 && h.block_host(4) == 8 && h.block_host(6) == 10 &&
++          h.block_host(11) == 31);
++    CHECK(h.contiguous(0, 100) == 4 && h.contiguous(1, 100) == 3 && h.contiguous(3, 100) == 1 &&
++          h.contiguous(4, 2) == 2 && h.contiguous(5, 100) == 3);
++    const KvHostPools identity;   // no table: the identity layout, one piece
++    CHECK(identity.block_host(77) == 77 && identity.contiguous(3, 9) == 9);
++
++    for (const size_t bb : {size_t(1), size_t(7), size_t(256), size_t(1056)}) {
++        const size_t total = 12 * bb;   // 12 blocks: 3 chunks
++        for (size_t at = 0; at < total; at += 1 + total / 13)
++            for (size_t n : {size_t(0), size_t(1), bb, 3 * bb + 1, total - at}) {
++                if (at + n > total) continue;
++                std::vector<int> hit(n, 0);
++                size_t next_done = 0;
++                bool ok = h.for_each_piece(bb, at, n, [&](size_t off, size_t done, size_t len) {
++                    CHECK(done == next_done && len > 0);   // in order, no gaps
++                    next_done = done + len;
++                    // a piece never crosses a chunk of the session
++                    const size_t first = (at + done) / bb, last = (at + done + len - 1) / bb;
++                    CHECK((first >> 2) == (last >> 2));
++                    for (size_t i = 0; i < len; ++i) {
++                        CHECK(off + i == mapped_byte(table, 2, bb, at + done + i));
++                        ++hit[done + i];
++                    }
++                    return true;
++                });
++                CHECK(ok && next_done == n);
++                for (const int c : hit) CHECK(c == 1);
++                // a callback that fails stops the walk
++                int calls = 0;
++                ok = h.for_each_piece(bb, at, n, [&](size_t, size_t, size_t) { ++calls; return false; });
++                CHECK(n == 0 ? ok : (!ok && calls == 1));
++            }
++    }
++    // without a table the bytes are one piece at `at`
++    int pieces = 0;
++    CHECK(identity.for_each_piece(16, 40, 200, [&](size_t off, size_t done, size_t len) {
++        ++pieces;
++        return off == 40 && done == 0 && len == 200;
++    }) && pieces == 1);
++}
++
++void eviction_plan() {
++    std::vector<int> v;
++    // a free pool needs nobody
++    CHECK(strata::core::kv_pool_eviction_plan(100, 0, 50, {}, v) && v.empty());
++    CHECK(strata::core::kv_pool_eviction_plan(10, 40, 50, {}, v) && v.empty());   // what the lane holds counts
++    // nothing to give: false
++    CHECK(!strata::core::kv_pool_eviction_plan(10, 0, 50, {}, v) && v.empty());
++    // lowest rank first, then the one used longest ago, then the lower slot; stop as soon as it is enough
++    const std::vector<KvPoolLane> lanes = {
++        {true, 1, 5, 10},    // 0: a cached conversation, used at 5
++        {true, 0, 9, 10},    // 1: holds nothing worth keeping
++        {true, 1, 2, 10},    // 2: a cached conversation, used at 2 (longer ago than 0)
++        {true, 2, 1, 10},    // 3: a prompt read that gave way: last
++        {false, 0, 0, 10},   // 4: active - never
++        {true, 1, 2, 10},    // 5: ties with 2: the lower slot first
++    };
++    CHECK(strata::core::kv_pool_eviction_plan(0, 0, 25, lanes, v));
++    CHECK((v == std::vector<int>{1, 2, 5}));
++    CHECK(strata::core::kv_pool_eviction_plan(0, 0, 10, lanes, v) && (v == std::vector<int>{1}));
++    CHECK(strata::core::kv_pool_eviction_plan(5, 0, 10, lanes, v) && (v == std::vector<int>{1}));
++    CHECK(strata::core::kv_pool_eviction_plan(0, 0, 50, lanes, v));
++    CHECK((v == std::vector<int>{1, 2, 5, 0, 3}));   // every slot that can give way, the read that gave way last
++    // all the slots that can give together would not cover it: nobody is asked
++    CHECK(!strata::core::kv_pool_eviction_plan(0, 0, 51, lanes, v) && v.empty());
++    CHECK(!strata::core::kv_pool_eviction_plan(0, 0, 60, lanes, v) && v.empty());
++    CHECK(strata::core::kv_pool_eviction_plan(3, 0, 53, lanes, v) && v.size() == 5);
++}
++
++}  // namespace
++
++int main() {
++    chunk_map_basics();
++    chunk_map_random_walk();
++    host_pools_mapping();
++    eviction_plan();
++    if (failures != 0) {
++        std::fprintf(stderr, "%d check(s) failed\n", failures);
++        return 1;
++    }
++    std::puts("kv_chunks_test: ok");
++    return 0;
++}

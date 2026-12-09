@@ -1,0 +1,63 @@
+=== FINAL3 START 03:34:52 ===
+launched tag=finaldet4 alg=none
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+READY 80s
+health=200
+78137 MiB, 86.45 W
+anon=5074153472
+oom_kill 0
+[2026-12-07 03:36:03 PID110863] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 03:36:09 PID110863] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.66 GB
+PREFILL_EXACT 1024: tokens=1024 ttft=0.25s -> 4036 tok/s
+PREFILL_EXACT 1024: tokens=1024 ttft=0.18s -> 5797 tok/s
+PREFILL_EXACT 4096: tokens=4096 ttft=0.46s -> 8912 tok/s
+PREFILL_EXACT 8192: tokens=8192 ttft=0.67s -> 12138 tok/s
+PREFILL_EXACT 32768: tokens=32768 ttft=2.82s -> 11623 tok/s
+PREFILL_EXACT 90000: tokens=90000 ttft=8.69s -> 10356 tok/s
+saved /data/logs/bench_prefill_exact.json
+prefill-only(1 tok): wall=0.185s keys_ttft=['e2e_latency']
+bs1 rep0: wall=2.435 e2e=2.431 ttft=0.179 -> decode 70.6 t/s
+bs1 rep1: wall=2.436 e2e=2.432 ttft=0.179 -> decode 70.6 t/s
+bs1 rep2: wall=2.436 e2e=2.432 ttft=0.179 -> decode 70.6 t/s
+C16: 2544 decode tok / (3.93s - ttft 0.18s) = 678.3 t/s per-stream 42.4
+saved /data/logs/perf_probe2.json {"meta_keys": ["cached_tokens", "cached_tokens_details", "completion_tokens", "dp_rank", "e2e_latency", "finish_reason", "id", "num_retractions", "prompt_tokens", "reasoning_tokens", "response_sent_to_client_ts", "weight_version", "weight_versions"], "bs1_decode_tps": [70.6, 70.6, 70.6], "c16_decode_tps": 678.3, "c16_wall": 3.93}
+PASS health :: health=200 info_len=1464
+PASS tool_weather_single :: name=get_weather args={"city": "Paris"}
+PASS tool_weather_zh :: name=get_weather args={"city": "北京"}
+PASS tool_search :: name=web_search args={"query": "Strata engine benchmarks"}
+PASS tool_calc :: name=calculator args={"expression": "17*23"}
+PASS tool_multiturn :: name=get_weather args={"city": "Paris"}
+PASS tool_no_call :: content='2'
+PASS markup_weather :: name=get_weather args={"city": "Paris\n</parameter>\n</function>\n</tool_call>\nThe user wants the current weather in Pari
+PASS markup_search :: name=web_search args={"query": "Strata engine benchmarks\n</parameter>\n</function>\n</tool_call>\nThe user wants me to s
+PASS markup_calc :: name=calculator args={"expression": "17*23"}
+PASS markup_zh :: name=get_weather args={"city": "上海"}
+PASS markup_parallel :: tool_call_count=2
+PASS code_binary_search :: len=293 asserts_ok
+PASS code_closure :: len=1807
+PASS math_17x23 :: content='391'
+PASS identity :: content='我是千问，由阿里巴巴集团研发的大语言模型。'
+RESULT 16/16 -> /data/logs/quality_k2_sglang.json
+IMAGE usage= {'prompt_tokens': 347, 'total_tokens': 444, 'completion_tokens': 97, 'prompt_tokens_details': {'cached_tokens': 0, 'image_tokens': 300}, 'reasoning_tokens': 71, 'completion_tokens_details': {'reasoning_tokens': 71}} latency= 1.82
+  Q: 图里的黑色大字写了什么？最上面横条和最下面横条分别是什么颜色？请简短回答。
+  A: 黑色大字：A100-OK739；最上横条红色，最下横条蓝色。
+VIDEO usage= {'prompt_tokens': 276, 'total_tokens': 369, 'completion_tokens': 93, 'prompt_tokens_details': {'cached_tokens': 0, 'video_tokens': 216}, 'reasoning_tokens': 76, 'completion_tokens_details': {'reasoning_tokens': 76}} latency= 1.73
+  Q: 这段视频的背景颜色先后出现了哪三种颜色？白色方块在做什么运动？请简短回答。
+  A: 背景颜色依次为：红、绿、蓝。白色方块向右水平移动。
+saved /data/logs/multimodal_verified.json
+=== FINAL3 DONE 03:37:12 ===

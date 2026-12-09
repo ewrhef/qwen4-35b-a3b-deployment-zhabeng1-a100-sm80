@@ -1,0 +1,51 @@
+# 相对 BUNDLE_A100_Qwen4_20261207.tar.gz 的逐文件差异
+
+BUNDLE 共 570 files / 21 MB，存放的是 configs/docs/kernel/logs/patches/scripts/workbench 产物，不是已安装的 `/opt` 树。
+因此本包 payload 的 33 个目标文件在 BUNDLE 中大多没有同绝对路径；BUNDLE 里只有 `scripts/qwen4_loopus_port.py`、`scripts/k2r.sh`、`configs/configs/triton_3_8_0/*.json` 等前序副本。
+下面每个文件都是当前 pod 实际运行版本，sha256 与 pod 对拍为 0 mismatch。
+
+| # | 目标绝对路径 | 类别 | sha256 | 相对 BUNDLE |
+|---|---|---|---|---|
+| 1 | `/opt/qwen4_sm80_ops_v4.so` | kernel/v4-hc-bf16 | `9aef1d858981ed473443b77ca418643a4574de17bc29cf3062558c73c5191c83` | BUNDLE 只有 `kernel/moe_dp4a.so` 等前序产物；本文件是终版 v4/v6 库 |
+| 2 | `/opt/qwen4_sm80_ops_v6.so` | kernel/v6 | `59de521ebb6c4676ef94ebc216348f0d2138c4ccff4919df0f508033d4dece06` | BUNDLE 只有 `kernel/moe_dp4a.so` 等前序产物；本文件是终版 v4/v6 库 |
+| 3 | `/opt/sglang-venv/lib/python3.11/site-packages/flashinfer/data/include/flashinfer/sampling.cuh` | build-patch | `3f1ceae67f661b28e014e8f7cc207fc755d85b9d3bf1550be44300e42fe7f4e2` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 4 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/kernels/ops/gemm/hc_mix.py` | sglang-source | `7a6b4c65e8e979e9aa4d6956441f61c972d2e0f27502b1ed739d685fd09110b6` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 5 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/arg_groups/kv_cache_hook.py` | sglang-source | `69d80d584e0f7d8c75a96af389ab4291343ae74a5128a54bbc1758da34eb7300` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 6 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qsa/kernel.py` | sglang-source | `80175fec374f6eee1209be299a453b4f4a3e484fcd51c37d83c1ba0332f428ec` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 7 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qsa/qsa_indexer.py` | sglang-source | `0b22ebb21083b7dd5d6ae9cb233ffc676887fa9dffb88eedfaea0571f6724a94` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 8 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/qwen_sparse_attn_backend.py` | sglang-source | `d0bec637058160d0f22d4fe707751109fbb9532076e512a5f570960e2be5d415` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 9 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/hyperconnection.py` | sglang-source | `06eef2f17a7e55e14052f17812740c44d86e792b45495f46020d0a127e37f6e4` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 10 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=1024,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True.json` | moe-config | `0dc2315dcf42b605624628b1d9025345b481ffdbdc7ba7192f577116006400ae` | BUNDLE 有同名 JSON 于 `configs/configs/...`；本文件是 venv 实际 tuned 副本 |
+| 11 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=1024,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True_down.json` | moe-config | `0dc2315dcf42b605624628b1d9025345b481ffdbdc7ba7192f577116006400ae` | BUNDLE 有同名 JSON 于 `configs/configs/...`；本文件是 venv 实际 tuned 副本 |
+| 12 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=2048,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True.json` | moe-config | `0dc2315dcf42b605624628b1d9025345b481ffdbdc7ba7192f577116006400ae` | BUNDLE 有同名 JSON 于 `configs/configs/...`；本文件是 venv 实际 tuned 副本 |
+| 13 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=2048,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True_down.json` | moe-config | `0dc2315dcf42b605624628b1d9025345b481ffdbdc7ba7192f577116006400ae` | BUNDLE 有同名 JSON 于 `configs/configs/...`；本文件是 venv 实际 tuned 副本 |
+| 14 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=512,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True.json` | moe-config | `6f6d70973da1627f3080d9ce7fe2d7b394cb0881f5bfcb7a0b981b56e931df00` | BUNDLE 有同名 JSON 于 `configs/configs/...`；本文件是 venv 实际 tuned 副本 |
+| 15 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=512,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True_down.json` | moe-config | `6f6d70973da1627f3080d9ce7fe2d7b394cb0881f5bfcb7a0b981b56e931df00` | BUNDLE 有同名 JSON 于 `configs/configs/...`；本文件是 venv 实际 tuned 副本 |
+| 16 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe_triton_config.py` | sglang-source | `fd0044df0d7295d5d2e55c989dd45d4ef18e6583649634fadff12c0ffa2b21f8` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 17 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/quantization/w8a8_int8.py` | sglang-source | `d1f179305b16a10b4a9597891e0a3e15c16a0616d7e447e4916685f26dab9d7d` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 18 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner.py` | sglang-source | `03c0dcf1f1d0c63d4d9191308c9226dd68b0bad5bc8e94e8e4548f45893cbc97` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 19 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_fast_int8.py` | sglang-source | `41bb66d394731ccbc42c889f0f57a449d96f1b03e4cf51202c3f30d3764f39d0` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 20 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_loopus_port.py` | sglang-source | `f7a48fa0ae765d5fdb256c776d03144e613131ae5ebd7b058761af8eabc995f6` | BUNDLE 有 `scripts/qwen4_loopus_port.py` 前序副本；本文件是 INT8 LoRA merge 版，内容不同 |
+| 21 | `/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/speculative/eagle_worker_v2.py` | sglang-source | `d70f9f7f3fba5567ff1e2c8f65d38a83e9eebbd47883acb8784c901b2584ed72` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 22 | `/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py` | build-patch | `835cc0681ac5602639a7203ca90047a25f7b71877211b6ab4821bb7cbd3eb297` | BUNDLE 无完整 SGLang venv 源文件；只有 `.diff` 片段，本文件为实际部署完整文件 |
+| 23 | `/opt/sglang_a100/perf_probe_v6.py` | tests | `460eab1a608d7ad97f00b73eedef39664db5b76b299e337af8e969e899ed0025` | BUNDLE 无同绝对路径；本轮新增/修改 |
+| 24 | `/opt/sglang_a100/qwen4_sm80_ops_v4.cu` | kernel/v4-hc-bf16 | `a6d6a52e88dcc890090c5d1e216d9bb0271855ba811d7b2e4404e4e62e99a988` | BUNDLE 只有 `kernel/moe_dp4a.so` 等前序产物；本文件是终版 v4/v6 库 |
+| 25 | `/opt/sglang_a100/qwen4_sm80_ops_v6.cu` | kernel/v6 | `aa2ebff9cb07b6c24ac5a6f919f3a77300ada4b3492345514f08586cdddf956e` | BUNDLE 只有 `kernel/moe_dp4a.so` 等前序产物；本文件是终版 v4/v6 库 |
+| 26 | `/opt/sglang_a100/run_quality_16.py` | tests | `44a41a8f240b8bc4201ab8268842918ed17294d90e377b7d30ba6050f26d33d0` | BUNDLE 无同绝对路径；本轮新增/修改 |
+| 27 | `/opt/sglang_a100/serve_mtp_1m.sh` | scripts | `6b7e86e0ac3cae4b877f855882af73bfa87005c95044144d8ab1531b1ac6ee56` | BUNDLE 无同绝对路径；启动脚本为本轮新增/修改 |
+| 28 | `/opt/sglang_a100/serve_v6_dflash.sh` | scripts | `53a7090daca0797b769994120c5eda332cc9124b39e545de2fa4eda5054b4482` | BUNDLE 无同绝对路径；本轮新增/修改 |
+| 29 | `/opt/sglang_a100/serve_v6_dflash4.sh` | scripts | `8634e15e5f9f09b8c09469c442f168abc0477c0aa32958a9cf18ff4b39f32097` | BUNDLE 无同绝对路径；本轮新增/修改 |
+| 30 | `/opt/sglang_a100/serve_v6_fp4.sh` | scripts | `339f203b0017574b694b9b073edca329e939a68756663ad01d28b115534b5158` | BUNDLE 无同绝对路径；启动脚本为本轮新增/修改 |
+| 31 | `/opt/sglang_a100/serve_v6_fp4_new.sh` | scripts | `333d8e908583cf2688872c683df9b852f79f77524540af52ed45361d4849accf` | BUNDLE 无同绝对路径；启动脚本为本轮新增/修改 |
+| 32 | `/opt/sglang_a100/serve_v6_fp8.sh` | scripts | `780636f5a75e00021b39b46e3183e8fbc5e9d297a8048221bfd35c312d952b98` | BUNDLE 无同绝对路径；启动脚本为本轮新增/修改 |
+| 33 | `/opt/sglang_a100/test_v6_kernels.py` | tests | `65b3dfcd0d96df084ed4503ac0c3a890076cd61c0f44af1a7966ff286dde25eb` | BUNDLE 无同绝对路径；本轮新增/修改 |
+
+## 基线未改动、故意不放进 payload 的文件
+
+- `/opt/sglang_a100/k2r.sh`：sha256 `54b5269ed92943abd02c23d810a15db50260920183d44d50dd6511729f9f65f5`，与 BUNDLE `scripts/k2r.sh` 完全一致；放 `reference/k2r.sh` 供核对，不覆盖。
+- 模型权重 `/opt/models/qwen4-int8-loop2`、SGLang 原版源码树、FA2 wheel 不包含。
+
+## 旧 DELTA_V6 漏项
+
+- 旧包漏 `qwen4_sm80_ops_v4.so/.cu`、`qwen4_loopus_port.py`、`eagle_worker_v2.py`、`model_runner.py`、qsa/kernel.py、qsa_indexer.py、fused_moe_triton_config.py、6 个 JSON、torch cpp_extension.py、flashinfer sampling.cuh、serve_mtp_1m.sh、serve_v6_fp4.sh。
+- 旧包把 `flash_attn/__init__.py` 当 payload，会覆盖真 FA2；本包只放 `reference/flash_attn_sdpa_shim.py`，不覆盖。

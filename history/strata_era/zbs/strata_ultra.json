@@ -1,0 +1,15 @@
+{
+  "exe": "/opt/strata/strata-q4-lite",
+  "arch": "qwen4exp_q4_lite",
+  "model_name": "qwen4-35b-a3b-ultra",
+  "tokenizer": "/opt/models/qwen4-q4/pack-trunk40/tokenizer",
+  "cwd": "/opt/strata",
+  "qwen4_mtp": "/opt/models/qwen4-strata/Qwen4-35B-A3B-MTP.strata",
+  "qwen4_mtp_mode": "on",
+  "args": [
+    "--model", "/opt/models/qwen4-strata/Qwen4-35B-A3B-Ultra.strata",
+    "--ple-gguf", "/opt/models/qwen4-strata/Qwen4-35B-A3B-PLE-Q4.gguf",
+    "--max-ctx", "524288",
+    "--kv", "int8"
+  ]
+}

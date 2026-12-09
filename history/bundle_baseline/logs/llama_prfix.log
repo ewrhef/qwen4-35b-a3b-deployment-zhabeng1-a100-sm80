@@ -1,0 +1,61 @@
+0.00.055.449 I srv  llama_server: initializing ...
+0.00.055.455 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.055.556 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.068.345 I srv    load_model: loading model '/opt/models/qwen4-q5/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf'
+0.00.817.683 W model has unused tensor blk.40.hc_attn_norm.weight (size = 32768 bytes) -- ignoring
+0.00.817.691 W model has unused tensor blk.40.hc_attn_up.weight (size = 1720320 bytes) -- ignoring
+0.00.817.695 W model has unused tensor blk.40.hc_attn_down_inject.weight (size = 1747200 bytes) -- ignoring
+0.00.817.704 W model has unused tensor blk.40.hc_ffn_norm.weight (size = 32768 bytes) -- ignoring
+0.00.817.708 W model has unused tensor blk.40.hc_ffn_up.weight (size = 1720320 bytes) -- ignoring
+0.00.817.711 W model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 1747200 bytes) -- ignoring
+0.00.817.726 W model has unused tensor blk.40.attn_q.weight (size = 13762560 bytes) -- ignoring
+0.00.817.729 W model has unused tensor blk.40.attn_k.weight (size = 860160 bytes) -- ignoring
+0.00.817.733 W model has unused tensor blk.40.attn_v.weight (size = 860160 bytes) -- ignoring
+0.00.817.743 W model has unused tensor blk.40.attn_output.weight (size = 6881280 bytes) -- ignoring
+0.00.817.747 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.817.750 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.817.754 W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+0.00.817.758 W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+0.00.817.761 W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+0.00.817.765 W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+0.00.817.768 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.00.817.772 W model has unused tensor blk.40.ffn_down_exps.weight (size = 220200960 bytes) -- ignoring
+0.00.817.778 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 220200960 bytes) -- ignoring
+0.00.817.782 W model has unused tensor blk.40.ffn_up_exps.weight (size = 220200960 bytes) -- ignoring
+0.00.817.785 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.00.817.789 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 860160 bytes) -- ignoring
+0.00.817.792 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 860160 bytes) -- ignoring
+0.00.817.796 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 860160 bytes) -- ignoring
+0.00.817.800 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 6881280 bytes) -- ignoring
+0.00.817.804 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.817.808 W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+0.00.817.812 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+0.00.817.815 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1720320 bytes) -- ignoring
+0.00.817.819 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1720320 bytes) -- ignoring
+0.32.300.923 I cmn          init: llama threadpool init, n_threads = 16
+0.32.444.974 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.32.444.977 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.32.444.978 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.33.082.208 I srv    load_model: loaded multimodal model, '/opt/models/qwen4-q5/mmproj-BF16.gguf'
+0.33.156.392 I srv    load_model: initializing, n_slots = 16, n_ctx_slot = 1048576, kv_unified = 'true'
+0.33.173.619 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.33.173.673 I srv  server_run_i: model loaded
+<IP> I srv  server_on_li: listening on http://127.0.0.1:8000
+0.35.071.636 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.35.071.770 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.38.748.077 I slot print_timing: id  0 | task 0 | n_gen =    220, tg =  72.81 t/s, tg_3s =  73.14 t/s
+0.41.756.343 I slot print_timing: id  0 | task 0 | n_gen =    434, tg =  71.97 t/s, tg_3s =  71.14 t/s
+0.44.759.467 I slot print_timing: id  0 | task 0 | n_gen =    654, tg =  72.40 t/s, tg_3s =  73.26 t/s
+0.47.772.411 I slot print_timing: id  0 | task 0 | n_gen =    883, tg =  73.30 t/s, tg_3s =  76.01 t/s
+0.50.772.459 I slot print_timing: id  0 | task 0 | n_gen =   1123, tg =  74.64 t/s, tg_3s =  80.00 t/s
+0.53.772.569 I slot print_timing: id  0 | task 0 | n_gen =   1367, tg =  75.75 t/s, tg_3s =  81.33 t/s
+0.56.775.397 I slot print_timing: id  0 | task 0 | n_gen =   1616, tg =  76.78 t/s, tg_3s =  82.92 t/s
+0.59.787.094 I slot print_timing: id  0 | task 0 | n_gen =   1869, tg =  77.68 t/s, tg_3s =  84.01 t/s
+1.01.355.598 I slot print_timing: id  0 | task 0 | prompt eval time =     668.28 ms /    61 tokens (   10.96 ms per token,    91.28 tokens per second)
+1.01.355.604 I slot print_timing: id  0 | task 0 |        eval time =   25615.51 ms /  2000 tokens (   12.81 ms per token,    78.04 tokens per second)
+1.01.355.605 I slot print_timing: id  0 | task 0 |       total time =   26283.79 ms /  2061 tokens
+1.01.355.606 I slot print_timing: id  0 | task 0 |    graphs reused =       1983
+1.01.355.607 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.01.355.671 I slot      release: id  0 | task 0 | stop processing: n_tokens = 2060, truncated = 0
+1.14.590.243 I srv    operator(): operator(): cleaning up before exit...

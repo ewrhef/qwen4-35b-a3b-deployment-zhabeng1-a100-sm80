@@ -1,0 +1,59 @@
+# secrets / credentials
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+*_token
+*token*.txt
+!scripts/check_secrets.py
+
+# model weights & binaries
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.bin
+*.onnx
+*.so
+*.dylib
+*.dll
+*.exe
+*.whl
+*.pyc
+__pycache__/
+*.o
+*.a
+
+# archives / data
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.gz
+*.zst
+*.zstd
+*.db
+*.sqlite
+*.db-wal
+*.db-shm
+*.npy
+*.npz
+
+# logs that may contain live data
+*.trace.json.gz
+process/environ.txt
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local
+_work/
+.tools/

@@ -1,0 +1,33 @@
+=== FINALDET START 01:18:40 ===
+--- cold start A 01:18:40 ---
+launched tag=finaldetA alg=none
+READY 80s
+health=200
+77574 MiB, 86.18 W
+anon=4891566080
+oom_kill 0
+[2026-12-07 01:19:54 PID91582] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 01:20:00 PID91582] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.73 GB
+[2026-12-07 01:19:54 PID91582] Mamba Cache is allocated. max_mamba_cache_size: 80, conv_state size: 0.16GB, ssm_state size: 3.32GB 
+[2026-12-07 01:19:54 PID91582] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 01:20:00 PID91582] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.73 GB
+written /data/logs/det_FDA.json {'n500': 455, 'n1990': 1797}
+--- dump done A 01:20:13 ---
+--- cold start B 01:20:13 ---
+launched tag=finaldetB alg=none
+READY 80s
+health=200
+77574 MiB, 86.72 W
+anon=4890169344
+oom_kill 0
+[2026-12-07 01:21:30 PID92251] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 01:21:36 PID92251] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.73 GB
+[2026-12-07 01:21:29 PID92251] Mamba Cache is allocated. max_mamba_cache_size: 80, conv_state size: 0.16GB, ssm_state size: 3.32GB 
+[2026-12-07 01:21:30 PID92251] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 01:21:36 PID92251] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.73 GB
+written /data/logs/det_FDB.json {'n500': 455, 'n1990': 1797}
+--- dump done B 01:21:46 ---
+n1990 ptok=1797 ids_equal=True max|dlogp|=0 first_diff=None ntok=48/48
+n500 ptok=455 ids_equal=True max|dlogp|=0 first_diff=None ntok=48/48
+BITWISE_IDENTICAL: True
+=== FINALDET DONE 01:21:47 service=finaldetB ===

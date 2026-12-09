@@ -1,0 +1,1113 @@
+Warning: Permanently added '<GATEWAY_HOST>' (ED25519) to the list of known hosts.
+########## RECON CALL A: services / processes / units ##########
+### remote date: Mon Dec  7 13:23:13 UTC 2026
+Linux <POD_HOSTNAME>-node-0-0 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+--- /etc/os-release ---
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+
+===== [A1] ss -ltnp filtered :30000/:8080/:18080 =====
+$ ss -ltnp | grep -E ":30000|:8080|:18080"
+(grep exit=1)
+
+===== [A1b] full listening tcp sockets (head -40) =====
+bash: line 11: ss: command not found
+
+===== [A2] SGLang health on 127.0.0.1:30000 =====
+$ curl -s -m 10 -o /dev/null -w "%{http_code}" http://127.0.0.1:30000/health
+bash: line 7: ss: command not found
+HTTP=200 time=1.001117s
+--- health body (head -c 1000) ---
+
+
+===== [A3] SGLang /v1/models (upstream real model id) =====
+$ curl -s -m 15 http://127.0.0.1:30000/v1/models
+{"object":"list","data":[{"id":"/opt/models/qwen4-int8-loop2","object":"model","created":1796649795,"owned_by":"sglang","root":"/opt/models/qwen4-int8-loop2","parent":null,"max_model_len":1048576}]}
+
+===== [A4] port 8080 probe =====
+$ curl -s -m 5 -i http://127.0.0.1:8080/ (head -40)
+(curl exit=0)
+$ curl -s -m 5 -o /dev/null -w HTTP=%{http_code} http://127.0.0.1:8080/
+HTTP=000 time=0.000140s
+
+===== [A4b] port 18080 probe (expected empty) =====
+HTTP=000 time=0.000148s
+
+===== [A5] processes: skystar|qapi|cloudflared|sglang|python -m =====
+$ ps -eo pid,etime,cmd | grep -Ei "skystar|qapi|cloudflared|sglang|python -m" | grep -v grep
+   1424  1-09:46:27 tail -f /tmp/cloudflared.log
+   1425  1-09:46:27 cloudflared tunnel --protocol http2 run --token <REDACTED>
+ 179846       11:00 /opt/sglang-venv/bin/python -m sglang.launch_server --model-path /opt/models/qwen4-int8-loop2 --trust-remote-code --host 127.0.0.1 --port 30000 --context-length 1048576 --mem-fraction-static 0.96 --kv-cache-dtype fp4_mx_block16 --no-ple-offload-embedding --disable-shared-experts-fusion --disable-prefill-cuda-graph --enable-multimodal --cuda-graph-max-bs-decode 16 --chunked-prefill-size 16384 --max-prefill-tokens 16384 --max-running-requests 16 --model-loader-extra-config {"enable_multithread_load": false} --reasoning-parser qwen3 --tool-call-parser qwen3_coder --speculative-algorithm NEXTN --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --attention-backend triton --enable-deterministic-inference --mamba-ssm-dtype bfloat16 --max-mamba-cache-size 24 --max-total-tokens 1048576 --enable-linear-replayssm-spec --linear-replayssm-cache-len 16 --disable-radix-cache --speculative-attention-mode decode --enable-metrics --enable-mfu-metrics
+ 179986       10:50 /opt/sglang-venv/bin/python -c from multiprocessing.resource_tracker import main;main(20)
+ 179987       10:50 sglang::scheduler
+ 179988       10:50 sglang::detokenizer
+ 180346       09:38 /opt/sglang-venv/bin/python /opt/sglang-venv/lib/python3.11/site-packages/torch/_inductor/compile_worker/__main__.py --pickler=torch._inductor.compile_worker.subproc_pool.SubprocPickler --kind=fork --workers=32 --parent=179987 --read-fd=105 --write-fd=108 --torch-key=b8GjxJPotQgQJ1ltbiDWXzFco3Y0klK/qzAfb+/QsEA=
+(grep exit=0)
+
+===== [A6] systemctl list-units --all (matched) =====
+(grep exit=1)
+
+===== [A7] systemctl list-unit-files (matched) =====
+(grep exit=1)
+
+===== [A8] systemctl cat for matched unit files =====
+matched unit files: <none>
+
+===== [A9] /etc/supervisor/conf.d =====
+ls: cannot access '/etc/supervisor/conf.d/': No such file or directory
+########## END CALL A ##########
+Warning: Permanently added '<GATEWAY_HOST>' (ED25519) to the list of known hosts.
+########## RECON CALL B: traces / toolchain / tunnel ##########
+
+===== [B0] socket tools fallback (ss missing) =====
+$ which netstat lsof ss
+$ netstat -ltnp | grep ...
+(netstat grep exit=1)
+--- python parse /proc/net/tcp{,6} for 30000/8080/18080 ---
+LISTEN port=30000 addr=0100007F:7530 inode=146902449
+  pid=179846 port=30000 cmd=/opt/sglang-venv/bin/python -m sglang.launch_server --model-path /opt/models/qwen4-int8-loop2 --trust-remote-code --host 127.0.0.1 --port 30000 --context-length 1048576 --mem-fraction-static 0.96 --kv-cache-dtype fp4_mx_
+
+===== [B1] ls -la /opt (head -50) =====
+total 147464
+drwxr-xr-x  1 root root      4096 Dec  7 11:15 .
+drwxr-xr-x  1 root root       172 Dec  6 03:36 ..
+drwxr-xr-x 24 root root      4096 Aug  7 03:49 Open-Assistant
+drwxr-xr-x  1 root root      4096 Dec  7 03:16 conda
+-rwx--x--x  1 root root       858 Dec  6 06:35 dl_engine.sh
+drwxr-xr-x  2 root root        75 Dec  6 06:44 eng
+-rwxr-xr-x  1 root root         0 Dec  6 15:25 fetch_all.sh
+-rwx--x--x  1 root root      1036 Dec  6 06:29 fetch_strata.sh
+-rw-r--r--  1 root root 147355424 Dec  6 06:33 loop.safetensors.part
+drwxr-xr-x 10 root root      4096 Dec  6 17:13 models
+-rwxr-xr-x  1 root root     54584 Dec  7 01:01 moe_dp4a.so
+drwxr-xr-x  1 root root        36 Jan 25  2025 nvidia
+-rwxr-xr-x  1 root root    107952 Dec  7 03:27 qwen4_sm80_ops.so
+-rwxr-xr-x  1 root root    178040 Dec  7 05:51 qwen4_sm80_ops_v3.so
+-rwxr-xr-x  1 root root    364168 Dec  7 08:59 qwen4_sm80_ops_v4.so
+-rwxr-xr-x  1 root root    364168 Dec  7 08:52 qwen4_sm80_ops_v4_test.so
+-rwxr-xr-x  1 root root    223672 Dec  7 11:15 qwen4_sm80_ops_v5.so
+drwxr-xr-x  4 root root        45 Dec  6 03:42 sglang-loopus
+drwxr-xr-x  6 root root       115 Dec  6 03:40 sglang-venv
+drwx------  4 root root      8192 Dec  7 13:12 sglang_a100
+-rw-r--r--  1 root root   2306048 Dec  6 06:30 strata-q4lite.tar.gz
+drwxr-xr-x  2 root root         6 Dec  6 03:39 tmp
+drwxr-xr-x  1 root root        44 Aug  7 03:54 training
+
+===== [B1b] ls -la /data (head -40) =====
+total 39523
+drwxrwxrwx  8 root root     4096 Dec  5 04:48 .
+drwxr-xr-x  1 root root      172 Dec  6 03:36 ..
+-rw-r--r--  1 root root        0 Nov 13 06:06 .mlstorage_keep
+-rw-------  1 root root       38 Dec  4 04:21 .ssh_root_pw
+-rw-r--r--  1 root root     6667 Dec  4 04:40 a100_tunnel.log
+-rw-------  1 root root      240 Dec  4 04:39 a100_tunnel.token
+drwxr-xr-x  3 root root     4096 Dec  4 05:35 bin
+drwxr-xr-x  4 root root     4096 Dec  4 08:48 cf
+-rwxr-xr-x  1 root root 40420102 Dec  4 04:20 cloudflared
+drwxr-xr-x 18 root root     4096 Dec  7 13:04 control
+-rw-------  1 root root      241 Dec  4 04:44 control.token
+-rw-r--r--  1 root root     7245 Dec  4 04:39 control_tunnel_test.log
+drwxr-xr-x  4 root root     4096 Dec  5 04:48 cuda-toolkit
+drwxr-xr-x  5 root root     4096 Dec  7 13:19 logs
+-rw-------  1 root root     2243 Dec  4 04:44 nxec.py
+-rw-r--r--  1 root root     2621 Dec  4 04:21 start_ssh.sh
+drwxr-xr-x  3 root root     4096 Dec  5 04:36 tools
+
+===== [B2] ls /opt/qapi* /opt/skystar* /data/qapi* =====
+ls: cannot access '/opt/qapi*': No such file or directory
+ls: cannot access '/opt/skystar*': No such file or directory
+ls: cannot access '/data/qapi*': No such file or directory
+
+===== [B3] find /opt /root /data -maxdepth 3 qapi|skystar =====
+/data/control/post_recover_20261206/QAPI_SHA.txt
+/data/control/post_recover_20261206/qapi_zh.new
+/data/control/post_recover_20261206/start_qapi.sh
+/data/control/pre_goal_20261205/qapi_readyz.json
+/data/control/pre_goal_20261205/qapi_zh.new
+/data/control/pre_maxtok_20261206/qapi_cmdline_old.txt
+/data/logs/cf_qapi_h2.log
+/data/logs/cf_qapi_quic.log
+/data/logs/qapi.log
+/data/logs/qapi_alt.log
+/data/tools/strata_kit/qapi_tunnel_supervise.sh
+(find exit=0)
+
+===== [B3b] targeted binary/which checks =====
+-rwxr-xr-x 1 root root 40420102 Dec  6 03:36 cloudflared
+/data/control/BUNDLE_A100_Qwen4/logs/qapi.log
+/data/control/BUNDLE_A100_Qwen4/logs/qapi_alt.log
+/data/control/post_recover_20261206/QAPI_SHA.txt
+/data/control/post_recover_20261206/qapi_zh.new
+/data/control/pre_goal_20261205/qapi_readyz.json
+/data/control/pre_goal_20261205/qapi_zh.new
+/data/control/pre_maxtok_20261206/qapi_cmdline_old.txt
+/data/logs/qapi.log
+/data/logs/qapi_alt.log
+/data/tools/strata_kit/qapi_tunnel_supervise.sh
+
+===== [B3c] /opt/models listing (head) =====
+total 32
+drwxr-xr-x 10 root root 4096 Dec  6 17:13 .
+drwxr-xr-x  1 root root 4096 Dec  7 11:15 ..
+drwxr-xr-x  2 root root 4096 Dec  6 04:09 qwen4-int8-loop
+drwxr-xr-x  2 root root 4096 Dec  6 05:14 qwen4-int8-loop1
+drwxr-xr-x  2 root root 4096 Dec  7 02:19 qwen4-int8-loop2
+drwxr-xr-x  2 root root 4096 Dec  6 17:15 qwen4-int8-loop2-d8
+drwxr-xr-x  2 root root 4096 Dec  6 04:41 qwen4-int8-loop3
+drwxr-xr-x  4 root root 4096 Dec  6 04:00 qwen4-int8-w8a8
+drwxr-xr-x  4 root root   75 Dec  6 06:41 qwen4-q4
+drwxr-xr-x  5 root root   66 Dec  6 06:15 qwen4-sgl
+
+===== [B4] /opt/qapi.token existence/stat ONLY (no content) =====
+ls: cannot access '/opt/qapi.token': No such file or directory
+stat: cannot statx '/opt/qapi.token': No such file or directory
+
+===== [B5] cloudflared config dirs (names/sizes only for creds) =====
+$ ls -la /root/.cloudflared
+ls: cannot access '/root/.cloudflared': No such file or directory
+$ ls -la /etc/cloudflared
+ls: cannot access '/etc/cloudflared': No such file or directory
+--- file inventory under both dirs (name/size/mode) ---
+
+===== [B6] toolchain: go / cloudflared =====
+$ which go; go version
+bash: line 82: go: command not found
+$ ls -la /usr/local/go/bin
+ls: cannot access '/usr/local/go/bin': No such file or directory
+$ go env GOPATH GOMODCACHE
+bash: line 86: go: command not found
+$ which cloudflared; cloudflared --version
+/usr/local/bin/cloudflared
+cloudflared version 2026.12.0 (built 2026-12-03-14:52 UTC)
+
+===== [B7] pod egress to Go proxies (read-only GET) =====
+proxy.golang.org HTTP=000 time=10.001525s
+goproxy.cn HTTP=200 time=0.592599s
+
+===== [B8] cloudflared tunnel list (read-only) =====
+2026-12-07T13:25:02Z ERR Cannot determine default origin certificate path. No file cert.pem in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]. You need to specify the origin certificate path by specifying the origincert option in the configuration file, or set TUNNEL_ORIGIN_CERT environment variable originCertPath=
+Error locating origin cert: client didn't specify origincert path
+(exit=0)
+
+===== [B9] systemctl status cloudflared (expect no unit) =====
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+
+===== [B10] cloudflared config.yml contents (token masked) =====
+absent: /root/.cloudflared/config.yml
+absent: /etc/cloudflared/config.yml
+--- grep 18080/8080/ingress in cloudflared dirs ---
+
+===== [B11] running cloudflared process tree + log tail =====
+    PID    PPID USER         ELAPSED CMD
+   1424      68 root      1-09:48:13 tail -f /tmp/cloudflared.log
+   1425    1423 root      1-09:48:13 cloudflared tunnel --protocol http2 run --token <REDACTED>
+--- parent chain of 1425 ---
+ppid=1423
+    PID    PPID USER         ELAPSED CMD
+   1423      68 root      1-09:48:13 bash /code/workspace/start_ssh.sh
+--- /tmp/cloudflared.log stat + tail -30 ---
+-rw-r--r-- 1 root root 7928 Dec  7 10:01 /tmp/cloudflared.log
+2026-12-06T03:36:53Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=67b74e23-43df-432e-b243-bf2d23e41006 status=pass target=region1.v2.argotunnel.com
+2026-12-06T03:36:53Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=67b74e23-43df-432e-b243-bf2d23e41006 status=pass target=region2.v2.argotunnel.com
+2026-12-06T03:36:53Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=67b74e23-43df-432e-b243-bf2d23e41006 status=pass target=region1.v2.argotunnel.com
+2026-12-06T03:36:53Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=67b74e23-43df-432e-b243-bf2d23e41006 status=pass target=region2.v2.argotunnel.com
+2026-12-06T03:36:53Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=67b74e23-43df-432e-b243-bf2d23e41006 status=pass target=region1.v2.argotunnel.com
+2026-12-06T03:36:53Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=67b74e23-43df-432e-b243-bf2d23e41006 status=pass target=region2.v2.argotunnel.com
+2026-12-06T03:36:53Z INF precheck component="Cloudflare API" details="API is reachable" run_id=67b74e23-43df-432e-b243-bf2d23e41006 status=pass target=api.cloudflare.com:443
+2026-12-06T03:36:53Z INF precheck complete hard_fail=false run_id=67b74e23-43df-432e-b243-bf2d23e41006 suggested_protocol=http2
+2026-12-06T03:36:53Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+2026-12-06T15:12:35Z INF Lost connection with the edge connIndex=3
+2026-12-06T15:12:35Z WRN Serve tunnel error error="connection with edge closed" connIndex=3 event=0 ip=<IP>
+2026-12-06T15:12:35Z INF Retrying connection in up to 2s connIndex=3 event=0 ip=<IP>
+2026-12-06T15:12:35Z ERR failed to serve incoming request error="Error shutting down control stream: context canceled"
+2026-12-06T15:12:36Z WRN Connection terminated error="connection with edge closed" connIndex=3
+2026-12-06T15:12:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+2026-12-06T15:12:56Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+2026-12-07T03:13:51Z INF Lost connection with the edge connIndex=3
+2026-12-07T03:13:51Z ERR failed to serve incoming request error="Error shutting down control stream: context canceled"
+2026-12-07T03:13:51Z WRN Serve tunnel error error="connection with edge closed" connIndex=3 event=0 ip=<IP>
+2026-12-07T03:13:51Z INF Retrying connection in up to 2s connIndex=3 event=0 ip=<IP>
+2026-12-07T03:13:52Z WRN Connection terminated error="connection with edge closed" connIndex=3
+2026-12-07T03:14:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+2026-12-07T03:14:10Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+2026-12-07T10:01:25Z INF Lost connection with the edge connIndex=2
+2026-12-07T10:01:25Z WRN Serve tunnel error error="connection with edge closed" connIndex=2 event=0 ip=<IP>
+2026-12-07T10:01:25Z INF Retrying connection in up to 2s connIndex=2 event=0 ip=<IP>
+2026-12-07T10:01:25Z ERR failed to serve incoming request error="Error shutting down control stream: context canceled"
+2026-12-07T10:01:26Z WRN Connection terminated error="connection with edge closed" connIndex=2
+2026-12-07T10:01:31Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+2026-12-07T10:01:32Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=http2
+########## END CALL B ##########
+Warning: Permanently added '<GATEWAY_HOST>' (ED25519) to the list of known hosts.
+########## RECON CALL C: pod external reachability + resources ##########
+
+===== [C1] POD -> https://<GATEWAY_HOST>/v1/models =====
+$ curl -sS -m 20 -w "\nHTTP=%{http_code} time=%{time_total}\n" https://<GATEWAY_HOST>/v1/models
+error code: 1033
+
+HTTP=530 time=1.135643s
+
+===== [C2] POD -> https://<GATEWAY_HOST>/ (status only) =====
+HTTP=530 time=1.571351s
+
+===== [C3] POD DNS <GATEWAY_HOST> =====
+$ getent hosts <GATEWAY_HOST>
+2606:4700:3032::ac43:b49e <GATEWAY_HOST>
+2606:4700:3032::6815:3383 <GATEWAY_HOST>
+$ dig +short <GATEWAY_HOST>
+bash: line 15: dig: command not found
+$ python3 socket resolve fallback
+('<GATEWAY_HOST>', [], ['<IP>', '<IP>'])
+
+===== [C4] nvidia-smi GPU memory =====
+name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+NVIDIA A100-SXM4-80GB, 78423 MiB, 81920 MiB, 0 %
+--- nvidia-smi compute processes (head) ---
+pid, used_gpu_memory [MiB], process_name
+30708, 492 MiB, [Not Found]
+31052, 77918 MiB, [Not Found]
+
+===== [C5] /data/logs newest 20 =====
+total 23816
+-rw-r--r-- 1 root root   91535 Dec  7 13:23 sglang_mtp1m.log
+-rw-r--r-- 1 root root     798 Dec  7 13:20 perf_fp4.out
+-rw-r--r-- 1 root root     681 Dec  7 13:20 perf_probe2.json
+-rw-r--r-- 1 root root    1178 Dec  7 13:19 quality_fp4.out
+-rw-r--r-- 1 root root    2039 Dec  7 13:19 quality_fp4.json
+-rw-r--r-- 1 root root     767 Dec  7 13:14 fp4_boot2.out
+-rw-r--r-- 1 root root     259 Dec  7 13:10 fp4_boot.out
+-rw-r--r-- 1 root root     296 Dec  7 13:02 det_final_fp8_c2.out
+-rw-r--r-- 1 root root    5282 Dec  7 13:02 det_final_fp8_c2.json
+-rw-r--r-- 1 root root     755 Dec  7 13:02 mtp1m_final_boot2.out
+-rw-r--r-- 1 root root     296 Dec  7 12:59 det_final_fp8_c1.out
+-rw-r--r-- 1 root root    5284 Dec  7 12:59 det_final_fp8_c1.json
+-rw-r--r-- 1 root root    1300 Dec  7 12:58 quality_final_fp8pack.out
+-rw-r--r-- 1 root root    2158 Dec  7 12:58 quality_k2_sglang.json
+-rw-r--r-- 1 root root     755 Dec  7 12:58 mtp1m_final_boot.out
+-rw-r--r-- 1 root root     118 Dec  7 12:55 prefill1m_cpp8k_fp8.out
+-rw-r--r-- 1 root root      89 Dec  7 12:55 bench_prefill_exact.json
+-rw-r--r-- 1 root root     755 Dec  7 12:53 mtp1m_boot18_cpp8k.out
+-rw-r--r-- 1 root root     757 Dec  7 12:51 mtp1m_boot17_cpp16k.out
+
+===== [C6] disk / and /data =====
+Filesystem              Size  Used Avail Use% Mounted on
+overlay                 3.5T  2.2T  1.4T  63% /
+JuiceFS:discovery-prod   30G  1.7G   29G   6% /data
+
+===== [C7] memory / load =====
+               total        used        free      shared  buff/cache   available
+Mem:           1.0Ti        22Gi       831Gi        86Mi       149Gi       975Gi
+Swap:             0B          0B          0B
+ 13:25:56 up 14 days,  6:08,  0 users,  load average: 6.32, 8.30, 7.47
+########## END CALL C ##########
+########## RECON CALL D: LOCAL agent-vm external reachability ##########
+### local date: Mon Dec  7 01:26:27 PM UTC 2026
+Linux vefaas-8u4p86q1-4gzikj6fmg-dcbamg84kn3tjm3eefi0-sandbox 6.6.95.bck.4-rc6-amd64 #rc6 SMP Debian 6.6.95.bck.4-rc6 Thu Nov 19 15:10:04 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+===== [D1] LOCAL -> https://<GATEWAY_HOST>/v1/models =====
+$ curl -sS -m 20 -w "\nHTTP=%{http_code} time=%{time_total}\n" https://<GATEWAY_HOST>/v1/models
+error code: 1033
+
+HTTP=530 time=1.161056s
+
+===== [D2] LOCAL -> https://<GATEWAY_HOST>/ (status only) =====
+HTTP=530 time=1.094175s
+
+===== [D3] LOCAL DNS <GATEWAY_HOST> =====
+2606:4700:3032::6815:3383 <GATEWAY_HOST>
+2606:4700:3032::ac43:b49e <GATEWAY_HOST>
+('<GATEWAY_HOST>', [], ['<IP>', '<IP>'])
+########## END CALL D ##########
+Warning: Permanently added '<GATEWAY_HOST>' (ED25519) to the list of known hosts.
+########## RECON CALL E: historical QAPI artifacts (read-only) ##########
+
+===== [E0] /data/control top level =====
+total 7765
+drwxr-xr-x 18 root root    4096 Dec  7 13:04 .
+drwxrwxrwx  8 root root    4096 Dec  5 04:48 ..
+-rw-r--r--  1 root root     602 Dec  7 01:30 00_接管工作台.md
+drwxr-xr-x  9 root root    4096 Dec  7 01:35 BUNDLE_A100_Qwen4
+-rw-r--r--  1 root root 5275904 Dec  7 01:37 BUNDLE_A100_Qwen4_20261207.tar.gz
+-rw-r--r--  1 root root   89288 Dec  7 04:20 BUNDLE_v4.tar.gz
+-rw-r--r--  1 root root    4467 Dec  7 13:04 DELTA_FINAL_20261207.tar.gz
+drwxr-xr-x  9 root root    4096 Dec  7 04:51 DELTA_R2
+-rw-r--r--  1 root root   96653 Dec  7 04:51 DELTA_R2_20261207.tar.gz
+drwxr-xr-x 10 root root    4096 Dec  7 07:37 DELTA_R3
+-rw-r--r--  1 root root  431284 Dec  7 07:37 DELTA_R3_20261207.tar.gz
+drwxr-xr-x  2 root root    4096 Dec  7 07:27 DELTA_R3_docs
+drwxr-xr-x  8 root root    4096 Dec  7 08:43 DELTA_R4
+-rw-r--r--  1 root root  165993 Dec  7 08:43 DELTA_R4_20261207.tar.gz
+drwxr-xr-x  2 root root    4096 Dec  7 08:42 DELTA_R4_docs
+drwxr-xr-x  7 root root    4096 Dec  7 04:02 FINAL_DELIVERY
+-rw-r--r--  1 root root    6133 Dec  4 04:44 cf.log
+-rw-------  1 root root     241 Dec  4 04:44 control.token
+drwxr-xr-x  2 root root    4096 Dec  7 00:57 cuda_ext_cache
+drwxr-xr-x  4 root root    4096 Dec  5 13:01 df2_20261205
+drwxr-xr-x  2 root root    4096 Dec  5 13:12 df2_conf_ab
+-rwx--x--x  1 root root     321 Dec  4 04:48 fixed_tunnel_guard.sh
+-rw-r--r--  1 root root   12980 Dec  6 17:02 fused_moe_triton_config.py.bak.20261206
+-rw-r--r--  1 root root   13647 Dec  7 02:19 fused_moe_triton_config.py.bak2
+-rw-r--r--  1 root root    8868 Dec  7 08:27 hc_mix.py.bak.hcdet
+-rw-r--r--  1 root root    6668 Dec  7 06:13 hc_mix.py.bak.r3
+-rw-r--r--  1 root root    6772 Dec  7 06:17 hc_mix.py.bak.r3k
+-rw-r--r--  1 root root   18412 Dec  7 08:16 hyperconnection.py.bak.hccomb
+-rw-r--r--  1 root root   17632 Dec  7 05:54 kernel.py.bak.detso
+-rw-r--r--  1 root root  116134 Dec  7 00:33 model_runner.py.bak.20261207
+-rw-r--r--  1 root root  115948 Dec  7 00:26 model_runner.py.bak.det8
+drwxr-xr-x  3 root root    4096 Dec  7 01:02 moe_cfg
+-rw-r--r--  1 root root   48874 Dec  5 14:47 ngram.cpp.bak
+-rw-r--r--  1 root root      33 Dec  4 04:44 nxec.log
+-rwxr-xr-x  1 root root    2243 Dec  4 04:44 nxec.py
+drwxr-xr-x  2 root root    4096 Dec  6 01:40 post_recover_20261206
+drwxr-xr-x  2 root root    4096 Dec  5 13:26 pre_auto_20261205
+drwxr-xr-x  2 root root    4096 Dec  5 13:03 pre_dflash2_prod_20261205
+drwxr-xr-x  2 root root    4096 Dec  5 10:28 pre_goal_20261205
+
+===== [E1] /data/control/post_recover_20261206 =====
+total 6390
+drwxr-xr-x  2 root root    4096 Dec  6 01:40 .
+drwxr-xr-x 18 root root    4096 Dec  7 13:04 ..
+-rw-r--r--  1 root root     965 Dec  6 01:40 ARTIFACTS.txt
+-rw-r--r--  1 root root    1723 Dec  6 01:40 MANIFEST.sha256
+-rw-r--r--  1 root root    1104 Dec  6 01:38 MODEL_MANIFEST.txt
+-rw-r--r--  1 root root     507 Dec  6 01:35 MODEL_SIZES.txt
+-rw-r--r--  1 root root     114 Dec  6 01:35 QAPI_SHA.txt
+-rw-r--r--  1 root root    1804 Dec  6 01:40 RUNTIME_STATE.txt
+-rwx--x--x  1 root root    1876 Dec  6 01:35 boot_loop3.sh
+-rw-r--r--  1 root root   81944 Dec  6 01:35 expert-profile.bin
+-rwx--x--x  1 root root    1694 Dec  6 01:33 fetch_engine.sh
+-rw-r--r--  1 root root      17 Dec  6 01:33 fetch_model.done
+-rwx--x--x  1 root root    2545 Dec  6 01:33 fetch_model.sh
+-rwx--x--x  1 root root    1553 Dec  6 01:33 fetch_official.sh
+-rwx--x--x  1 root root     818 Dec  6 01:33 get_loop.sh
+-rw-r--r--  1 root root    2707 Dec  6 01:35 native_experts.txt
+-rw-r--r--  1 root root    2066 Dec  6 01:33 prep.log
+-rwx--x--x  1 root root 6418692 Dec  6 01:35 qapi_zh.new
+-rw-r--r--  1 root root    2550 Dec  6 01:35 quality_loop3.json
+-rwx--x--x  1 root root    2815 Dec  6 01:34 qwen4_prep.sh
+-rwx--x--x  1 root root     436 Dec  6 01:34 start_loop3.sh
+-rwx--x--x  1 root root     801 Dec  6 01:34 start_qapi.sh
+-rw-------  1 root root    1752 Dec  6 01:34 strata_qwen4_loop3_80g.json
+-rwx--x--x  1 root root     593 Dec  6 01:34 verify_loop3.sh
+----- /data/control/post_recover_20261206/QAPI_SHA.txt (size=114 bytes) -----
+03aa50978d83ede99346ab0b8dff6149f0b9e2e0926d0db4df8aa605f4c91a25  /data/control/post_recover_20261206/qapi_zh.new
+
+
+----- /data/control/post_recover_20261206/start_qapi.sh (size=801 bytes) -----
+#!/bin/bash
+# 2026-12-06 qapi single instance -> Loop3 engine on 8080; all model names served by it
+set -u
+B=/opt/qapi_zh.new
+pkill -9 -x qapi_zh.new 2>/dev/null
+sleep 1
+setsid nohup "$B" \
+  -listen 127.0.0.1:18080 \
+  -upstream http://127.0.0.1:8080 \
+  -model qwen4-35b-a3b-ud-q4_k_xl \
+  -context-length 1048576 \
+  -overflow-context-length 1048576 \
+  -max-slots 1 \
+  -queue-wait 5m \
+  -gzip-sse off \
+  -notice-pad-bytes 1400 \
+  -wait-notice-after 0 \
+  -queue-notice-after 0 \
+  -wait-notice-text '' \
+  -queue-notice-text '' \
+  -heartbeat 10s \
+  -trim-history-images=false \
+  -idle-warmup=false \
+  -warmup=false \
+  -pool-guard \
+  -default-effort high \
+  -max-output-tokens 0 \
+  -min-max-tokens 0 \
+  -brand '' \
+  > /data/logs/qapi.log 2>&1 < /dev/null &
+echo "qapi started pid=$!"
+
+
+----- /data/control/post_recover_20261206/qapi_zh.new (size=6418692 bytes) -----
+ELF          >     G     @       8          @ 8 	 @         @       @ @     @ @     �      �                   �      �@     �@                                �      �@     �@     d       d                              @       @     `&/     `&/                   0/      0o      0o     ��.     ��.                   �]      ��      ��     �(     @�
+                   �]      ��      ��                                                                              Q�td                                                                                                                                @            �/                             �              $o      $/     `                            c              0o      0/                                  �              B�      BB            
+                     �             8B�     8BB     x      
+                    �   ���o       �E�     �EB     T       
+                     �   ���o        F�      FB     `       	                     �             �F�     �FB     �       
+                     �             `G�     `GB     r                             �             �I�     �IB     �      	                    k             �M�     �MB     �                              u             �j�     �jB     �
+                                           �u�     �uB                                    �             �u�     �uB      I                             5              ��      �]                                   �              ��      �]            	                     �                    �]     @                            �             `Ý     `�]                                               �Ý     ��]     "                                          �֠     ��`                                               ��     ��a     p$                                          `
+�     `
+h     �g                              C                                                          �             �@     �                                    I             �@     �      d                              �                       �a                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             S      Go  nQztH1xP6gitTPKJUg2Y/VjCEpATN9RVH-kZ4iglw/YQG456VFfvGMDRjW0BCb/tyxm5NGnFIXArLhMsIh_ /lib64/ld-linux-x86-64.so.2 ��AUATUSH��H���� I����/ H�KH�SH�sH�;�     H����/ �m A���Z� L)�D�d H����[]A\A]�D  ��H�?��/ @ ��H�?��/ @ ��ATUSH���� �;I���/ H����� L)�H�l[]A\Ð��ATUSH����� H�KH�SH�sH�;I���I/ ����� L)��l []A\���������UH��SH���   H�t$(H�T$0H�L$8L�D$@L�L$H��t7)D$P)L$`)T$p)�$�   )�$�   )�$�   )�$�   )�$�   H��] �
+   �   H�=�CA H���/ H�;H�L$H��H��$�   �   �D$   H�D$H�D$ �D$0   H�D$��/ H�3�
+   ��/ ��/ ����������������H��h H��H� H��t
+1�1�1���f��ff.�     @ ��USH��H�-�h ��h ��u$1�H��tH�D$    H�|$��H�D$H��[]ÐH��h H�-�h H���J/ ��     H��H���E/ �kh ��t�H�-Lh H�}  t%H�-Fh H���Eh    �$/ �{����    H�5!���H�="h �/ ��u�H�E    ��    ��UH��SH��H��H��H��HD�H���N  H�L�EH�M L9�sH��[]�H�P�] H�i�A �   H�81��/ �e/ D  ��H���=�h �/ ff.�      ��SH��h H���</ H�=�h �gh    �/ H��[�=/ ff.
+
+===== [E2] /data/control/pre_goal_20261205 =====
+total 522084
+drwxr-xr-x  2 root root      4096 Dec  5 10:28 .
+drwxr-xr-x 18 root root      4096 Dec  7 13:04 ..
+-rw-r--r--  1 root root       342 Dec  5 10:00 SHA256SUMS
+-rw-r--r--  1 root root   8189163 Dec  5 10:11 build-src-pre-loop.tar.gz
+-rw-r--r--  1 root root      1270 Dec  5 10:00 df.txt
+-rw-r--r--  1 root root       194 Dec  5 10:00 engine_health.json
+-rw-r--r--  1 root root      1689 Dec  5 10:00 gpu.txt
+-rw-r--r--  1 root root      1037 Dec  5 10:00 memory.stat
+-rw-r--r--  1 root root      2635 Dec  5 10:00 processes.txt
+-rw-r--r--  1 root root       145 Dec  5 10:00 qapi_readyz.json
+-rwxr-xr-x  1 root root   9338167 Dec  5 08:30 qapi_zh.new
+-rwxr-xr-x  1 root root 517063408 Jan  1  1970 strata.single
+-rw-------  1 root root      1752 Dec  5 08:50 strata_qwen4_mtp.json
+-rw-------  1 root root      1752 Dec  5 10:28 strata_qwen4_mtp.spec3.json
+----- /data/control/pre_goal_20261205/qapi_readyz.json (size=145 bytes) -----
+{"context":1048576,"engine":"up","engine_ms":1,"inflight":0,"model":"qwen4-35b-a3b-ud-q4_k_xl","pool_tokens":0,"status":"ready","uptime_s":5384}
+
+
+----- /data/control/pre_goal_20261205/qapi_zh.new (size=9338167 bytes) -----
+ELF          >     G     @       8          @ 8 	 @ $ !       @       @ @     @ @     �      �                   �      �@     �@                                �      �@     �@     d       d                              @       @     @/     @/                   /      o      o     �l.     �l.                   �]      ��      ��     `(     ��
+                   �]      ��      ��                                                                              Q�td                                                                                                                                @            ��.                             R            ��n     ��.     `                            c              o      /     ��                             B            ��     �B            
+                     H            ��     �B     x      
+                    W  ���o       `�     `B     T       
+                     d  ���o       ��     �B     `       	                                  �      B     �       
+                     :             �      B     r                             2            ��     �B     �      	                    k             ��     �B     �                              u             @5�     @5B     �
+                                           0@�     0@B                                    �             @@�     @@B     h<                             5              ��      �]                                   )             ��      �]            	                                   ��      �]     @                                        `��     `�]                                               ���     ��]     "                                          ���     ��`     �                                          `��     `�a     p$                                          �̧     ��g     �g                              C                                                          �                      �a     5                             �                     5�a     @*                            �                     u�i     z�                            �                      �k                                   �                     �k     f�
+                            �                     mqy     Vw
+                            �                     ��     �                            
+            �@     �                                    I             �@     �      d                                                   �{�     s                             �                      p��     R     #   T                �                      xM�     L.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       S      Go  05DC48cxNGMshNENhWS0/gQ7V-Ci_Tk2_KIHoW6cq/BDrRYYNEGsPPoZlgQ1sr/fFEus19g-pzOri1osEnM /lib64/ld-linux-x86-64.so.2 ��AVAUATUSH���� I�����. H�KH�SH�sH�;�     H�����. D�u A���[� L)�D�d D��[]A\A]A^��    ��H�?��. @ ��H�?��. @ ��ATUSH���� �;I����. H����� L)�H�l[]A\Ð��ATUSH����� H�KH�SH�sH�;I���)�. ����� L)��l []A\���������ATI��SH���   H�t$(H�T$0H�L$8L�D$@L�L$H��t7)D$P)L$`)T$p)�$�   )�$�   )�$�   )�$�   )�$�   H�r] �
+   �   H�=�A H����. H�;H�L$L��H��$�   �   �D$   H�D$H�D$ �D$0   H�D$��. H�3�
+   ��. ��. ���������������H�e�g H��H� H��t
+1�1�1���f��ff.�     @ ��USH��H�?�g �E�g ��u$1�H��tH�D$    H�|$��H�D$H��[]ÐH�-�g H�R�g H���*�. ��     H��H���%�. ���g ��t�H���g H�; tH���g H�����g    ��. �|���H�5)���H�=��g ���. ��u�H�   ����UH��SH��H��H��H��HD�H���^  H�L�EH�M L9�sH��[]�H�`p] H�YSA �   H�81���. �U�. D  ��H���=+�g ��. ff.�      ��UH�-�g H���,�. H�=E�g ���g    �v�. H��]�-�. ff.�     f���H�=�
+
+===== [E3] /data/control/pre_maxtok_20261206 =====
+total 9
+drwxr-xr-x  2 root root 4096 Dec  5 23:31 .
+drwxr-xr-x 18 root root 4096 Dec  7 13:04 ..
+-rw-r--r--  1 root root  398 Dec  5 23:31 qapi_cmdline_old.txt
+----- qapi_cmdline_old.txt -----
+/opt/qapi_zh.new -listen 127.0.0.1:18080 -upstream http://127.0.0.1:8080 -model qwen4-35b-a3b-ud-q4_k_xl -context-length 1048576 -overflow-context-length 1048576 -max-slots 1 -gzip-sse off -notice-pad-bytes 1400 -wait-notice-after 0 -queue-notice-after 0 -heartbeat 10s -trim-history-images=false -idle-warmup=false -pool-guard -default-effort high -max-output-tokens 0 -min-max-tokens 0 -brand ''
+
+
+===== [E4] /data/tools/strata_kit =====
+total 10
+drwxr-xr-x 2 root root 4096 Dec  5 04:36 .
+drwxr-xr-x 3 root root 4096 Dec  5 04:36 ..
+-rwxr-xr-x 1 root root 1476 Dec  5 04:36 qapi_tunnel_supervise.sh
+----- qapi_tunnel_supervise.sh -----
+#!/bin/bash
+# qapi tunnel: per-protocol chroot, metrics self-heal; never touches control tunnel
+H2=5; QUIC=7; FH=0; FQ=0
+while true; do
+  h2=$(curl -s -m 2 http://127.0.0.1:20242/metrics 2>/dev/null | awk "/cloudflared_tunnel_ha_connections/{v=\$2} END{print v+0}")
+  q=$(curl -s -m 2 http://127.0.0.1:20243/metrics 2>/dev/null | awk "/cloudflared_tunnel_ha_connections/{v=\$2} END{print v+0}")
+  [ "$h2" -lt "$H2" ] && FH=$((FH+1)) || FH=0
+  [ "$q" -lt "$QUIC" ] && FQ=$((FQ+1)) || FQ=0
+  if [ "$FH" -ge 2 ]; then
+    echo "$(date -Is) h2=$h2 restart" >>/data/logs/cf_supervise.log
+    pkill -f "cloudflared.*metrics 127.0.0.1:20242" 2>/dev/null || true
+    pkill -f "chroot /data/cf/h2" 2>/dev/null || true
+    sleep 1
+    cd /data/cf/h2 && setsid nohup chroot /data/cf/h2 /cf tunnel --no-autoupdate --config /etc/cf.yml --edge-ip-version 4 --protocol http2 --metrics 127.0.0.1:20242 run --token-file /tok >>/data/logs/cf_h2_chroot.log 2>&1 </dev/null &
+    FH=0
+  fi
+  if [ "$FQ" -ge 2 ]; then
+    echo "$(date -Is) quic=$q restart" >>/data/logs/cf_supervise.log
+    pkill -f "cloudflared.*metrics 127.0.0.1:20243" 2>/dev/null || true
+    pkill -f "chroot /data/cf/quic" 2>/dev/null || true
+    sleep 1
+    cd /data/cf/quic && setsid nohup chroot /data/cf/quic /cf tunnel --no-autoupdate --config /etc/cf.yml --edge-ip-version 4 --protocol quic --metrics 127.0.0.1:20243 run --token-file /tok >>/data/logs/cf_quic_chroot.log 2>&1 </dev/null &
+    FQ=0
+  fi
+  sleep 15
+done
+
+
+===== [E5] /data/logs qapi-related files =====
+-rw-r--r-- 1 root root  6720 Dec  5 04:35 /data/logs/cf_qapi_h2.log
+-rw-r--r-- 1 root root  8347 Dec  5 04:35 /data/logs/cf_qapi_quic.log
+-rw-r--r-- 1 root root 67187 Dec  6 03:21 /data/logs/qapi.log
+-rw-r--r-- 1 root root   689 Dec  5 08:30 /data/logs/qapi_alt.log
+----- tail -n 25 /data/logs/qapi.log -----
+{"time":"2026-12-06T03:10:31.597611895Z","level":"INFO","msg":"proxy","prefix_sha":"0228f5eb3ce2","method":"POST","path":"/v1/chat/completions","status":200,"bytes":56664,"dur_ms":3211,"ttft_ms":59,"rid":"061a4c2c-2439-42e0-b16d-a16b593f15db","req_bytes":286949,"effort":"max","summary_mode":false,"sse_gzip":false,"ip":"<IP>","ip_src":"cf-connecting-ip","cf_country":"CN","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:10:39.764931646Z","level":"INFO","msg":"body read","ms":774,"bytes":287381}
+{"time":"2026-12-06T03:10:39.807387738Z","level":"INFO","msg":"proxy start","method":"POST","path":"/v1/chat/completions","req_bytes":287983,"ip":"<IP>","ip_src":"cf-connecting-ip","rid":"bdc46383-3eed-4f11-a9f8-a2c4164fb3e4","effort":"max","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:10:39.855515446Z","level":"INFO","msg":"http: superfluous response.WriteHeader call from main.(*recRW).WriteHeader (main_zh.go:139)"}
+{"time":"2026-12-06T03:10:43.173437252Z","level":"INFO","msg":"proxy","prefix_sha":"0228f5eb3ce2","method":"POST","path":"/v1/chat/completions","status":200,"bytes":59950,"dur_ms":3365,"ttft_ms":48,"rid":"bdc46383-3eed-4f11-a9f8-a2c4164fb3e4","req_bytes":287983,"effort":"max","summary_mode":false,"sse_gzip":false,"ip":"<IP>","ip_src":"cf-connecting-ip","cf_country":"CN","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:10:46.594856553Z","level":"INFO","msg":"body read","ms":459,"bytes":288474}
+{"time":"2026-12-06T03:10:46.647017296Z","level":"INFO","msg":"proxy start","method":"POST","path":"/v1/chat/completions","req_bytes":289076,"ip":"<IP>","ip_src":"cf-connecting-ip","rid":"8185f111-226b-4696-a1a9-e818400bcd88","effort":"max","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:10:46.695513278Z","level":"INFO","msg":"http: superfluous response.WriteHeader call from main.(*recRW).WriteHeader (main_zh.go:139)"}
+{"time":"2026-12-06T03:10:50.287799312Z","level":"INFO","msg":"proxy","prefix_sha":"0228f5eb3ce2","method":"POST","path":"/v1/chat/completions","status":200,"bytes":66258,"dur_ms":3640,"ttft_ms":48,"rid":"8185f111-226b-4696-a1a9-e818400bcd88","req_bytes":289076,"effort":"max","summary_mode":false,"sse_gzip":false,"ip":"<IP>","ip_src":"cf-connecting-ip","cf_country":"CN","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:10:54.790167972Z","level":"INFO","msg":"body read","ms":431,"bytes":289680}
+{"time":"2026-12-06T03:10:54.830328629Z","level":"INFO","msg":"proxy start","method":"POST","path":"/v1/chat/completions","req_bytes":290282,"ip":"<IP>","ip_src":"cf-connecting-ip","rid":"90542bbb-3c90-40e3-a972-b99c7560335a","effort":"max","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:10:54.95346011Z","level":"INFO","msg":"http: superfluous response.WriteHeader call from main.(*recRW).WriteHeader (main_zh.go:139)"}
+{"time":"2026-12-06T03:11:00.559976468Z","level":"INFO","msg":"proxy","prefix_sha":"0228f5eb3ce2","method":"POST","path":"/v1/chat/completions","status":200,"bytes":103773,"dur_ms":5729,"ttft_ms":123,"rid":"90542bbb-3c90-40e3-a972-b99c7560335a","req_bytes":290282,"effort":"max","summary_mode":false,"sse_gzip":false,"ip":"<IP>","ip_src":"cf-connecting-ip","cf_country":"CN","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:19:41.250129406Z","level":"INFO","msg":"body read","ms":2828,"bytes":291544}
+{"time":"2026-12-06T03:19:41.35434794Z","level":"INFO","msg":"proxy start","method":"POST","path":"/v1/chat/completions","req_bytes":292146,"ip":"<IP>","ip_src":"cf-connecting-ip","rid":"fa107671-c841-4929-b03e-5ac2ad526ed8","effort":"max","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:19:41.396711932Z","level":"INFO","msg":"http: superfluous response.WriteHeader call from main.(*recRW).WriteHeader (main_zh.go:139)"}
+{"time":"2026-12-06T03:20:06.893216448Z","level":"INFO","msg":"proxy","prefix_sha":"0228f5eb3ce2","method":"POST","path":"/v1/chat/completions","status":200,"bytes":513163,"dur_ms":25538,"ttft_ms":42,"rid":"fa107671-c841-4929-b03e-5ac2ad526ed8","req_bytes":292146,"effort":"max","summary_mode":false,"sse_gzip":false,"ip":"<IP>","ip_src":"cf-connecting-ip","cf_country":"CN","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:20:24.24239958Z","level":"INFO","msg":"body read","ms":680,"bytes":299865}
+{"time":"2026-12-06T03:20:24.321456563Z","level":"INFO","msg":"proxy start","method":"POST","path":"/v1/chat/completions","req_bytes":300467,"ip":"<IP>","ip_src":"cf-connecting-ip","rid":"72b9d895-9390-4ec8-87f9-be144ae9d4ad","effort":"max","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:20:24.388094408Z","level":"INFO","msg":"http: superfluous response.WriteHeader call from main.(*recRW).WriteHeader (main_zh.go:139)"}
+{"time":"2026-12-06T03:20:35.583360555Z","level":"INFO","msg":"proxy","prefix_sha":"0228f5eb3ce2","method":"POST","path":"/v1/chat/completions","status":200,"bytes":186555,"dur_ms":11261,"ttft_ms":66,"rid":"72b9d895-9390-4ec8-87f9-be144ae9d4ad","req_bytes":300467,"effort":"max","summary_mode":false,"sse_gzip":false,"ip":"<IP>","ip_src":"cf-connecting-ip","cf_country":"CN","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:20:37.342402014Z","level":"INFO","msg":"body read","ms":419,"bytes":303252}
+{"time":"2026-12-06T03:20:37.410144659Z","level":"INFO","msg":"proxy start","method":"POST","path":"/v1/chat/completions","req_bytes":303854,"ip":"<IP>","ip_src":"cf-connecting-ip","rid":"9e4880f6-16c2-4ac7-9a18-93395b07c86f","effort":"max","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+{"time":"2026-12-06T03:20:37.477420748Z","level":"INFO","msg":"http: superfluous response.WriteHeader call from main.(*recRW).WriteHeader (main_zh.go:139)"}
+{"time":"2026-12-06T03:21:14.125660568Z","level":"INFO","msg":"proxy","prefix_sha":"0228f5eb3ce2","method":"POST","path":"/v1/chat/completions","status":200,"bytes":745410,"dur_ms":36714,"ttft_ms":67,"rid":"9e4880f6-16c2-4ac7-9a18-93395b07c86f","req_bytes":303854,"effort":"max","summary_mode":false,"sse_gzip":false,"ip":"<IP>","ip_src":"cf-connecting-ip","cf_country":"CN","ua":"ZCode/4.1.2 ai-sdk/provider-utils/4.0.39 runtime/node.js/24"}
+
+----- tail -n 25 /data/logs/qapi_alt.log -----
+{"time":"2026-12-05T08:30:57.089494877Z","level":"WARN","msg":"bbr unavailable","current":"cubic","err":null,"kernel_msg":"sysctl: setting key \"net.ipv4.tcp_congestion_control\", ignoring: Read-only file system","hint":"host must load the bbr module and expose writable /proc/sys; QUIC tunnel traffic does not use TCP CC"}
+{"time":"2026-12-05T08:30:57.090419864Z","level":"INFO","msg":"skystar relay listening","addr":"127.0.0.1:18081","upstream":"http://127.0.0.1:8080","vendor":"qwen3.8-flash-iq3s","model":"qwen4-35b-a3b-ud-q4_k_xl","context":1048576,"max_slots":1}
+{"time":"2026-12-05T08:30:57.317496948Z","level":"INFO","msg":"warmup ok","model":"qwen4-35b-a3b-ud-q4_k_xl","ms":227}
+
+----- tail -n 25 /data/logs/cf_qapi_h2.log -----
+2026-12-05T02:40:21Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 status=pass target=region2.v2.argotunnel.com
+2026-12-05T02:40:21Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 status=pass target=region1.v2.argotunnel.com
+2026-12-05T02:40:21Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 status=pass target=region2.v2.argotunnel.com
+2026-12-05T02:40:21Z INF precheck component="Cloudflare API" details="API is reachable" run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 status=pass target=api.cloudflare.com:443
+2026-12-05T02:40:21Z INF precheck complete hard_fail=false run_id=33b0138b-d7a1-410a-967e-2807b009f3e8 suggested_protocol=http2
+2026-12-05T02:40:22Z INF Registered tunnel connection connIndex=0 connection=<UUID> event=0 ip=<IP> location=lax01 protocol=http2
+2026-12-05T02:40:22Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+2026-12-05T02:40:22Z INF Updated to new configuration config="{\"ingress\":[{\"hostname\":\"<GATEWAY_HOST>\", \"service\":\"http://127.0.0.1:18080\"}, {\"service\":\"http_status:404\"}], \"warp-routing\":{\"enabled\":false}}" version=8
+2026-12-05T02:40:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+2026-12-05T02:40:23Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax12 protocol=http2
+2026-12-05T02:40:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+2026-12-05T02:40:24Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax08 protocol=http2
+2026-12-05T02:40:25Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=http2
+2026-12-05T04:35:14Z INF Initiating graceful shutdown due to signal terminated ...
+2026-12-05T04:35:14Z INF Unregistered tunnel connection connIndex=3 event=0 ip=<IP>
+2026-12-05T04:35:14Z INF Unregistered tunnel connection connIndex=2 event=0 ip=<IP>
+2026-12-05T04:35:14Z INF Unregistered tunnel connection connIndex=0 event=0 ip=<IP>
+2026-12-05T04:35:14Z INF Unregistered tunnel connection connIndex=1 event=0 ip=<IP>
+2026-12-05T04:35:15Z ERR Connection terminated connIndex=3
+2026-12-05T04:35:15Z ERR Connection terminated connIndex=2
+2026-12-05T04:35:15Z ERR Connection terminated connIndex=1
+2026-12-05T04:35:15Z ERR Connection terminated connIndex=0
+2026-12-05T04:35:15Z ERR no more connections active and exiting
+2026-12-05T04:35:15Z INF Tunnel server stopped
+2026-12-05T04:35:15Z INF Metrics server stopped
+
+----- tail -n 25 /data/logs/cf_qapi_quic.log -----
+2026-12-05T02:40:22Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=<IP>
+2026-12-05T02:40:23Z INF Registered tunnel connection connIndex=2 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+2026-12-05T02:40:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=<IP>
+2026-12-05T02:40:24Z INF Registered tunnel connection connIndex=3 connection=<UUID> event=0 ip=<IP> location=lax08 protocol=quic
+2026-12-05T02:45:23Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T02:45:23Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=2 dest=https://<GATEWAY_HOST>/favicon.ico event=0 ip=<IP> type=http
+2026-12-05T02:45:38Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 event=1 ingressRule=0 originService=http://127.0.0.1:18080
+2026-12-05T02:45:38Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: EOF" connIndex=1 dest=https://<GATEWAY_HOST>/favicon.ico?v=2.0 event=0 ip=<IP> type=http
+2026-12-05T03:05:03Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=1 event=0 ip=<IP>
+2026-12-05T03:05:03Z INF Retrying connection in up to 2s connIndex=1 event=0 ip=<IP>
+2026-12-05T03:05:04Z WRN Connection terminated error="datagram manager error: timeout: no recent network activity" connIndex=1
+2026-12-05T03:05:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=<IP>
+2026-12-05T03:05:30Z INF Registered tunnel connection connIndex=1 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+2026-12-05T04:35:22Z INF Initiating graceful shutdown due to signal terminated ...
+2026-12-05T04:35:22Z INF Retrying connection in up to 2s connIndex=1 event=0 ip=<IP>
+2026-12-05T04:35:22Z ERR Connection terminated connIndex=1
+2026-12-05T04:35:22Z INF Retrying connection in up to 2s connIndex=2 event=0 ip=<IP>
+2026-12-05T04:35:22Z ERR Connection terminated connIndex=2
+2026-12-05T04:35:22Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=<IP>
+2026-12-05T04:35:22Z ERR Connection terminated connIndex=0
+2026-12-05T04:35:22Z INF Retrying connection in up to 2s connIndex=3 event=0 ip=<IP>
+2026-12-05T04:35:22Z ERR Connection terminated connIndex=3
+2026-12-05T04:35:22Z ERR no more connections active and exiting
+2026-12-05T04:35:22Z INF Tunnel server stopped
+2026-12-05T04:35:22Z INF Metrics server stopped
+
+----- grep key lines in qapi.log / qapi_alt.log -----
+/data/logs/qapi.log:2:{"time":"2026-12-06T01:28:33.337468164Z","level":"INFO","msg":"skystar relay listening","addr":"127.0.0.1:18080","upstream":"http://127.0.0.1:8080","vendor":"qwen4","model":"qwen4-35b-a3b-ud-q4_k_xl","context":1048576,"max_slots":1}
+/data/logs/qapi.log:77:{"time":"2026-12-06T01:44:43.709662085Z","level":"INFO","msg":"client left; upstream generation cancelled","rid":"qapi-7b6dea6b467efa9cc1faa994"}
+/data/logs/qapi.log:86:{"time":"2026-12-06T01:46:38.423278668Z","level":"INFO","msg":"client left; upstream generation cancelled","rid":"qapi-52cd0798386ef7dbb3b1d66e"}
+/data/logs/qapi_alt.log:2:{"time":"2026-12-05T08:30:57.090419864Z","level":"INFO","msg":"skystar relay listening","addr":"127.0.0.1:18081","upstream":"http://127.0.0.1:8080","vendor":"qwen3.8-flash-iq3s","model":"qwen4-35b-a3b-ud-q4_k_xl","context":1048576,"max_slots":1}
+/data/logs/qapi_alt.log:3:{"time":"2026-12-05T08:30:57.317496948Z","level":"INFO","msg":"warmup ok","model":"qwen4-35b-a3b-ud-q4_k_xl","ms":227}
+
+===== [E6] /data/control/BUNDLE_A100_Qwen4 tree (depth 3) =====
+d /data/control/BUNDLE_A100_Qwen4 | 4096 bytes
+d /data/control/BUNDLE_A100_Qwen4/configs | 4096 bytes
+d /data/control/BUNDLE_A100_Qwen4/configs/configs | 4096 bytes
+d /data/control/BUNDLE_A100_Qwen4/configs/configs/triton_3_8_0 | 4096 bytes
+d /data/control/BUNDLE_A100_Qwen4/docs | 4096 bytes
+f /data/control/BUNDLE_A100_Qwen4/docs/Qwen4-35B-A3B_单卡A100_最完美部署方案.md | 13357 bytes
+f /data/control/BUNDLE_A100_Qwen4/docs/分析输入_Qwen4_A100_全量记录说明.md | 8857 bytes
+f /data/control/BUNDLE_A100_Qwen4/docs/踩坑清单_Qwen4_A100.md | 13543 bytes
+d /data/control/BUNDLE_A100_Qwen4/kernel | 4096 bytes
+f /data/control/BUNDLE_A100_Qwen4/kernel/ct.out | 289 bytes
+f /data/control/BUNDLE_A100_Qwen4/kernel/ct2.out | 290 bytes
+f /data/control/BUNDLE_A100_Qwen4/kernel/moe_dp4a.so | 54584 bytes
+d /data/control/BUNDLE_A100_Qwen4/logs | 4096 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_base.log | 49047 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_base2.log | 49047 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_base_noloop.out | 1047 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_ec8192.out | 1251 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_layermajor.out | 1184 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_lend20.out | 1198 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_lm_noloop.out | 1183 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_lm_noloop2.out | 1184 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_lm_noloop3.out | 1448 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_lm_noloop4.out | 1047 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_lm_on.out | 1649 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_pf32k.out | 1242 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_plepf64.out | 1568 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_plerc16m.out | 1645 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_r7base.out | 1614 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_r7fused.out | 1637 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_r7mmq.out | 273 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_seqra.out | 1179 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_stagersleep.out | 1185 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_timing.out | 1180 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_v1.log | 49924 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_v2.log | 49047 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/ab_vramresv8k.out | 1257 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/acc_pure.out | 381 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/apt_deps.log | 7498 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench.py | 2411 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench180.log | 850258 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench1m.log | 7010 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_acc_pure.json | 1195 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_acc_tile.json | 1219 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_d8.json | 1161 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_det11.json | 1163 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_det6.json | 1164 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_det7.json | 1161 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_det8.json | 1161 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_det9.json | 1165 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_final.json | 1577 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_k2_a.json | 1439 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_k2det1.json | 1162 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_k2det5.json | 1165 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_k2det6.json | 1165 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_k2det7.json | 1166 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_loopmtp.txt | 127 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_m1a.json | 1162 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_m1b.json | 1164 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_mfu.json | 582 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_moe_A.json | 226 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_moe_B.json | 228 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_moe_C.json | 228 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_moe_D.json | 229 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_moe_E.json | 228 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_moe_base.json | 230 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_moe_base2.json | 234 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_nextn_k2.json | 707 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_profile_mem.log | 3569 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_profile_outer.log | 0 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_profile_status.log | 143 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_pwr.json | 684 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_tile.json | 581 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bench_tile2.json | 583 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/bgbench_nextn.log | 12 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/build33007.log | 43481 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/build33007_revocab.log | 1180 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/build33007b.log | 23837 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/cf_apac.log | 4603 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/cf_h2.log | 29930 bytes
+f /data/control/BUNDLE_A100_Qwen4/logs/cf_h2_0.log | 16423 bytes
+
+===== [E7] /data/cf /data/bin /data/tools inventory =====
+--- /data/cf ---
+d /data/cf | 4096 bytes
+d /data/cf/h2 | 4096 bytes
+f /data/cf/h2/cf | 40420102 bytes
+d /data/cf/h2/etc | 4096 bytes
+f /data/cf/h2/tok | 181 bytes
+d /data/cf/quic | 4096 bytes
+f /data/cf/quic/cf | 40420102 bytes
+d /data/cf/quic/etc | 4096 bytes
+f /data/cf/quic/tok | 181 bytes
+--- /data/bin ---
+d /data/bin | 4096 bytes
+d /data/bin/llama-qwen4 | 4096 bytes
+f /data/bin/llama-qwen4/llama-server | 137133912 bytes
+--- /data/tools ---
+d /data/tools | 4096 bytes
+d /data/tools/strata_kit | 4096 bytes
+f /data/tools/strata_kit/qapi_tunnel_supervise.sh | 1476 bytes
+
+===== [E8] /code/workspace/start_ssh.sh (parent of running cloudflared) =====
+-rwx------ 1 root root 2142 Dec  6 03:36 /code/workspace/start_ssh.sh
+#!/bin/bash
+set -e
+
+# 1. 导出容器 CUDA/Python 环境变量，防止 SSH 登录后找不到 PyTorch
+export -p | grep -v -E ' (PWD|SHLVL|_|OLDPWD|HOME)=' > /etc/profile.d/container_env.sh
+grep -q 'container_env.sh' /root/.bashrc || echo 'source /etc/profile.d/container_env.sh' >> /root/.bashrc
+
+# 2. 安装并启动 SSH（仅公钥登录）
+apt-get update && apt-get install -y openssh-server curl
+mkdir -p /run/sshd /root/.ssh /etc/ssh/sshd_config.d
+chmod 700 /root/.ssh
+echo "<SSH_PUBLIC_KEY> > /root/.ssh/authorized_keys
+chmod 600 /root/.ssh/authorized_keys
+sed -i 's/^#*PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config
+printf "PermitRootLogin yes\nPasswordAuthentication no\nPubkeyAuthentication yes\n" > /etc/ssh/sshd_config.d/00-custom.conf
+ssh-keygen -A
+/usr/sbin/sshd
+
+# 3. 准备 cloudflared（优先复用 /data 云盘缓存，没有则下载并缓存）
+if [ -f /data/cloudflared ]; then
+    cp /data/cloudflared /usr/local/bin/cloudflared
+elif [ ! -f /usr/local/bin/cloudflared ]; then
+    curl -fL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -o /usr/local/bin/cloudflared
+    cp /usr/local/bin/cloudflared /data/cloudflared || true
+fi
+chmod +x /usr/local/bin/cloudflared
+
+# 4. 后台守护运行固定隧道 a100gudingsuidao（与主进程解耦，异常退出会自动拉起，不会导致容器关机）
+CF_TOKEN="<REDACTED>"
+touch /tmp/cloudflared.log
+(
+    while true; do
+        cloudflared tunnel --protocol http2 run --token "$CF_TOKEN" >> /tmp/cloudflared.log 2>&1 || true
+        echo "$(date) cloudflared exited, restarting in 5s..." >> /tmp/cloudflared.log
+        sleep 5
+    done
+) &
+
+# 5. 输出隧道日志到网页控制台，并用独立主进程死循环保活容器
+tail -f /tmp/cloudflared.log &
+while true; do sleep 3600; done
+
+
+===== [E9] deep search skystar / go.mod =====
+$ find /data /opt /root /code /home /usr/local -maxdepth 6 -iname "*skystar*"
+$ find ... -name go.mod
+$ find / -xdev -maxdepth 4 -type f -iname "*skystar*"
+
+===== [E10] token-ish files under /data (names/sizes only, NO content) =====
+/data/a100_tunnel.token | 240 bytes | mode=600
+/data/control/FINAL_DELIVERY/E=256,N=1024,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True.json | 2330 bytes | mode=644
+/data/control/FINAL_DELIVERY/E=256,N=1024,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True_down.json | 2330 bytes | mode=644
+/data/control/FINAL_DELIVERY/E=256,N=2048,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True.json | 2330 bytes | mode=644
+/data/control/FINAL_DELIVERY/E=256,N=2048,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True_down.json | 2330 bytes | mode=644
+/data/control/FINAL_DELIVERY/E=256,N=512,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True.json | 2330 bytes | mode=644
+/data/control/FINAL_DELIVERY/E=256,N=512,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True_down.json | 2330 bytes | mode=644
+/data/control/control.token | 241 bytes | mode=600
+/data/control/df2_20261205/strata_qwen4_dflash2_test.json | 2111 bytes | mode=644
+/data/control/df2_conf_ab/conf_0.1.json | 2037 bytes | mode=644
+/data/control/post_recover_20261206/quality_loop3.json | 2550 bytes | mode=644
+/data/control/post_recover_20261206/strata_qwen4_loop3_80g.json | 1752 bytes | mode=600
+/data/control/pre_auto_20261205/strata_qwen4_mtp.json | 1752 bytes | mode=600
+/data/control/pre_dflash2_prod_20261205/strata_qwen4_mtp.json | 1752 bytes | mode=600
+/data/control/pre_goal_20261205/engine_health.json | 194 bytes | mode=644
+/data/control/pre_goal_20261205/qapi_readyz.json | 145 bytes | mode=644
+/data/control/pre_goal_20261205/strata_qwen4_mtp.json | 1752 bytes | mode=600
+/data/control/pre_goal_20261205/strata_qwen4_mtp.spec3.json | 1752 bytes | mode=600
+/data/control/pre_gpu_vision_20261205_223407.json | 1752 bytes | mode=600
+/data/control.token | 241 bytes | mode=600
+/data/logs/bench_acc_pure.json | 1195 bytes | mode=644
+/data/logs/bench_acc_tile.json | 1219 bytes | mode=644
+/data/logs/bench_d8.json | 1161 bytes | mode=644
+/data/logs/bench_det11.json | 1163 bytes | mode=644
+/data/logs/bench_det6.json | 1164 bytes | mode=644
+/data/logs/bench_det7.json | 1161 bytes | mode=644
+/data/logs/bench_det8.json | 1161 bytes | mode=644
+/data/logs/bench_det9.json | 1165 bytes | mode=644
+/data/logs/bench_final.json | 1577 bytes | mode=644
+/data/logs/bench_k2_a.json | 1439 bytes | mode=644
+/data/logs/bench_k2det1.json | 1162 bytes | mode=644
+/data/logs/bench_k2det5.json | 1165 bytes | mode=644
+/data/logs/bench_k2det6.json | 1165 bytes | mode=644
+/data/logs/bench_k2det7.json | 1166 bytes | mode=644
+/data/logs/bench_m1a.json | 1162 bytes | mode=644
+/data/logs/bench_m1b.json | 1164 bytes | mode=644
+/data/logs/bench_mfu.json | 582 bytes | mode=644
+/data/logs/bench_moe_A.json | 226 bytes | mode=644
+/data/logs/bench_moe_B.json | 228 bytes | mode=644
+/data/logs/bench_moe_C.json | 228 bytes | mode=644
+########## END CALL E ##########
+Warning: Permanently added '<GATEWAY_HOST>' (ED25519) to the list of known hosts.
+########## RECON CALL F: close gaps (chroot tunnel / binary verify / leftovers) ##########
+
+===== [F1] leftover qapi/supervise/chroot/llama processes =====
+(grep exit=1)
+
+===== [F2] metrics ports 20242/20243 + 18080/8080 quick curl =====
+127.0.0.1:20242 HTTP=000
+127.0.0.1:20243 HTTP=000
+127.0.0.1:18080 HTTP=000
+127.0.0.1:8080 HTTP=000
+
+===== [F3] /data/cf chroot layout + cf.yml (token masked) =====
+/data/cf/h2:
+total 39486
+drwxr-xr-x 3 root root     4096 Dec  4 08:48 .
+drwxr-xr-x 4 root root     4096 Dec  4 08:48 ..
+-rwxr-xr-x 1 root root 40420102 Dec  4 08:48 cf
+drwxr-xr-x 2 root root     4096 Dec  5 04:35 etc
+-rw------- 1 root root      181 Dec  4 08:48 tok
+
+/data/cf/h2/etc:
+total 10
+drwxr-xr-x 2 root root 4096 Dec  5 04:35 .
+drwxr-xr-x 3 root root 4096 Dec  4 08:48 ..
+-rw-r--r-- 1 root root   18 Dec  5 04:35 cf.yml
+-rw-r--r-- 1 root root  201 Dec  5 04:38 hosts
+-rw-r--r-- 1 root root  114 Dec  4 08:50 resolv.conf
+
+/data/cf/quic:
+total 39486
+drwxr-xr-x 3 root root     4096 Dec  4 08:48 .
+drwxr-xr-x 4 root root     4096 Dec  4 08:48 ..
+-rwxr-xr-x 1 root root 40420102 Dec  4 08:48 cf
+drwxr-xr-x 2 root root     4096 Dec  5 04:35 etc
+-rw------- 1 root root      181 Dec  4 08:48 tok
+
+/data/cf/quic/etc:
+total 10
+drwxr-xr-x 2 root root 4096 Dec  5 04:35 .
+drwxr-xr-x 3 root root 4096 Dec  4 08:48 ..
+-rw-r--r-- 1 root root   18 Dec  5 04:35 cf.yml
+-rw-r--r-- 1 root root  283 Dec  4 08:48 hosts
+-rw-r--r-- 1 root root  114 Dec  4 08:50 resolv.conf
+----- /data/cf/h2/etc/cf.yml -----
+ha-connections: 5
+----- /data/cf/quic/etc/cf.yml -----
+ha-connections: 7
+--- tok files stat ONLY (no content) ---
+/data/cf/h2/tok | 181 bytes | mode=600 | mtime=2026-12-04 08:48:16.020445322 +0000
+/data/cf/quic/tok | 181 bytes | mode=600 | mtime=2026-12-04 08:48:16.145764501 +0000
+
+===== [F4] supervise / chroot logs tail (if present) =====
+----- /data/logs/cf_supervise.log (size=NA) -----
+tail: cannot open '/data/logs/cf_supervise.log' for reading: No such file or directory
+----- /data/logs/cf_h2_chroot.log (size=51093) -----
+2026-12-06T02:14:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:19:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:24:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:29:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:34:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:39:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:44:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:49:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:54:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:59:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:04:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:09:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:14:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:19:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:24:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+----- /data/logs/cf_quic_chroot.log (size=64510) -----
+2026-12-06T02:34:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:39:07Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:44:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:49:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:54:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T02:59:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:04:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:09:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:09:20Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=4 event=0 ip=<IP>
+2026-12-06T03:09:20Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=4
+2026-12-06T03:09:31Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=4 event=0 ip=<IP>
+2026-12-06T03:09:33Z INF Registered tunnel connection connIndex=4 connection=<UUID> event=0 ip=<IP> location=lax13 protocol=quic
+2026-12-06T03:14:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:19:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+2026-12-06T03:24:08Z ERR Failed to refresh DNS local resolver error="ParseAddr(\"\"): unable to parse IP"
+
+===== [F5] binary identity + integrity (read-only) =====
+bash: line 31: file: command not found
+--- sha256 of post_recover binary vs QAPI_SHA.txt ---
+03aa50978d83ede99346ab0b8dff6149f0b9e2e0926d0db4df8aa605f4c91a25  /data/control/post_recover_20261206/qapi_zh.new
+03aa50978d83ede99346ab0b8dff6149f0b9e2e0926d0db4df8aa605f4c91a25  /data/control/post_recover_20261206/qapi_zh.new
+--- explicit /opt/qapi_zh.new check ---
+ls: cannot access '/opt/qapi_zh.new': No such file or directory
+
+===== [F6] qapi.log startup head (first 6 lines) =====
+{"time":"2026-12-06T01:28:33.336049261Z","level":"WARN","msg":"bbr unavailable","current":"cubic","err":null,"kernel_msg":"sysctl: setting key \"net.ipv4.tcp_congestion_control\", ignoring: Read-only file system","hint":"host must load the bbr module and expose writable /proc/sys; QUIC tunnel traffic does not use TCP CC"}
+{"time":"2026-12-06T01:28:33.337468164Z","level":"INFO","msg":"skystar relay listening","addr":"127.0.0.1:18080","upstream":"http://127.0.0.1:8080","vendor":"qwen4","model":"qwen4-35b-a3b-ud-q4_k_xl","context":1048576,"max_slots":1}
+{"time":"2026-12-06T01:28:37.398911367Z","level":"INFO","msg":"body read","ms":0,"bytes":201}
+{"time":"2026-12-06T01:28:37.401427617Z","level":"INFO","msg":"proxy start","method":"POST","path":"/v1/chat/completions","req_bytes":201,"ip":"127.0.0.1","ip_src":"remote","rid":"req_528a02f694a1fd027d6220c7","effort":"","ua":"Python-urllib/3.10"}
+{"time":"2026-12-06T01:28:37.847849528Z","level":"INFO","msg":"proxy","prefix_sha":"e1933df333e7","method":"POST","path":"/v1/chat/completions","status":200,"bytes":690,"dur_ms":446,"ttft_ms":446,"rid":"req_528a02f694a1fd027d6220c7","req_bytes":201,"effort":"","summary_mode":false,"sse_gzip":false,"ip":"127.0.0.1","ip_src":"remote","cf_country":"","ua":"Python-urllib/3.10"}
+{"time":"2026-12-06T01:30:26.133199349Z","level":"INFO","msg":"body read","ms":0,"bytes":209}
+
+===== [F7] post_recover runtime notes (small text) =====
+--- ARTIFACTS.txt ---
+03aa50978d83ede99346ab0b8dff6149f0b9e2e0926d0db4df8aa605f4c91a25  /opt/qapi_zh.new
+3dd1fb6ebac98c76ef1f378de45a0df30d10e5e4a23b55efb19eeefe19c51054  /opt/strata/strata
+669b6a058dc58f8e8c69c2ac5597c3fc0ce663fda92ce9901a6e1582fd5d7ab3  /opt/models/qwen4-q4/qwen4-35b-a3b-trunk40.gguf
+/opt/models/qwen4-q4/mtp-rt:
+total 1957080
+-rw-r--r-- 1 root root 1148401664 Dec  6 01:25 dense.bin
+-rw-r--r-- 1 root root       1745 Dec  6 01:25 dense.txt
+-rw-r--r-- 1 root root  855638016 Dec  6 01:25 experts.bin
+-rw-r--r-- 1 root root         86 Dec  6 01:25 experts.txt
+
+/opt/models/qwen4-q4/pack-trunk40:
+total 790924
+-rw-r--r-- 1 root root     32395 Dec  6 01:25 compat-bf16.json
+-rw-r--r-- 1 root root    133402 Dec  6 01:25 conversions.json
+-rw-r--r-- 1 root root 809652736 Dec  6 01:25 dense.bin
+-rw-r--r-- 1 root root     77117 Dec  6 01:25 index.txt
+-rw-r--r-- 1 root root      2707 Dec  6 01:25 native_experts.txt
+drwxr-xr-x 2 root root       138 Dec  6 01:25 tokenizer
+
+--- RUNTIME_STATE.txt ---
+2752 /opt/conda/bin/python serve/server.py --engine strata --config /opt/strata_qwen4_loop3_80g.json --host 127.0.0.1 --port 8080 --parallel 1
+3600 /opt/qapi_zh.new -listen 127.0.0.1:18080 -upstream http://127.0.0.1:8080 -model qwen4-35b-a3b-ud-q4_k_xl -context-length 1048576 -overflow-context-length 1048576 -max-slots 1 -queue-wait 5m -gzip-sse off -notice-pad-bytes 1400 -wait-notice-after 0 -queue-notice-after 0 -wait-notice-text  -queue-notice-text  -heartbeat 10s -trim-history-images=false -idle-warmup=false -warmup=false -pool-guard -default-effort high -max-output-tokens 0 -min-max-tokens 0 -brand ...
+4147 bash -c  set -e D=/data/control/post_recover_20261206; mkdir -p "$D" cp -f /opt/strata_qwen4_loop3_80g.json /opt/start_loop3.sh /opt/start_qapi.sh /opt/verify_loop3.sh /opt/qwen4_prep.sh /opt/boot_loop3.sh /opt/qapi_zh.new "$D"/ cp -f /opt/fetch_official.sh /opt/fetch_model.sh /opt/get_loop.sh /opt/fetch_engine.sh "$D"/ 2>/dev/null || true cp -f /data/logs/quality_loop3.json /data/logs/prep.log /data/logs/fetch_model.done "$D"/ 2>/dev/null || true cp -f /opt/models/qwen4-q4/pack-trunk40/native_experts.txt "$D"/ 2>/dev/null || true cp -f /opt/models/qwen4-q4/expert-profile.bin "$D"/ 2>/dev/null || true chmod +x /opt/boot_loop3.sh { ls -l /opt/models/qwen4-q4/*.gguf; sha256sum /opt/models/qwen4-q4/*.gguf; } > "$D/MODEL_MANIFEST.txt" 2>/dev/null { sha256sum /opt/qapi_zh.new /opt/strata/strata /opt/models/qwen4-q4/qwen4-35b-a3b-trunk40.gguf 2>/dev/null; ls -l /opt/models/qwen4-q4/pack-trunk40 /opt/models/qwen4-q4/mtp-rt; } > "$D/ARTIFACTS.txt" 2>/dev/null { pgrep -af "serve/serve[r].py|qapi_zh[.]new" | sed "s/\(-brand ...
+{"context":1048576,"engine":"up","engine_ms":3,"inflight":1,"model":"qwen4-35b-a3b-ud-q4_k_xl","pool_tokens":1048576,"status":"ready","uptime_s":733}
+
+
+===== [F8] any qapi.token anywhere on root fs (names only) =====
+(done)
+########## END CALL F ##########
+Warning: Permanently added '<GATEWAY_HOST>' (ED25519) to the list of known hosts.
+########## RECON CALL G: old engine remnants / creds hash / sglang parent ##########
+
+===== [G1] old strata engine remnants under /opt =====
+$ ls -la /opt/strata
+ls: cannot access '/opt/strata': No such file or directory
+$ ls -la /opt/models/qwen4-q4
+total 881668
+drwxr-xr-x  4 root root        75 Dec  6 06:41 .
+drwxr-xr-x 10 root root      4096 Dec  6 17:13 ..
+drwxr-xr-x  2 root root        49 Dec  6 06:40 MTP
+drwxr-xr-x  2 root root       122 Dec  6 06:37 UD-Q4_K_XL
+-rw-r--r--  1 root root 902822144 Dec  6 06:41 mmproj-BF16.gguf
+$ ls -la /opt/conda/bin/python
+lrwxrwxrwx 1 root root 10 Jun  4  2025 /opt/conda/bin/python -> python3.11
+$ ls -la /opt/serve
+ls: cannot access '/opt/serve': No such file or directory
+$ find /opt -maxdepth 3 -name server.py
+
+===== [G2] old strata engine config (post_recover) =====
+{
+  "exe": "/opt/strata/strata",
+  "arch": "qwen4exp_q4_lite",
+  "model_name": "qwen4-35b-a3b-ud-q4_k_xl",
+  "tokenizer": "/opt/models/qwen4-q4/pack-trunk40/tokenizer",
+  "cwd": "/opt/strata",
+  "parallel": 1,
+  "args": [
+    "--pack", "/opt/models/qwen4-q4/pack-trunk40",
+    "--native", "/opt/models/qwen4-q4/qwen4-35b-a3b-trunk40.gguf",
+    "--native-dense-gguf", "/opt/models/qwen4-q4/qwen4-35b-a3b-trunk40.gguf",
+    "--ple-gguf", "/opt/models/qwen4-q4/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+    "--expert-profile", "/opt/models/qwen4-q4/expert-profile.bin",
+    "--expert-cache", "24576",
+    "--prefill", "8192",
+    "--max-context", "1048576",
+    "--kv", "int8",
+    "--vram-reserve-mib", "512",
+    "--mtp", "/opt/models/qwen4-q4/mtp-rt",
+    "--spec", "3",
+    "--spec-min-p", "0.5",
+    "--loop-adapter", "/opt/models/qwen4-strata/Qwen4-35B-A3B-Loop.safetensors",
+    "--loop-passes", "3",
+    "--loop-coda", "universal"
+  ],
+  "log": "/data/logs/engine_child.log",
+  "env": {
+    "STRATA_PREFILL_CPU_SHARE": "0",
+    "STRATA_SELECT_TWO_PASS": "1",
+    "STRATA_QSA_ROWS": "1",
+    "STRATA_ATTN_DAILY": "1",
+    "STRATA_EXPDEC": "1",
+    "STRATA_SIDE_MIXER": "1",
+    "STRATA_B6_MMVQ_ROWS": "1",
+    "STRATA_QSA_SPLIT_ATTN": "1",
+    "STRATA_PF_FUSED_NT": "256",
+    "STRATA_PF_BATCH": "128",
+    "STRATA_PF_FUSED_WS": "1",
+    "STRATA_PLE_COMPACT": "1",
+    "STRATA_PLE_COPY_STREAM": "1",
+    "STRATA_EMBED_VRAM": "1",
+    "STRATA_DEQUANT_SIDE": "1",
+    "STRATA_PREFILL_ROUTED_STREAM": "1"
+  },
+  "vision": {
+    "exe": "/opt/strata/strata-vision",
+    "mmproj": "/opt/models/qwen4-q4/mmproj-BF16.gguf",
+    "model": "/opt/models/qwen4-q4/qwen4-35b-a3b-trunk40.gguf",
+    "gpu": true,
+    "max_tokens": 300,
+    "threads": 4
+  }
+}
+
+
+===== [G3] pre_goal engine_health.json =====
+{"status": "ok", "max_context": 1048576, "model": "qwen4-35b-a3b-ud-q4_k_xl", "family": "qwen4", "images": true, "api_key": false, "image_generation": false, "loaded": true, "service": "strata"}
+
+===== [G4] cert.pem search (for cloudflared tunnel list) =====
+/opt/conda/ssl/cert.pem
+(done)
+
+===== [G5] qapi tunnel tok hashes only (content never printed) =====
+a1687e8e0c33a8257dafb7e659d4bd17526f9ad56e52437ddbf39630ca2b8628  /data/cf/h2/tok
+a1687e8e0c33a8257dafb7e659d4bd17526f9ad56e52437ddbf39630ca2b8628  /data/cf/quic/tok
+
+===== [G6] llama-server binary + strata.single =====
+total 133928
+drwxr-xr-x 2 root root      4096 Dec  4 06:39 .
+drwxr-xr-x 3 root root      4096 Dec  4 05:35 ..
+-rwxr-xr-x 1 root root 137133912 Dec  4 06:39 llama-server
+-rwxr-xr-x 1 root root 517063408 Jan  1  1970 /data/control/pre_goal_20261205/strata.single
+
+===== [G7] SGLang PID 179846 parent chain (read-only) =====
+    PID    PPID USER         ELAPSED CMD
+ 179846       1 root           17:46 /opt/sglang-venv/bin/python -m sglang.launch_server --model-path /opt/models/qwen4-int8-loop2 --trust-remote-code --host 127.0.0.1 --port 30000 --context-length 1048576 --mem-fraction-static 0.96 --kv-cache-dtype fp4_mx_block16 --no-ple-offload-embedding --disable-shared-experts-fusion --disable-prefill-cuda-graph --enable-multimodal --cuda-graph-max-bs-decode 16 --chunked-prefill-size 16384 --max-prefill-tokens 16384 --max-running-requests 16 --model-loader-extra-config {"enable_multithread_load": false} --reasoning-parser qwen3 --tool-call-parser qwen3_coder --speculative-algorithm NEXTN --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --attention-backend triton --enable-deterministic-inference --mamba-ssm-dtype bfloat16 --max-mamba-cache-size 24 --max-total-tokens 1048576 --enable-linear-replayssm-spec --linear-replayssm-cache-len 16 --disable-radix-cache --speculative-attention-mode decode --enable-metrics --enable-mfu-metrics
+ppid=1
+    PID    PPID USER         ELAPSED CMD
+      1       0 root      1-09:53:39 bash -lc export TENSORBOARD_LOGDIR='/train-events/jobs/<POD_HOSTNAME>/tb/var/log/training' mkdir -p '/train-events/jobs/<POD_HOSTNAME>/tb/var/log/training' mkdir -p '/var/log' 2>/dev/null || true ln -sfn '/train-events/jobs/<POD_HOSTNAME>/tb/var/log/training' '/var/log/training' 2>/dev/null || true set -eo pipefail  codeprep_install_tools() {   need=""   for c in curl wget unzip tar; do     command -v "$c" >/dev/null 2>&1 || need="${need} ${c}"   done   [ -z "${need}" ] && return 0   echo "codeprep: installing tools: curl wget unzip tar gzip ca-certificates" >&2   if command -v apt-get >/dev/null 2>&1; then     export DEBIAN_FRONTEND=noninteractive     apt-get update -qq && apt-get install -y -qq curl wget unzip tar gzip ca-certificates || true   elif command -v yum >/dev/null 2>&1; then     yum install -y curl wget unzip tar gzip ca-certificates || true   elif command -v microdnf >/dev/null 2>&1; then     microdnf install -y curl wget unzip tar gzip ca-certificates || true   elif command -v apk >/dev/null 2>&1; then     apk add --no-cache curl wget unzip tar gzip ca-certificates || true   fi } codeprep_install_tools  WORK_ROOT='/code' CODE_DIR='/code/workspace' ARCHIVE='/code/archive.pkg' cleanup() { rm -rf "${CODE_DIR}" "${ARCHIVE}" 2>/dev/null || true; } trap cleanup EXIT rm -rf "${CODE_DIR}" mkdir -p "${CODE_DIR}" if command -v curl >/dev/null 2>&1; then   curl -fsSL 'http://<INTERNAL_HOST>/discovery-userdata-prod/trainer/850600617/start_ssh_1796360677418.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=AB7C0CA519B36B8FDD40%2F20261206%2Fcn-shanghai%2Fs3%2Faws4_request&X-Amz-Date=20261206T033608Z&X-Amz-Expires=7200&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=3510a3d8d280a61a081c8be1e174dd4612d203460b1e0373883d6a06c146da37' -o '/code/archive.pkg' elif command -v wget >/dev/null 2>&1; then   wget -qO '/code/archive.pkg' 'http://<INTERNAL_HOST>/discovery-userdata-prod/trainer/850600617/start_ssh_1796360677418.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=AB7C0CA519B36B8FDD40%2F20261206%2Fcn-shanghai%2Fs3%2Faws4_request&X-Amz-Date=20261206T033608Z&X-Amz-Expires=7200&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=3510a3d8d280a61a081c8be1e174dd4612d203460b1e0373883d6a06c146da37' else   echo "ERROR: curl/wget not found" >&2   exit 1 fi unzip -q '/code/archive.pkg' -d '/code/workspace' cd "${CODE_DIR}" sed -i 's/\r$//' /code/workspace/start_ssh.sh && bash /code/workspace/start_ssh.sh 
+########## END CALL G (pod) ##########
+
+########## RECON CALL G2: LOCAL work/pod_src + v6_final listing ##########
+===== local work/pod_src (maxdepth 3) =====
+/home/user/Doubao/chats/38458829649402114/work/pod_src
+/home/user/Doubao/chats/38458829649402114/work/pod_src/__pycache__
+/home/user/Doubao/chats/38458829649402114/work/pod_src/__pycache__/qwen4_fast_int8.cpython-312.pyc
+/home/user/Doubao/chats/38458829649402114/work/pod_src/__pycache__/qwen4_loopus_port.cpython-312.pyc
+/home/user/Doubao/chats/38458829649402114/work/pod_src/__pycache__/w8a8_int8.cpython-312.pyc
+/home/user/Doubao/chats/38458829649402114/work/pod_src/hc_mix.py
+/home/user/Doubao/chats/38458829649402114/work/pod_src/hyperconnection.py
+/home/user/Doubao/chats/38458829649402114/work/pod_src/kernel.py
+/home/user/Doubao/chats/38458829649402114/work/pod_src/qwen4_fast_int8.py
+/home/user/Doubao/chats/38458829649402114/work/pod_src/qwen4_loopus_port.py
+/home/user/Doubao/chats/38458829649402114/work/pod_src/qwen4_sm80_ops_v5.cu
+/home/user/Doubao/chats/38458829649402114/work/pod_src/w8a8_int8.py
+===== local work/v6_final =====
+total 36
+drwxr-xr-x 2 user user 4096 Dec  7 21:04 .
+drwxr-xr-x 8 user user 4096 Dec  7 21:21 ..
+-rw-r--r-- 1 user user 6966 Dec  7 21:04 DELTA_FINAL_20261207_full.tar.gz
+-rw-r--r-- 1 user user 4467 Dec  7 21:04 DELTA_FINAL_20261207.tar.gz
+-rw-r--r-- 1 user user 2450 Dec  7 21:03 Qwen4_A100_v6_FINAL.md
+-rwxr-xr-x 1 user user  844 Dec  7 21:04 serve_final_v6.sh
+-rwxr-xr-x 1 user user  844 Dec  7 21:03 serve_mtp_1m.sh
+########## END CALL G2 (local) ##########
+Warning: Permanently added '<GATEWAY_HOST>' (ED25519) to the list of known hosts.
+########## RECON CALL H: q4 model tree / strata model dir ##########
+===== [H1] /opt/models/qwen4-q4 recursive depth 2 =====
+d /opt/models/qwen4-q4 | 75 bytes
+d /opt/models/qwen4-q4/UD-Q4_K_XL | 122 bytes
+f /opt/models/qwen4-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf | 11520258240 bytes
+f /opt/models/qwen4-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf | 24719106144 bytes
+d /opt/models/qwen4-q4/MTP | 49 bytes
+f /opt/models/qwen4-q4/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf | 2006805984 bytes
+f /opt/models/qwen4-q4/mmproj-BF16.gguf | 902822144 bytes
+===== [H2] /opt/models/qwen4-strata =====
+ls: cannot access '/opt/models/qwen4-strata': No such file or directory
+===== [H3] /opt/models/qwen4-int8-loop2 (current SGLang model) =====
+total 28
+drwxr-xr-x  2 root root  4096 Dec  7 02:19 .
+drwxr-xr-x 10 root root  4096 Dec  6 17:13 ..
+lrwxrwxrwx  1 root root    34 Dec  6 15:33 .cache -> /opt/models/qwen4-int8-loop/.cache
+lrwxrwxrwx  1 root root    42 Dec  6 15:33 awq_stats.json -> /opt/models/qwen4-int8-loop/awq_stats.json
+-rw-r--r--  1 root root 11897 Dec  7 02:19 chat_template.jinja
+-rw-r--r--  1 root root  5842 Dec  6 15:33 config.json
+lrwxrwxrwx  1 root root    46 Dec  6 15:33 configuration.json -> /opt/models/qwen4-int8-loop/configuration.json
+lrwxrwxrwx  1 root root    45 Dec  6 15:33 encoding_qwen4.py -> /opt/models/qwen4-int8-loop/encoding_qwen4.py
+lrwxrwxrwx  1 root root    50 Dec  6 15:33 generation_config.json -> /opt/models/qwen4-int8-loop/generation_config.json
+lrwxrwxrwx  1 root root    56 Dec  6 15:33 model-w8a8-00001.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00001.safetensors
+lrwxrwxrwx  1 root root    56 Dec  6 15:33 model-w8a8-00002.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00002.safetensors
+lrwxrwxrwx  1 root root    56 Dec  6 15:33 model-w8a8-00003.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00003.safetensors
+lrwxrwxrwx  1 root root    56 Dec  6 15:33 model-w8a8-00004.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00004.safetensors
+lrwxrwxrwx  1 root root    56 Dec  6 15:33 model-w8a8-00005.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00005.safetensors
+lrwxrwxrwx  1 root root    56 Dec  6 15:33 model-w8a8-00006.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00006.safetensors
+lrwxrwxrwx  1 root root    56 Dec  6 15:33 model-w8a8-00007.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00007.safetensors
+lrwxrwxrwx  1 root root    56 Dec  6 15:33 model-w8a8-00008.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00008.safetensors
+lrwxrwxrwx  2 root root    56 Dec  6 15:33 model-w8a8-00009.safetensors -> /opt/models/qwen4-int8-loop/model-w8a8-00009.safetensors
+lrwxrwxrwx  1 root root    56 Dec  6 15:33 model.safetensors.index.json -> /opt/models/qwen4-int8-loop/model.safetensors.index.json
+===== [H4] qapi.log line count + first/last ts =====
+270 /data/logs/qapi.log
+{"time":"2026-12-06T01:28:33.336049261Z","level":"WARN","msg":"bbr unavailable",
+{"time":"2026-12-06T03:21:14.125660568Z","level":"INFO","msg":"proxy","prefix_sh
+########## END CALL H ##########

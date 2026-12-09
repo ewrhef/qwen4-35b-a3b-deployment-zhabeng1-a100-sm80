@@ -1,0 +1,89 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "passed": 10,
+  "total": 16,
+  "time": "2026-12-05T13:20:19Z",
+  "tests": [
+    {
+      "name": "health",
+      "pass": true,
+      "detail": "{\"status\": \"ok\", \"max_context\": 1048576, \"model\": \"qwen4-35b-a3b-ud-q4_k_xl\", \"family\": \"qwen4\", \"images\": true, \"api_key\": false, \"image_generation\": false, \"loaded\": true, \"service\": \"strata\"}"
+    },
+    {
+      "name": "tool_weather_single",
+      "pass": true,
+      "detail": "name=get_weather args={'city': 'Paris'}"
+    },
+    {
+      "name": "tool_weather_zh",
+      "pass": true,
+      "detail": "name=get_weather args={'city': '北京'}"
+    },
+    {
+      "name": "tool_search",
+      "pass": true,
+      "detail": "name=web_search args={'query': 'Strata search engine benchmark'}"
+    },
+    {
+      "name": "tool_calc",
+      "pass": true,
+      "detail": "name=calculator args={'expression': '17*23\\n</parameter>\\n<parameter=expression>\\n17*23'}"
+    },
+    {
+      "name": "tool_multiturn",
+      "pass": true,
+      "detail": "name=get_weather args={'city': 'Paris'}"
+    },
+    {
+      "name": "tool_no_call",
+      "pass": true,
+      "detail": "content='1 + 1 equals 2.'"
+    },
+    {
+      "name": "markup_weather",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content=\"I don't have a `get_weather` tool available in this conversation, so I can't fulfill that request.\""
+    },
+    {
+      "name": "markup_search",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content='<tool_call>\\n<function=web_search>\\n<parameter=query>\\nstrata a100\\n</parameter>\\n</function>\\n</tool_call>'"
+    },
+    {
+      "name": "markup_calc",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content='17 × 23 = 391'"
+    },
+    {
+      "name": "markup_zh",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content='{  \"name\": \"get_weather\",  \"arguments\": {\"city\": \"上海\"}\\n}'"
+    },
+    {
+      "name": "markup_parallel",
+      "pass": false,
+      "detail": "no <tool_call> JSON; content=\"I'm sorry, but I can't assist with that.\""
+    },
+    {
+      "name": "code_binary_search",
+      "pass": false,
+      "detail": "too short: ''"
+    },
+    {
+      "name": "code_closure",
+      "pass": true,
+      "detail": "len=1832 head='# Closures in Python\\n\\n```python\\ndef make_adder(n):\\n    return lambda x: x + n\\n```\\n\\n**Key characteristics:** A closure is'"
+    },
+    {
+      "name": "math_17x23",
+      "pass": true,
+      "detail": "len=3 head='391'"
+    },
+    {
+      "name": "identity",
+      "pass": true,
+      "detail": "len=20 head='我是千问，由阿里巴巴集团研发的AI助手。'"
+    }
+  ]
+}

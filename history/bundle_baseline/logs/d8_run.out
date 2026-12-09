@@ -1,0 +1,105 @@
+=== quantize 17:13:54 ===
+  wrote model-d8-00013.safetensors (1.50 GB, 2702 tensors, 67s)
+  wrote model-d8-00014.safetensors (1.50 GB, 2711 tensors, 74s)
+done shard model-w8a8-00005.safetensors (74s)
+  wrote model-d8-00015.safetensors (1.50 GB, 2702 tensors, 81s)
+  wrote model-d8-00016.safetensors (1.50 GB, 2832 tensors, 83s)
+  wrote model-d8-00017.safetensors (1.50 GB, 2659 tensors, 91s)
+done shard model-w8a8-00006.safetensors (91s)
+  wrote model-d8-00018.safetensors (1.50 GB, 2756 tensors, 95s)
+  wrote model-d8-00019.safetensors (1.50 GB, 2659 tensors, 103s)
+  wrote model-d8-00020.safetensors (1.50 GB, 2780 tensors, 107s)
+done shard model-w8a8-00007.safetensors (107s)
+  wrote model-d8-00021.safetensors (1.50 GB, 897 tensors, 108s)
+  wrote model-d8-00022.safetensors (1.50 GB, 2659 tensors, 116s)
+  wrote model-d8-00023.safetensors (1.50 GB, 2780 tensors, 120s)
+done shard model-w8a8-00008.safetensors (122s)
+  hardlinked model-w8a8-00009.safetensors (368 tensors)
+  hardlinked ngram-extra-model-00011-of-00033.safetensors (8 tensors)
+  hardlinked ngram-model-00001-of-00033.safetensors (13 tensors)
+  hardlinked ngram-model-00002-of-00033.safetensors (12 tensors)
+  hardlinked ngram-model-00003-of-00033.safetensors (12 tensors)
+  hardlinked ngram-model-00004-of-00033.safetensors (12 tensors)
+  hardlinked ngram-model-00005-of-00033.safetensors (12 tensors)
+  hardlinked ngram-model-00006-of-00033.safetensors (12 tensors)
+  hardlinked ngram-model-00007-of-00033.safetensors (12 tensors)
+  hardlinked ngram-model-00008-of-00033.safetensors (12 tensors)
+  hardlinked ngram-model-00009-of-00033.safetensors (12 tensors)
+  hardlinked ngram-model-00010-of-00033.safetensors (12 tensors)
+  wrote model-d8-00024.safetensors (0.99 GB, 1796 tensors, 123s)
+missing untouched keys: 0 []
+OK targets=250 files=24 total=59.6 GB elapsed=123s
+=== start d8 17:16:00 ===
+launched tag=d8 alg=none
+k2r.sh: line 36: 74616 Killed                  setsid env HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 SGLANG_QWEN4_LOOPUS_CKPT=/opt/sglang-loopus/adapter/loopus_adapter.pt CUDA_HOME=/usr/local/cuda-12.8 SGLANG_OPT_USE_TILELANG_MHC_PRE=0 SGLANG_OPT_USE_TILELANG_MHC_POST=0 SGLANG_OPT_USE_TILELANG_INDEXER=0 SGLANG_QWEN4_LOOP_K=2 PATH=/opt/sglang-venv/bin:$PATH /opt/sglang-venv/bin/python -m sglang.launch_server --model-path ${MODEL:-/opt/models/qwen4-int8-loop2} --trust-remote-code --host 127.0.0.1 --port 30000 --context-length "$CTX" --mem-fraction-static "$MF" --kv-cache-dtype "$KV" --no-ple-offload-embedding --disable-shared-experts-fusion --disable-prefill-cuda-graph --enable-multimodal --cuda-graph-max-bs-decode "$MAXBS" --chunked-prefill-size "$CPP" --max-prefill-tokens "$MPT" $MRRARG --model-loader-extra-config '{"enable_multithread_load": false}' --reasoning-parser qwen3 --tool-call-parser qwen3_coder $SPEC $EXTRA > "$LOG" 2>&1 < /dev/null
+DIED 70s
+health=000
+0 MiB, 66.73 W
+anon=20422656
+oom_kill 0
+Traceback (most recent call last):
+    raise RuntimeError(f"LoopUS merge needs BF16 weight for {key}, got {w.dtype}")
+RuntimeError: LoopUS merge needs BF16 weight for base.model.layers.12.mlp.shared_expert.gate_proj, got torch.int8
+[2026-12-06 17:17:10 PID74759] Scheduler hit an exception: Traceback (most recent call last):
+    raise RuntimeError(f"LoopUS merge needs BF16 weight for {key}, got {w.dtype}")
+RuntimeError: LoopUS merge needs BF16 weight for base.model.layers.12.mlp.shared_expert.gate_proj, got torch.int8
+=== bench d8 ===
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/conda/lib/python3.11/http/client.py", line 1303, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/conda/lib/python3.11/http/client.py", line 1349, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/opt/conda/lib/python3.11/http/client.py", line 1298, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/conda/lib/python3.11/http/client.py", line 1058, in _send_output
+    self.send(msg)
+  File "/opt/conda/lib/python3.11/http/client.py", line 996, in send
+    self.connect()
+  File "/opt/conda/lib/python3.11/http/client.py", line 962, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/socket.py", line 863, in create_connection
+    raise exceptions[0]
+  File "/opt/conda/lib/python3.11/socket.py", line 848, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/sglang_a100/bench.py", line 96, in <module>
+    rep["prefill"]=[x for t in a.prefill for x in prefill_test(t)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang_a100/bench.py", line 96, in <listcomp>
+    rep["prefill"]=[x for t in a.prefill for x in prefill_test(t)]
+                                                  ^^^^^^^^^^^^^^^
+  File "/opt/sglang_a100/bench.py", line 58, in prefill_test
+    r=chat_stream(p, 1)
+      ^^^^^^^^^^^^^^^^^
+  File "/opt/sglang_a100/bench.py", line 25, in chat_stream
+    with post("/v1/chat/completions", payload, timeout, True) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang_a100/bench.py", line 8, in post
+    return urllib.request.urlopen(req, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 1351, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+=== DONE 17:17:14 ===

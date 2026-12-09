@@ -1,0 +1,13 @@
+Warning: Permanently added '<GATEWAY_HOST>' (ED25519) to the list of known hosts.
+PREFILL_EXACT 1024: tokens=1024 ttft=0.23s -> 4538 tok/s
+PREFILL_EXACT 4096: tokens=4096 ttft=0.34s -> 11899 tok/s
+PREFILL_EXACT 8192: tokens=8192 ttft=0.61s -> 13532 tok/s
+PREFILL_EXACT 32768: tokens=32768 ttft=2.49s -> 13175 tok/s
+PREFILL_EXACT 90000: tokens=90000 ttft=7.42s -> 12136 tok/s
+PREFILL_EXACT 176000: tokens=176000 ttft=15.56s -> 11311 tok/s
+prefill-only(1 tok): wall=0.203s keys_ttft=['e2e_latency']
+bs1 rep0: wall=1.763 e2e=1.758 ttft=0.197 -> decode 101.8 t/s
+bs1 rep1: wall=1.763 e2e=1.758 ttft=0.197 -> decode 101.8 t/s
+bs1 rep2: wall=1.772 e2e=1.768 ttft=0.197 -> decode 101.2 t/s
+C16: 2544 decode tok / (3.09s - ttft 0.20s) = 880.4 t/s per-stream 55.0
+saved /data/logs/perf_probe2.json {"meta_keys": ["cached_tokens", "cached_tokens_details", "completion_tokens", "dp_rank", "e2e_latency", "finish_reason", "id", "num_retractions", "prompt_tokens", "reasoning_tokens", "response_sent_to_client_ts", "weight_version", "weight_versions"], "bs1_decode_tps": [101.8, 101.8, 101.2], "c16_decode_tps": 880.4, "c16_wall": 3.09}

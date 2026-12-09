@@ -1,0 +1,15 @@
+输出一个单文件 SVG 动画：一只鹈鹕骑自行车，最细致最高端的版本。
+
+硬性要求：
+1. 你的回答必须以 <svg 开头，以 </svg> 结尾，中间不能有任何其他字符。
+2. 不要 markdown 代码围栏，不要任何解释文字，不要前言后语。
+3. 不要输出任何工具调用格式（如 <tool_call>、<function=>、<parameter=>）。
+4. 直接给出完整可渲染的 SVG 源码。
+
+内容要求：
+- viewBox 800x600，画面里一只拟人鹈鹕（大喙、喉囊、蹼足）骑着自行车，侧前方 3/4 视角。
+- 车轮、辐条、踏频、链条都要动；鹈鹕的腿跟着踏板转，身体随踩踏轻微起伏，喙和喉囊有弹性晃动，头上的羽毛飘动。
+- 背景有滚动的云和飞过的速度线，地面有影子跟随。
+- 使用纯 SVG 能力：<animateTransform>、<animate>、<animateMotion>、渐变 <linearGradient>/<radialGradient>、滤镜 <feGaussianBlur>、<feTurbulence>、蒙版、多层阴影，画出插画级质感。
+- 颜色高级、层次丰富，带一点复古海报感。
+- 所有动画无限循环（repeatCount="indefinite"），不需要外部资源。

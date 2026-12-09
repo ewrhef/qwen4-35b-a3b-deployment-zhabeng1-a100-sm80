@@ -1,0 +1,5 @@
+model=/opt/models/qwen4-int8-loop ctx=1048576 mf=0.95 kv=fp8_e5m2 loop_k=3 spec=0 log=/data/logs/sglang_30000.log
+anon_before=21282816 oom_kill=0
+launcher pgid=12916
+mem_guard on: anon>7GiB -> TERM/KILL pgid 12916 (sshd/cloudflared untouched)
+watch: tail -f /data/logs/sglang_30000.log ; curl -s 127.0.0.1:30000/health

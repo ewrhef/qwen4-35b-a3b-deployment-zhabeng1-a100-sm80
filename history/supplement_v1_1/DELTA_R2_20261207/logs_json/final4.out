@@ -1,0 +1,76 @@
+=== FINAL4 START 03:40:41 ===
+launched tag=f4A alg=none
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+READY 80s
+health=200
+78137 MiB, 86.45 W
+anon=5073195008
+oom_kill 0
+[2026-12-07 03:41:52 PID111686] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 03:41:58 PID111686] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.66 GB
+PREFILL_EXACT 1024: tokens=1024 ttft=0.27s -> 3828 tok/s
+PREFILL_EXACT 4096: tokens=4096 ttft=1.42s -> 2885 tok/s
+PREFILL_EXACT 8192: tokens=8192 ttft=0.68s -> 12126 tok/s
+PREFILL_EXACT 32768: tokens=32768 ttft=2.82s -> 11619 tok/s
+saved /data/logs/bench_prefill_exact.json
+prefill-only(1 tok): wall=0.189s keys_ttft=['e2e_latency']
+bs1 rep0: wall=2.438 e2e=2.435 ttft=0.183 -> decode 70.6 t/s
+bs1 rep1: wall=2.443 e2e=2.439 ttft=0.183 -> decode 70.5 t/s
+bs1 rep2: wall=2.440 e2e=2.435 ttft=0.183 -> decode 70.6 t/s
+C16: 2544 decode tok / (3.91s - ttft 0.18s) = 681.9 t/s per-stream 42.6
+saved /data/logs/perf_probe2.json {"meta_keys": ["cached_tokens", "cached_tokens_details", "completion_tokens", "dp_rank", "e2e_latency", "finish_reason", "id", "num_retractions", "prompt_tokens", "reasoning_tokens", "response_sent_to_client_ts", "weight_version", "weight_versions"], "bs1_decode_tps": [70.6, 70.5, 70.6], "c16_decode_tps": 681.9, "c16_wall": 3.91}
+  n=455 ptok=455 ids0=[220, 16, 15] wall=0.88s
+  n=1797 ptok=1797 ids0=[1235, 220, 16] wall=0.95s
+  n=4056 ptok=4056 ids0=[220, 16, 15] wall=1.13s
+  n=8500 ptok=8500 ids0=[220, 16, 15] wall=1.73s
+written /data/logs/det_F4DA.json {'n455': 455, 'n1797': 1797, 'n4056': 4056, 'n8500': 8500}
+launched tag=f4B alg=none
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+READY 80s
+health=200
+78137 MiB, 86.45 W
+anon=5072805888
+oom_kill 0
+[2026-12-07 03:43:40 PID112424] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-07 03:43:45 PID112424] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.66 GB
+  n=455 ptok=455 ids0=[220, 16, 15] wall=0.99s
+  n=1797 ptok=1797 ids0=[1235, 220, 16] wall=1.06s
+  n=4056 ptok=4056 ids0=[220, 16, 15] wall=1.14s
+  n=8500 ptok=8500 ids0=[220, 16, 15] wall=1.73s
+written /data/logs/det_F4DB.json {'n455': 455, 'n1797': 1797, 'n4056': 4056, 'n8500': 8500}
+n455     ptok=455/455 equal=48/48 first_diff=None max|dlogp|=0 OK
+n1797    ptok=1797/1797 equal=48/48 first_diff=None max|dlogp|=0 OK
+n4056    ptok=4056/4056 equal=48/48 first_diff=None max|dlogp|=0 OK
+n8500    ptok=8500/8500 equal=48/48 first_diff=None max|dlogp|=0 OK
+ALL_BITWISE_IDENTICAL: True
+=== FINAL4 DONE 03:44:00 ===

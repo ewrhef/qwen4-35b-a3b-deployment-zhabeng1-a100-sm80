@@ -1,0 +1,42 @@
+loading the model (the first start takes a minute or two) ...
+[strata] Drafting: MTP (DFlash2 is for Qwen3.8-Flash-Next only)
+[strata] Qwen4-35B-A3B: Loop (2 steps): thinks each word twice. Slower (about 40% fewer words per second while writing, prompt reading about half as fast), a little closer to the original model.
+[strata] starting the engine: reading the model's weights ...
+Traceback (most recent call last):
+  File "/opt/strata-src/terminal/serve/server.py", line 10577, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/strata-src/terminal/serve/server.py", line 9692, in main
+    return _main(argv, lifecycle_event=lifecycle_event, interrupt_exit_code=interrupt_exit_code)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/strata-src/terminal/serve/server.py", line 10198, in _main
+    engine = start_engine_or_fallback(cfg, exe, effort_end, env, lazy, tok, offline=a.offline, batch_telemetry=a.batch_telemetry)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/strata-src/terminal/serve/server.py", line 9467, in start_engine_or_fallback
+    return StrataEngine(exe, engine_args(cfg, exe) + extra, cwd=cfg.get("cwd"), log=cfg.get("log"), env=env, lazy=lazy,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/strata-src/terminal/serve/server.py", line 1061, in __init__
+    raise EngineDied(why + (f" (see {log})" if log else "") + note +
+serve.server_parts.engines.EngineDied: the engine exited before it was ready (see /data/logs/engine_child.log)
+the engine process ended: exit code 2
+the engine log's last lines:
+                         A small header binds an existing backing file to the same pack.
+    --resident-cpu-experts  with mmap and a static profile, keep the experts the GPU cache does not
+                         hold resident in ordinary RAM (and the prompt path's lend region as far as
+                         RAM allows); adaptive swaps exchange them, so none is read from the file again.
+    --resident-experts   the low-RAM PC's resident mode (setup): --mmap-experts --resident-cpu-experts
+                         with the copy page-locked when possible, 4 GiB headroom, plain mmap if it
+                         does not fit.  Same answers as --mmap-experts for the same placement.
+    --ram-keep-gib W     RAM to leave free for your own work, in GiB (default 0; STRATA_RAM_KEEP_GIB is the
+                         same).  The expert arena is used only if W GiB stay available after it; otherwise
+                         the hottest experts are kept in a RAM copy that leaves max(W, 8 GiB on Windows /
+                         4 GiB elsewhere) free and the rest are read from the files.  0 = the arena whenever
+                         it fits.  STRATA_RESIDENT_HEADROOM_GIB, when set, decides the headroom instead.
+    --adapt-min-gain F  the adaptive tier swaps an expert in only when its decayed routing count beats
+                         the one it replaces by more than F (default 1.5; higher = fewer, surer swaps)
+    --adapt-async 0|1    --serve with the resident RAM mode or the arena (one GPU): the adaptive
+                         tier's swaps advance between verify windows instead of a window waiting for a
+                         whole round (the arena: copy-in only).  Not bit-exact run to run.  Without the flag,
+                         the expert arena on one CUDA GPU (no --batch) starts blocking and tries it for a
+                         while when the swaps hold the windows up, keeping it only if it is faster; 0 = the
+                         blocking tier always (also STRATA_ADAPT_ASYNC=0); 1 = always on.

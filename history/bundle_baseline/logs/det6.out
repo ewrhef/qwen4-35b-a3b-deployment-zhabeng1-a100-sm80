@@ -1,0 +1,31 @@
+=== cold A 18:25:36 ===
+launched tag=det6A alg=none
+READY 75s
+health=200
+77940 MiB, 102.34 W
+anon=4855533568
+oom_kill 0
+[2026-12-06 18:26:49 PID79829] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-06 18:26:54 PID79829] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.37 GB
+written /data/logs/det_D6A.json {'n500': 455, 'n1990': 1797}
+=== cold B 18:27:04 ===
+launched tag=det6B alg=none
+READY 75s
+health=200
+77940 MiB, 108.22 W
+anon=4855410688
+oom_kill 0
+[2026-12-06 18:28:16 PID80590] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1081664, K size: 7.22 GB, V size: 7.22 GB
+[2026-12-06 18:28:22 PID80590] max_total_num_tokens=1081664, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=3.37 GB
+written /data/logs/det_D6B.json {'n500': 455, 'n1990': 1797}
+n1990 ptok=1797 ids_equal=True max|dlogp|=1.12268543 first_diff=2 ntok=48/48
+n500 ptok=455 ids_equal=True max|dlogp|=0.0989201069 first_diff=1 ntok=48/48
+BITWISE_IDENTICAL: False
+--- bench on B ---
+PREFILL 4096: prompt=2337 ttft=0.32s -> 7319 tok/s
+PREFILL 8192: prompt=4637 ttft=0.55s -> 8386 tok/s
+DECODE ctx=2615 gen=400 ttft=0.32s tps=75.69014623292342
+CONC n=4 wall=5.16s agg=155.0 tok/s per=[50.1, 62.5, 62.7, 62.7]
+CONC n=16 wall=12.06s agg=265.3 tok/s per=[18.3, 20.3, 22.1, 22.1, 24.4, 24.4, 27.1, 27.1, 30.5, 34.9, 34.9, 40.8, 40.8, 45.1, 45.1, 45.2]
+GPU: 80392, 100, 132.05, 1410
+=== DET6 DONE 18:28:55 ===

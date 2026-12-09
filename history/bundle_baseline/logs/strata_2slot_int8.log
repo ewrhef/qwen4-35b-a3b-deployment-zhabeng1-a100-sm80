@@ -1,0 +1,66 @@
+loading the model (the first start takes a minute or two) ...
+[strata] Drafting: MTP (DFlash2 is for Qwen3.8-Flash-Next only)
+[strata] Qwen4-35B-A3B: Loop (2 steps): thinks each word twice. Slower (about 40% fewer words per second while writing, prompt reading about half as fast), a little closer to the original model.
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the experts into RAM (about 24 GB) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (10240 experts, 19.92 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] loop_direct_t1: non-thinking requests (enable_thinking=false) run stock single-pass (loop_passes=1) unless overridden
+[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 1048576 tokens)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+[strata] reading the prompt: 8,192 of 90,060 tokens, 1 s so far
+[strata] reading the prompt: 16,384 of 90,060 tokens, 3 s so far
+[strata] reading the prompt: 24,576 of 90,060 tokens, 4 s so far
+[strata] reading the prompt: 32,768 of 90,060 tokens, 5 s so far
+[strata] reading the prompt: 40,960 of 90,060 tokens, 6 s so far
+[strata] reading the prompt: 49,152 of 90,060 tokens, 8 s so far
+[strata] reading the prompt: 57,344 of 90,060 tokens, 9 s so far
+[strata] reading the prompt: 65,536 of 90,060 tokens, 10 s so far
+[strata] reading the prompt: 73,728 of 90,060 tokens, 12 s so far
+[strata] reading the prompt: 81,920 of 90,060 tokens, 13 s so far
+[strata] reading the prompt: 90,055 of 90,060 tokens, 15 s so far
+[strata] done: 3 tokens in 15 s (88.2 tok/s) (stop, cancel=False)
+[strata] thinking limited to 3072 of max_tokens 4096 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 8,192 of 90,060 tokens, 3 s so far
+[strata] reading the prompt: 16,384 of 90,060 tokens, 5 s so far
+[strata] reading the prompt: 24,576 of 90,060 tokens, 7 s so far
+[strata] reading the prompt: 32,768 of 90,060 tokens, 9 s so far
+[strata] reading the prompt: 40,960 of 90,060 tokens, 11 s so far
+[strata] reading the prompt: 49,152 of 90,060 tokens, 13 s so far
+[strata] reading the prompt: 57,344 of 90,060 tokens, 15 s so far
+[strata] reading the prompt: 65,536 of 90,060 tokens, 17 s so far
+[strata] reading the prompt: 73,728 of 90,060 tokens, 19 s so far
+[strata] reading the prompt: 81,920 of 90,060 tokens, 21 s so far
+[strata] reading the prompt: 90,056 of 90,060 tokens, 23 s so far
+[strata] done: 42 tokens in 24 s (105.2 tok/s) (stop, cancel=False)
+[strata] thinking limited to 3072 of max_tokens 4096 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 162 of 166 tokens, 1 s so far
+[strata] reading the prompt: 8,192 of 11,175 tokens, 3 s so far
+[strata] thinking: 3 of budget 3072 (max 4096) tokens, 0.3 tok/s, 12 s
+[strata] reading the prompt: 8,192 of 11,175 tokens, 13 s so far
+[strata] thinking: 3 of budget 3072 (max 4096) tokens, 0.1 tok/s, 22 s
+[strata] reading the prompt: 8,192 of 11,175 tokens, 23 s so far
+[strata] thinking: 3 of budget 3072 (max 4096) tokens, 0.1 tok/s, 32 s
+[strata] reading the prompt: 8,192 of 11,175 tokens, 33 s so far
+[strata] thinking: 3 of budget 3072 (max 4096) tokens, 0.1 tok/s, 42 s
+[strata] reading the prompt: 8,192 of 11,175 tokens, 43 s so far
+[strata] thinking: 3 of budget 3072 (max 4096) tokens, 0.1 tok/s, 52 s
+[strata] reading the prompt: 8,192 of 11,175 tokens, 53 s so far
+[strata] thinking: 3 of budget 3072 (max 4096) tokens, 0.0 tok/s, 62 s
+[strata] reading the prompt: 8,192 of 11,175 tokens, 63 s so far
+[strata] done: 3 tokens in 66 s (0.0 tok/s) (cancel, cancel=True)
+[strata] the engine stopped unexpectedly (process exited; status unavailable): memory: 9460 MiB resident, 0 MiB in swap, 993788 MiB RAM available; 438 major page faults so far | strata batch: non-finite logits (#879) in slot 0 at position 168: it ends (BDONE nonfinite) and the next request reads its prompt from token 0 | strata: released the verify window's. The engine stopped itself because it had stopped making progress - a hang it caught. Its log line: strata serve: no progress for 60 s during a request (verify batch: the CPU experts of layer 39) - stopping the engine so the server starts it again (issue #29) - please report it at github.com/Niko1221/Strata/issues. The next request starts the engine again. Its log: /data/logs/engine_child.log
+[strata] done: 0 tokens in 66 s (no speed) (error, cancel=False)
+[strata] the engine had stopped (exit code -6); starting it again (a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the experts into RAM (about 24 GB) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (10240 experts, 19.92 GiB of VRAM) ...
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

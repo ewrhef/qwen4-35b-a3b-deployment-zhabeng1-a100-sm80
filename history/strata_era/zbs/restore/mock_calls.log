@@ -1,0 +1,6 @@
+GET /get_server_info
+GET /v1/models
+POST /v1/chat/completions/render stream=None max_tokens=None n_msgs=1
+POST /v1/chat/completions stream=False max_tokens=16 n_msgs=1
+POST /v1/chat/completions/render stream=None max_tokens=None n_msgs=1
+POST /v1/chat/completions stream=True max_tokens=16 n_msgs=1

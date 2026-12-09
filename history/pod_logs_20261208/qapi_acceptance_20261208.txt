@@ -1,0 +1,20 @@
+=== Tue Dec  8 09:17:08 UTC 2026 ===
+--- qapi readyz
+{"context":1048576,"engine":"up","engine_ms":1003,"inflight":0,"model":"qwen4-35b-a3b-ud-q4_k_xl","pool_tokens":185024,"status":"ready","uptime_s":2053}
+
+--- qapi models capabilities
+["chat", "completions", "streaming", "vision", "video", "tools", "reasoning", "responses", "anthropic_messages", "json_mode"]
+
+--- qapi text
+{"content": "", "reasoning": "The user asks in Chinese: \"只回答：1+1等于几\" — \"Only answer: what does 1+1 equal?\" So ", "usage": {"prompt_tokens": 31, "total_tokens": 90, "completion_tokens": 59, "prompt_tokens_details": null, "reasoning_tokens": 57, "completion_tokens_details": {"reasoning_tokens": 57}}}
+
+--- qapi tool
+{"tool_calls": [{"id": "call_011e0ebc456a4c4a936f9094", "index": 0, "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"北京\"}"}}], "content": ""}
+
+--- native tool
+{"tool_calls": [{"id": "call_58d2c37939c74dc4a6d54cd0", "index": 0, "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"北京\"}"}}], "content": ""}
+--- qapi multi-tool
+{"tool_calls": [{"id": "call_508904ff375645d3abb4386d", "index": 0, "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"北京\"}"}}], "content": ""}
+
+--- native multi-tool
+{"tool_calls": [{"id": "call_031e10175a9b445e941a32f2", "index": 0, "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"北京\"}"}}], "content": ""}

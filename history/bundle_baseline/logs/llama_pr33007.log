@@ -1,0 +1,13 @@
+0.00.054.837 I srv  llama_server: initializing ...
+0.00.054.844 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.054.964 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.067.788 I srv    load_model: loading model '/opt/models/qwen4-q5/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf'
+0.00.305.587 E llama_model_load: error loading model: error loading model vocabulary: unknown pre-tokenizer type: 'qwen4'
+0.00.305.592 E llama_model_load_from_file_impl: failed to load model
+0.00.305.634 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model
+0.00.415.821 E llama_model_load: error loading model: error loading model vocabulary: unknown pre-tokenizer type: 'qwen4'
+0.00.415.826 E llama_model_load_from_file_impl: failed to load model
+0.00.415.830 E cmn  common_init_: failed to load model '/opt/models/qwen4-q5/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf'
+0.00.415.833 E srv    load_model: failed to load model, '/opt/models/qwen4-q5/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf'
+0.00.415.849 I srv    operator(): operator(): cleaning up before exit...
+0.00.423.258 E srv  server_run_i: exiting due to model loading error

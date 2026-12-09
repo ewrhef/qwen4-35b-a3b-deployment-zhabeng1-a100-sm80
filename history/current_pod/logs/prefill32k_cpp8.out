@@ -1,0 +1,2 @@
+PREFILL_EXACT 32768: tokens=32768 ttft=2.77s -> 11809 tok/s
+saved /data/logs/bench_prefill_exact.json

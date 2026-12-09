@@ -1,0 +1,232 @@
+{
+ "tag": "pD1",
+ "mode": "decode1",
+ "steps": 3,
+ "trace": "/tmp/sgl_prof_D/1796576150.9324944-TP-0.trace.json.gz",
+ "total_kernel_us": 60361.238999999994,
+ "kernel_calls": 7335,
+ "top": [
+  [
+   "fused_moe_kernel",
+   15733.448999999991,
+   336
+  ],
+  [
+   "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float>)",
+   4303.0650000000005,
+   482
+  ],
+  [
+   "_hc_mix_persistent_kernel",
+   3797.1030000000032,
+   226
+  ],
+  [
+   "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn",
+   3292.5700000000015,
+   216
+  ],
+  [
+   "void sglang::hc_combine_kernel<4l, 2048l, false, __nv_bfloat16>(sglang::HcCombineParams)",
+   2964.7380000000007,
+   336
+  ],
+  [
+   "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+   2921.023999999998,
+   84
+  ],
+  [
+   "_sparse_gqa_chunk_prefill",
+   1913.8860000000002,
+   42
+  ],
+  [
+   "void cutlass::Kernel2<cutlass_80_tensorop_s16816gemm_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_s16816gemm_bf16_64x64_64x6_tn_align8::Params)",
+   1865.8280000000004,
+   239
+  ],
+  [
+   "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x5_tn",
+   1723.389,
+   3
+  ],
+  [
+   "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x3_tn",
+   1697.761,
+   42
+  ],
+  [
+   "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+   1643.6820000000002,
+   42
+  ],
+  [
+   "void sglang::grouped_gemma_rmsnorm_kernel<2048l, false, __nv_bfloat16>(sglang::GroupedGemmaRMSNormParams)",
+   987.2840000000031,
+   348
+  ],
+  [
+   "_per_token_quant_int8",
+   840.5710000000015,
+   336
+  ],
+  [
+   "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, false, true, false, false, false, false, false>(sglang::ActivationParams)",
+   829.9160000000003,
+   336
+  ],
+  [
+   "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+   825.7150000000005,
+   251
+  ],
+  [
+   "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+   650.8409999999997,
+   84
+  ],
+  [
+   "void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scoring)1, __nv_bfloat16, float, false, false, false, false, 1u>(sglang::moe::route_warp::Params)",
+   578.9770000000003,
+   168
+  ],
+  [
+   "_fused_gate_sigmoid_mul_add_kernel",
+   503.3640000000001,
+   168
+  ],
+  [
+   "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+   466.1129999999999,
+   57
+  ],
+  [
+   "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+   428.02900000000017,
+   42
+  ],
+  [
+   "triton_poi_fused_mean_mul_sigmoid_view_1",
+   426.08300000000037,
+   113
+  ],
+  [
+   "_layer_norm_fwd_1pass_kernel",
+   376.06399999999957,
+   126
+  ],
+  [
+   "void at::native::radixSortKVInPlace<2, -1, 32, 32, float, long, unsigned int>(at::cuda::detail::TensorInfo<float, unsigned int>, unsigned int, unsigned int, unsigned int, at::cuda::detail::TensorInfo<long, unsigned int>, unsigned int, bool)",
+   362.55899999999997,
+   14
+  ],
+  [
+   "void at::native::radixSortKVInPlace<2, -1, 32, 32, int, long, unsigned int>(at::cuda::detail::TensorInfo<int, unsigned int>, unsigned int, unsigned int, unsigned int, at::cuda::detail::TensorInfo<long, unsigned int>, unsigned int, bool)",
+   358.62300000000005,
+   14
+  ],
+  [
+   "_causal_conv1d_fwd_kernel",
+   352.73699999999997,
+   42
+  ],
+  [
+   "recompute_w_u_fwd_kernel",
+   329.5299999999999,
+   42
+  ],
+  [
+   "chunk_fwd_kernel_o",
+   321.984,
+   42
+  ],
+  [
+   "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)",
+   316.83200000000005,
+   48
+  ],
+  [
+   "_moe_align_small_numel_kernel",
+   299.64399999999995,
+   112
+  ],
+  [
+   "_fused_qkvzba_causal_conv1d_update_contiguous_kernel",
+   292.02900000000005,
+   84
+  ],
+  [
+   "triton_poi_fused_div_silu_0",
+   284.15800000000024,
+   113
+  ],
+  [
+   "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+   266.688,
+   12
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::CompareFunctor<int> >(at::TensorIteratorBase&, at::native::(anonymous namespace)::CompareFunctor<int> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::CompareFunctor<int> >(at::TensorIteratorBase&, at::native::(anonymous namespace)::CompareFunctor<int> const&)::{lambda(int)#1})",
+   266.34000000000003,
+   70
+  ],
+  [
+   "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<4> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_put_kernel_impl<at::native::OpaqueType<4> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<4> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_put_kernel_impl<at::native::OpaqueType<4> >(at::TensorIterator&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+   253.50500000000002,
+   10
+  ],
+  [
+   "void moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int, int, unsigned long, int*, bool, bool, int, int)",
+   250.23999999999995,
+   56
+  ],
+  [
+   "void at::native::sbtopk::gatherTopK<float, unsigned int, 2, false>(at::cuda::detail::TensorInfo<float const, unsigned int>, unsigned int, unsigned int, bool, unsigned int, unsigned int, at::cuda::detail::TensorInfo<float, unsigned int>, unsigned int, at::cuda::detail::TensorInfo<long, unsigned int>, unsigned int, float*)",
+   240.79999999999998,
+   14
+  ],
+  [
+   "triton_per_fused_copy__mul_0",
+   237.50000000000003,
+   112
+  ],
+  [
+   "void moe_sum_reduce_kernel<c10::BFloat16, 8>(c10::BFloat16 const*, c10::BFloat16*, long, long, long, long, long, at::OpMathType<c10::BFloat16>::type)",
+   237.44,
+   56
+  ],
+  [
+   "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+   229.02,
+   99
+  ],
+  [
+   "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+   225.88400000000007,
+   56
+  ]
+ ],
+ "runtime_ops": {
+  "cudaPointerGetAttributes": 4,
+  "cudaEventQuery": 70,
+  "cudaHostAlloc": 1,
+  "cudaStreamIsCapturing": 93,
+  "cudaMemcpyAsync": 179,
+  "cudaEventRecordWithFlags": 35,
+  "cudaLaunchKernel": 1803,
+  "cudaStreamWaitEvent": 9,
+  "cudaMalloc": 5,
+  "cudaPeekAtLastError": 206,
+  "cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags": 48,
+  "cudaDeviceGetAttribute": 299,
+  "cudaStreamSynchronize": 33,
+  "cudaLaunchKernelExC": 755,
+  "cudaOccupancyMaxActiveBlocksPerMultiprocessor": 71,
+  "cudaMemGetInfo": 4,
+  "cudaEventRecord": 3,
+  "cudaGraphLaunch": 2,
+  "cudaEventSynchronize": 2,
+  "cudaDeviceSynchronize": 1
+ }
+}

@@ -1,0 +1,10 @@
+-rw-r--r-- 1 root root 334799 Dec  9 13:25 /data/logs/sglang_v6c16_r800k_m80.log
+-rw-r--r-- 1 root root  42222 Dec  9 13:20 /data/logs/cf_qapi_quic.log
+-rw-r--r-- 1 root root  32961 Dec  9 13:20 /data/logs/cf_qapi_h2.log
+-rw-r--r-- 1 root root 274083 Dec  9 10:52 /data/logs/qapi.log
+-rw-r--r-- 1 root root  62537 Dec  9 10:30 /data/logs/sglang_v6c16_r800k.log
+-rw-r--r-- 1 root root  71857 Dec  9 10:27 /data/logs/sglang_v6c16.log
+-rw-r--r-- 1 root root 512264 Dec  9 10:20 /data/logs/sglang_mtp1m_c8radix.log
+-rw-r--r-- 1 root root   4138 Dec  9 10:06 /data/logs/qapi_leakfix_test.log
+-rw-r--r-- 1 root root   1359 Dec  9 09:50 /data/logs/qapi_gzip2_test.log
+-rw-r--r-- 1 root root   2073 Dec  9 09:47 /data/logs/qapi_gzip_test.log

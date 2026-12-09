@@ -1,0 +1,142 @@
+=== D cold start 16:54:30 ===
+launched tag=k2profD alg=none
+READY 75s
+health=200
+77948 MiB, 85.86 W
+anon=4858048512
+oom_kill 0
+[2026-12-06 16:55:41 PID72110] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 699520, K size: 4.67 GB, V size: 4.67 GB
+[2026-12-06 16:55:46 PID72110] max_total_num_tokens=699520, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=21, context_len=1048576, available_gpu_mem=3.36 GB
+profile started
+requests done 6.8s
+trace: /tmp/sgl_prof_D/1796576150.9324944-TP-0.trace.json.gz 1.097579 MB
+
+== top kernels by total time ==
+  15733.4 us    336 calls      46.8 us/call  fused_moe_kernel
+   4303.1 us    482 calls       8.9 us/call  std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloa
+   3797.1 us    226 calls      16.8 us/call  _hc_mix_persistent_kernel
+   3292.6 us    216 calls      15.2 us/call  ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn
+   2964.7 us    336 calls       8.8 us/call  void sglang::hc_combine_kernel<4l, 2048l, false, __nv_bfloat16>(sglang::HcCombineParams)
+   2921.0 us     84 calls      34.8 us/call  ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn
+   1913.9 us     42 calls      45.6 us/call  _sparse_gqa_chunk_prefill
+   1865.8 us    239 calls       7.8 us/call  void cutlass::Kernel2<cutlass_80_tensorop_s16816gemm_bf16_64x64_64x6_tn_align8>(cutlass_80_tenso
+   1723.4 us      3 calls     574.5 us/call  ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x5_tn
+   1697.8 us     42 calls      40.4 us/call  ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x3_tn
+   1643.7 us     42 calls      39.1 us/call  chunk_gated_delta_rule_fwd_kkt_solve_kernel
+    987.3 us    348 calls       2.8 us/call  void sglang::grouped_gemma_rmsnorm_kernel<2048l, false, __nv_bfloat16>(sglang::GroupedGemmaRMSNo
+    840.6 us    336 calls       2.5 us/call  _per_token_quant_int8
+    829.9 us    336 calls       2.5 us/call  void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, false, true, false, fa
+    825.7 us    251 calls       3.3 us/call  void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, fals
+    650.8 us     84 calls       7.7 us/call  fused_recurrent_gated_delta_rule_packed_decode_kernel
+    579.0 us    168 calls       3.4 us/call  void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scor
+    503.4 us    168 calls       3.0 us/call  _fused_gate_sigmoid_mul_add_kernel
+TOTAL kernel 60361.2 us over 7335 calls
+
+== cuda runtime op counts (graph break indicator) ==
+  1803  cudaLaunchKernel
+   755  cudaLaunchKernelExC
+   299  cudaDeviceGetAttribute
+   206  cudaPeekAtLastError
+   179  cudaMemcpyAsync
+    93  cudaStreamIsCapturing
+    71  cudaOccupancyMaxActiveBlocksPerMultiprocessor
+    70  cudaEventQuery
+    48  cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags
+    35  cudaEventRecordWithFlags
+    33  cudaStreamSynchronize
+     9  cudaStreamWaitEvent
+     5  cudaMalloc
+     4  cudaPointerGetAttributes
+     4  cudaMemGetInfo
+     3  cudaEventRecord
+
+written /data/logs/prof_pD1.json
+profile started
+requests done 10.9s
+trace: /tmp/sgl_prof_D/1796576161.601109-TP-0.trace.json.gz 1.941566 MB
+
+== top kernels by total time ==
+  68455.6 us    336 calls     203.7 us/call  fused_moe_kernel
+  19217.0 us    114 calls     168.6 us/call  ampere_bf16_s16816gemm_bf16_128x256_ldg8_f2f_stages_64x3_tn
+   5982.8 us    169 calls      35.4 us/call  ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn
+   5938.5 us     42 calls     141.4 us/call  _sparse_gqa_chunk_prefill
+   5618.9 us    336 calls      16.7 us/call  void sglang::hc_combine_kernel<4l, 2048l, false, __nv_bfloat16>(sglang::HcCombineParams)
+   5204.2 us    169 calls      30.8 us/call  ampere_bf16_s16816gemm_bf16_128x128_ldg8_f2f_stages_64x3_tn
+   3866.1 us    256 calls      15.1 us/call  ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn
+   3779.0 us     62 calls      61.0 us/call  ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x5_tn
+   3776.3 us    104 calls      36.3 us/call  void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index
+   3734.7 us    100 calls      37.3 us/call  void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index
+   3562.5 us     84 calls      42.4 us/call  chunk_gated_delta_rule_fwd_kkt_solve_kernel
+   3457.4 us     84 calls      41.2 us/call  chunk_gated_delta_rule_fwd_kernel_h_blockdim64
+   2775.2 us    226 calls      12.3 us/call  triton_poi_fused_mean_mul_sigmoid_view_1
+   2422.6 us    348 calls       7.0 us/call  void sglang::grouped_gemma_rmsnorm_kernel<2048l, false, __nv_bfloat16>(sglang::GroupedGemmaRMSNo
+   2320.5 us     84 calls      27.6 us/call  chunk_fwd_kernel_o
+   2077.2 us    251 calls       8.3 us/call  void cutlass::Kernel2<cutlass_80_tensorop_s16816gemm_bf16_64x64_64x6_tn_align8>(cutlass_80_tenso
+   1881.1 us    113 calls      16.6 us/call  _hc_mix_persistent_kernel
+   1853.5 us     84 calls      22.1 us/call  _causal_conv1d_fwd_kernel
+TOTAL kernel 182626.1 us over 9459 calls
+
+== cuda runtime op counts (graph break indicator) ==
+  3695  cudaLaunchKernel
+  1331  cudaLaunchKernelExC
+   412  cudaPeekAtLastError
+   359  cudaDeviceGetAttribute
+   327  cudaMemcpyAsync
+   318  cudaOccupancyMaxActiveBlocksPerMultiprocessor
+   138  cudaStreamIsCapturing
+    96  cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags
+    66  cudaStreamSynchronize
+    61  cudaEventQuery
+    58  cudaMemsetAsync
+    51  cudaEventRecordWithFlags
+     9  cudaStreamWaitEvent
+     6  cudaHostAlloc
+     4  cudaPointerGetAttributes
+     4  cudaMemGetInfo
+
+written /data/logs/prof_pD16.json
+profile started
+requests done 2.1s
+trace: /tmp/sgl_prof_D/1796576176.757514-TP-0.trace.json.gz 1.00147 MB
+
+== top kernels by total time ==
+ 224876.5 us    224 calls    1003.9 us/call  fused_moe_kernel
+  89535.3 us    297 calls     301.5 us/call  ampere_bf16_s16816gemm_bf16_128x256_ldg8_f2f_stages_64x3_tn
+  52784.5 us     14 calls    3770.3 us/call  _sparse_gqa_prefill
+  16577.7 us    224 calls      74.0 us/call  void sglang::hc_combine_kernel<4l, 2048l, false, __nv_bfloat16>(sglang::HcCombineParams)
+  13205.7 us    113 calls     116.9 us/call  ampere_bf16_s16816gemm_bf16_128x128_ldg8_f2f_stages_32x5_tn
+  11943.2 us    113 calls     105.7 us/call  triton_poi_fused_mean_mul_sigmoid_view_1
+  10569.1 us     42 calls     251.6 us/call  chunk_gated_delta_rule_fwd_kernel_h_blockdim64
+   9822.7 us    232 calls      42.3 us/call  void sglang::grouped_gemma_rmsnorm_kernel<2048l, false, __nv_bfloat16>(sglang::GroupedGemmaRMSNo
+   7228.5 us     42 calls     172.1 us/call  chunk_fwd_kernel_o
+   5785.1 us     42 calls     137.7 us/call  _causal_conv1d_fwd_kernel
+   5673.7 us     42 calls     135.1 us/call  chunk_gated_delta_rule_fwd_kkt_solve_kernel
+   5344.6 us     56 calls      95.4 us/call  void moe_sum_reduce_warp_per_token_vec_kernel<8>(c10::BFloat16 const*, c10::BFloat16*, long, lon
+   4791.6 us     42 calls     114.1 us/call  recompute_w_u_fwd_kernel
+   3948.9 us    224 calls      17.6 us/call  void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, false, true, false, fa
+   3422.7 us     42 calls      81.5 us/call  fused_qkv_split_gdn_prefill_kernel
+   3365.1 us     56 calls      60.1 us/call  ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn
+   3091.4 us    224 calls      13.8 us/call  _per_token_quant_int8
+   2807.7 us     84 calls      33.4 us/call  _layer_norm_fwd_1pass_kernel
+TOTAL kernel 520879.7 us over 5135 calls
+
+== cuda runtime op counts (graph break indicator) ==
+  1893  cudaLaunchKernel
+   526  cudaOccupancyMaxActiveBlocksPerMultiprocessor
+   457  cudaLaunchKernelExC
+   150  cudaPeekAtLastError
+   125  cudaMemcpyAsync
+   115  cudaMemsetAsync
+    89  cudaStreamIsCapturing
+    70  cudaEventQuery
+    34  cudaEventRecordWithFlags
+    34  cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags
+    34  cudaDeviceGetAttribute
+    15  cudaMalloc
+     7  cudaStreamSynchronize
+     7  cudaMemGetInfo
+     6  cudaStreamWaitEvent
+     3  cudaPointerGetAttributes
+
+written /data/logs/prof_pD8k.json
+=== DONE 16:56:22 ===

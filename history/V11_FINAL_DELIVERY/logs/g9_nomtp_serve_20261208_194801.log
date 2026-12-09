@@ -1,0 +1,44 @@
+The current user does not have permission to change clocks for GPU 00000000:8E:00.0.
+Terminating early due to previous errors.
+[PRECHECK] real flash_attn 2.8.3 at /opt/sglang-venv/lib/python3.11/site-packages/flash_attn/__init__.py
+[v11.1] launched tag=v11_nomtp_g9 alg=none steps=3 draft=4 kv=fp8_e5m2 min_kv=1048576 radix=1 replayssm=1 humming=auto post_verify_graph=0 mtp_idx_share=0 wide_draft=0 prof_cg=0 parsers=qwen3/qwen3_coder
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+READY 110s
+health=200
+75354 MiB, 86.04 W
+anon_bytes=5047382016
+oom_kill 0
+[2026-12-08 19:49:37 PID11635] [humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context
+[2026-12-08 19:49:37 PID11635] [humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context
+[2026-12-08 19:49:37 PID11635] [humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context
+[2026-12-08 19:49:37 PID11635] [humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context
+[2026-12-08 19:49:38 PID11635] [humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context
+[2026-12-08 19:49:38 PID11635] [humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context
+[2026-12-08 19:49:38 PID11635] [humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context
+[2026-12-08 19:49:38 PID11635] [humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context
+[2026-12-08 19:49:39 PID11635] [humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context
+[2026-12-08 19:49:39 PID11635] [humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context
+[CONTRACT] main_model_mem=55.85 GB (limit < 59.0 GB)
+[CONTRACT] max_total_num_tokens=1048576 (min required 1048576)
+[CONTRACT_ALL_PASS] V11.1 Ready!

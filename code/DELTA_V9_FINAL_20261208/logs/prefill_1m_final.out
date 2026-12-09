@@ -1,0 +1,5 @@
+Terminated
+curl_rc=143 wall=235
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/resp1m.json'

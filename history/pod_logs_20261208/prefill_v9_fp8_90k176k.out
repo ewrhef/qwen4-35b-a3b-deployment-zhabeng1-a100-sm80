@@ -1,0 +1,5 @@
+server tokenize failed: HTTP Error 400: Bad Request
+PREFILL_EXACT 90000: tokens=90000 ttft=31.59s -> 2849 tok/s
+server tokenize failed: HTTP Error 400: Bad Request
+PREFILL_EXACT 176000: tokens=176000 ttft=24.89s -> 7071 tok/s
+saved /opt/logs/prefill_v9_fp8_90k176k.json

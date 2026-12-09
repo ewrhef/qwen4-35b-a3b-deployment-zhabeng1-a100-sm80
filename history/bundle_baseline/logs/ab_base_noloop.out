@@ -1,0 +1,17 @@
+[14:32:43] STATE=testing tag=base_noloop prompt=/tmp/p180_long_l1.json
+APPLIED extra=[] env={} drop=['--loop-adapter', '--loop-coda', '--loop-passes'] ckey={'qwen4_loop': '', 'loop_direct_t1': False}
+gpu_after_stop=431 MiB
+[14:33:14] ready_s=27
+--prefill 8192 
+http=200 wall=40.843105
+strata serve: prompt 179982 tokens = 0 reused + 179982 read in 38832 ms (4634.9 tok/s), 200 generated in 1466 ms (136.4 tok/s), drafts accepted 91 of 109, 6 checkpoints
+strata serve: file tier I/O this request: the OS read 37535.3 MB from storage (432 major faults) for 21392.9 MB of expert reads
+anon 5245616128
+file 5386108928
+oom_kill 0
+[14:33:56] STATE=restoring
+[14:34:28] restored_ready_s=28
+{"status": "ok", "max_context": 1048576, "model": "qwen4-35b-a3b-ud-q4_k_xl", "family": "qwen4", "images": true, "api_key": false, "image_generation": false, "loaded": true, "service": "strata"}
+{"context":1048576,"engine":"up","engine_ms":1,"inflight":0,"model":"qwen4-35b-a3b-ud-q4_k_xl","pool_tokens":0,"status":"ready","uptime_s":21799}
+
+[14:34:29] STATE=done

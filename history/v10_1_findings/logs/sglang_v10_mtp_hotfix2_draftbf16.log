@@ -1,0 +1,821 @@
+/opt/sglang-venv/lib/python3.11/site-packages/sglang/launch_server.py:56: UserWarning: 'python -m sglang.launch_server' is still supported, but 'sglang serve' is the recommended entrypoint.
+  Example: sglang serve --model-path <model> [options]
+  warnings.warn(
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[2026-12-08 11:35:35] Setting page size to 64 for compressed QSA (full//ratio compressed addressing).
+[2026-12-08 11:35:35] FlashInfer allreduce fusion is forcibly disabled via --enforce-disable-flashinfer-allreduce-fusion.
+[2026-12-08 11:35:35] Sampling backend is set to pytorch for deterministic inference.
+[2026-12-08 11:35:35] Attention backend not specified. Falling back to 'fa3' for deterministic inference. You can explicitly set --attention-backend to one of ['ascend', 'fa3', 'fa4', 'flashinfer', 'intel_xpu', 'triton'].
+[2026-12-08 11:35:35] FlashAttention3 only supports fp8_e4m3 if using FP8; Setting attention backend to triton.
+[2026-12-08 11:35:35] --enable-linear-replayssm-spec with --mamba-ssm-dtype=bfloat16: the compact checkpoint is materialized after each accepted verify window; validate long-sequence accuracy and throughput.
+[2026-12-08 11:35:37] server_args={'model_path': '/opt/models/qwen4-int8-loop2', 'tokenizer_path': '/opt/models/qwen4-int8-loop2', 'tokenizer_mode': 'auto', 'tokenizer_backend': 'huggingface', 'tokenizer_worker_num': 1, 'detokenizer_worker_num': 1, 'skip_tokenizer_init': False, 'load_format': 'auto', 'model_loader_extra_config': '{"enable_multithread_load": false}', 'trust_remote_code': True, 'context_length': 1048576, 'is_embedding': False, 'enable_multimodal': True, 'revision': None, 'model_impl': 'auto', 'model_config_parser': 'auto', 'json_model_override_args': '{}', 'dtype': 'auto', 'quantization': None, 'quantization_param_path': None, 'kv_cache_dtype': 'fp8_e5m2', 'enable_fp32_lm_head': False, 'modelopt_quant': None, 'modelopt_checkpoint_restore_path': None, 'modelopt_checkpoint_save_path': None, 'modelopt_export_path': None, 'quantize_and_serve': False, 'rl_quant_profile': None, 'enable_tf32_matmul': False, 'mem_fraction_static': 0.96, 'max_running_requests': 16, 'max_queued_requests': None, 'max_total_tokens': 1048576, 'chunked_prefill_size': 8192, 'prefill_decode_interval': 0, 'enable_dynamic_chunking': False, 'max_prefill_tokens': 8192, 'prefill_max_requests': None, 'schedule_policy': 'fcfs', 'enable_priority_scheduling': False, 'disable_priority_preemption': False, 'default_priority_value': None, 'abort_on_priority_when_disabled': False, 'schedule_low_priority_values_first': False, 'priority_scheduling_preemption_threshold': 10, 'retraction_policy': 'length', 'schedule_conservativeness': 1.0, 'page_size': 64, 'c128_page_size': 16, 'swa_full_tokens_ratio': 0.8, 'disable_hybrid_swa_memory': False, 'radix_eviction_policy': 'lru', 'radix_eviction_policy_config': None, 'prefill_only_disable_kv_cache': False, 'disable_radix_cache': True, 'enable_page_major_kv_layout': False, 'enable_unified_memory': False, 'disable_chunked_prefix_cache': False, 'disable_overlap_schedule': False, 'num_continuous_decode_steps': 1, 'scheduler_recv_interval': 1, 'enable_mixed_chunk': False, 'nccl_port': None, 'dist_timeout': None, 'dist_init_addr': None, 'gated_launch_port': None, 'nnodes': 1, 'node_rank': 0, 'tp_size': 1, 'dcp_size': 1, 'pp_size': 1, 'pp_max_micro_batch_size': None, 'pp_async_batch_depth': 0, 'dp_size': 1, 'attn_dp_size': 1, 'load_balance_method': 'round_robin', 'attn_cp_size': 1, 'moe_dp_size': 1, 'dwdp_size': 1, 'dcp_comm_backend': 'ag_rs', 'dcp_replicate_q_proj': None, 'enable_prefill_cp': False, 'cp_strategy': None, 'enable_dsa_cache_layer_split': False, 'enable_cp_decode_attn_tp': False, 'enable_kv_cache_sharding': False, 'enable_dp_attention_local_control_broadcast': False, 'enable_dp_lm_head': False, 'enable_tp_lm_head_all_to_all': False, 'enable_attn_tp_input_scattered': False, 'enable_shared_experts_attn_tp': False, 'shared_experts_tp_size': None, 'enable_dense_mlp_attn_tp': False, 'enable_layernorm_sp': False, 'disable_attn_tp_gather': False, 'enable_p2p_check': False, 'device': 'cuda', 'base_gpu_id': 0, 'gpu_id_step': 1, 'random_seed': 361085234, 'mlx_enable_sampling': False, 'watchdog_timeout': 300, 'soft_watchdog_timeout': None, 'sleep_on_idle': False, 'use_ray': False, 'custom_sigquit_handler': None, 'numa_node': None, 'gc_threshold': None, 'host': '127.0.0.1', 'port': 30000, 'fastapi_root_path': '', 'grpc_mode': False, 'grpc_port': None, 'grpc_worker_threads': 4, 'sidecar': None, 'sidecar_args': None, 'skip_server_warmup': False, 'warmups': None, 'enable_http2': False, 'http2_max_concurrent_streams': 200, 'http2_initial_connection_window_size': 1048576, 'ssl_keyfile': None, 'ssl_certfile': None, 'ssl_ca_certs': None, 'ssl_keyfile_password': None, 'enable_ssl_refresh': False, 'api_key': None, 'admin_api_key': '<redacted>', 'served_model_name': '/opt/models/qwen4-int8-loop2', 'weight_version': 'default', 'chat_template': None, 'trust_request_chat_template': False, 'hf_chat_template_name': None, 'completion_template': None, 'file_storage_path': None, 'enable_cache_report': False, 'return_input_ids': False, 'return_output_ids': False, 'reasoning_parser': 'qwen3', 'default_chat_template_kwargs': None, 'strip_thinking_cache': False, 'enable_strict_thinking': False, 'tool_call_parser': 'qwen3_coder', 'tool_server': None, 'sampling_defaults': 'model', 'asr_max_buffer_seconds': 60, 'asr_max_concurrent_sessions': 32, 'preferred_sampling_params': None, 'allow_auto_truncate': False, 'stream_interval': 1, 'batch_notify_size': 16, 'stream_response_default_include_usage': False, 'incremental_streaming_output': False, 'enable_streaming_session': False, 'enable_session_radix_cache': False, 'log_level': 'info', 'log_level_http': None, 'log_requests': False, 'log_requests_level': 2, 'log_requests_format': 'text', 'log_requests_target': None, 'uvicorn_access_log_exclude_prefixes': [], 'crash_dump_folder': None, 'enable_metrics': True, 'enable_mfu_metrics': True, 'enable_metrics_for_all_schedulers': False, 'load_snapshot_publish_interval': 15, 'tokenizer_metrics_custom_labels_header': 'x-custom-labels', 'tokenizer_metrics_allowed_custom_labels': None, 'extra_metric_labels': None, 'bucket_time_to_first_token': None, 'bucket_inter_token_latency': None, 'bucket_e2e_request_latency': None, 'prompt_tokens_buckets': None, 'generation_tokens_buckets': None, 'gc_warning_threshold_secs': 0.0, 'decode_log_interval': 40, 'enable_request_time_stats_logging': False, 'kv_events_config': None, 'load_publish_endpoint': None, 'enable_forward_pass_metrics': False, 'forward_pass_metrics_worker_id': '', 'forward_pass_metrics_ipc_name': None, 'enable_trace': False, 'trace_modules': 'request', 'otlp_traces_endpoint': 'localhost:4317', 'export_metrics_to_file': False, 'export_metrics_to_file_dir': None, 'stat_loggers': None, 'constrained_json_whitespace_pattern': None, 'constrained_json_disable_any_whitespace': False, 'constrained_json_max_whitespace_cnt': None, 'attention_backend': 'triton', 'decode_attention_backend': None, 'enable_lean_attention': None, 'prefill_attention_backend': None, 'sampling_backend': 'pytorch', 'grammar_backend': 'xgrammar', 'radix_cache_backend': None, 'mm_attention_backend': None, 'fp8_gemm_runner_backend': 'auto', 'fp4_gemm_runner_backend': 'auto', 'bf16_gemm_backend': 'auto', 'dsa_prefill_backend': None, 'dsv4_prefill_backend': 'auto', 'dsa_decode_backend': None, 'dsa_paged_mqa_logits_backend': 'auto', 'dsa_topk_backend': 'sgl-kernel', 'disable_flashinfer_autotune': False, 'flashinfer_autotune_skip_ops': None, 'mamba_backend': 'triton', 'cuda_graph_config': {'decode': {'backend': 'full', 'max_bs': 16, 'bs': [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16], 'tc_compiler': 'eager', 'max_context_size': None, 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None, 'max_seq_len': None}, 'prefill': {'backend': 'disabled', 'max_bs': 8192, 'bs': [4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4608, 5120, 5632, 6144, 6656, 7168, 7680, 8192], 'tc_compiler': 'eager', 'max_context_size': None, 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None, 'max_seq_len': None}}, 'cuda_graph_backend_decode': None, 'cuda_graph_backend_prefill': None, 'cuda_graph_max_bs_decode': 16, 'cuda_graph_max_bs_prefill': None, 'cuda_graph_bs_decode': None, 'cuda_graph_bs_prefill': None, 'cuda_graph_prefill_max_context': None, 'disable_prefill_cuda_graph': True, 'disable_decode_cuda_graph': False, 'disable_cuda_graph': False, 'disable_cuda_graph_padding': False, 'enable_profile_cuda_graph': False, 'enable_cudagraph_gc': False, 'debug_cuda_graph': False, 'enable_layerwise_nvtx_marker': False, 'enable_nccl_nvls': False, 'enable_symm_mem': False, 'triton_attention_num_kv_splits': 8, 'triton_attention_split_tile_size': None, 'flashinfer_mla_disable_ragged': False, 'enable_fused_qk_norm_rope': None, 'enable_precise_embedding_interpolation': False, 'enable_fused_moe_sum_all_reduce': False, 'enable_deepseek_v4_fp4_indexer': False, 'disable_custom_all_reduce': False, 'enable_mscclpp': False, 'enable_torch_symm_mem': False, 'enable_scattered_sconv': False, 'pre_warm_nccl': False, 'boundary_reduction': 'ar', 'enable_quant_communications': False, 'enforce_disable_flashinfer_allreduce_fusion': True, 'flashinfer_allreduce_fusion_backend': None, 'enable_aiter_allreduce_fusion': False, 'enable_torch_compile': False, 'enable_torch_compile_debug_mode': False, 'torch_compile_max_bs': 32, 'speculative_algorithm': 'EAGLE', 'uno_lora_path': None, 'speculative_draft_model_path': '/opt/models/qwen4-int8-loop2', 'speculative_draft_model_revision': None, 'speculative_draft_load_format': None, 'speculative_num_steps': 3, 'speculative_eagle_topk': 1, 'speculative_num_draft_tokens': 4, 'speculative_dflash_block_size': None, 'speculative_dspark_block_size': None, 'speculative_dspark_sps_table_path': None, 'speculative_dspark_confidence_sts_path': None, 'speculative_dspark_align_verify_tokens_to_graph_tier': False, 'speculative_accept_threshold_single': 1.0, 'speculative_accept_threshold_acc': 1.0, 'speculative_use_rejection_sampling': False, 'speculative_token_map': None, 'speculative_attention_mode': 'decode', 'speculative_draft_attention_backend': None, 'speculative_dsa_topk_backend': 'sgl-kernel', 'speculative_draft_kv_cache_dtype': None, 'speculative_draft_window_size': None, 'speculative_moe_runner_backend': 'auto', 'speculative_moe_a2a_backend': None, 'speculative_enable_w4a4_mxfp4_megamoe': None, 'speculative_draft_model_quantization': None, '_speculative_draft_quantization_explicitly_set': False, 'enable_multi_layer_eagle': False, 'speculative_adaptive': False, 'speculative_adaptive_config': None, 'decoupled_spec_bind_endpoint': None, 'decoupled_spec_connect_endpoints': None, 'decoupled_spec_rank': None, 'decoupled_spec_role': 'null', 'spec_trace_dir': None, 'speculative_ngram_min_bfs_breadth': 1, 'speculative_ngram_max_bfs_breadth': 10, 'speculative_ngram_match_type': 'BFS', 'speculative_ngram_max_trie_depth': 18, 'speculative_ngram_capacity': 10000000, 'speculative_ngram_external_corpus_path': None, 'speculative_ngram_external_sam_budget': 0, 'speculative_ngram_external_corpus_max_tokens': 10000000, 'ep_size': 1, 'moe_a2a_backend': 'none', 'enable_w4a4_mxfp4_megamoe': False, 'deepep_v2_mode': 'direct', 'moe_runner_backend': 'auto', 'flashinfer_mxfp4_moe_precision': 'default', 'deepep_mode': 'auto', 'fuseep_mode': 2, 'deepep_dispatcher_output_dtype': 'auto', 'ep_num_redundant_experts': 0, 'ep_dispatch_algorithm': None, 'init_expert_location': 'trivial', 'enable_eplb': False, 'eplb_algorithm': 'auto', 'eplb_rebalance_num_iterations': 1000, 'eplb_rebalance_layers_per_chunk': None, 'eplb_min_rebalancing_utilization_threshold': 1.0, 'expert_distribution_recorder_mode': None, 'expert_distribution_recorder_buffer_size': 1000, 'expert_balancedness_report_mode': 'off', 'deepep_config': None, 'moe_dense_tp_size': None, 'elastic_ep_backend': None, 'enable_elastic_expert_backup': False, 'mooncake_ib_device': None, 'enable_waterfill': False, 'ep_join_mode': None, 'ep_join_rank_offset': 0, 'elastic_ep_initial_size': None, 'max_ep_size': None, 'elastic_ep_scale_timeout': 600, 'disable_flashinfer_cutlass_moe_fp4_allgather': False, 'disable_shared_experts_fusion': True, 'enforce_shared_experts_fusion': False, 'max_mamba_cache_size': 24, 'mamba_ssm_dtype': 'bfloat16', 'mamba_max_states_per_path': None, 'enable_mamba_cache_stochastic_rounding': False, 'mamba_cache_philox_rounds': 0, 'mamba_full_memory_ratio': 0.9, 'mamba_radix_cache_strategy': 'auto', 'uses_mamba_radix_cache': False, 'mamba_track_interval': 256, 'enable_int8_mamba_checkpoint': False, 'int8_mamba_ckpt_size': None, 'linear_attn_backend': 'triton', 'linear_attn_decode_backend': None, 'linear_attn_prefill_backend': None, 'linear_attn_verify_backend': None, 'enable_linear_replayssm': False, 'linear_replayssm_cache_len': 16, 'enable_linear_replayssm_spec': True, 'enable_hierarchical_cache': False, 'hicache_host_memory_mode': 'cache', 'hicache_ratio': 2.0, 'hicache_size': 0, 'hicache_write_policy': 'write_through', 'hicache_io_backend': 'kernel', 'hicache_mem_layout': 'page_first', 'hicache_storage_backend': None, 'hicache_storage_prefetch_policy': 'timeout', 'hicache_storage_backend_extra_config': None, 'hicache_storage_prefetch_retry_poll_interval': 8, 'hicache_storage_prefetch_retry_max_attempts': 8, 'enable_unified_cache_external_linker': False, 'unified_cache_external_linker_backend': 'mooncake', 'enable_hisparse': False, 'hisparse_config': None, 'enable_broadcast_mm_inputs_process': False, 'enable_prefix_mm_cache': False, 'mm_enable_dp_encoder': False, 'mm_process_config': {}, 'mm_processor_worker_num': 0, 'mm_io_worker_num': 0, 'allowed_media_domains': [], 'media_url_max_file_size_mb': 64, 'mm_preprocess_cache_size_mb': None, 'trust_mm_content_hashes': False, 'limit_mm_data_per_request': None, 'enable_mm_global_cache': False, 'image_processor_backend': 'auto', 'mm_global_cache_backend': 'mooncake', 'mm_feature_transport': 'cpu', 'enable_lora': None, 'enable_lora_overlap_loading': None, 'max_lora_rank': None, 'lora_target_modules': None, 'lora_paths': None, 'max_loaded_loras': None, 'max_loras_per_batch': 8, 'lora_eviction_policy': 'lru', 'lora_backend': 'csgmv', 'max_lora_chunk_size': 16, 'experts_shared_outer_loras': None, 'lora_use_virtual_experts': False, 'lora_strict_loading': False, 'lora_drain_wait_threshold': 0.0, 'enable_two_batch_overlap': False, 'enable_single_batch_overlap': False, 'tbo_token_distribution_threshold': 0.48, 'cpu_offload_gb': 0, 'offload_group_size': -1, 'offload_num_in_group': 1, 'offload_prefetch_step': 1, 'offload_mode': 'cpu', 'enable_lmcache': False, 'lmcache_config_file': None, 'enable_flexkv': False, 'flexkv_config_file': None, 'kt_weight_path': None, 'kt_method': 'AMXINT4', 'kt_cpuinfer': None, 'kt_threadpool_count': 2, 'kt_num_gpu_experts': None, 'kt_max_deferred_experts_per_token': None, 'dllm_algorithm': None, 'dllm_algorithm_config': None, 'dllm_fdfo': True, 'disaggregation_mode': 'null', 'disaggregation_transfer_backend': 'mooncake', 'disaggregation_bootstrap_port': 8998, 'disaggregation_ib_device': None, 'disaggregation_decode_enable_radix_cache': False, 'disaggregation_decode_enable_offload_kvcache': False, 'disaggregation_decode_retraction_backup': None, 'num_reserved_decode_tokens': 512, 'disaggregation_decode_extra_slots': None, 'disaggregation_decode_polling_interval': 1, 'optimistic_prefill_attempts': 0, 'encoder_only': False, 'language_only': False, 'language_model_only': False, 'encoder_transfer_backend': 'zmq_to_scheduler', 'encoder_urls': [], 'encoder_bootstrap_port': 8997, 'encoder_register_urls': [], 'enable_adaptive_dispatch_to_encoder': False, 'startup_weight_load_mode': 'serial', 'custom_weight_loader': [], 'weight_loader_disable_mmap': False, 'weight_loader_prefetch_checkpoints': False, 'weight_loader_prefetch_num_threads': 4, 'weight_loader_drop_cache_after_load': False, 'remote_instance_weight_loader_seed_instance_ip': None, 'remote_instance_weight_loader_seed_instance_service_port': None, 'remote_instance_weight_loader_send_weights_group_ports': None, 'remote_instance_weight_loader_backend': 'nccl', 'remote_instance_weight_loader_start_seed_via_transfer_engine': False, 'engine_info_bootstrap_port': 6789, 'modelexpress_config': None, 'download_dir': None, 'model_checksum': None, 'delete_ckpt_after_loading': False, 'decrypted_config_file': None, 'decrypted_draft_config_file': None, 'checkpoint_engine_wait_weights_before_ready': False, 'enable_prefill_delayer': False, 'prefill_delayer_max_delay_passes': 30, 'prefill_delayer_token_usage_low_watermark': None, 'prefill_delayer_forward_passes_buckets': None, 'prefill_delayer_wait_seconds_buckets': None, 'prefill_delayer_queue_min_ratio': None, 'prefill_delayer_max_delay_ms': None, 'min_free_slots_delay': None, 'enable_deterministic_inference': True, 'rl_on_policy_target': None, 'kv_canary': 'none', 'kv_canary_real_data': 'none', 'kv_canary_sweep_interval': 0, 'enable_dynamic_batch_tokenizer': False, 'dynamic_batch_tokenizer_batch_size': 32, 'dynamic_batch_tokenizer_batch_timeout': 0.002, 'enable_tokenizer_batch_encode': False, 'disable_tokenizer_batch_decode': False, 'debug_tensor_dump_output_folder': None, 'debug_tensor_dump_layers': None, 'debug_tensor_dump_input_file': None, 'enable_memory_saver': False, 'enable_weights_cpu_backup': False, 'enable_draft_weights_cpu_backup': False, 'enable_custom_logit_processor': False, 'enable_return_hidden_states': False, 'return_hidden_states_mode': None, 'enable_return_routed_experts': False, 'enable_return_indexer_topk': False, 'sampling_mask_max_tokens': 4096, 'enable_mis': False, 'weight_cache_mode': 'off', 'weight_cache_socket': None, 'weight_cache_timeout': 1800, 'forward_hooks': None, 'msprobe_dump_config': None, 'ple_offload_embedding': False, 'ple_offload_backend': 'pinned', 'ple_offload_dir': None, 'disaggregation_enable_kv_checksum': False, 'enable_pd_role_switch': False, 'speculative_domino_candidate_pool_size': 2048, 'flashinfer_a2a_dispatch_type': None, 'cuda_graph_max_seq_len_prefill': None, 'prefill_kv_cache_dequant_dtype': 'auto', 'dsv4_attn_backend': 'auto', 'otlp_service_name': None, '_radix_eviction_policy_explicitly_set': False, 'hicache_host_memory_fraction': 0.8, 'enable_linker_mla_dedup': False, '_swa_full_tokens_ratio_explicitly_set': False, 'swa_prefix_tails': None, 'enable_encoder_swa_bounded_replay': False, 'enable_decoder_swa_bounded_replay': None, 'enable_response_store': False, 'disaggregation_decode_host_receive_threshold': 1.0, 'qsa_indexer_dtype': 'auto', 'disaggregation_decode_allocation_policy': 'early', 'speculative_boundary_reduction': 'ar', 'speculative_use_block_verification': False, 'speculative_draft_sink_size': None, 'disable_aiter_allreduce_fusion_in_prefill': False, 'disable_aiter_allreduce_fusion_in_decode': False, 'enable_amd_monokernel': False, 'dsa_triton_union': 0, 'enable_dsa_fused_indexer': None, 'enable_cp_tp_group_sharing': False, 'enable_watermark': False, 'watermark_config': '<redacted>', 'watermark_key': '<redacted>', 'watermark_key_b': '<redacted>', 'watermark_context_window': 4, 'watermark_mixing_probability': 0.5, 'watermark_max_probability': 1.0, 'watermark_default_enabled': False, 'watermark_enforce_all': False, 'grpc_response_timeout_secs': 300, 'enable_paged_experts': False, 'paged_experts_num_resident': None, 'enable_nvidia_megakernel': False, 'enable_megamoe_for_layernorm_sp': None, 'enable_http_worker_reuseport': False, 'prefill_decode_interval_min_bs': 0, 'unified_cache_external_linker_config': None, 'enable_return_aux_hidden_states': False, 'aux_hidden_state_capture': None, 'return_aux_hidden_state_layer_ids': None, 'hicache_storage_key_scheme': 'rank-suffix', 'hicache_storage_head_partition': None, 'hicache_storage_layer_partition': None, 'engram_config': None, 'moe_ascend_ops_config': None, 'cp_kv_layout': None, 'enable_prefill_weight_versions': False, 'uocr_doc_split': False, 'uocr_doc_page_window': 1, 'uocr_max_page_tokens': 0, 'enable_fp4_indexer': False, 'paged_experts_enable_disk': False, 'disable_normalize_embedding': False, 'log_schedule_decisions': False, 'speculative_dspark_lm_head_dtype': None, 'speculative_dflash_draft_kv_ring': False, 'media_url_timeout': None, 'allow_local_media_files': True, 'layernorm_sp_min_tokens': 0, 'paged_experts_host_memory_gb': None, '_max_running_requests_explicitly_set': True, 'hybrid_cache_checkpoints_level': 2, 'disaggregation_max_top_logprobs_num': 128, 'shortest_prefill_aging_factor': 0.0, 'enable_token_space_processor': False, 'indexer_kv_cache_dtype': None, 'enable_flashmla_prefill_token_packing': None, 'decode_state_free_radix_default': False, 'gc_freeze_on_idle_secs': 0.0, 'enable_dsa_fp4_indexer': False, 'kda_dwdp_size': None, 'enable_dp_attention': False}
+[2026-12-08 11:35:39] [QSA-FA2] real flash_attn 2.8.3 verified at /opt/sglang-venv/lib/python3.11/site-packages/flash_attn/__init__.py
+[2026-12-08 11:35:39] [LoopUS] Qwen4ExpModel.__init__ patched (virtual-layer expansion)
+[2026-12-08 11:35:39] [LoopUS] load_weights hook armed (coda names remapped, install after load)
+[2026-12-08 11:35:40] Multimodal data loading enabled with 16 worker threads (auto).
+[2026-12-08 11:35:40] Using default HuggingFace chat template with detected content format: openai
+[2026-12-08 11:35:41] Auto-detected template features: reasoning_parser=deepseek-r1, tool_call_parser=qwen3_coder
+/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/hf_transformers/tokenizer.py:434: UserWarning: Using a slow tokenizer. This might cause a significant slowdown. Consider using a fast tokenizer instead.
+  warnings.warn(
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[2026-12-08 11:35:46 PID28785] Init parallel begin.
+[2026-12-08 11:35:47 PID28785] Init parallel ends. elapsed=0.20 s
+[2026-12-08 11:35:49 PID28785] [QSA-FA2] real flash_attn 2.8.3 verified at /opt/sglang-venv/lib/python3.11/site-packages/flash_attn/__init__.py
+[2026-12-08 11:35:49 PID28785] [LoopUS] Qwen4ExpModel.__init__ patched (virtual-layer expansion)
+[2026-12-08 11:35:49 PID28785] [LoopUS] load_weights hook armed (coda names remapped, install after load)
+[2026-12-08 11:35:49 PID28785] Multimodal data loading enabled with 16 worker threads (auto).
+[2026-12-08 11:35:49 PID28785] Memory baseline taken. mem usage=0.00 GB
+[2026-12-08 11:35:50 PID28785] Load weight begin. avail mem=78.89 GB
+[2026-12-08 11:35:50 PID28785] Multimodal attention backend not set. Use triton_attn.
+[2026-12-08 11:35:50 PID28785] Using triton_attn as multimodal attention backend.
+[2026-12-08 11:35:50 PID28785] using attn output gate!
+[2026-12-08 11:35:51 PID28785] [LoopUS] expanded 40 physical layers -> 56 virtual layers (core 12..27 x2)
+Loading safetensors checkpoint shards:   0% Completed | 0/20 [00:00<?, ?it/s]Loading safetensors checkpoint shards:   5% Completed | 1/20 [00:05<01:35,  5.04s/it]Loading safetensors checkpoint shards:  10% Completed | 2/20 [00:10<01:33,  5.19s/it]Loading safetensors checkpoint shards:  15% Completed | 3/20 [00:15<01:27,  5.17s/it]Loading safetensors checkpoint shards:  20% Completed | 4/20 [00:20<01:20,  5.04s/it]Loading safetensors checkpoint shards:  25% Completed | 5/20 [00:25<01:15,  5.02s/it]Loading safetensors checkpoint shards:  30% Completed | 6/20 [00:30<01:10,  5.06s/it]Loading safetensors checkpoint shards:  35% Completed | 7/20 [00:35<01:05,  5.02s/it]Loading safetensors checkpoint shards:  40% Completed | 8/20 [00:41<01:03,  5.28s/it]Loading safetensors checkpoint shards:  45% Completed | 9/20 [00:42<00:45,  4.11s/it]Loading safetensors checkpoint shards:  50% Completed | 10/20 [00:43<00:31,  3.15s/it]Loading safetensors checkpoint shards:  55% Completed | 11/20 [00:45<00:23,  2.63s/it]Loading safetensors checkpoint shards:  60% Completed | 12/20 [00:46<00:18,  2.30s/it]Loading safetensors checkpoint shards:  65% Completed | 13/20 [00:48<00:14,  2.05s/it]Loading safetensors checkpoint shards:  70% Completed | 14/20 [00:49<00:11,  1.87s/it]Loading safetensors checkpoint shards:  75% Completed | 15/20 [00:51<00:08,  1.74s/it]Loading safetensors checkpoint shards:  80% Completed | 16/20 [00:52<00:06,  1.70s/it]Loading safetensors checkpoint shards:  85% Completed | 17/20 [00:54<00:04,  1.64s/it]Loading safetensors checkpoint shards:  90% Completed | 18/20 [00:55<00:03,  1.61s/it]Loading safetensors checkpoint shards:  95% Completed | 19/20 [00:57<00:01,  1.55s/it]Loading safetensors checkpoint shards: 100% Completed | 20/20 [00:58<00:00,  1.55s/it]Loading safetensors checkpoint shards: 100% Completed | 20/20 [00:58<00:00,  2.94s/it]
+[2026-12-08 11:36:50 PID28785] [LoopUS] virtual stack: 56 layers, core=12..43 (2 passes x 16), coda=44..55
+[2026-12-08 11:36:50 PID28785] [LoopUS] QSA layers=14 (expect 14) ids=[3, 7, 11, 15, 19, 23, 27, 31, 35, 39, 43, 47, 51, 55]
+[2026-12-08 11:36:51 PID28785] [LoopUS] merged 100 BF16 core LoRA deltas into L12..L27 (scale=2.00)
+[2026-12-08 11:36:51 PID28785] [LoopUS] dropped 12 stale fused in_proj caches (rebuilt on first forward)
+[2026-12-08 11:36:51 PID28785] [LoopUS] capture-only dual-stream disabled: 56 MoE blocks + 56 other modules (scope=all; SGLang #51990 class of race)
+[2026-12-08 11:36:51 PID28785] [LoopUS] Qwen4ExpModel.forward patched (virtual-layer schedule)
+[2026-12-08 11:36:51 PID28785] [LoopUS] installed: K=2 core=L12..L27 hidden=2048 hc=4 gdn=42
+[2026-12-08 11:36:51 PID28785] [fast_int8] hooked Qwen4ExpForCausalLMMTP
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.0.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.0.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.0.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.0.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.1.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.1.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.1.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.1.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.2.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.2.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.2.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.2.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.3.qkv_proj (9216, 2048) -> int8 (9216, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.3.o_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.3.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.3.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.4.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.4.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.4.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.4.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.5.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.5.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.5.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.5.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.6.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.6.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.6.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.6.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.7.qkv_proj (9216, 2048) -> int8 (9216, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.7.o_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.7.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.7.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.8.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.8.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.8.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.8.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.9.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.9.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.9.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.9.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.10.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.10.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.10.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.10.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.11.qkv_proj (9216, 2048) -> int8 (9216, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.11.o_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.11.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.11.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.12.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.12.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.12.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.12.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.13.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.13.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.13.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.13.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.14.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.14.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.14.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.14.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.15.qkv_proj (9216, 2048) -> int8 (9216, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.15.o_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.15.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.15.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.16.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.16.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.16.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.16.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.17.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.17.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.17.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.17.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.18.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.18.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.18.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.18.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.19.qkv_proj (9216, 2048) -> int8 (9216, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.19.o_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.19.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.19.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.20.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.20.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.20.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.20.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.21.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.21.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.21.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.21.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.22.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.22.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.22.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.22.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.23.qkv_proj (9216, 2048) -> int8 (9216, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.23.o_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.23.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.23.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.24.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.24.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.24.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.24.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.25.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.25.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.25.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.25.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.26.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.26.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.26.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.26.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.27.qkv_proj (9216, 2048) -> int8 (9216, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.27.o_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.27.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.27.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.44.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.44.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.44.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.44.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.45.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.45.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.45.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.45.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.46.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.46.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.46.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.46.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.47.qkv_proj (9216, 2048) -> int8 (9216, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.47.o_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.47.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.47.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.48.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.48.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.48.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.48.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.49.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.49.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.49.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.49.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.50.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.50.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.50.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.50.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.51.qkv_proj (9216, 2048) -> int8 (9216, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.51.o_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.51.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.51.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.52.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.52.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.52.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.52.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.53.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.53.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.53.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.53.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.54.linear_attn.in_proj_qkvz (12288, 2048) -> int8 (12288, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.54.linear_attn.out_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.54.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.54.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.55.qkv_proj (9216, 2048) -> int8 (9216, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.55.o_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.55.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] model.layers.55.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] lm_head (248320, 2048) -> int8 (248320, 2048) (K=2048, group=0)
+[2026-12-08 11:36:51 PID28785] [fast_int8] linear forward patch installed
+[2026-12-08 11:36:51 PID28785] [fast_int8] lm_head fp32 patch installed
+[2026-12-08 11:36:51 PID28785] [fast_int8] torch.mm small-M GEMV interception installed
+[2026-12-08 11:36:51 PID28785] [fast_int8] tier=3 quantized 161 modules; free VRAM now 23.02 GiB
+[2026-12-08 11:36:51 PID28785] Load weight end. elapsed=61.62 s, type=Qwen4ExpForConditionalGeneration, quant=w8a8_int8, avail mem=22.96 GB, mem usage=55.93 GB.
+[DET8] batch_invariant skipped by env
+[2026-12-08 11:36:52 PID28785] Memory baseline taken. mem usage=0.00 GB
+[2026-12-08 11:36:52 PID28785] Load weight begin. avail mem=22.79 GB
+Loading safetensors checkpoint shards:   0% Completed | 0/20 [00:00<?, ?it/s]Loading safetensors checkpoint shards:   5% Completed | 1/20 [00:01<00:29,  1.56s/it]Loading safetensors checkpoint shards:  10% Completed | 2/20 [00:03<00:28,  1.56s/it]Loading safetensors checkpoint shards:  15% Completed | 3/20 [00:04<00:27,  1.59s/it]Loading safetensors checkpoint shards:  20% Completed | 4/20 [00:06<00:24,  1.53s/it]Loading safetensors checkpoint shards:  25% Completed | 5/20 [00:07<00:22,  1.53s/it]Loading safetensors checkpoint shards:  30% Completed | 6/20 [00:09<00:20,  1.50s/it]Loading safetensors checkpoint shards:  35% Completed | 7/20 [00:10<00:19,  1.50s/it]Loading safetensors checkpoint shards:  40% Completed | 8/20 [00:12<00:18,  1.53s/it]Loading safetensors checkpoint shards:  45% Completed | 9/20 [00:14<00:19,  1.76s/it]Loading safetensors checkpoint shards: 100% Completed | 20/20 [00:14<00:00,  1.37it/s]
+[2026-12-08 11:37:07 PID28785] [fast_int8] fc_embedding (2048, 2048) -> int8 (2048, 2048) (K=2048, group=0)
+[2026-12-08 11:37:07 PID28785] [fast_int8] fc_hidden (2048, 2048) -> int8 (2048, 2048) (K=2048, group=0)
+[2026-12-08 11:37:07 PID28785] [fast_int8] model.layers.0.qkv_proj (9216, 2048) -> int8 (9216, 2048) (K=2048, group=0)
+[2026-12-08 11:37:07 PID28785] [fast_int8] model.layers.0.o_proj (2048, 4096) -> int8 (2048, 4096) (K=4096, group=0)
+[2026-12-08 11:37:07 PID28785] [fast_int8] model.layers.0.mlp.shared_expert.gate_up_proj (1024, 2048) -> int8 (1024, 2048) (K=2048, group=0)
+[2026-12-08 11:37:07 PID28785] [fast_int8] model.layers.0.mlp.shared_expert.down_proj (2048, 512) -> int8 (2048, 512) (K=512, group=0)
+[2026-12-08 11:37:07 PID28785] [fast_int8] tier=3 quantized 6 modules; free VRAM now 19.39 GiB
+[2026-12-08 11:37:07 PID28785] Load weight end. elapsed=15.10 s, type=Qwen4ExpForCausalLMMTP, quant=w8a8_int8, avail mem=19.39 GB, mem usage=3.40 GB.
+[DET8] batch_invariant skipped by env
+[2026-12-08 11:37:07 PID28785] [mtp-share] embed_tokens shared shape=(248320, 2048)
+[2026-12-08 11:37:07 PID28785] [mtp-share] lm_head shared shape=(248320, 2048) q4=True
+[2026-12-08 11:37:07 PID28785] [mtp-share] freed 0.96 GiB (free 19.39 -> 20.34 GiB)
+[2026-12-08 11:37:08 PID28785] Reserving 0.06 GB of the KV budget for post-sizing multimodal allocations (feature-transport pools + embedding cache).
+[2026-12-08 11:37:08 PID28785] Mamba Cache is allocated. max_mamba_cache_size: 24, conv_state size: 0.05GB, ssm_state size: 1.03GB intermediate_ssm_state_cache size: 0.00GB intermediate_conv_window_cache size: 0.07GB 
+[2026-12-08 11:37:08 PID28785] GDN ReplaySSM ring buffers allocated (record_len=16, fold=False, slots=17, request_ring=True): d=0.087GB, k=0.044GB, g=0.001GB rawv=0.087GB, rawk=0.044GB, 
+[2026-12-08 11:37:09 PID28785] Warmed fused Mamba slot copy kernel in 862.030 ms
+[2026-12-08 11:37:09 PID28785] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1048576, K size: 7.00 GB, V size: 7.00 GB
+[2026-12-08 11:37:09 PID28785] QSA compressed indexer cache dtype: torch.bfloat16 (pending ring torch.bfloat16)
+[2026-12-08 11:37:09 PID28785] Memory pool end. avail mem=4.91 GB
+[2026-12-08 11:37:09 PID28785] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1048576, K size: 0.50 GB, V size: 0.50 GB
+[2026-12-08 11:37:09 PID28785] QSA compressed indexer cache dtype: torch.bfloat16 (pending ring torch.bfloat16)
+[2026-12-08 11:37:09 PID28785] Memory pool end. avail mem=3.86 GB
+[2026-12-08 11:37:09 PID28785] Linear attention kernel backend: decode=triton, prefill=triton, verify=triton
+[2026-12-08 11:37:09 PID28785] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-08 11:37:09 PID28785] GDN kernel dispatcher: decode=TritonGDNKernel, extend=TritonGDNKernel, verify=TritonGDNKernel packed_decode=True
+[2026-12-08 11:37:09 PID28785] Using QSA for sparse full-attention layers.
+[2026-12-08 11:37:09 PID28785] Linear attention kernel backend: decode=triton, prefill=triton, verify=triton
+[2026-12-08 11:37:09 PID28785] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-08 11:37:09 PID28785] GDN kernel dispatcher: decode=TritonGDNKernel, extend=TritonGDNKernel, verify=TritonGDNKernel packed_decode=True
+[2026-12-08 11:37:09 PID28785] Using QSA for sparse full-attention layers.
+[2026-12-08 11:37:09 PID28785] QSA MTP index sharing enabled: draft decode steps reuse the draft-extend selection for layers [0]
+[2026-12-08 11:37:09 PID28785] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+[2026-12-08 11:37:09 PID28785] Capture target verify CUDA graph begin. backend=full, num_tokens_per_req=4, avail mem=3.83 GB
+  0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=16 avail_mem=3.77 GB):   0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=16 avail_mem=3.77 GB):   8%|▊         | 1/12 [00:01<00:16,  1.45s/it]Capturing batches (bs=14 avail_mem=3.34 GB):   8%|▊         | 1/12 [00:01<00:16,  1.45s/it]Capturing batches (bs=14 avail_mem=3.34 GB):  17%|█▋        | 2/12 [00:01<00:08,  1.20it/s]Capturing batches (bs=12 avail_mem=3.31 GB):  17%|█▋        | 2/12 [00:01<00:08,  1.20it/s]Capturing batches (bs=12 avail_mem=3.31 GB):  25%|██▌       | 3/12 [00:02<00:05,  1.59it/s]Capturing batches (bs=10 avail_mem=3.28 GB):  25%|██▌       | 3/12 [00:02<00:05,  1.59it/s]Capturing batches (bs=10 avail_mem=3.28 GB):  33%|███▎      | 4/12 [00:02<00:04,  1.89it/s]Capturing batches (bs=8 avail_mem=3.25 GB):  33%|███▎      | 4/12 [00:02<00:04,  1.89it/s] Capturing batches (bs=8 avail_mem=3.25 GB):  42%|████▏     | 5/12 [00:02<00:03,  2.11it/s]Capturing batches (bs=7 avail_mem=3.23 GB):  42%|████▏     | 5/12 [00:02<00:03,  2.11it/s]Capturing batches (bs=7 avail_mem=3.23 GB):  50%|█████     | 6/12 [00:03<00:02,  2.26it/s]Capturing batches (bs=6 avail_mem=3.20 GB):  50%|█████     | 6/12 [00:03<00:02,  2.26it/s]Capturing batches (bs=6 avail_mem=3.20 GB):  58%|█████▊    | 7/12 [00:03<00:02,  2.29it/s]Capturing batches (bs=5 avail_mem=3.18 GB):  58%|█████▊    | 7/12 [00:03<00:02,  2.29it/s]Capturing batches (bs=5 avail_mem=3.18 GB):  67%|██████▋   | 8/12 [00:04<00:01,  2.41it/s]Capturing batches (bs=4 avail_mem=3.16 GB):  67%|██████▋   | 8/12 [00:04<00:01,  2.41it/s]Capturing batches (bs=4 avail_mem=3.16 GB):  75%|███████▌  | 9/12 [00:04<00:01,  2.49it/s]Capturing batches (bs=3 avail_mem=3.14 GB):  75%|███████▌  | 9/12 [00:04<00:01,  2.49it/s]Capturing batches (bs=3 avail_mem=3.14 GB):  83%|████████▎ | 10/12 [00:04<00:00,  2.56it/s]Capturing batches (bs=2 avail_mem=3.13 GB):  83%|████████▎ | 10/12 [00:04<00:00,  2.56it/s]Capturing batches (bs=2 avail_mem=3.13 GB):  92%|█████████▏| 11/12 [00:05<00:00,  2.71it/s]Capturing batches (bs=1 avail_mem=3.11 GB):  92%|█████████▏| 11/12 [00:05<00:00,  2.71it/s]Capturing batches (bs=1 avail_mem=3.11 GB): 100%|██████████| 12/12 [00:05<00:00,  2.84it/s]Capturing batches (bs=1 avail_mem=3.11 GB): 100%|██████████| 12/12 [00:05<00:00,  2.17it/s]
+[2026-12-08 11:37:15 PID28785] Capture target verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16], elapsed=6.30 s, mem usage=0.73 GB, avail mem=3.10 GB.
+[2026-12-08 11:37:15 PID28785] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+[2026-12-08 11:37:15 PID28785] Capture draft decode CUDA graph begin. backend=full, num_tokens_per_req=1, bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16], avail mem=3.10 GB
+  0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=16 avail_mem=3.10 GB):   0%|          | 0/12 [00:00<?, ?it/s][2026-12-08 11:37:17 PID28785] Using default MoE kernel config. Performance might be sub-optimal! Config file not found at /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=512,device_name=NVIDIA_A100-SXM4-80GB.json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+[2026-12-08 11:37:17 PID28785] Using default MoE kernel config. Performance might be sub-optimal! Config file not found at /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=512,device_name=NVIDIA_A100-SXM4-80GB_down.json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+Capturing batches (bs=16 avail_mem=3.10 GB):   8%|▊         | 1/12 [00:01<00:15,  1.37s/it]Capturing batches (bs=14 avail_mem=2.94 GB):   8%|▊         | 1/12 [00:01<00:15,  1.37s/it]Capturing batches (bs=14 avail_mem=2.94 GB):  17%|█▋        | 2/12 [00:01<00:06,  1.56it/s]Capturing batches (bs=12 avail_mem=2.94 GB):  17%|█▋        | 2/12 [00:01<00:06,  1.56it/s]Capturing batches (bs=10 avail_mem=2.93 GB):  17%|█▋        | 2/12 [00:01<00:06,  1.56it/s]Capturing batches (bs=8 avail_mem=2.93 GB):  17%|█▋        | 2/12 [00:01<00:06,  1.56it/s] Capturing batches (bs=7 avail_mem=2.93 GB):  17%|█▋        | 2/12 [00:01<00:06,  1.56it/s]Capturing batches (bs=7 avail_mem=2.93 GB):  50%|█████     | 6/12 [00:01<00:01,  5.81it/s]Capturing batches (bs=6 avail_mem=2.93 GB):  50%|█████     | 6/12 [00:01<00:01,  5.81it/s]Capturing batches (bs=5 avail_mem=2.93 GB):  50%|█████     | 6/12 [00:01<00:01,  5.81it/s]Capturing batches (bs=4 avail_mem=2.93 GB):  50%|█████     | 6/12 [00:01<00:01,  5.81it/s]Capturing batches (bs=3 avail_mem=2.93 GB):  50%|█████     | 6/12 [00:01<00:01,  5.81it/s]Capturing batches (bs=3 avail_mem=2.93 GB):  83%|████████▎ | 10/12 [00:01<00:00, 10.37it/s]Capturing batches (bs=2 avail_mem=2.93 GB):  83%|████████▎ | 10/12 [00:01<00:00, 10.37it/s]Capturing batches (bs=1 avail_mem=2.93 GB):  83%|████████▎ | 10/12 [00:01<00:00, 10.37it/s]Capturing batches (bs=1 avail_mem=2.93 GB): 100%|██████████| 12/12 [00:01<00:00,  6.35it/s]
+[2026-12-08 11:37:18 PID28785] Capture draft decode CUDA graph end. elapsed=2.82 s, mem usage=0.17 GB, avail mem=2.93 GB.
+[2026-12-08 11:37:18 PID28785] Capture draft extend CUDA graph begin. backend=full, num_tokens_per_req=4, bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16], avail mem=2.93 GB
+  0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=16 avail_mem=2.92 GB):   0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=14 avail_mem=2.59 GB):   0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=12 avail_mem=2.58 GB):   0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=10 avail_mem=2.58 GB):   0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=2.58 GB):   0%|          | 0/12 [00:00<?, ?it/s] Capturing batches (bs=8 avail_mem=2.58 GB):  42%|████▏     | 5/12 [00:00<00:00, 49.62it/s]Capturing batches (bs=7 avail_mem=2.58 GB):  42%|████▏     | 5/12 [00:00<00:00, 49.62it/s]Capturing batches (bs=6 avail_mem=2.58 GB):  42%|████▏     | 5/12 [00:00<00:00, 49.62it/s]Capturing batches (bs=5 avail_mem=2.58 GB):  42%|████▏     | 5/12 [00:00<00:00, 49.62it/s]Capturing batches (bs=4 avail_mem=2.58 GB):  42%|████▏     | 5/12 [00:00<00:00, 49.62it/s]Capturing batches (bs=3 avail_mem=2.57 GB):  42%|████▏     | 5/12 [00:00<00:00, 49.62it/s]Capturing batches (bs=2 avail_mem=2.57 GB):  42%|████▏     | 5/12 [00:00<00:00, 49.62it/s]Capturing batches (bs=1 avail_mem=2.57 GB):  42%|████▏     | 5/12 [00:00<00:00, 49.62it/s]Capturing batches (bs=1 avail_mem=2.57 GB): 100%|██████████| 12/12 [00:00<00:00, 58.10it/s]Capturing batches (bs=1 avail_mem=2.57 GB): 100%|██████████| 12/12 [00:00<00:00, 56.85it/s]
+[2026-12-08 11:37:19 PID28785] Capture draft extend CUDA graph end. elapsed=0.97 s, mem usage=0.36 GB, avail mem=2.57 GB.
+[2026-12-08 11:37:19 PID28785] max_total_num_tokens=1048576, chunked_prefill_size=8192, max_prefill_tokens=8192, max_running_requests=16, context_len=1048576, available_gpu_mem=2.57 GB
+[2026-12-08 11:37:19 PID28785] Init Unified Radix Cache. Components: (<ComponentType.FULL: 0>, <ComponentType.MAMBA: 2>). Tree Core: RustUnifiedTreeCore
+[2026-12-08 11:37:19 PID28785] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=True hicache_attached=False
+[2026-12-08 11:37:20] Engine startup timings (s): load_weight=76.72, kv_cache_allocation=1.35, scheduler_e2e=93.05, cuda_graph={prefill=0.00, decode=0.00, target_verify=6.30, draft_prefill=0.00, draft_decode=2.82, draft_extend=0.97}, tokenizer_e2e=102.53
+[2026-12-08 11:37:20] INFO:     Uvicorn running on http://127.0.0.1:30000 (Press CTRL+C to quit)
+[2026-12-08 11:37:20] INFO:     Started server process [28641]
+[2026-12-08 11:37:20] INFO:     Waiting for application startup.
+[2026-12-08 11:37:20] Using default chat sampling params from model generation config: {'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}
+[2026-12-08 11:37:20] INFO:     Application startup complete.
+[2026-12-08 11:37:21] INFO:     127.0.0.1:40994 - "GET /model_info HTTP/1.1" 200 OK
+[2026-12-08 11:37:21] Qwen4VLProcessor() was called with `text` (a rendered string). This legacy compatibility path re-tokenizes the whole string and does NOT preserve the anti-injection guarantee: literal special-token strings in user/tool/assistant content are promoted to control ids. Pass pre-tokenized `input_ids` from processor.apply_chat_template(messages, tokenize=True) for the safe path.
+[2026-12-08 11:37:21] INFO:     127.0.0.1:55756 - "GET /health HTTP/1.1" 503 Service Unavailable
+[2026-12-08 11:37:22 PID28785] Using MoE kernel config from /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=512,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True.json.
+[2026-12-08 11:37:22 PID28785] Using MoE kernel config from /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_8_0/E=256,N=512,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,per_channel_quant=True_down.json.
+[2026-12-08 11:37:23 PID28785] Prefill batch, #new-seq: 1, #new-token: 92, #cached-token: 0, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 27.30, est. prefill TFLOPS/s (per GPU): 0.16
+[2026-12-08 11:37:23] INFO:     127.0.0.1:41006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-08 11:37:23] INFO:     127.0.0.1:55762 - "POST /freeze_gc HTTP/1.1" 200 OK
+[2026-12-08 11:37:23] The server is fired up and ready to roll!
+[2026-12-08 11:37:27 PID28785] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 0.25, est. prefill TFLOPS/s (per GPU): 0.00
+[2026-12-08 11:37:27] INFO:     127.0.0.1:55770 - "GET /health HTTP/1.1" 200 OK
+[2026-12-08 11:37:36] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-12-08 11:37:36] INFO:     127.0.0.1:56894 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 11:38:36] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-12-08 11:38:36] INFO:     127.0.0.1:32852 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 11:39:36] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-12-08 11:39:36] INFO:     127.0.0.1:37134 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 11:40:15 PID28785] Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 3.03, est. prefill TFLOPS/s (per GPU): 0.02
+[2026-12-08 11:40:16] INFO:     127.0.0.1:59866 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:16 PID28785] Triton kernel 'chunk_gated_delta_rule_fwd_kernel_h_blockdim64' device-loaded after serving started (free device mem: 0.90 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:16 PID28785] Triton kernel 'fused_moe_kernel' device-loaded after serving started (free device mem: 0.83 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:16 PID28785] Triton kernel 'fused_moe_kernel' device-loaded after serving started (free device mem: 0.83 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:16 PID28785] Triton kernel '_sparse_gqa_prefill' device-loaded after serving started (free device mem: 0.69 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:16 PID28785] Triton kernel '_fused_sigmoid_mul_kernel' device-loaded after serving started (free device mem: 0.69 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:16 PID28785] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 8212.43, est. prefill TFLOPS/s (per GPU): 80.05
+[2026-12-08 11:40:16] INFO:     127.0.0.1:59878 - "POST /generate HTTP/1.1" 200 OK
+/opt/sglang-venv/lib/python3.11/site-packages/fastapi/_body_limit.py:80: FastAPIDeprecationWarning: ORJSONResponse is deprecated, FastAPI now serializes data directly to JSON bytes via Pydantic when a return type or response model is set, which is faster and doesn't need a custom response class. Read more in the FastAPI docs: https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model and https://fastapi.tiangolo.com/tutorial/response-model/
+  await self.app(scope, receive, send)
+[2026-12-08 11:40:16] INFO:     127.0.0.1:59888 - "POST /flush_cache HTTP/1.1" 401 Unauthorized
+[2026-12-08 11:40:17 PID28785] Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 2021.73, est. prefill TFLOPS/s (per GPU): 12.58
+[2026-12-08 11:40:17 PID28785] Decode batch, #running-req: 1, #full token: 576, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.20, accept rate: 0.73, cuda graph: True, gen throughput (token/s): 0.72, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.00, est. read BW (GB/s per GPU): 4.33, est. write BW (GB/s per GPU): 0.00
+[2026-12-08 11:40:18 PID28785] Decode batch, #running-req: 1, #full token: 768, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.95, accept rate: 0.98, cuda graph: True, gen throughput (token/s): 249.27, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.53, est. read BW (GB/s per GPU): 1498.11, est. write BW (GB/s per GPU): 0.87
+[2026-12-08 11:40:18 PID28785] Decode batch, #running-req: 1, #full token: 896, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.95, accept rate: 0.98, cuda graph: True, gen throughput (token/s): 246.54, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.52, est. read BW (GB/s per GPU): 1482.85, est. write BW (GB/s per GPU): 0.86
+[2026-12-08 11:40:19] INFO:     127.0.0.1:59892 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:19 PID28785] Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 218.83, est. prefill TFLOPS/s (per GPU): 1.36
+[2026-12-08 11:40:19 PID28785] Decode batch, #running-req: 1, #full token: 576, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.85, accept rate: 0.95, cuda graph: True, gen throughput (token/s): 182.06, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.13, est. read BW (GB/s per GPU): 1095.87, est. write BW (GB/s per GPU): 0.64
+[2026-12-08 11:40:20 PID28785] Decode batch, #running-req: 1, #full token: 704, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.73, accept rate: 0.91, cuda graph: True, gen throughput (token/s): 236.25, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.45, est. read BW (GB/s per GPU): 1419.73, est. write BW (GB/s per GPU): 0.83
+[2026-12-08 11:40:20 PID28785] Decode batch, #running-req: 1, #full token: 832, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.95, accept rate: 0.98, cuda graph: True, gen throughput (token/s): 247.64, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.53, est. read BW (GB/s per GPU): 1489.09, est. write BW (GB/s per GPU): 0.87
+[2026-12-08 11:40:21 PID28785] Decode batch, #running-req: 1, #full token: 1024, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 4.00, accept rate: 1.00, cuda graph: True, gen throughput (token/s): 248.30, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.54, est. read BW (GB/s per GPU): 1494.10, est. write BW (GB/s per GPU): 0.87
+[2026-12-08 11:40:21] INFO:     127.0.0.1:59898 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:21 PID28785] Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 218.84, est. prefill TFLOPS/s (per GPU): 1.36
+[2026-12-08 11:40:22 PID28785] Decode batch, #running-req: 1, #full token: 640, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.62, accept rate: 0.88, cuda graph: True, gen throughput (token/s): 173.57, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.07, est. read BW (GB/s per GPU): 1043.74, est. write BW (GB/s per GPU): 0.61
+[2026-12-08 11:40:22 PID28785] Decode batch, #running-req: 1, #full token: 832, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.95, accept rate: 0.98, cuda graph: True, gen throughput (token/s): 248.61, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.53, est. read BW (GB/s per GPU): 1494.48, est. write BW (GB/s per GPU): 0.87
+[2026-12-08 11:40:23 PID28785] Decode batch, #running-req: 1, #full token: 960, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.95, accept rate: 0.98, cuda graph: True, gen throughput (token/s): 245.83, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.52, est. read BW (GB/s per GPU): 1478.92, est. write BW (GB/s per GPU): 0.86
+[2026-12-08 11:40:23] INFO:     127.0.0.1:59906 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:24 PID28785] Triton kernel '_sparse_gqa_prefill' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:24 PID28785] Triton kernel 'fused_moe_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:24 PID28785] Triton kernel 'fused_moe_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:24 PID28785] Prefill batch, #new-seq: 1, #new-token: 45, #cached-token: 0, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 19.43, est. prefill TFLOPS/s (per GPU): 0.12
+[2026-12-08 11:40:24 PID28785] Decode batch, #running-req: 1, #full token: 128, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.20, accept rate: 0.73, cuda graph: True, gen throughput (token/s): 158.44, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.98, est. read BW (GB/s per GPU): 952.99, est. write BW (GB/s per GPU): 0.55
+[2026-12-08 11:40:24 PID28785] Decode batch, #running-req: 1, #full token: 192, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.27, accept rate: 0.42, cuda graph: True, gen throughput (token/s): 150.44, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.91, est. read BW (GB/s per GPU): 902.23, est. write BW (GB/s per GPU): 0.53
+[2026-12-08 11:40:25 PID28785] Decode batch, #running-req: 1, #full token: 320, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.35, accept rate: 0.45, cuda graph: True, gen throughput (token/s): 154.00, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.93, est. read BW (GB/s per GPU): 924.23, est. write BW (GB/s per GPU): 0.54
+[2026-12-08 11:40:26 PID28785] Decode batch, #running-req: 1, #full token: 384, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.40, accept rate: 0.47, cuda graph: True, gen throughput (token/s): 155.87, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.95, est. read BW (GB/s per GPU): 936.14, est. write BW (GB/s per GPU): 0.55
+[2026-12-08 11:40:26 PID28785] Decode batch, #running-req: 1, #full token: 512, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.48, accept rate: 0.49, cuda graph: True, gen throughput (token/s): 159.87, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.98, est. read BW (GB/s per GPU): 960.84, est. write BW (GB/s per GPU): 0.56
+[2026-12-08 11:40:27 PID28785] Decode batch, #running-req: 1, #full token: 576, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.38, accept rate: 0.46, cuda graph: True, gen throughput (token/s): 152.26, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.94, est. read BW (GB/s per GPU): 915.86, est. write BW (GB/s per GPU): 0.53
+[2026-12-08 11:40:27] INFO:     127.0.0.1:50984 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:27 PID28785] Prefill batch, #new-seq: 1, #new-token: 45, #cached-token: 0, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 12.69, est. prefill TFLOPS/s (per GPU): 0.08
+[2026-12-08 11:40:28 PID28785] Decode batch, #running-req: 1, #full token: 128, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.15, accept rate: 0.38, cuda graph: True, gen throughput (token/s): 111.22, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.67, est. read BW (GB/s per GPU): 667.26, est. write BW (GB/s per GPU): 0.39
+[2026-12-08 11:40:28 PID28785] Decode batch, #running-req: 1, #full token: 256, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.17, accept rate: 0.39, cuda graph: True, gen throughput (token/s): 143.30, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.87, est. read BW (GB/s per GPU): 859.82, est. write BW (GB/s per GPU): 0.50
+[2026-12-08 11:40:29 PID28785] Decode batch, #running-req: 1, #full token: 320, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.25, accept rate: 0.42, cuda graph: True, gen throughput (token/s): 146.71, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.89, est. read BW (GB/s per GPU): 880.87, est. write BW (GB/s per GPU): 0.51
+[2026-12-08 11:40:30 PID28785] Decode batch, #running-req: 1, #full token: 448, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.85, accept rate: 0.62, cuda graph: True, gen throughput (token/s): 184.36, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.13, est. read BW (GB/s per GPU): 1107.21, est. write BW (GB/s per GPU): 0.64
+[2026-12-08 11:40:30 PID28785] Decode batch, #running-req: 1, #full token: 576, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.73, accept rate: 0.57, cuda graph: True, gen throughput (token/s): 174.09, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.07, est. read BW (GB/s per GPU): 1046.46, est. write BW (GB/s per GPU): 0.61
+[2026-12-08 11:40:30] INFO:     127.0.0.1:50988 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:31 PID28785] Prefill batch, #new-seq: 1, #new-token: 45, #cached-token: 0, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 13.26, est. prefill TFLOPS/s (per GPU): 0.08
+[2026-12-08 11:40:31 PID28785] Decode batch, #running-req: 1, #full token: 128, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.23, accept rate: 0.41, cuda graph: True, gen throughput (token/s): 114.35, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.70, est. read BW (GB/s per GPU): 686.61, est. write BW (GB/s per GPU): 0.40
+[2026-12-08 11:40:32 PID28785] Decode batch, #running-req: 1, #full token: 192, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.20, accept rate: 0.40, cuda graph: True, gen throughput (token/s): 145.35, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.88, est. read BW (GB/s per GPU): 871.91, est. write BW (GB/s per GPU): 0.51
+[2026-12-08 11:40:32 PID28785] Decode batch, #running-req: 1, #full token: 320, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.40, accept rate: 0.47, cuda graph: True, gen throughput (token/s): 156.71, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.95, est. read BW (GB/s per GPU): 940.65, est. write BW (GB/s per GPU): 0.55
+[2026-12-08 11:40:33 PID28785] Decode batch, #running-req: 1, #full token: 448, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.60, accept rate: 0.53, cuda graph: True, gen throughput (token/s): 168.47, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.03, est. read BW (GB/s per GPU): 1011.84, est. write BW (GB/s per GPU): 0.59
+[2026-12-08 11:40:33 PID28785] Decode batch, #running-req: 1, #full token: 512, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.35, accept rate: 0.45, cuda graph: True, gen throughput (token/s): 151.39, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.93, est. read BW (GB/s per GPU): 910.20, est. write BW (GB/s per GPU): 0.53
+[2026-12-08 11:40:34] INFO:     127.0.0.1:51000 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:34 PID28785] Triton kernel 'chunk_fwd_kernel_o' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:34 PID28785] Triton kernel '_gather_qsa_compressed_keys_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:34 PID28785] Prefill batch, #new-seq: 1, #new-token: 32, #cached-token: 0, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 9.02, est. prefill TFLOPS/s (per GPU): 0.05
+[2026-12-08 11:40:34 PID28785] Decode batch, #running-req: 1, #full token: 64, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.33, accept rate: 0.44, cuda graph: True, gen throughput (token/s): 117.53, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.73, est. read BW (GB/s per GPU): 706.92, est. write BW (GB/s per GPU): 0.41
+[2026-12-08 11:40:35 PID28785] Decode batch, #running-req: 1, #full token: 192, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.38, accept rate: 0.46, cuda graph: True, gen throughput (token/s): 156.90, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.95, est. read BW (GB/s per GPU): 940.78, est. write BW (GB/s per GPU): 0.55
+[2026-12-08 11:40:35 PID28785] Decode batch, #running-req: 1, #full token: 256, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.52, accept rate: 0.51, cuda graph: True, gen throughput (token/s): 165.59, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.00, est. read BW (GB/s per GPU): 993.53, est. write BW (GB/s per GPU): 0.58
+[2026-12-08 11:40:36 PID28785] Decode batch, #running-req: 1, #full token: 384, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.33, accept rate: 0.44, cuda graph: True, gen throughput (token/s): 151.10, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.92, est. read BW (GB/s per GPU): 907.43, est. write BW (GB/s per GPU): 0.53
+[2026-12-08 11:40:36] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-12-08 11:40:36] INFO:     127.0.0.1:41484 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 11:40:37 PID28785] Decode batch, #running-req: 1, #full token: 448, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.17, accept rate: 0.39, cuda graph: True, gen throughput (token/s): 140.34, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.86, est. read BW (GB/s per GPU): 843.59, est. write BW (GB/s per GPU): 0.49
+[2026-12-08 11:40:37 PID28785] Decode batch, #running-req: 1, #full token: 576, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.48, accept rate: 0.49, cuda graph: True, gen throughput (token/s): 158.46, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.98, est. read BW (GB/s per GPU): 952.84, est. write BW (GB/s per GPU): 0.55
+[2026-12-08 11:40:37] INFO:     127.0.0.1:41482 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:38 PID28785] Prefill batch, #new-seq: 1, #new-token: 32, #cached-token: 0, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 9.22, est. prefill TFLOPS/s (per GPU): 0.06
+[2026-12-08 11:40:38 PID28785] Decode batch, #running-req: 1, #full token: 128, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.70, accept rate: 0.57, cuda graph: True, gen throughput (token/s): 139.54, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.85, est. read BW (GB/s per GPU): 837.24, est. write BW (GB/s per GPU): 0.49
+[2026-12-08 11:40:39 PID28785] Decode batch, #running-req: 1, #full token: 256, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.15, accept rate: 0.38, cuda graph: True, gen throughput (token/s): 141.48, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.86, est. read BW (GB/s per GPU): 848.79, est. write BW (GB/s per GPU): 0.49
+[2026-12-08 11:40:39 PID28785] Decode batch, #running-req: 1, #full token: 320, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.52, accept rate: 0.51, cuda graph: True, gen throughput (token/s): 164.47, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.00, est. read BW (GB/s per GPU): 987.28, est. write BW (GB/s per GPU): 0.58
+[2026-12-08 11:40:40 PID28785] Decode batch, #running-req: 1, #full token: 448, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.42, accept rate: 0.47, cuda graph: True, gen throughput (token/s): 156.92, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.96, est. read BW (GB/s per GPU): 942.75, est. write BW (GB/s per GPU): 0.55
+[2026-12-08 11:40:41 PID28785] Decode batch, #running-req: 1, #full token: 512, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.67, accept rate: 0.56, cuda graph: True, gen throughput (token/s): 171.41, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.05, est. read BW (GB/s per GPU): 1030.24, est. write BW (GB/s per GPU): 0.60
+[2026-12-08 11:40:41] INFO:     127.0.0.1:41498 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:41 PID28785] Prefill batch, #new-seq: 1, #new-token: 32, #cached-token: 0, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 9.59, est. prefill TFLOPS/s (per GPU): 0.06
+[2026-12-08 11:40:41 PID28785] Decode batch, #running-req: 1, #full token: 128, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.75, accept rate: 0.58, cuda graph: True, gen throughput (token/s): 140.90, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.86, est. read BW (GB/s per GPU): 845.72, est. write BW (GB/s per GPU): 0.49
+[2026-12-08 11:40:42 PID28785] Decode batch, #running-req: 1, #full token: 256, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.52, accept rate: 0.51, cuda graph: True, gen throughput (token/s): 166.38, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.01, est. read BW (GB/s per GPU): 997.96, est. write BW (GB/s per GPU): 0.58
+[2026-12-08 11:40:43 PID28785] Decode batch, #running-req: 1, #full token: 320, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.17, accept rate: 0.39, cuda graph: True, gen throughput (token/s): 141.67, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.86, est. read BW (GB/s per GPU): 850.64, est. write BW (GB/s per GPU): 0.50
+[2026-12-08 11:40:43 PID28785] Decode batch, #running-req: 1, #full token: 384, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.25, accept rate: 0.42, cuda graph: True, gen throughput (token/s): 145.15, #queue-req: 0, est. decode TFLOPS/s (per GPU): 0.89, est. read BW (GB/s per GPU): 872.13, est. write BW (GB/s per GPU): 0.51
+[2026-12-08 11:40:44 PID28785] Decode batch, #running-req: 1, #full token: 512, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 2.88, accept rate: 0.62, cuda graph: True, gen throughput (token/s): 184.74, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.13, est. read BW (GB/s per GPU): 1110.04, est. write BW (GB/s per GPU): 0.65
+[2026-12-08 11:40:44] INFO:     127.0.0.1:41504 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:44 PID28785] Triton kernel '_small_copy_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:44 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.17, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 18.36, est. prefill TFLOPS/s (per GPU): 0.11
+[2026-12-08 11:40:44 PID28785] Triton kernel '_small_copy_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:45 PID28785] Triton kernel '_qsa_draft_graph_metadata_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:45 PID28785] Triton kernel '_qsa_graph_row_metadata_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:45 PID28785] Triton kernel '_advance_gdn_spec_cursors_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:45 PID28785] Triton kernel '_finish_gdn_replayssm_circular_fold_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:45 PID28785] Triton kernel '_small_copy_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:45 PID28785] Triton kernel '_qsa_graph_layout_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:45 PID28785] Triton kernel '_qsa_graph_row_metadata_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:45 PID28785] Prefill batch, #new-seq: 3, #new-token: 192, #cached-token: 0, full token usage: 0.00, mamba usage: 0.17, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 531.88, est. prefill TFLOPS/s (per GPU): 3.20
+[2026-12-08 11:40:45 PID28785] Decode batch, #running-req: 4, #full token: 768, full token usage: 0.00, mamba num: 4, mamba usage: 0.17, accept len: 3.53, accept rate: 0.84, cuda graph: True, gen throughput (token/s): 224.01, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.35, est. read BW (GB/s per GPU): 1343.43, est. write BW (GB/s per GPU): 0.78
+[2026-12-08 11:40:47 PID28785] Decode batch, #running-req: 4, #full token: 1280, full token usage: 0.00, mamba num: 4, mamba usage: 0.17, accept len: 4.00, accept rate: 1.00, cuda graph: True, gen throughput (token/s): 546.06, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.30, est. read BW (GB/s per GPU): 3275.17, est. write BW (GB/s per GPU): 1.91
+[2026-12-08 11:40:47] INFO:     127.0.0.1:47122 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:47 PID28785] Triton kernel '_small_copy_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:47 PID28785] Triton kernel '_advance_gdn_spec_cursors_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:47 PID28785] Triton kernel '_finish_gdn_replayssm_circular_fold_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:47 PID28785] Triton kernel '_small_copy_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:47 PID28785] Triton kernel '_qsa_graph_layout_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:47] INFO:     127.0.0.1:47108 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:47] INFO:     127.0.0.1:47110 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:47] INFO:     127.0.0.1:47106 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:47 PID28785] Prefill batch, #new-seq: 3, #new-token: 192, #cached-token: 0, full token usage: 0.00, mamba usage: 0.17, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 82.87, est. prefill TFLOPS/s (per GPU): 0.50
+[2026-12-08 11:40:47 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.17, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 11478.36, est. prefill TFLOPS/s (per GPU): 69.09
+[2026-12-08 11:40:48 PID28785] Decode batch, #running-req: 4, #full token: 960, full token usage: 0.00, mamba num: 4, mamba usage: 0.17, accept len: 3.80, accept rate: 0.93, cuda graph: True, gen throughput (token/s): 387.20, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.33, est. read BW (GB/s per GPU): 2321.69, est. write BW (GB/s per GPU): 1.35
+[2026-12-08 11:40:49] INFO:     127.0.0.1:47126 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:49] INFO:     127.0.0.1:47150 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:49] INFO:     127.0.0.1:47138 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:49] INFO:     127.0.0.1:47156 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:49 PID28785] Prefill batch, #new-seq: 4, #new-token: 256, #cached-token: 0, full token usage: 0.00, mamba usage: 0.17, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 118.42, est. prefill TFLOPS/s (per GPU): 0.71
+[2026-12-08 11:40:49 PID28785] Decode batch, #running-req: 4, #full token: 512, full token usage: 0.00, mamba num: 4, mamba usage: 0.17, accept len: 3.78, accept rate: 0.93, cuda graph: True, gen throughput (token/s): 434.21, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.63, est. read BW (GB/s per GPU): 2604.63, est. write BW (GB/s per GPU): 1.52
+[2026-12-08 11:40:51 PID28785] Decode batch, #running-req: 4, #full token: 1024, full token usage: 0.00, mamba num: 4, mamba usage: 0.17, accept len: 3.77, accept rate: 0.93, cuda graph: True, gen throughput (token/s): 509.20, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.07, est. read BW (GB/s per GPU): 3053.21, est. write BW (GB/s per GPU): 1.78
+[2026-12-08 11:40:51] INFO:     127.0.0.1:47162 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:51] INFO:     127.0.0.1:47192 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:51] INFO:     127.0.0.1:47198 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:52 PID28785] Decode batch, #running-req: 1, #full token: 320, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.59, accept rate: 0.86, cuda graph: True, gen throughput (token/s): 407.72, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.47, est. read BW (GB/s per GPU): 2446.39, est. write BW (GB/s per GPU): 1.43
+[2026-12-08 11:40:52] INFO:     127.0.0.1:47178 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:52 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.33, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 23.81, est. prefill TFLOPS/s (per GPU): 0.14
+[2026-12-08 11:40:52 PID28785] Triton kernel '_advance_gdn_spec_cursors_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:52 PID28785] Triton kernel '_finish_gdn_replayssm_circular_fold_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:40:52 PID28785] Prefill batch, #new-seq: 7, #new-token: 448, #cached-token: 0, full token usage: 0.00, mamba usage: 0.33, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 8047.46, est. prefill TFLOPS/s (per GPU): 48.44
+[2026-12-08 11:40:54 PID28785] Decode batch, #running-req: 8, #full token: 1856, full token usage: 0.00, mamba num: 8, mamba usage: 0.33, accept len: 3.34, accept rate: 0.78, cuda graph: True, gen throughput (token/s): 435.59, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.62, est. read BW (GB/s per GPU): 2611.74, est. write BW (GB/s per GPU): 1.52
+[2026-12-08 11:40:55] INFO:     127.0.0.1:57880 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:55] INFO:     127.0.0.1:57818 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:55] INFO:     127.0.0.1:57852 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:55] INFO:     127.0.0.1:57892 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:55] INFO:     127.0.0.1:57814 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:56 PID28785] Decode batch, #running-req: 3, #full token: 896, full token usage: 0.00, mamba num: 3, mamba usage: 0.12, accept len: 3.37, accept rate: 0.79, cuda graph: True, gen throughput (token/s): 509.17, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.08, est. read BW (GB/s per GPU): 3054.85, est. write BW (GB/s per GPU): 1.78
+[2026-12-08 11:40:56] INFO:     127.0.0.1:57868 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:56] INFO:     127.0.0.1:57834 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:56] INFO:     127.0.0.1:57850 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:40:56 PID28785] Prefill batch, #new-seq: 8, #new-token: 512, #cached-token: 0, full token usage: 0.00, mamba usage: 0.33, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 116.11, est. prefill TFLOPS/s (per GPU): 0.70
+[2026-12-08 11:40:57 PID28785] Decode batch, #running-req: 8, #full token: 1024, full token usage: 0.00, mamba num: 8, mamba usage: 0.33, accept len: 2.98, accept rate: 0.66, cuda graph: True, gen throughput (token/s): 336.57, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.03, est. read BW (GB/s per GPU): 2018.71, est. write BW (GB/s per GPU): 1.18
+[2026-12-08 11:40:59 PID28785] Decode batch, #running-req: 8, #full token: 2304, full token usage: 0.00, mamba num: 8, mamba usage: 0.33, accept len: 3.58, accept rate: 0.86, cuda graph: True, gen throughput (token/s): 578.31, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.49, est. read BW (GB/s per GPU): 3468.12, est. write BW (GB/s per GPU): 2.02
+[2026-12-08 11:41:00] INFO:     127.0.0.1:57972 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:00] INFO:     127.0.0.1:57904 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:00] INFO:     127.0.0.1:57916 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:00] INFO:     127.0.0.1:57926 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:00] INFO:     127.0.0.1:57980 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:00] INFO:     127.0.0.1:57950 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:00] INFO:     127.0.0.1:57940 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:00 PID28785] Decode batch, #running-req: 1, #full token: 320, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.40, accept rate: 0.80, cuda graph: True, gen throughput (token/s): 457.29, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.77, est. read BW (GB/s per GPU): 2743.98, est. write BW (GB/s per GPU): 1.60
+[2026-12-08 11:41:01] INFO:     127.0.0.1:57964 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:01 PID28785] Prefill batch, #new-seq: 3, #new-token: 192, #cached-token: 0, full token usage: 0.00, mamba usage: 0.33, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 42.87, est. prefill TFLOPS/s (per GPU): 0.26
+[2026-12-08 11:41:01 PID28785] Prefill batch, #new-seq: 5, #new-token: 320, #cached-token: 0, full token usage: 0.00, mamba usage: 0.33, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 59896.66, est. prefill TFLOPS/s (per GPU): 360.54
+[2026-12-08 11:41:02 PID28785] Decode batch, #running-req: 8, #full token: 1472, full token usage: 0.00, mamba num: 8, mamba usage: 0.33, accept len: 3.20, accept rate: 0.73, cuda graph: True, gen throughput (token/s): 369.18, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.22, est. read BW (GB/s per GPU): 2213.46, est. write BW (GB/s per GPU): 1.29
+[2026-12-08 11:41:04] INFO:     127.0.0.1:58038 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:04] INFO:     127.0.0.1:57990 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:04] INFO:     127.0.0.1:57986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:04 PID28785] Decode batch, #running-req: 7, #full token: 1152, full token usage: 0.00, mamba num: 4, mamba usage: 0.17, accept len: 3.55, accept rate: 0.85, cuda graph: True, gen throughput (token/s): 568.88, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.44, est. read BW (GB/s per GPU): 3412.46, est. write BW (GB/s per GPU): 1.99
+[2026-12-08 11:41:04] INFO:     127.0.0.1:57996 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:05] INFO:     127.0.0.1:58018 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:05] INFO:     127.0.0.1:58054 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:05] INFO:     127.0.0.1:58006 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:05] INFO:     127.0.0.1:58034 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:05 PID28785] Triton kernel 'fused_moe_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:05 PID28785] Triton kernel 'fused_moe_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:05 PID28785] Prefill batch, #new-seq: 3, #new-token: 192, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 43.35, est. prefill TFLOPS/s (per GPU): 0.26
+[2026-12-08 11:41:05 PID28785] Triton kernel '_small_copy_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:06 PID28785] Triton kernel '_qsa_draft_graph_metadata_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:06 PID28785] Triton kernel '_qsa_graph_row_metadata_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:06 PID28785] Triton kernel '_advance_gdn_spec_cursors_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:06 PID28785] Triton kernel '_finish_gdn_replayssm_circular_fold_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:06 PID28785] Triton kernel '_small_copy_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:06 PID28785] Triton kernel '_qsa_graph_layout_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:06 PID28785] Triton kernel '_qsa_graph_row_metadata_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:06 PID28785] Prefill batch, #new-seq: 13, #new-token: 832, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 1933.88, est. prefill TFLOPS/s (per GPU): 11.64
+[2026-12-08 11:41:07 PID28785] Decode batch, #running-req: 16, #full token: 2048, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 2.90, accept rate: 0.63, cuda graph: True, gen throughput (token/s): 292.53, #queue-req: 0, est. decode TFLOPS/s (per GPU): 1.77, est. read BW (GB/s per GPU): 1754.49, est. write BW (GB/s per GPU): 1.02
+[2026-12-08 11:41:10 PID28785] Decode batch, #running-req: 16, #full token: 4416, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.34, accept rate: 0.78, cuda graph: True, gen throughput (token/s): 604.04, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.64, est. read BW (GB/s per GPU): 3622.33, est. write BW (GB/s per GPU): 2.11
+[2026-12-08 11:41:11] INFO:     127.0.0.1:34668 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:11 PID28785] Triton kernel '_advance_gdn_spec_cursors_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:12 PID28785] Triton kernel '_finish_gdn_replayssm_circular_fold_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:12] INFO:     127.0.0.1:34610 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:12] INFO:     127.0.0.1:34616 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:12] INFO:     127.0.0.1:34706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:12] INFO:     127.0.0.1:34748 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:12 PID28785] Triton kernel '_qsa_draft_graph_metadata_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:12 PID28785] Triton kernel '_qsa_graph_row_metadata_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:12] INFO:     127.0.0.1:34722 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:12] INFO:     127.0.0.1:34734 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:13] INFO:     127.0.0.1:34638 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:13] INFO:     127.0.0.1:34704 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:13] INFO:     127.0.0.1:34756 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:13] INFO:     127.0.0.1:34678 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:13] INFO:     127.0.0.1:34626 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:13 PID28785] Decode batch, #running-req: 4, #full token: 1280, full token usage: 0.00, mamba num: 4, mamba usage: 0.17, accept len: 3.25, accept rate: 0.75, cuda graph: True, gen throughput (token/s): 494.82, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.00, est. read BW (GB/s per GPU): 2969.35, est. write BW (GB/s per GPU): 1.73
+[2026-12-08 11:41:13] INFO:     127.0.0.1:34690 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:13] INFO:     127.0.0.1:34666 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:13] INFO:     127.0.0.1:34744 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:13] INFO:     127.0.0.1:34654 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:14 PID28785] Prefill batch, #new-seq: 7, #new-token: 448, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 55.88, est. prefill TFLOPS/s (per GPU): 0.34
+[2026-12-08 11:41:14 PID28785] Prefill batch, #new-seq: 9, #new-token: 576, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 7, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 106644.63, est. prefill TFLOPS/s (per GPU): 641.92
+[2026-12-08 11:41:16 PID28785] Decode batch, #running-req: 16, #full token: 3008, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.36, accept rate: 0.79, cuda graph: True, gen throughput (token/s): 489.05, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.95, est. read BW (GB/s per GPU): 2932.15, est. write BW (GB/s per GPU): 1.71
+[2026-12-08 11:41:19 PID28785] Decode batch, #running-req: 16, #full token: 4864, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.54, accept rate: 0.85, cuda graph: True, gen throughput (token/s): 644.80, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.90, est. read BW (GB/s per GPU): 3867.76, est. write BW (GB/s per GPU): 2.26
+[2026-12-08 11:41:19] INFO:     127.0.0.1:44884 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:19] INFO:     127.0.0.1:44942 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:19] INFO:     127.0.0.1:45006 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:20] INFO:     127.0.0.1:44950 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:20] INFO:     127.0.0.1:44968 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:20] INFO:     127.0.0.1:44900 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:20] INFO:     127.0.0.1:44946 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:20] INFO:     127.0.0.1:44974 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:20] INFO:     127.0.0.1:44980 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:20] INFO:     127.0.0.1:44928 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:20] INFO:     127.0.0.1:45022 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:20] INFO:     127.0.0.1:44966 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:20] INFO:     127.0.0.1:44992 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:21] INFO:     127.0.0.1:44916 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:21] INFO:     127.0.0.1:44918 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:21] INFO:     127.0.0.1:44940 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:21 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 8.76, est. prefill TFLOPS/s (per GPU): 0.05
+[2026-12-08 11:41:21 PID28785] Prefill batch, #new-seq: 15, #new-token: 960, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 174517.03, est. prefill TFLOPS/s (per GPU): 1050.47
+[2026-12-08 11:41:21 PID28785] Decode batch, #running-req: 16, #full token: 2048, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 2.82, accept rate: 0.61, cuda graph: True, gen throughput (token/s): 354.76, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.15, est. read BW (GB/s per GPU): 2128.92, est. write BW (GB/s per GPU): 1.24
+[2026-12-08 11:41:25 PID28785] Decode batch, #running-req: 16, #full token: 3904, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.53, accept rate: 0.84, cuda graph: True, gen throughput (token/s): 651.67, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.93, est. read BW (GB/s per GPU): 3907.50, est. write BW (GB/s per GPU): 2.28
+[2026-12-08 11:41:27] INFO:     127.0.0.1:45088 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:27] INFO:     127.0.0.1:45130 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:27] INFO:     127.0.0.1:45160 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:27] INFO:     127.0.0.1:45040 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:27] INFO:     127.0.0.1:45052 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:27] INFO:     127.0.0.1:45100 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:27] INFO:     127.0.0.1:45128 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:27] INFO:     127.0.0.1:45132 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:27] INFO:     127.0.0.1:45134 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:27] INFO:     127.0.0.1:45024 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:28] INFO:     127.0.0.1:45064 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:28 PID28785] Decode batch, #running-req: 5, #full token: 1664, full token usage: 0.00, mamba num: 5, mamba usage: 0.21, accept len: 3.46, accept rate: 0.82, cuda graph: True, gen throughput (token/s): 601.22, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.64, est. read BW (GB/s per GPU): 3607.37, est. write BW (GB/s per GPU): 2.10
+[2026-12-08 11:41:28] INFO:     127.0.0.1:45166 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:28] INFO:     127.0.0.1:45074 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:28] INFO:     127.0.0.1:45112 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:28] INFO:     127.0.0.1:45144 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:28] INFO:     127.0.0.1:45078 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:29 PID28785] Prefill batch, #new-seq: 5, #new-token: 320, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 0, #queue-req: 16, #pending-token: 0, cuda graph: False, input throughput (token/s): 43.27, est. prefill TFLOPS/s (per GPU): 0.26
+[2026-12-08 11:41:29 PID28785] Prefill batch, #new-seq: 11, #new-token: 704, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 5, #queue-req: 16, #pending-token: 1024, cuda graph: False, input throughput (token/s): 129316.73, est. prefill TFLOPS/s (per GPU): 778.39
+[2026-12-08 11:41:30 PID28785] Decode batch, #running-req: 16, #full token: 2496, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.22, accept rate: 0.74, cuda graph: True, gen throughput (token/s): 437.16, #queue-req: 16, est. decode TFLOPS/s (per GPU): 2.63, est. read BW (GB/s per GPU): 2621.19, est. write BW (GB/s per GPU): 1.53
+[2026-12-08 11:41:33 PID28785] Decode batch, #running-req: 16, #full token: 4736, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.57, accept rate: 0.86, cuda graph: True, gen throughput (token/s): 655.07, #queue-req: 16, est. decode TFLOPS/s (per GPU): 3.96, est. read BW (GB/s per GPU): 3928.88, est. write BW (GB/s per GPU): 2.29
+[2026-12-08 11:41:34] INFO:     127.0.0.1:52312 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:34] INFO:     127.0.0.1:52212 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:34] INFO:     127.0.0.1:52222 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:34] INFO:     127.0.0.1:52290 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:35 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 12, #pending-token: 960, cuda graph: False, input throughput (token/s): 10.66, est. prefill TFLOPS/s (per GPU): 0.06
+[2026-12-08 11:41:35 PID28785] Prefill batch, #new-seq: 3, #new-token: 192, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 13, #queue-req: 12, #pending-token: 768, cuda graph: False, input throughput (token/s): 34343.13, est. prefill TFLOPS/s (per GPU): 206.72
+[2026-12-08 11:41:35 PID28785] Triton kernel '_qsa_draft_graph_metadata_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:35 PID28785] Triton kernel '_qsa_graph_row_metadata_kernel' device-loaded after serving started (free device mem: 0.06 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:41:35] INFO:     127.0.0.1:52234 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:35] INFO:     127.0.0.1:52294 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:35] INFO:     127.0.0.1:52258 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:35] INFO:     127.0.0.1:52292 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:35] INFO:     127.0.0.1:52320 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:35 PID28785] Prefill batch, #new-seq: 2, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 14, #queue-req: 7, #pending-token: 640, cuda graph: False, input throughput (token/s): 174.01, est. prefill TFLOPS/s (per GPU): 1.05
+[2026-12-08 11:41:35 PID28785] Prefill batch, #new-seq: 3, #new-token: 192, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 13, #queue-req: 7, #pending-token: 448, cuda graph: False, input throughput (token/s): 37169.37, est. prefill TFLOPS/s (per GPU): 223.73
+[2026-12-08 11:41:35] INFO:     127.0.0.1:52216 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:36 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 6, #pending-token: 384, cuda graph: False, input throughput (token/s): 150.97, est. prefill TFLOPS/s (per GPU): 0.91
+[2026-12-08 11:41:36] INFO:     127.0.0.1:52278 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:36 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 5, #pending-token: 320, cuda graph: False, input throughput (token/s): 190.48, est. prefill TFLOPS/s (per GPU): 1.15
+[2026-12-08 11:41:36] INFO:     127.0.0.1:52250 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:36] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-12-08 11:41:37 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 4, #pending-token: 256, cuda graph: False, input throughput (token/s): 105.59, est. prefill TFLOPS/s (per GPU): 0.64
+[2026-12-08 11:41:37] INFO:     127.0.0.1:56264 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 11:41:37] INFO:     127.0.0.1:52264 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:38] INFO:     127.0.0.1:52286 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:38 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 2, #pending-token: 192, cuda graph: False, input throughput (token/s): 57.75, est. prefill TFLOPS/s (per GPU): 0.35
+[2026-12-08 11:41:38 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 2, #pending-token: 128, cuda graph: False, input throughput (token/s): 11919.66, est. prefill TFLOPS/s (per GPU): 71.75
+[2026-12-08 11:41:39 PID28785] Decode batch, #running-req: 16, #full token: 3136, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.14, accept rate: 0.71, cuda graph: True, gen throughput (token/s): 382.40, #queue-req: 2, est. decode TFLOPS/s (per GPU): 2.31, est. read BW (GB/s per GPU): 2293.62, est. write BW (GB/s per GPU): 1.34
+[2026-12-08 11:41:40] INFO:     127.0.0.1:52296 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:40 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 1, #pending-token: 64, cuda graph: False, input throughput (token/s): 26.12, est. prefill TFLOPS/s (per GPU): 0.16
+[2026-12-08 11:41:40] INFO:     127.0.0.1:52260 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:41 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 148.96, est. prefill TFLOPS/s (per GPU): 0.90
+[2026-12-08 11:41:42] INFO:     127.0.0.1:52332 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:42] INFO:     127.0.0.1:52346 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:42] INFO:     127.0.0.1:52388 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:42] INFO:     127.0.0.1:52400 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:42] INFO:     127.0.0.1:52406 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:43 PID28785] Decode batch, #running-req: 11, #full token: 3136, full token usage: 0.00, mamba num: 11, mamba usage: 0.46, accept len: 3.52, accept rate: 0.84, cuda graph: True, gen throughput (token/s): 578.69, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.50, est. read BW (GB/s per GPU): 3471.20, est. write BW (GB/s per GPU): 2.02
+[2026-12-08 11:41:43] INFO:     127.0.0.1:52408 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:43] INFO:     127.0.0.1:52394 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:43] INFO:     127.0.0.1:52422 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:43] INFO:     127.0.0.1:52334 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:44] INFO:     127.0.0.1:52358 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:44] INFO:     127.0.0.1:52382 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:44] INFO:     127.0.0.1:52368 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:44] INFO:     127.0.0.1:52444 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:44] INFO:     127.0.0.1:52430 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:44 PID28785] Decode batch, #running-req: 2, #full token: 640, full token usage: 0.00, mamba num: 2, mamba usage: 0.08, accept len: 3.23, accept rate: 0.74, cuda graph: True, gen throughput (token/s): 477.73, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.90, est. read BW (GB/s per GPU): 2866.73, est. write BW (GB/s per GPU): 1.67
+[2026-12-08 11:41:44] INFO:     127.0.0.1:52450 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:45] INFO:     127.0.0.1:52466 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:45 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 0, #queue-req: 16, #pending-token: 0, cuda graph: False, input throughput (token/s): 14.98, est. prefill TFLOPS/s (per GPU): 0.09
+[2026-12-08 11:41:45 PID28785] Prefill batch, #new-seq: 15, #new-token: 960, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 1, #queue-req: 16, #pending-token: 1024, cuda graph: False, input throughput (token/s): 184656.33, est. prefill TFLOPS/s (per GPU): 1111.50
+[2026-12-08 11:41:46 PID28785] Decode batch, #running-req: 16, #full token: 2688, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.23, accept rate: 0.74, cuda graph: True, gen throughput (token/s): 442.83, #queue-req: 16, est. decode TFLOPS/s (per GPU): 2.67, est. read BW (GB/s per GPU): 2654.86, est. write BW (GB/s per GPU): 1.55
+[2026-12-08 11:41:50 PID28785] Decode batch, #running-req: 16, #full token: 4800, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.55, accept rate: 0.85, cuda graph: True, gen throughput (token/s): 649.63, #queue-req: 16, est. decode TFLOPS/s (per GPU): 3.92, est. read BW (GB/s per GPU): 3896.32, est. write BW (GB/s per GPU): 2.27
+[2026-12-08 11:41:51] INFO:     127.0.0.1:45672 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:51] INFO:     127.0.0.1:45690 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:51] INFO:     127.0.0.1:45720 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:51] INFO:     127.0.0.1:45764 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:51 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 12, #pending-token: 960, cuda graph: False, input throughput (token/s): 10.63, est. prefill TFLOPS/s (per GPU): 0.06
+[2026-12-08 11:41:51 PID28785] Prefill batch, #new-seq: 3, #new-token: 192, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 13, #queue-req: 12, #pending-token: 768, cuda graph: False, input throughput (token/s): 34480.33, est. prefill TFLOPS/s (per GPU): 207.55
+[2026-12-08 11:41:51] INFO:     127.0.0.1:45628 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:51] INFO:     127.0.0.1:45620 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:51] INFO:     127.0.0.1:45704 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:51] INFO:     127.0.0.1:45730 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:51] INFO:     127.0.0.1:45744 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:51 PID28785] Prefill batch, #new-seq: 5, #new-token: 320, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 11, #queue-req: 7, #pending-token: 448, cuda graph: False, input throughput (token/s): 845.71, est. prefill TFLOPS/s (per GPU): 5.09
+[2026-12-08 11:41:51] INFO:     127.0.0.1:45608 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:52 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 6, #pending-token: 384, cuda graph: False, input throughput (token/s): 187.94, est. prefill TFLOPS/s (per GPU): 1.13
+[2026-12-08 11:41:53] INFO:     127.0.0.1:45642 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:53 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 5, #pending-token: 320, cuda graph: False, input throughput (token/s): 48.84, est. prefill TFLOPS/s (per GPU): 0.29
+[2026-12-08 11:41:53] INFO:     127.0.0.1:45750 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:54 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 4, #pending-token: 256, cuda graph: False, input throughput (token/s): 123.61, est. prefill TFLOPS/s (per GPU): 0.74
+[2026-12-08 11:41:54] INFO:     127.0.0.1:45674 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:54 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 3, #pending-token: 192, cuda graph: False, input throughput (token/s): 187.72, est. prefill TFLOPS/s (per GPU): 1.13
+[2026-12-08 11:41:54] INFO:     127.0.0.1:45640 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:54 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 2, #pending-token: 128, cuda graph: False, input throughput (token/s): 186.22, est. prefill TFLOPS/s (per GPU): 1.12
+[2026-12-08 11:41:55 PID28785] Decode batch, #running-req: 16, #full token: 2816, full token usage: 0.00, mamba num: 15, mamba usage: 0.62, accept len: 3.20, accept rate: 0.73, cuda graph: True, gen throughput (token/s): 415.47, #queue-req: 2, est. decode TFLOPS/s (per GPU): 2.51, est. read BW (GB/s per GPU): 2491.99, est. write BW (GB/s per GPU): 1.45
+[2026-12-08 11:41:55] INFO:     127.0.0.1:45748 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:55 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 1, #pending-token: 64, cuda graph: False, input throughput (token/s): 67.20, est. prefill TFLOPS/s (per GPU): 0.40
+[2026-12-08 11:41:56] INFO:     127.0.0.1:45656 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:56 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 92.46, est. prefill TFLOPS/s (per GPU): 0.56
+[2026-12-08 11:41:58] INFO:     127.0.0.1:45774 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:58] INFO:     127.0.0.1:45794 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:58] INFO:     127.0.0.1:45846 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:58] INFO:     127.0.0.1:45824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:59] INFO:     127.0.0.1:45814 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:59 PID28785] Decode batch, #running-req: 11, #full token: 3072, full token usage: 0.00, mamba num: 11, mamba usage: 0.46, accept len: 3.54, accept rate: 0.85, cuda graph: True, gen throughput (token/s): 581.20, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.51, est. read BW (GB/s per GPU): 3486.05, est. write BW (GB/s per GPU): 2.03
+[2026-12-08 11:41:59] INFO:     127.0.0.1:45850 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:59] INFO:     127.0.0.1:45778 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:41:59] INFO:     127.0.0.1:45798 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:00] INFO:     127.0.0.1:45854 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:00] INFO:     127.0.0.1:45796 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:00] INFO:     127.0.0.1:45856 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:00] INFO:     127.0.0.1:45808 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:00] INFO:     127.0.0.1:45866 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:00] INFO:     127.0.0.1:45860 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:00] INFO:     127.0.0.1:45840 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:00 PID28785] Decode batch, #running-req: 1, #full token: 320, full token usage: 0.00, mamba num: 1, mamba usage: 0.04, accept len: 3.25, accept rate: 0.75, cuda graph: True, gen throughput (token/s): 470.30, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.85, est. read BW (GB/s per GPU): 2822.36, est. write BW (GB/s per GPU): 1.65
+[2026-12-08 11:42:01] INFO:     127.0.0.1:45874 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:01 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 0, #queue-req: 16, #pending-token: 0, cuda graph: False, input throughput (token/s): 12.57, est. prefill TFLOPS/s (per GPU): 0.08
+[2026-12-08 11:42:01 PID28785] Prefill batch, #new-seq: 15, #new-token: 960, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 1, #queue-req: 16, #pending-token: 1024, cuda graph: False, input throughput (token/s): 177355.44, est. prefill TFLOPS/s (per GPU): 1067.55
+[2026-12-08 11:42:04 PID28785] Decode batch, #running-req: 16, #full token: 3072, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.36, accept rate: 0.79, cuda graph: True, gen throughput (token/s): 527.42, #queue-req: 16, est. decode TFLOPS/s (per GPU): 3.18, est. read BW (GB/s per GPU): 3162.15, est. write BW (GB/s per GPU): 1.84
+[2026-12-08 11:42:07] INFO:     127.0.0.1:37184 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:07] INFO:     127.0.0.1:37204 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:07] INFO:     127.0.0.1:37260 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:07 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 13, #pending-token: 960, cuda graph: False, input throughput (token/s): 10.63, est. prefill TFLOPS/s (per GPU): 0.06
+[2026-12-08 11:42:07 PID28785] Prefill batch, #new-seq: 2, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 14, #queue-req: 13, #pending-token: 832, cuda graph: False, input throughput (token/s): 21766.90, est. prefill TFLOPS/s (per GPU): 131.02
+[2026-12-08 11:42:07] INFO:     127.0.0.1:37158 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:07] INFO:     127.0.0.1:37164 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:07] INFO:     127.0.0.1:37190 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:07] INFO:     127.0.0.1:37200 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:07] INFO:     127.0.0.1:37220 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:07] INFO:     127.0.0.1:37234 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:07] INFO:     127.0.0.1:37142 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:07 PID28785] Prefill batch, #new-seq: 6, #new-token: 384, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 10, #queue-req: 6, #pending-token: 448, cuda graph: False, input throughput (token/s): 717.37, est. prefill TFLOPS/s (per GPU): 4.32
+[2026-12-08 11:42:08 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 6, #pending-token: 384, cuda graph: False, input throughput (token/s): 12370.10, est. prefill TFLOPS/s (per GPU): 74.46
+[2026-12-08 11:42:08 PID28785] Decode batch, #running-req: 16, #full token: 3072, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.44, accept rate: 0.81, cuda graph: True, gen throughput (token/s): 519.51, #queue-req: 6, est. decode TFLOPS/s (per GPU): 3.14, est. read BW (GB/s per GPU): 3116.48, est. write BW (GB/s per GPU): 1.82
+[2026-12-08 11:42:09] INFO:     127.0.0.1:37174 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:09 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 5, #pending-token: 320, cuda graph: False, input throughput (token/s): 42.74, est. prefill TFLOPS/s (per GPU): 0.26
+[2026-12-08 11:42:09] INFO:     127.0.0.1:37256 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:10 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 4, #pending-token: 256, cuda graph: False, input throughput (token/s): 123.32, est. prefill TFLOPS/s (per GPU): 0.74
+[2026-12-08 11:42:10] INFO:     127.0.0.1:37186 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:10 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 3, #pending-token: 192, cuda graph: False, input throughput (token/s): 188.32, est. prefill TFLOPS/s (per GPU): 1.13
+[2026-12-08 11:42:10] INFO:     127.0.0.1:37170 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:10 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 2, #pending-token: 128, cuda graph: False, input throughput (token/s): 188.38, est. prefill TFLOPS/s (per GPU): 1.13
+[2026-12-08 11:42:11] INFO:     127.0.0.1:37244 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:11 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 1, #pending-token: 64, cuda graph: False, input throughput (token/s): 56.29, est. prefill TFLOPS/s (per GPU): 0.34
+[2026-12-08 11:42:12] INFO:     127.0.0.1:37180 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:12 PID28785] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.67, #running-req: 15, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 105.29, est. prefill TFLOPS/s (per GPU): 0.63
+[2026-12-08 11:42:12 PID28785] Decode batch, #running-req: 16, #full token: 3328, full token usage: 0.00, mamba num: 16, mamba usage: 0.67, accept len: 3.31, accept rate: 0.77, cuda graph: True, gen throughput (token/s): 466.38, #queue-req: 0, est. decode TFLOPS/s (per GPU): 2.81, est. read BW (GB/s per GPU): 2796.89, est. write BW (GB/s per GPU): 1.63
+[2026-12-08 11:42:14] INFO:     127.0.0.1:37264 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:14] INFO:     127.0.0.1:37326 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:14] INFO:     127.0.0.1:37284 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:15] INFO:     127.0.0.1:37324 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:15] INFO:     127.0.0.1:37308 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:15] INFO:     127.0.0.1:37268 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:15] INFO:     127.0.0.1:37340 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:15 PID28785] Decode batch, #running-req: 9, #full token: 2816, full token usage: 0.00, mamba num: 9, mamba usage: 0.38, accept len: 3.58, accept rate: 0.86, cuda graph: True, gen throughput (token/s): 617.31, #queue-req: 0, est. decode TFLOPS/s (per GPU): 3.73, est. read BW (GB/s per GPU): 3703.17, est. write BW (GB/s per GPU): 2.16
+[2026-12-08 11:42:16] INFO:     127.0.0.1:37274 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:16] INFO:     127.0.0.1:37352 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:16] INFO:     127.0.0.1:37316 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:16] INFO:     127.0.0.1:37358 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:16] INFO:     127.0.0.1:37296 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:16] INFO:     127.0.0.1:37298 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:16] INFO:     127.0.0.1:37382 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:16] INFO:     127.0.0.1:37372 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:16] INFO:     127.0.0.1:37392 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:17 PID28785] Prefill batch, #new-seq: 1, #new-token: 1024, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 213.94, est. prefill TFLOPS/s (per GPU): 1.38
+[2026-12-08 11:42:17] INFO:     127.0.0.1:49792 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:17 PID28785] Prefill batch, #new-seq: 1, #new-token: 4096, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 11530.79, est. prefill TFLOPS/s (per GPU): 90.74
+[2026-12-08 11:42:17] INFO:     127.0.0.1:49802 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:18 PID28785] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 12273.31, est. prefill TFLOPS/s (per GPU): 119.64
+[2026-12-08 11:42:18] INFO:     127.0.0.1:49814 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 11:42:18 PID28785] Triton kernel '_resolve_prefill_slots' device-loaded after serving started (free device mem: 0.05 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[2026-12-08 11:42:18 PID28785] Triton kernel '_sparse_gqa_chunk_prefill' device-loaded after serving started (free device mem: 0.05 GiB). Pre-load it during engine init to avoid CUDA OOM.
+[rank0]:[W1208 11:42:19.297028685 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 15794176, total: 85293072384).
+[rank0]:[W1208 11:42:19.325610657 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3211264, total: 85293072384).
+[2026-12-08 11:42:19 PID28785] Scheduler hit an exception: Traceback (most recent call last):
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 7174, in run_scheduler_process
+    scheduler.run_event_loop()
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 2164, in run_event_loop
+    dispatch_event_loop(self)
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 7020, in dispatch_event_loop
+    return _dispatch_event_loop_once(scheduler)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 7034, in _dispatch_event_loop_once
+    scheduler.event_loop_overlap()
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 2271, in event_loop_overlap
+    batch_result = self.run_batch(batch)
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/observability/scheduler_stage_metrics.py", line 189, in wrapper
+    return profiled_func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/utils/nvtx_utils.py", line 109, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 5436, in run_batch
+    batch_result = self.model_worker.forward_batch_generation(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/speculative/eagle_worker_v2.py", line 1605, in forward_batch_generation
+    return self._forward_prefill_batch(batch, on_publish, pp_proxy_tensors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/speculative/eagle_worker_v2.py", line 1738, in _forward_prefill_batch
+    batch_output = self.target_worker.forward_batch_generation(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/tp_worker.py", line 689, in forward_batch_generation
+    out = self.model_runner.forward(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner.py", line 1976, in forward
+    output = self._forward_raw(forward_batch, pp_proxy_tensors)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner.py", line 2201, in _forward_raw
+    ret = self.eager_runner.execute(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/runner/eager_runner.py", line 217, in execute
+    return self._execute_extend(forward_batch, pp_proxy_tensors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/runner/eager_runner.py", line 339, in _execute_extend
+    ret = model_runner.model.forward(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_exp.py", line 2551, in forward
+    output = super().forward(
+             ^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen3_vl.py", line 1628, in forward
+    hidden_states = general_mm_embed_routine(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/mm_utils.py", line 964, in general_mm_embed_routine
+    hidden_states = language_model(
+                    ^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_exp.py", line 2486, in forward
+    model_output = super().forward(
+                   ^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_loopus_port.py", line 494, in forward
+    hidden_states, normalized_input = run(i, hidden_states, normalized_input, next_norm)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_loopus_port.py", line 453, in run
+    hidden_states = layer(
+                    ^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen4_exp.py", line 2040, in forward
+    hidden_states = self.linear_attn(hidden_states, forward_batch)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/models/qwen3_5.py", line 1055, in forward
+    attn_result = self.attn(
+                  ^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/radix_linear_attention.py", line 151, in forward
+    return get_attn_backend().forward(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/hybrid_linear_attn_backend.py", line 1626, in forward
+    return self.forward_extend(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/hybrid_linear_attn_backend.py", line 1570, in forward_extend
+    return self.linear_attn_backend.forward_extend(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/linear/gdn_backend.py", line 1645, in forward_extend
+    core_attn_out, last_recurrent_state, h = self.kernel_dispatcher.extend(
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/linear/gdn_backend.py", line 605, in extend
+    return self.extend_kernel.extend(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/attention/linear/kernels/gdn_triton.py", line 226, in extend
+    return chunk_gated_delta_rule(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/kernels/ops/attention/fla/chunk.py", line 313, in chunk_gated_delta_rule
+    o, h = ChunkGatedDeltaRuleFunction.apply(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/kernels/ops/attention/fla/utils.py", line 195, in wrapper
+    return fn(*contiguous_args, **contiguous_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/amp/autocast_mode.py", line 481, in decorate_fwd
+    return fwd(*args, **kwargs)  # pyrefly: ignore [not-callable]
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/kernels/ops/attention/fla/chunk.py", line 141, in forward
+    g, o, A, w, h, v_new = chunk_gated_delta_rule_fwd(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/kernels/ops/attention/fla/chunk.py", line 67, in chunk_gated_delta_rule_fwd
+    h, v_new = chunk_gated_delta_rule_fwd_h(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/kernels/ops/attention/fla/chunk_delta_h.py", line 367, in chunk_gated_delta_rule_fwd_h
+    v_new = torch.empty_like(u) if save_new_value else None
+            ^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 79.44 GiB of which 43.06 MiB is free. Process 2898224 has 492.00 MiB memory in use. Process 2898489 has 78.90 GiB memory in use. Of the allocated memory 77.44 GiB is allocated by PyTorch, with 191.12 MiB allocated in private pools (e.g., CUDA Graphs), and 654.97 MiB is reserved by PyTorch but unallocated.
+
+[2026-12-08 11:42:19] SIGQUIT received. signum=None, frame=None. It usually means one child failed.
+[2026-12-08 11:42:19] Sleeping 5 seconds before crash diagnostics to let GPU activity settle.
+[2026-12-08 11:42:24] No live scheduler processes found; skipping py-spy and CUDA coredump.
+[2026-12-08 11:42:24] kill_process_tree called: parent_pid=28641, include_parent=True, pid=28641

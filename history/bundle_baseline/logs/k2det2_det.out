@@ -1,0 +1,25 @@
+=== C restart 16:20:13 ===
+launched tag=k2det2a alg=none
+READY 75s
+health=200
+77948 MiB, 115.31 W
+anon=4857278464
+oom_kill 0
+[2026-12-06 16:21:24 PID62452] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 699520, K size: 4.67 GB, V size: 4.67 GB
+[2026-12-06 16:21:29 PID62452] max_total_num_tokens=699520, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=21, context_len=1048576, available_gpu_mem=3.36 GB
+written /data/logs/det_C.json {'n500': 455, 'n1990': 1797}
+=== D restart ===
+launched tag=k2det2b alg=none
+READY 80s
+health=200
+77948 MiB, 86.18 W
+anon=4855873536
+oom_kill 0
+[2026-12-06 16:22:55 PID63204] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 699520, K size: 4.67 GB, V size: 4.67 GB
+[2026-12-06 16:23:01 PID63204] max_total_num_tokens=699520, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=21, context_len=1048576, available_gpu_mem=3.36 GB
+written /data/logs/det_D.json {'n500': 455, 'n1990': 1797}
+=== compare C vs D ===
+n1990 ptok=1797 ids_equal=True max|dlogp|=0.465182781 first_diff=1 ntok=48/48
+n500 ptok=455 ids_equal=True max|dlogp|=0.0873370171 first_diff=2 ntok=48/48
+BITWISE_IDENTICAL: False
+=== DONE 16:23:11 ===

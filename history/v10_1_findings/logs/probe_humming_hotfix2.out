@@ -1,0 +1,162 @@
+=== [1] sgl_kernel MoE / INT8 / CUTLASS inspection ===
+sgl_kernel matching symbols: ['apply_gguf_moe_weights', 'cutlass_moe', 'cutlass_w4a8_moe_mm', 'expert_specialization', 'gemm', 'gemma_fused_add_rmsnorm', 'gemma_rmsnorm', 'get_cutlass_w4a8_moe_mm_data', 'ggml_moe_a8', 'ggml_moe_a8_vec', 'ggml_moe_get_block_size', 'int8_scaled_mm', 'moe', 'moe_align_block_size', 'moe_sum', 'moe_sum_reduce', 'prepare_moe_input', 'sgl_per_token_group_quant_int8']
+
+=== [2] humming-kernels 0.1.18 inspection ===
+humming.__file__: /opt/sglang-venv/lib/python3.11/site-packages/humming/__init__.py
+humming dir: ['config', 'device', 'dtypes', 'humming', 'jit', 'kernel', 'ops', 'tune', 'utils']
+  humming.ops: ['bench', 'dequant_weight', 'gemm', 'get_kernel_smem_size', 'humming_gemm', 'input', 'launch_kernel', 'launcher', 'pack_weight', 'process_input', 'process_mxfp4_w4a8_weight', 'quant_weight', 'register_kernel', 'register_process_input_kernel', 'repack_weight', 'tops_bench', 'unpack_weight', 'utils', 'weight']
+  humming.layer: ['Any', 'BaseInputSchema', 'BaseWeightSchema', 'GemmType', 'HummingInputSchema', 'HummingLayer', 'HummingLayerMeta', 'HummingLayerMethod', 'HummingMethod', 'HummingWeightSchema', 'LayerConfig', 'QuarkWeightSchema', 'check_and_pad_tensors', 'current_device', 'dataclasses', 'dtypes', 'get_heuristics_config', 'humming_forward', 'json', 'may_process_input', 'may_quant_input', 'os', 'parse_quark_tensor_config', 'prepare_fp16_e8m0_scale', 'prepare_layer_config', 'process_fused_e8m0_scale', 'process_int_weight_scale', 're', 'torch', 'transform_humming_tensors']
+  humming.kernel: ['DequantKernel', 'HummingKernel', 'PackWeightKernel', 'QuantWeightKernel', 'RepackWeightKernel', 'TopsBenchKernel', 'UnpackWeightKernel', 'dequant_weight', 'humming', 'pack_weight', 'process_input', 'process_mxfp4', 'quant_weight', 'repack_weight', 'tops_bench', 'unpack_weight']
+  humming.moe: N/A (No module named 'humming.moe')
+  humming.utils: ['cpu', 'cubin', 'cuda', 'device', 'jit', 'math', 'nvrtc', 'smem', 'weight']
+
+=== [3] sglang humming MoE runner inspection ===
+file: /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/humming.py
+attrs: ['Any', 'HummingGemmType', 'HummingMethod', 'HummingMoeQuantInfo', 'HummingRunnerCore', 'HummingRunnerInput', 'HummingRunnerOutput', 'InputQuantizationMode', 'MoeQuantInfo', 'MoeRunnerBackend', 'MoeRunnerConfig', 'MoeRunnerCore', 'Optional', 'RunnerInput', 'RunnerOutput', 'TYPE_CHECKING', 'WeakValueDictionary', 'annotations', 'dataclass', 'dtypes', 'envs', 'fused_experts_none_to_humming', 'get_standard_humming_moe_gemm_type', 'humming_moe_runner_core_run', 'json', 'logger', 'logging', 'math', 'moe_fused_mul_sum', 'moe_permute', 'moe_permute_with_scale', 'moe_unpermute', 'post_permute_humming_to_deepep_ll', 'post_permute_humming_to_deepep_normal', 'post_permute_humming_to_standard', 'pre_permute_deepep_ll_to_humming', 'pre_permute_deepep_normal_to_humming', 'pre_permute_standard_to_humming', 'register_custom_op', 'register_fused_func', 'register_post_permute', 'register_pre_permute', 'torch']
+  L 20:     MoeQuantInfo,
+  L 49:     from humming import dtypes
+  L 51:     from humming.config import InputQuantizationMode
+  L 59: def get_standard_humming_moe_gemm_type() -> HummingGemmType:
+  L 74: class HummingRunnerInput(RunnerInput):
+  L 85:     def runner_backend(self) -> MoeRunnerBackend:
+  L 90: class HummingRunnerOutput(RunnerOutput):
+  L 94:     def runner_backend(self) -> MoeRunnerBackend:
+  L 99: class HummingMoeQuantInfo(MoeQuantInfo):
+  L103: def _humming_moe_runner_core_run_fake(
+  L109:     output_dtype: torch.dtype,
+  L124:     # DeepEP can dispatch FP8 inputs, but the GEMMs return the model dtype.
+  L126:     return hidden_states.new_empty(output_shape, dtype=output_dtype)
+  L130: def humming_moe_runner_core_run(
+  L136:     output_dtype: torch.dtype,
+  L173: class HummingRunnerCore(MoeRunnerCore):
+  L176:     def __init__(self, config: MoeRunnerConfig):
+  L189:     def runner_backend(self) -> MoeRunnerBackend:
+  L192:     def get_humming_gemm_configs(self, humming_gemm_type: HummingGemmType):
+  L223:     def estimate_local_valid_shape_m(
+  L235:     def get_buffer_metas(
+  L249:         # (-> quanted_gate_up_input) (if not BF16/FP16 activation)
+  L252:         # (-> quanted_down_input) (if not BF16/FP16 activation)
+  L276:         gate_up_dtype = self.layer.humming_metas["w13"].a_dtype
+  L277:         down_dtype = self.layer.humming_metas["w2"].a_dtype
+  L278:         c_dtype = self.layer.humming_metas["w13"].c_dtype
+  L279:         output_dtype = dtypes.torch_dtype_map[c_dtype]
+  L280:         gate_up_packing = max(8 // gate_up_dtype.num_bits, 1)
+  L281:         down_packing = max(8 // down_dtype.num_bits, 1)
+  L284:             "quanted_gate_up_input": {
+  L286:                 "dtype": dtypes.torch_dtype_map.get(gate_up_dtype, torch.uint8),
+  L290:                 "dtype": output_dtype,
+  L294:                 "dtype": output_dtype,
+  L296:             "quanted_down_input": {
+  L298:                 "dtype": dtypes.torch_dtype_map.get(down_dtype, torch.uint8),
+  L302:                 "dtype": output_dtype,
+  L306:                 "dtype": output_dtype,
+  L311:         if gate_up_dtype.num_bits != 16:
+  L312:             required_buffers.append("quanted_gate_up_input")
+  L315:         if down_dtype.num_bits != 16:
+  L316:             required_buffers.append("quanted_down_input")
+  L325:     def _workspace_shapes(
+  L343:             nbytes = nelement * buffer_meta["dtype"].itemsize
+  L356:     def make_workspaces(
+  L364:         torch_dtype = self.layer.params_dtype
+  L366:         workspace1 = torch.empty(workspace1_shape, dtype=torch_dtype, device=device)
+  L367:         workspace2 = torch.empty(workspace2_shape, dtype=torch_dtype, device=device)
+  L371:     def prepare_buffers(
+  L391:             workspace = workspace.view(buffer_meta["dtype"])
+  L398:     def apply_activation(self, inputs: torch.Tensor, outputs: torch.Tensor):
+  L425:     def _prepare_input(
+  L429:         quanted_input: torch.Tensor | None = None,
+  L441:         quant_mode = meta.input_quant_mode
+  L443:         if quant_mode.has_tensor_scale:
+  L446:                 if quant_mode.has_secondary_scale
+  L456:             outputs=quanted_input,
+  L462:         input_scale = group_scales if quant_mode.has_group_scale else token_scales
+  L463:         input_scale_2 = token_scales if quant_mode.has_secondary_scale else None
+  L466:     def _get_hadamard_block_size(self, sublayer_name: str) -> int:
+  L471:     def _grouped_masked_act_quant(
+  L482:         use_fused_masked_act_quant = (
+  L483:             w2_meta.a_dtype == dtypes.float8e4m3
+  L484:             and w2_meta.input_quant_mode == InputQuantizationMode.DynamicGroup
+  L485:             and w2_meta.as_dtype == dtypes.float32
+  L489:             and gate_up.dtype == torch.bfloat16
+  L494:         if use_fused_masked_act_quant:
+  L495:             from sglang.kernels.ops.moe.dsv4 import silu_and_mul_masked_post_quant
+  L499:                 dtype=torch.float8_e4m3fn,
+  L504:                 dtype=torch.float32,
+  L507:             silu_and_mul_masked_post_quant(
+  L525:             quanted_input=buffers.get("quanted_down_input"),
+  L529:     def run(
+  L532:         quant_info: HummingMoeQuantInfo,
+  L536:         self.layer = quant_info.layer
+  L540:                     runner_input.hidden_states, dtype=self.config.params_dtype
+  L551:             output_dtype=self.layer.params_dtype,
+  L560:     def _prepare_indexed_gemm_kwargs(
+  L605:     def _run_indexed_gemm(
+  L629:             quanted_input=buffers.get("quanted_gate_up_input", None),
+  L650:             quanted_input=buffers.get("quanted_down_input"),
+  L678:     def _run_grouped_contiguous_gemm(
+  L718:                 outputs=buffers["quanted_gate_up_input"],
+  L724:             quanted_input=buffers.get("quanted_gate_up_input", None),
+  L748:             quanted_input=buffers.get("quanted_down_input"),
+  L779:     def _run_grouped_masked_gemm(
+  L805:             quanted_input=buffers.get("quanted_gate_up_input", None),
+  L827:         down_input, down_scale, down_scale_2 = self._grouped_masked_act_quant(
+  L848: def fused_experts_none_to_humming(
+  L850:     quant_info: HummingMoeQuantInfo,
+  L873:     runner_core = getattr(quant_info.layer, "_humming_standard_runner_core", None)
+  L876:         runner_core.layer = quant_info.layer
+  L877:         quant_info.layer._humming_standard_runner_core = runner_core
+  L879:     runner_output = runner_core.run(runner_input, quant_info, {})
+  L884: def _validate_deepep_dispatch_input(
+  L890:     is_fp8 = hidden_states.dtype == torch.float8_e4m3fn
+  L907:         or hidden_states_scale.dtype != torch.float32
+  L916:         meta.a_dtype == dtypes.float8e4m3 and meta.input_scale_group_size == 128
+  L919:         meta.input_quant_mode == InputQuantizationMode.DynamicGroup
+  L920:         and meta.as_dtype == dtypes.float32
+  L929: def pre_permute_deepep_ll_to_humming(
+  L931:     quant_info: HummingMoeQuantInfo,
+  L941:         hidden_states, dispatch_output.hidden_states_scale, quant_info.layer
+  L957: def post_permute_humming_to_deepep_ll(
+  L959:     quant_info: HummingMoeQuantInfo,
+  L977: def pre_permute_deepep_normal_to_humming(
+  L979:     quant_info: HummingMoeQuantInfo,
+  L989:         hidden_states, dispatch_output.hidden_states_scale, quant_info.layer
+  L1003: def post_permute_humming_to_deepep_normal(
+  L1005:     quant_info: HummingMoeQuantInfo,
+  L1019: def pre_permute_standard_to_humming(
+  L1021:     quant_info: HummingMoeQuantInfo,
+  L1039: def post_permute_humming_to_standard(
+  L1041:     quant_info: HummingMoeQuantInfo,
+
+=== [4] Benchmark & Determinism PK on Qwen4 E=256, H=2048, I=512, topk=8 ===
+Traceback (most recent call last):
+  File "/opt/sglang_a100/probe_humming_sm80.py", line 126, in <module>
+    out_t1 = triton_runner.run(disp, tinfo).hidden_states
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/runner.py", line 196, in run
+    return self.fused_func(dispatch_output, quant_info, self.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton.py", line 243, in fused_experts_none_to_triton
+    output = fused_experts(
+             ^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py", line 346, in fused_experts
+    inplace_fused_experts(
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/utils/custom_op.py", line 174, in call
+    return op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/_ops.py", line 1350, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py", line 204, in inplace_fused_experts
+    fused_experts_impl(
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py", line 1215, in fused_experts_impl
+    return _fused_moe_kernel_sequence(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py", line 663, in _fused_moe_kernel_sequence
+    get_exec().moe.enable_fused_moe_sum_all_reduce
+    ^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/runtime_context.py", line 1337, in get_exec
+    return _CONTEXT.config_bag("exec")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/runtime_context.py", line 1089, in config_bag
+    raise ValueError(f"config namespace {name!r} not published")
+ValueError: config namespace 'exec' not published

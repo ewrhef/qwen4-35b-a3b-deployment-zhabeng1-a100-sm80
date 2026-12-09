@@ -1,0 +1,46 @@
+loading the model (the first start takes a minute or two) ...
+[strata] Drafting: MTP (DFlash2 is for Qwen3.8-Flash-Next only)
+[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 1048576 tokens)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+[strata] thinking: 9 of max 32 tokens, 36.0 tok/s, 1 s
+[strata] done: 32 tokens in 1 s (184.5 tok/s) (length, cancel=False)
+[strata] the reply reached max tokens while still thinking, so it has no answer: a thinking budget (reasoning_budget_tokens, in the request or in strata-<model>.json for every request) leaves room to answer
+[strata] reading the prompt: 7,132 of 17,831 tokens, 1 s so far
+[strata] reading the prompt: 14,264 of 17,831 tokens, 2 s so far
+[strata] done: 29 tokens in 3 s (136.7 tok/s) (stop, cancel=False)
+[strata] reading the prompt: 8,006 of 100,067 tokens, 1 s so far
+[strata] reading the prompt: 16,012 of 100,067 tokens, 3 s so far
+[strata] reading the prompt: 24,018 of 100,067 tokens, 4 s so far
+[strata] reading the prompt: 32,024 of 100,067 tokens, 5 s so far
+[strata] reading the prompt: 40,030 of 100,067 tokens, 7 s so far
+[strata] reading the prompt: 48,036 of 100,067 tokens, 8 s so far
+[strata] reading the prompt: 56,042 of 100,067 tokens, 9 s so far
+[strata] reading the prompt: 64,048 of 100,067 tokens, 11 s so far
+[strata] reading the prompt: 72,054 of 100,067 tokens, 12 s so far
+[strata] reading the prompt: 80,060 of 100,067 tokens, 14 s so far
+[strata] reading the prompt: 88,066 of 100,067 tokens, 15 s so far
+[strata] reading the prompt: 96,072 of 100,067 tokens, 17 s so far
+[strata] thinking: 17 of max 32 tokens, 68.0 tok/s, 18 s
+[strata] done: 31 tokens in 18 s (126.5 tok/s) (stop, cancel=False)
+[strata] thinking limited to 1488 of max_tokens 2000 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 2,251 of 4,505 tokens, 1 s so far
+[strata] thinking: 76 of budget 1488 (max 2000) tokens, 150.6 tok/s, 2 s
+[strata] thinking: 217 of budget 1488 (max 2000) tokens, 143.9 tok/s, 3 s
+[strata] thinking: 357 of budget 1488 (max 2000) tokens, 142.2 tok/s, 4 s
+[strata] thinking: 496 of budget 1488 (max 2000) tokens, 141.2 tok/s, 5 s
+[strata] thinking: 637 of budget 1488 (max 2000) tokens, 141.1 tok/s, 6 s
+[strata] thinking: 778 of budget 1488 (max 2000) tokens, 141.0 tok/s, 7 s
+[strata] thinking: 921 of budget 1488 (max 2000) tokens, 141.2 tok/s, 8 s
+[strata] thinking: 1065 of budget 1488 (max 2000) tokens, 141.5 tok/s, 9 s
+[strata] thinking: 1204 of budget 1488 (max 2000) tokens, 141.1 tok/s, 10 s
+[strata] thinking: 1344 of budget 1488 (max 2000) tokens, 140.9 tok/s, 11 s
+[strata] thinking: 1484 of budget 1488 (max 2000) tokens, 140.8 tok/s, 12 s
+[strata] thinking budget reached (1488 tokens): wrapping up the thinking
+[strata] answering: 1632 of max 2000 tokens, 141.4 tok/s, 13 s
+[strata] answering: 1781 of max 2000 tokens, 141.9 tok/s, 14 s
+[strata] answering: 1920 of max 2000 tokens, 141.7 tok/s, 15 s
+[strata] done: 2000 tokens in 16 s (141.3 tok/s) (length, cancel=False)
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

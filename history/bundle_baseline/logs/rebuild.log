@@ -1,0 +1,15 @@
+[03:39:09] === preflight ===
+mon anon=24002560 file=294584320 oom_kill=0
+[03:39:09] === venv ===
+[03:39:14] === pip sglang 1.0.0 + multimodal deps (binary wheels only) ===
+mon anon=24694784 file=320065536 oom_kill=0
+[03:42:39] === install LoopUS port into the venv package ===
+mon anon=22257664 file=13624700928 oom_kill=0
+[03:42:39] === download LoopUS adapter (126MB) + verify sha256 ===
+mon anon=21401600 file=13756702720 oom_kill=0
+[03:42:50] === download Qwen4-35B-A3B-FP8 (60.2 GB) ===
+mon anon=21442560 file=13756698624 oom_kill=0
+mon anon=22233088 file=2457681920 oom_kill=0
+[03:45:29] === sanity: port importable + adapter readable ===
+[03:45:31] === DONE ===
+mon anon=19431424 file=2650992640 oom_kill=0

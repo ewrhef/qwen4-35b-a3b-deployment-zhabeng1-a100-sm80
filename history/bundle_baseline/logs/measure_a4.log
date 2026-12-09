@@ -1,0 +1,39 @@
+== a4_int8_sm80 base=http://127.0.0.1:30000 model=/opt/models/qwen4-int8-loop3 effort=off
+-- prefill (cold, unique salt) --
+Traceback (most recent call last):
+  File "/opt/sglang_a100/measure.py", line 223, in main
+    report["prefill"] += run_prefill(base, args.model, t, args.prefill_reps, args.effort)
+  File "/opt/sglang_a100/measure.py", line 146, in run_prefill
+    r = stream_chat(base, model, p, 8, effort)
+  File "/opt/sglang_a100/measure.py", line 75, in stream_chat
+    with _post(base + "/v1/chat/completions", payload, timeout) as r:
+  File "/opt/sglang_a100/measure.py", line 33, in _post
+    return urllib.request.urlopen(req, timeout=timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 525, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.10/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+  File "/usr/lib/python3.10/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/sglang_a100/measure.py", line 246, in <module>
+    main()
+  File "/opt/sglang_a100/measure.py", line 235, in main
+    report["power"] = ps.stop()
+  File "/opt/sglang_a100/measure.py", line 130, in stop
+    self.join(timeout=5)
+  File "/usr/lib/python3.10/threading.py", line 1100, in join
+    self._wait_for_tstate_lock(timeout=max(timeout, 0))
+  File "/usr/lib/python3.10/threading.py", line 1118, in _wait_for_tstate_lock
+    self._stop()
+TypeError: 'Event' object is not callable

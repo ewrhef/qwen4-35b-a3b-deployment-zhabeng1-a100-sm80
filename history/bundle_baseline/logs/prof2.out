@@ -1,0 +1,42 @@
+=== A cold start 16:42:33 ===
+launched tag=k2profA alg=none
+READY 80s
+health=200
+77948 MiB, 86.45 W
+anon=4857073664
+oom_kill 0
+[2026-12-06 16:43:47 PID69755] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 699520, K size: 4.67 GB, V size: 4.67 GB
+[2026-12-06 16:43:52 PID69755] max_total_num_tokens=699520, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=21, context_len=1048576, available_gpu_mem=3.36 GB
+python: can't open file '/opt/sglang_a100/prof.py': [Errno 2] No such file or directory
+python: can't open file '/opt/sglang_a100/prof.py': [Errno 2] No such file or directory
+python: can't open file '/opt/sglang_a100/prof.py': [Errno 2] No such file or directory
+=== B cold start 16:44:00 ===
+launched tag=k2profB alg=none
+READY 80s
+health=200
+77948 MiB, 86.18 W
+anon=4857053184
+oom_kill 0
+[2026-12-06 16:45:13 PID70625] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 699520, K size: 4.67 GB, V size: 4.67 GB
+[2026-12-06 16:45:18 PID70625] max_total_num_tokens=699520, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=21, context_len=1048576, available_gpu_mem=3.36 GB
+python: can't open file '/opt/sglang_a100/prof.py': [Errno 2] No such file or directory
+=== kernel diff A vs B (decode1) ===
+ls: cannot access '/tmp/sgl_prof_A/*.trace.json.gz': No such file or directory
+ls: cannot access '/tmp/sgl_prof_B/*.trace.json.gz': No such file or directory
+A=
+B=
+Traceback (most recent call last):
+  File "/opt/sglang_a100/kdiff.py", line 9, in <module>
+    a,ta=load(sys.argv[1]); b,tb=load(sys.argv[2])
+         ^^^^^^^^^^^^^^^^^
+  File "/opt/sglang_a100/kdiff.py", line 3, in load
+    evs=json.load(gzip.open(p))["traceEvents"]
+                  ^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/gzip.py", line 58, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/gzip.py", line 174, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: ''
+=== DONE 16:45:27 ===

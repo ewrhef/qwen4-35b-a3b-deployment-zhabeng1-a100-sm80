@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/opt/sglang_a100/multimodal_verify.py", line 4, in <module>
+    import av  # PyAV
+    ^^^^^^^^^
+ModuleNotFoundError: No module named 'av'

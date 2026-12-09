@@ -1,0 +1,1 @@
+AssertionError: MoE gate/up BF16 h: elementwise tolerance exceeded: {'max_abs': 0.001953125, 'relative_l2': 0.0015699428812025718, 'rms': 0.036954572168319724, 'gain': 0.999849501168333, 'bad_elements': 10}

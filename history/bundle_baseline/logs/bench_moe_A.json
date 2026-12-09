@@ -1,0 +1,12 @@
+{
+ "tag": "moe_A",
+ "ts": 1796576712.164159,
+ "decode": {
+  "ctx_target": 2600,
+  "prompt_tokens": 1524,
+  "gen_tokens": 300,
+  "ttft": 0.8315546768717468,
+  "decode_s": 3.83170553506352,
+  "decode_tps": 78.29411661588624
+ }
+}

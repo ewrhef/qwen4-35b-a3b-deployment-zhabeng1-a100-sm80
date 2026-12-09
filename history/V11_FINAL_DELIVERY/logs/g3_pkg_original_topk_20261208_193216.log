@@ -1,0 +1,5 @@
+PASS topk.torch.float32.desc0 {"exact_indices": true}
+PASS topk.torch.float32.desc1 {"exact_indices": true}
+PASS topk.torch.bfloat16.desc0 {"exact_indices": true}
+PASS topk.torch.bfloat16.desc1 {"exact_indices": true}
+PASS_SELECTED_CONTRACTS wrapper=NOT_TESTED cases=4

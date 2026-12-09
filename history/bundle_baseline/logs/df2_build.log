@@ -1,0 +1,68 @@
+[1/9] Building CXX object CMakeFiles/strata_engine.dir/src/core/verify.cpp.o
+/opt/strata-build-engine/src/core/verify.cpp: In member function ‘bool strata::core::Verifier::init(const strata::core::WeightTable&, const strata::core::ModelGeometry&, strata::core::SessionState&, const strata::core::VerifyHits&, const strata::core::NativeHead*, int, std::string&)’:
+/opt/strata-build-engine/src/core/verify.cpp:1171:112: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long int’ [-Wformat=]
+ 1171 |                 std::fprintf(stderr, "strata: STRATA_TAP_FILE ignored: STRATA_TAP_LAYERS names no layer in 0..%d\n", g.n_layers - 2);
+      |                                                                                                               ~^     ~~~~~~~~~~~~~~
+      |                                                                                                                |                |
+      |                                                                                                                int              long int
+      |                                                                                                               %ld
+/opt/strata-build-engine/src/core/verify.cpp: In member function ‘bool strata::core::Verifier::capture_commit(std::string&)’:
+/opt/strata-build-engine/src/core/verify.cpp:4013:20: warning: unused variable ‘commit_loop_on’ [-Wunused-variable]
+ 4013 |         const bool commit_loop_on = loop_adapter().loaded() && !bypass_loaded_;
+      |                    ^~~~~~~~~~~~~~
+[2/9] Building CUDA object CMakeFiles/strata_kernels.dir/src/kernels/cuda/dflash2.cu.o
+/opt/strata-build-engine/src/kernels/cuda/dflash2.cu(1531): warning #550-D: variable "win" was set but never used
+                int win;
+                    ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/opt/strata-build-engine/src/kernels/cuda/dflash2.cu(891): warning #128-D: loop is not reachable
+          for (int c = 0; c < 8; ++c) xs[c] = xd[(size_t) c * nb + st * 16 + (lane >> 1)];
+          ^
+          detected during instantiation of "void strata::kernels::<unnamed>::gemm8_kernel<WARPS,COMPUTE,UNR>(strata::kernels::<unnamed>::Df2Segs, const int8_t *, const float *, int, int) [with WARPS=2, COMPUTE=false, UNR=2]" at line 1988
+
+/opt/strata-build-engine/src/kernels/cuda/dflash2.cu(891): warning #128-D: loop is not reachable
+          for (int c = 0; c < 8; ++c) xs[c] = xd[(size_t) c * nb + st * 16 + (lane >> 1)];
+          ^
+          detected during instantiation of "void strata::kernels::<unnamed>::gemm8_kernel<WARPS,COMPUTE,UNR>(strata::kernels::<unnamed>::Df2Segs, const int8_t *, const float *, int, int) [with WARPS=4, COMPUTE=false, UNR=2]" at line 1994
+
+[3/9] Linking CXX static library libstrata_kernels.a
+[4/9] Building CXX object CMakeFiles/strata_engine.dir/src/core/dflash2.cpp.o
+[5/9] Linking CXX static library libstrata_engine.a
+[6/9] Building CXX object CMakeFiles/strata_prefill.dir/src/prefill/prefill.cpp.o
+/opt/strata-build-engine/src/prefill/prefill.cpp: In lambda function:
+/opt/strata-build-engine/src/prefill/prefill.cpp:8916:29: warning: unused variable ‘ssq’ [-Wunused-variable]
+ 8916 |         core::SessionState* ssq = ss_of((size_t) sb.seg);
+      |                             ^~~
+/opt/strata-build-engine/src/prefill/prefill.cpp: In member function ‘bool strata::prefill::Prefill::lm_run(const std::vector<strata::prefill::Prefill::Seg>&, int, const std::vector<strata::prefill::Prefill::LmSub>*, std::string&)’:
+/opt/strata-build-engine/src/prefill/prefill.cpp:8837:16: warning: unused variable ‘multi’ [-Wunused-variable]
+ 8837 |     const bool multi = segs.size() > 1;
+      |                ^~~~~
+[7/9] Linking CXX static library libstrata_prefill.a
+[8/9] Building CXX object CMakeFiles/strata.dir/src/program/generate.cpp.o
+/opt/strata-build-engine/src/program/generate.cpp: In function ‘void {anonymous}::usage()’:
+/opt/strata-build-engine/src/program/generate.cpp:1458:88: warning: ' ' flag used with ‘%s’ gnu_printf format [-Wformat=]
+ 1458 |                  "                       (STRATA_PREFILL_CPU_SHARE=0). Decode about 3% slower with the model mostly cached\n"
+      |                                                                                        ^
+/opt/strata-build-engine/src/program/generate.cpp:1458:88: warning: format ‘%s’ expects a matching ‘char*’ argument [-Wformat=]
+ 1458 |                  "                       (STRATA_PREFILL_CPU_SHARE=0). Decode about 3% slower with the model mostly cached\n"
+      |                                                                                      ~~^
+      |                                                                                        |
+      |                                                                                        char*
+/opt/strata-build-engine/src/program/generate.cpp: In function ‘int main(int, char**)’:
+/opt/strata-build-engine/src/program/generate.cpp:9835:21: warning: unused variable ‘lay’ [-Wunused-variable]
+ 9835 |         const auto& lay = strata::kernels::cpu::expert_layout();
+      |                     ^~~
+/opt/strata-build-engine/src/program/generate.cpp:9861:21: warning: unused variable ‘lay’ [-Wunused-variable]
+ 9861 |         const auto& lay = strata::kernels::cpu::expert_layout();
+      |                     ^~~
+/opt/strata-build-engine/src/program/generate.cpp: In lambda function:
+/opt/strata-build-engine/src/program/generate.cpp:9995:29: warning: unused variable ‘lay’ [-Wunused-variable]
+ 9995 |                 const auto& lay = strata::kernels::cpu::expert_layout();
+      |                             ^~~
+/opt/strata-build-engine/src/program/generate.cpp: In lambda function:
+/opt/strata-build-engine/src/program/generate.cpp:18906:30: warning: unused variable ‘w’ [-Wunused-variable]
+18906 |                 const double w = (double) bt_windows, wall = std::chrono::duration<double, std::milli>(Clock::now() - bt_start).count();
+      |                              ^
+[9/9] Linking CXX executable strata

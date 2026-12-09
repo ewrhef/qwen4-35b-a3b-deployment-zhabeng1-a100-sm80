@@ -1,0 +1,5 @@
+[WARN] nsys binary not found on Pod.
+  Install/locate Nsight Systems (e.g. apt-get install -y nsight-systems-cli or check /usr/local/cuda-12.8/bin).
+  Until nsys is installed, run WITH SGLang graph capture profiler enabled:
+    PROFILE_CUDA_GRAPH=1 bash /opt/sglang_a100/serve_v11_humming_prod.sh
+    /opt/sglang-venv/bin/python /opt/sglang_a100/diag_v11_profiler.py --profile --bs 1 --steps 5

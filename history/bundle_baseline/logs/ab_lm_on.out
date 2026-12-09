@@ -1,0 +1,19 @@
+[14:36:06] STATE=testing tag=lm_on prompt=/tmp/p180_long_l1.json
+APPLIED extra=[] env={'STRATA_PREFILL_LAYER_MAJOR': '1'} drop=['--loop-adapter', '--loop-coda', '--loop-passes'] ckey={'qwen4_loop': '', 'loop_direct_t1': False}
+gpu_after_stop=431 MiB
+[14:36:37] ready_s=26
+--prefill 8192 
+http=200 wall=39.387203
+strata serve: prompt 179982 tokens = 0 reused + 179982 read in 37372 ms (4815.9 tok/s), 200 generated in 1513 ms (132.2 tok/s), drafts accepted 88 of 114, 6 checkpoints
+strata serve: file tier I/O this request: the OS read 37538.6 MB from storage (442 major faults) for 21392.9 MB of expert reads
+strata: STRATA_SELECT_TWO_PASS=1 is not used on the layer-major prompt path: the two-pass scorer runs only in the CUDA prompt path's tensor-core selection (sm_80+); the selection is unchanged
+strata prefill: layer-major (layers 0..40): 179978 tokens in 11 super-chunk(s) of up to 16362 (R in VRAM, 41961 MiB VRAM free before), 8067 expert blobs streamed (16941.0 MB), 53467 resident, 4049 expert groups (4049 on the FP16 path, 0 fused); 37198 ms (host: enqueueing the attention halves 10670, the experts 26523: waiting for the attention halves 24026, the routing tables 624)
+anon 5205811200
+file 5389778944
+oom_kill 0
+[14:37:17] STATE=restoring
+[14:37:49] restored_ready_s=28
+{"status": "ok", "max_context": 1048576, "model": "qwen4-35b-a3b-ud-q4_k_xl", "family": "qwen4", "images": true, "api_key": false, "image_generation": false, "loaded": true, "service": "strata"}
+{"context":1048576,"engine":"up","engine_ms":1,"inflight":0,"model":"qwen4-35b-a3b-ud-q4_k_xl","pool_tokens":0,"status":"ready","uptime_s":22000}
+
+[14:37:50] STATE=done

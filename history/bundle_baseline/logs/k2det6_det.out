@@ -1,0 +1,32 @@
+=== H1 cublas-ws 16:34:41 ===
+launched tag=k2det6a alg=none
+READY 80s
+health=200
+77984 MiB, 86.18 W
+anon=4860313600
+oom_kill 0
+[2026-12-06 16:35:54 PID66977] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 700480, K size: 4.68 GB, V size: 4.68 GB
+[2026-12-06 16:35:59 PID66977] max_total_num_tokens=700480, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=20, context_len=1048576, available_gpu_mem=3.34 GB
+written /data/logs/det_H1.json {'n500': 455, 'n1990': 1797}
+=== H2 restart ===
+launched tag=k2det6b alg=none
+READY 80s
+health=200
+77984 MiB, 86.45 W
+anon=4855930880
+oom_kill 0
+[2026-12-06 16:37:27 PID67662] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 700480, K size: 4.68 GB, V size: 4.68 GB
+[2026-12-06 16:37:32 PID67662] max_total_num_tokens=700480, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=20, context_len=1048576, available_gpu_mem=3.34 GB
+written /data/logs/det_H2.json {'n500': 455, 'n1990': 1797}
+=== compare H1 vs H2 (cublas workspace pinned) ===
+n1990 ptok=1797 ids_equal=False max|dlogp|=2.32141523 first_diff=1 ntok=48/48
+n500 ptok=455 ids_equal=True max|dlogp|=0.152924538 first_diff=1 ntok=48/48
+BITWISE_IDENTICAL: False
+=== bench cublas-ws ===
+PREFILL 4096: prompt=2336 ttft=0.54s -> 4352 tok/s
+PREFILL 8192: prompt=4592 ttft=0.53s -> 8694 tok/s
+DECODE ctx=2604 gen=400 ttft=0.31s tps=75.31440803677789
+CONC n=4 wall=5.20s agg=153.9 tok/s per=[56.4, 61.0, 61.0, 61.1]
+CONC n=16 wall=12.16s agg=263.1 tok/s per=[18.1, 19.9, 21.7, 21.7, 23.9, 23.9, 26.4, 26.4, 29.6, 33.7, 33.7, 39.2, 39.2, 42.8, 42.8, 42.9]
+GPU: 80500, 59, 130.27, 1410
+=== DONE 16:38:10 ===

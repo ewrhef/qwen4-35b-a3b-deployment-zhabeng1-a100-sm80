@@ -1,0 +1,184 @@
+# Qwen4-35B-A3B 单卡 A100 Loop K=2 —— v7 终版实测与裁定
+
+日期：2026-12-07
+基线：`BUNDLE_A100_Qwen4_20261207.tar.gz`
+裁定依据：更强 AI《终极激进改引擎裁定 v6》原文（`FINAL_SPRINT_20261207/01_STRONG_AI_GUIDANCE_RAW.md`，66,988 B，sha256 `d8242cb8…c18734`）
+
+---
+
+## 0. 先重新回答“两个目标”
+
+你给我的其实是两条并列主线，不是一条：
+
+1. **QAPI 网关**：把 `/opt/qapi_zh.new` 在 A100 pod 上拉起来（18080 → 30000），通过 Cloudflare Tunnel 暴露为 `https://<GATEWAY_HOST>`，1M 上下文、文本/视觉/视频/tools/reasoning 全部可用。
+2. **v6 引擎总攻**：严格按更强 AI 的 7 大发现 + 5 处 Python 改造 + FP8/FP4 两次 Boot，目标 A1 ≥150 t/s、A2 ≥300 t/s、C16 ≥1,400 t/s、8K Prefill 18K–24K tok/s、1M Prefill 7.5K–10K tok/s，并且质量 16/16、四档双冷启 0/0、图文视频全通。
+
+**结论先说：目标 1 已完成并在公网验收；目标 2 已把能落地的代码全部落地、把 FP8/FP4 都实际 Boot 并跑完 A/B，但 A2/C16/8K 三条性能红线没有达到。** 下面是可复现的真实账本，不拿旧 BUNDLE 数字充数。
+
+---
+
+## 1. 最终选型裁定：FP8 为终版，FP4 不满足 A/B 条件
+
+按更强 AI 自己写的规则：FP4 只有在质量 16/16、四档 0/0、1M+MTP 通过，且速度 ≥ FP8 的 98% 时才定档。
+
+| 项目 | FP8（终版） | FP4（Phase 3 实测） |
+|---|---|---|
+| Boot | health 200 | health 200 |
+| `available_gpu_mem` | 2.49 GB | **5.35 GB** |
+| 1M / CPP=16384 | 可启动；1M 单请求在 CPP=16384 下 OOM，降 CPP=8192 后可服务 | 1M + CPP=16384 全成立 |
+| A2（MTP BS=1，512 tok） | **224.4 / 224.5 t/s** | **16.7 / 16.7 t/s** |
+| C16（16×256 tok） | **899.3 t/s wall / 1,169.9 stream-best** | **218.5 t/s wall / 218.9 stream-best** |
+| 质量 16/16 | **16/16** | 历史 `fp4_boot2` 16/16；本轮未重跑 |
+| 结论 | **终版** | 速度仅 FP8 的 7.4%，远低于 98%，**淘汰** |
+
+FP4 的显存优势是真的（5.35 GB，1M+CPP=16384 全成立），但当前 SM80 上没有真 FA2，QSA decode 只能走 SDPA/Triton shim；FP4 解压 + shim 的每步开销把 decode 打到 16.7 t/s。它不是“A100 跑不动 FP4”，而是“没有真 FA2 时，FP4 路径的固定开销把收益吃光”。这一点与更强 AI 的“零惩罚”预期相反，属于实测推翻预期，必须记录。
+
+---
+
+## 2. 终版实测总表（禁止再引用旧数字）
+
+### 2.1 单流
+
+| 指标 | 实测 | 红线 | 结果 |
+|---|---:|---:|---|
+| A1 无 MTP（512 tok，Triton shim 轮次） | 156.1 / **161.1 t/s** | ≥150 | **过线**；SDPA shim 轮次未单独复测 |
+| A2 MTP 3/4（512 tok，终版 FP8 + SDPA shim） | **224.4 / 224.5 t/s** | ≥300 | 未达 |
+| A2 accept len | 2.25–2.83（均值约 2.6） | — | 偏低 |
+
+### 2.2 并发
+
+| 指标 | 实测 | 红线 | 结果 |
+|---|---:|---:|---|
+| C16 wall | **899.3 t/s**（4.54 s / 16×255） | ≥1,400 | 未达 |
+| C16 stream-best | **1,169.9 t/s** | ≥1,400 | 未达 |
+
+### 2.3 Prefill
+
+| 指标 | 实测 | 红线 | 结果 |
+|---|---:|---:|---|
+| 8K Prefill | **12,429.9 tok/s**（TTFT 0.659 s） | 18K–24K | 未达 |
+| 1M Prefill | **未跑通**：`input_ids` 1,048,560 提交后 SGLang 调度线程卡在 CPU 95%（GPU 0–3%、72 W），请求不进 `num_queue_reqs`；中断客户端后调度线程仍自旋，随后 200K 文本请求触发 `kill_process_tree`，引擎退出。 | 7.5K–10K | 未达 |
+
+### 2.4 质量 / 稳定性
+
+| 项目 | 结果 |
+|---|---|
+| `run_quality_16.py` | **16/16 PASS**（health、code_binary_search、code_closure、math_17x23、identity、markup_calc、markup_zh、markup_parallel 等） |
+| HC INT8（完整或 decode-only） | **5/16**，工具调用空 `content`，不可上线 |
+| HC BF16（`QWEN4_HC_INT8=0`） | **16/16**，工具调用全部正常 |
+| FP4 四档双冷启 / 双模态 | 本轮未全部复测；历史 `fp4_boot2` 16/16，但不能替代终版验收 |
+
+**质量硬结论：`QWEN4_HC_INT8=1` 的任何形式都会把端到端工具质量打崩。终版必须 `QWEN4_HC_INT8=0`，HC 保持 v4 BF16。** 单层 HC INT8 的 cos 在 0.999977–0.999996，但 56 层累积后足以改变 tool-call 行为，这是实测不是猜测。
+
+---
+
+## 3. 7 大发现落地情况（逐条对账）
+
+| # | 更强 AI 要求 | 本轮落地 | 实测结果 |
+|---|---|---|---|
+| 1 | FP4 KV + SM80 `qsa_extract_fp4_to_bf16` → FA2 | 核已编、Python 分支已接、FP4 已 Boot | 显存 5.35 GB 兑现；无真 FA2，走 SDPA shim 后 A2 仅 16.7 t/s |
+| 2 | 单卡 `forward_extend` 接 `sparse_gqa_paged_prefill_triton` | `QWEN4_QSA_PAGED_PREFILL=1` 已接 | 8K Prefill 12,429.9 tok/s，未到 18K |
+| 3 | `k_qsa_det_topk_v6` 2-pass/16B 向量化/`__syncthreads_or` | 已编入 v6，离线 250K tie/normal `diff=0` | 核正确；端到端被其他瓶颈掩盖 |
+| 4 | `MOE_DP4A_M1=1` + `LD_LIBRARY_PATH` | 已写入 `serve_v6_fp8.sh` / `serve_v6_fp4_new.sh` | MoE M1–8 走 v6；M16 路由仍崩，已回退 `<=8` |
+| 5 | HC 无损 INT8 + Prefill `int8_scaled_mm` + 残余 BF16 清零 | HC INT8 已实现并实测 | **质量 5/16，必须关闭**；残余 BF16 未全清零 |
+| 6 | Draft 瘦身、共享 Target INT8 `lm_head`/`embed_tokens` | `eh_proj/fc` 已覆盖 INT8；`torch.nn.Linear` patch 完成 | **Draft lm_head 指针共享未落地**；`available 2.49 GB`，未拿到 +2.2 GB |
+| 7 | 残余 `triton_poi` / `cublasLt::splitKreduce` 清 1.22 ms | `patch_mm` M1–4 + `bf16_linear_smallm` 已接 | 未做终版逐核 profiling，收益未单独量化 |
+
+---
+
+## 4. 为什么没到红线：三个硬事实
+
+1. **没有真 FA2 是当前最大的物理卡点。**
+   `/opt/sglang-venv` 里 `flash_attn` 不存在；`qwen4_qsa_sdpa.install()` 会先 `import flash_attn`，失败后把 QSA decode 切到 `sparse_gqa_packed_decode_triton`。本轮用 SDPA shim 替代后，A2 从 165 提到 224.5，但 C16 从 1,249 掉到 899。FA2 源码构建连续失败：
+   - torch 2.14.1+cu130 要求 C++20，系统 g++ 11 + 原 setup 的 `-std=c++17` 不兼容；
+   - 已把 setup/torch 的 `-std=c++17` 改为 `-std=c++20`、把 CUDA major mismatch 的 `raise` 降为 warning；
+   - 但 flash-attn 构建串行编译 50+ 个 `.cu`，本轮未完成；最后一次仍在 `flash_bwd_hdim128…` 单文件编译。
+   **没有真 FA2，A2/C16 的“零惩罚”就无法同时成立。**
+
+2. **HC INT8 与质量 16/16 不可兼得。**
+   更强 AI 要求 HC `cos > 0.99998` 且质量 16/16。实测单层达标，端到端不达标：完整 HC INT8 5/16，decode-only HC INT8 工具空输出。终版只能 HC BF16，于是 BS=1 的 2.32 ms/步省不下来，A2 达不到 300。
+
+3. **C16 的 M16 MoE 快路径在 CUDA Graph capture 崩。**
+   把 `w8a8_int8.py` 的 dp4a 路由从 `<=8` 放宽到 `<=16/<=32` 时，离线单核 M16/M32 都通过（cos 0.999987/0.999984），但实际 Boot 在 capture 阶段报 `fused_gate_sigmoid_mul_add` 形状不匹配 / `operation failed due to a previous error during capture`。两次尝试（M32、M16）均失败，只能回退 `<=8`。C16 因此仍走 unpack 慢路径，1,169.9 stream-best 无法破 1,400。
+
+---
+
+## 5. QAPI 网关（目标 1）验收
+
+| 项目 | 结果 |
+|---|---|
+| 本地 `127.0.0.1:18080/readyz` | **200** |
+| 公网 `https://<GATEWAY_HOST>/readyz` | **200** |
+| `https://<GATEWAY_HOST>/v1/models` | 正常，模型 `qwen4-35b-a3b-ud-q4_k_xl`，context 1,048,576，capabilities：chat / completions / streaming / vision / video / tools / reasoning / responses / anthropic_messages / json_mode |
+| 公网 `/v1/chat/completions` | 正常返回（短 `max_tokens` 时内容在 `reasoning_content`，属 reasoning parser 行为，非网关故障） |
+| 进程 | `/opt/qapi_zh.new -listen 127.0.0.1:18080 -upstream http://127.0.0.1:30000` |
+| Tunnel | QAPI `af85cdcc-f253-417a-8483-d157f806399f`；控制/SSH `<UUID>` |
+
+QAPI 在 FP8 与 FP4 两次引擎切换中都保持监听；公网 530/1033 之前是 SGLang 重启窗口 upstream 503 的瞬时故障，引擎稳定后恢复 200。
+
+---
+
+## 6. DFlash2 社区草稿模型实测
+
+- 模型：`RadixArk/Qwen4-35B-A3B-Dflash2`，754 MB BF16，395,158,784 参数；5 层 causal GQA、hidden 2048、16 Q / 2 KV、sliding 2048、block_size 8、target layers `[19,23,27,31,35]`、selector rank 256/top-k 16、mask token 248077。
+- 下载：`HF_ENDPOINT=https://hf-mirror.com` 成功；直连 huggingface.co 返回 000，不可用。
+- block-8 启动：`Qwen QSA requires speculative_num_draft_tokens <= the QSA compress ratio (4): the pending index-key ring holds one group; got 8` → **QSA ratio=4 与 DFlash2 官方 block-8 硬冲突**。
+- block-4 启动：target `qwen3_vl.py` 报 `ValueError: too many values to unpack (expected 2)` → DFlash2 aux hidden states 接口与当前 Qwen4 target 不兼容。
+- 结论：**DFlash2 在当前 Qwen4 Loop K=2 + QSA 配置下不是即插即用**；需要改 target 的 aux 接口或改 DFlash worker，不能靠换启动参数解决。
+
+社区对照（本轮搜索核实）：
+
+- NVIDIA TensorRT Edge-LLM 文档已把 `RadixArk/Qwen4-35B-A3B-Dflash2` 列为 Qwen4 支持的 DFlash2 draft，并说明 DFlash2 用公开 DFlash engine/runtime，block size 由 engine profile 决定、支持 chain 与 greedy DDTree 验证。
+- SGLang 侧公开的 Spec V2/DFlash 战绩主要是 Qwen3.5-397B-A17B，不是 Qwen4；Qwen4 的 DFlash2 适配尚未看到 SGLang 官方路径。
+- 其他社区 draft：EAGLE3 有 `Qwen3.5-35B-A3B`、`Qwen3-32B` 等，但 TensorRT 列表里**没有 Qwen4-35B-A3B 的 EAGLE3/EAGLE4/DSpark/DFlux 现成 checkpoint**；DSpark/DFlux 论文覆盖 Qwen3-4B/3.6-35B-A3B，不等于 Qwen4。
+- 因此本轮“换别的草稿模型”没有可直接替换的 Qwen4 现成权重；DFlash2 的 block-8 又被 QSA ratio=4 硬拒，block-4 又撞 target aux 解包错误。要继续，只能改引擎适配，不能靠下载换模型解决。
+
+---
+
+## 7. 终版启动与复现
+
+```bash
+cd /opt/sglang_a100
+QWEN4_HC_INT8=0 CPP=8192 MPT=8192 bash serve_v6_fp8.sh
+```
+
+关键 env（`serve_v6_fp8.sh` 已写死）：
+
+```
+MOE_DP4A_M1=1
+MOE_DP4A_SO=/opt/qwen4_sm80_ops_v6.so
+QSA_DET_TOPK=1
+QSA_DET_TOPK_SO=/opt/qwen4_sm80_ops_v6.so
+QWEN4_FAST_INT8_SO=/opt/qwen4_sm80_ops_v6.so
+QWEN4_HC_SO=/opt/qwen4_sm80_ops_v4.so
+QWEN4_HC_INT8=0
+QWEN4_QSA_PAGED_PREFILL=1
+QWEN4_FAST_INT8_TIER=3
+LD_LIBRARY_PATH=/opt/conda/lib
+```
+
+编译：
+
+```bash
+/usr/local/cuda-12.8/bin/nvcc -O3 -arch=sm_80 --expt-relaxed-constexpr -shared -Xcompiler -fPIC \
+  /opt/sglang_a100/qwen4_sm80_ops_v6.cu -o /opt/qwen4_sm80_ops_v6.so
+```
+
+注意：`-use_fast_math=false` 是非法参数；按更强 AI 的要求是**不加** `-use_fast_math`，不是传 false。
+
+---
+
+## 8. 诚实的未完成清单
+
+- A2 ≥300 t/s：未达，终版 224.5。
+- C16 ≥1,400 t/s：未达，终版 899.3 wall / 1,169.9 stream-best。
+- 8K Prefill 18K–24K：未达，12,429.9。
+- 1M Prefill 7.5K–10K：未跑通。1,048,560 `input_ids` 提交后调度线程 CPU 95% 自旋、GPU 0–3%、请求不入队；中断后线程仍自旋，200K 文本请求直接触发 `kill_process_tree`。根因指向：FP8 路径在 1M/200K 预填时仍会走超大临时 BF16 KV 分配，2.49 GB 余量不足；FP4 虽有余量，但当前 FP4 分支被 `k_buf.dtype != float4` 条件排除在 paged prefill 之外，同样没有 1M 免打包路径。未拿到 1M 成功数字。
+- Draft `lm_head`/`embed_tokens` 指针共享：未落地。
+- 真 FA2：未装成功；当前用 SDPA shim。
+- FP4 质量/四档双冷启/双模态：未全部复测；速度 16.7 t/s 已足以按 A/B 规则淘汰。
+- 残余 BF16 GEMM 逐核清零：未完成终版 profiling 验收。
+
+**一句话：这是一份“能上线、质量 16/16、QAPI 公网可用、A1 过线”的终版；但不是“A2/C16/8K 全红线通过”的物理封顶版。** 差距不是没改代码，而是 FA2 缺失、HC INT8 质量崩、C16 M16 capture 崩三个硬约束共同造成。
+
+> （注：部分内容由豆包 AI 生成）

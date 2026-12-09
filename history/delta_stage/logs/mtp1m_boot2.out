@@ -1,0 +1,15 @@
+launched tag=mtp1m alg=NEXTN
+k2r.sh: line 36: 164143 Killed                  setsid env HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 SGLANG_QWEN4_LOOPUS_CKPT=/opt/sglang-loopus/adapter/loopus_adapter.pt CUDA_HOME=/usr/local/cuda-12.8 SGLANG_OPT_USE_TILELANG_MHC_PRE=0 SGLANG_OPT_USE_TILELANG_MHC_POST=0 SGLANG_OPT_USE_TILELANG_INDEXER=0 SGLANG_QWEN4_LOOP_K=2 PATH=/opt/sglang-venv/bin:$PATH /opt/sglang-venv/bin/python -m sglang.launch_server --model-path ${MODEL:-/opt/models/qwen4-int8-loop2} --trust-remote-code --host 127.0.0.1 --port 30000 --context-length "$CTX" --mem-fraction-static "$MF" --kv-cache-dtype "$KV" --no-ple-offload-embedding --disable-shared-experts-fusion --disable-prefill-cuda-graph --enable-multimodal --cuda-graph-max-bs-decode "$MAXBS" --chunked-prefill-size "$CPP" --max-prefill-tokens "$MPT" $MRRARG --model-loader-extra-config '{"enable_multithread_load": false}' --reasoning-parser qwen3 --tool-call-parser qwen3_coder $SPEC $EXTRA > "$LOG" 2>&1 < /dev/null
+DIED 100s
+health=000
+0 MiB, 91.15 W
+anon=21037056
+oom_kill 0
+[2026-12-07 11:41:00] Error in request: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Traceback (most recent call last):
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+[2026-12-07 11:41:00] INFO:     127.0.0.1:42008 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+[2026-12-07 11:41:00] Initialization failed. warmup error: Traceback (most recent call last):
+AssertionError: {"object":"error","message":"Internal server error: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nThe CUDA driver logged these messages, which may provide useful details:\nReturning 2 (CUDA_ERROR_OUT_OF_MEMORY) from cuDevicePrimaryCtxRetain\n\n","type":"InternalServerError","param":null,"code":500}

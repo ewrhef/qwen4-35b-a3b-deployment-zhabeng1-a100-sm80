@@ -1,0 +1,15 @@
+START
+TOPK hi-byte-tie-250k: eq=True diff=0 vals_match=True top1=1.99219
+TOPK normal-250k: eq=True diff=0 vals_match=True top1=2.71875
+DENSE M=1 rc=0 cos=0.999999 maxdiff=0.48969
+DENSE_F32 M=1 rc=0 cos=1.000000
+DENSE M=4 rc=0 cos=0.999999 maxdiff=0.54787
+DENSE_F32 M=4 rc=0 cos=1.000000
+MOE M=1 rc=0/0 cos=0.999986 maxdiff=2341.18750 bit=True
+MOE M=4 rc=0/0 cos=0.999987 maxdiff=2889.57812 bit=True
+MOE M=8 rc=0/0 cos=0.999985 maxdiff=4109.43066 bit=True
+HC M=1 rc=0 cos=0.999977 maxdiff=0.01578
+HC M=4 rc=0 cos=0.999975 maxdiff=0.03718
+FP4 rc=0 exact=True maxdiff=0.00000000 cos=1.0000001
+BF16_SMALLM M=4 rc=0 cos=0.999999
+ALL_OK
