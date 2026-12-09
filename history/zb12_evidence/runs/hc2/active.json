@@ -1,0 +1,21 @@
+{
+ "active": true,
+ "require": {
+  "installed: K=2": true,
+  "tier=3 quantized": true,
+  "\\[ZB1-ACTIVE\\] hc2": true
+ },
+ "forbid_hits": {
+  "\\[ZB1-HC2\\] wrap failed": null
+ },
+ "extra": {
+  "fa2_is_shim": true,
+  "default_moe_cfg_warn": 2,
+  "slow_tokenizer_warn": true,
+  "dp4a_prealloc_failed": false,
+  "zb1_active_markers": [
+   "hc2"
+  ],
+  "tracebacks": 0
+ }
+}

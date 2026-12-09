@@ -1,0 +1,45 @@
+{
+ "task": "T12",
+ "title": "shared experts fusion",
+ "started": "2026-12-09T16:56:54+0000",
+ "ended": "2026-12-09T17:00:24+0000",
+ "status": "DONE",
+ "runs": {
+  "sef": {
+   "verdict": "MIXED",
+   "launch_ok": true,
+   "active": true,
+   "headline": {
+    "c1_short_tps": 167.24469413919147,
+    "c1_30k_tps": null,
+    "c4_tps": null,
+    "c16_tps": 786.0244814107381,
+    "c32_tps": null,
+    "prefill_8k_tps": 7408.238700198159,
+    "prefill_32k_tps": null,
+    "prefill_128k_tps": null,
+    "prefill_512k_s": null,
+    "prefill_976k_s": null,
+    "mt_ttft_t2_s": 2.0720593370497227,
+    "mt_ttft_t3_s": 0.2361643761396408,
+    "accept_len_c1": 3.044,
+    "accept_len_c16": 2.716,
+    "error_count": 0
+   },
+   "vs_base": {
+    "c1_short_tps": -3.53,
+    "c16_tps": -2.03,
+    "prefill_8k_tps": 0.77,
+    "mt_ttft_t2_s": 0.55,
+    "mt_ttft_t3_s": 3.3,
+    "dnll_vs_base": 0.0,
+    "top1_vs_base_pp": 0.0,
+    "sc_agree_vs_base_pp": 0.0
+   }
+  }
+ },
+ "metrics": {},
+ "note": "",
+ "attempts": 1,
+ "evidence": []
+}

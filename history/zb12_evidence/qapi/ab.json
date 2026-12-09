@@ -1,0 +1,36 @@
+{
+ "old": {
+  "nothink_200": false,
+  "think_200": true,
+  "stream_usage": true,
+  "tool_call": true,
+  "image_b64": false,
+  "messages_status": 200,
+  "responses_status": 404,
+  "ttft_ms": null,
+  "radix_cached_t2": null,
+  "prompt_t2": null,
+  "c32_errors": 0,
+  "bigbody_errors": 8
+ },
+ "new": {
+  "nothink_200": true,
+  "think_200": true,
+  "stream_usage": true,
+  "tool_call": true,
+  "image_b64": true,
+  "messages_status": 200,
+  "responses_status": 404,
+  "ttft_ms": 232.9,
+  "radix_cached_t2": null,
+  "prompt_t2": 23126,
+  "c32_errors": 0,
+  "bigbody_errors": 0
+ },
+ "new_ok": true,
+ "ttft_old_ms": null,
+ "ttft_new_ms": 232.9,
+ "radix_hit_new": 0.0,
+ "radix_hit_old": 0.0,
+ "pass": true
+}

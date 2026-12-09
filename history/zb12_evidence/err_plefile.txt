@@ -1,0 +1,81 @@
+244-[2026-12-09 17:40:54 PID104425] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+245-[2026-12-09 17:40:54 PID104425] Capture target verify CUDA graph begin. backend=full, num_tokens_per_req=4, avail mem=24.00 GB
+246-  0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=16 avail_mem=23.94 GB):   0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=16 avail_mem=23.94 GB):   0%|          | 0/12 [00:00<?, ?it/s]
+247:[2026-12-09 17:40:54 PID104425] Scheduler hit an exception: Traceback (most recent call last):
+248-  File "/opt/sglang-venv/lib/python3.11/site-packages/triton/language/core.py", line 43, in wrapper
+249-    return fn(*args, **kwargs)
+250-           ^^^^^^^^^^^^^^^^^^^
+251-  File "/opt/sglang-venv/lib/python3.11/site-packages/triton/language/core.py", line 1134, in to
+252-    return cast(self, dtype, fp_downcast_rounding, bitcast, _semantic=_semantic)
+253-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+254-  File "/opt/sglang-venv/lib/python3.11/site-packages/triton/language/core.py", line 43, in wrapper
+255-    return fn(*args, **kwargs)
+256-           ^^^^^^^^^^^^^^^^^^^
+257-  File "/opt/sglang-venv/lib/python3.11/site-packages/triton/language/core.py", line 2346, in cast
+258-    return _semantic.cast(input, dtype, fp_downcast_rounding)
+259-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+260-  File "/opt/sglang-venv/lib/python3.11/site-packages/triton/language/semantic.py", line 910, in cast
+261-    return self.tensor(self.builder.create_int_to_ptr(input.handle, dst_ty.to_ir(self.builder)), dst_ty)
+262-                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+263-  File "/opt/sglang-venv/lib/python3.11/site-packages/triton/language/core.py", line 679, in to_ir
+264-    return builder.get_ptr_ty(self.element_ty.to_ir(builder), self.address_space)
+265-                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+266-  File "/opt/sglang-venv/lib/python3.11/site-packages/triton/language/core.py", line 587, in to_ir
+267:    raise ValueError(f'type {self} not supported in this architecture. '
+268:ValueError: type fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')
+269-
+270-The above exception was the direct cause of the following exception:
+271-
+272:Traceback (most recent call last):
+273-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 7168, in run_scheduler_process
+274-    scheduler = Scheduler(server_args, port_args)
+275-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+276-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 634, in __init__
+277-    self.init_model_worker()
+278-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 1219, in init_model_worker
+279-    self.init_all_cuda_graphs()
+280-  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+281-    return func(*args, **kwargs)
+282-           ^^^^^^^^^^^^^^^^^^^^^
+283-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 1197, in init_all_cuda_graphs
+284-    self.tp_worker.init_cuda_graphs()
+285-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/tp_worker.py", line 438, in init_cuda_graphs
+286-    self.model_runner.init_cuda_graphs(
+287-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner.py", line 1284, in init_cuda_graphs
+288-    capture = capture_cuda_graphs(
+289-              ^^^^^^^^^^^^^^^^^^^^
+290-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner_components/cuda_graph_setup.py", line 453, in capture_cuda_graphs
+291-    decode = capture_decode_graph(
+292-             ^^^^^^^^^^^^^^^^^^^^^
+293-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner_components/cuda_graph_setup.py", line 847, in capture_decode_graph
+294-    runner = GraphRunnerCls(model_runner)
+295-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+296-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py", line 687, in __init__
+297-    self.capture()
+298-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py", line 1309, in capture
+299-    self._capture()
+300-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py", line 1371, in _capture
+301-    self._capture_one_stream()
+302-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py", line 1426, in _capture_one_stream
+--
+360-  File "/opt/sglang-venv/lib/python3.11/site-packages/triton/compiler/compiler.py", line 80, in make_ir
+361-    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+362-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+363:triton.compiler.errors.CompilationError: at 18:21:
+364-    tp_vocab_end,
+365-    is_fp8: tl.constexpr,
+366-    BLOCK_D: tl.constexpr,
+367-):
+368-    row_id = tl.program_id(0)
+369-    global_idx = tl.load(ids_ptr + row_id)
+370-    in_range = (global_idx >= tp_vocab_start) & (global_idx < tp_vocab_end)
+371-    local_idx = tl.where(in_range, global_idx - tp_vocab_start, 0)
+372-    offsets = tl.arange(0, BLOCK_D)
+373-    mask = offsets < embedding_dim
+374-    if is_fp8:
+375-        weight_ptr = weight_ptr.to(tl.int64).to(tl.pointer_type(tl.float8e4nv))
+376-                     ^
+377-type fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')
+378-
+379-[2026-12-09 17:40:54] Received sigquit from a child process. It usually means the child failed.
+380-[2026-12-09 17:40:54] kill_process_tree called: parent_pid=104273, include_parent=True, pid=104273

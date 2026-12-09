@@ -1,0 +1,30 @@
+{
+ "task": "T18",
+ "title": "FR-Spec 草稿热词表",
+ "started": "2026-12-09T17:17:08+0000",
+ "ended": "2026-12-09T17:22:57+0000",
+ "status": "DONE",
+ "runs": {
+  "tokmap16k": {
+   "verdict": "BROKEN",
+   "launch_ok": false,
+   "active": true,
+   "headline": {},
+   "vs_base": {}
+  },
+  "tokmap32k": {
+   "verdict": "BROKEN",
+   "launch_ok": false,
+   "active": true,
+   "headline": {},
+   "vs_base": {}
+  }
+ },
+ "metrics": {
+  "tokmap_size": 32768,
+  "coverage": 0.0
+ },
+ "note": "",
+ "attempts": 1,
+ "evidence": []
+}

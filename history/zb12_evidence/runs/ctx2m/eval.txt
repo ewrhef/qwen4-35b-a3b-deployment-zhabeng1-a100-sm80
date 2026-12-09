@@ -1,0 +1,9 @@
+===== eval ctx2m level=cap 2026-12-09 18:09:33
+launched ctx2m log=/data/zb1/logs/sglang_ctx2m.log
+{"tag":"ctx2m","ok":0,"health":"000","ready_s":10,"loop2":0,"kv_tokens":null,"avail_gpu_gb":null,"capped_lines":0,"anon_gib":0.08,"log":"/data/zb1/logs/sglang_ctx2m.log"}
+Traceback (most recent call last):
+    raise ValueError(
+ValueError: Warning: User-specified context_length (2097152) is greater than the derived context_length (1048576). This may lead to incorrect model outputs or CUDA errors. Note that the derived context_length may differ from max_position_embeddings in the model's config. To allow overriding this maximum, set the env var SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
+[FAIL] not ready
+[audit] NOT_ACTIVE {"active": false, "require": {"installed: K=2": false, "tier=3 quantized": false}, "forbid_hits": {}, "extra": {"fa2_is_shim": false, "default_moe_cfg_warn": 0, "slow_tokenizer_warn": false, "dp4a_prealloc_failed": false, "zb1_active_markers": [], "tracebacks": 1}}
+[summary] ctx2m verdict=NOFIT vs_base={}

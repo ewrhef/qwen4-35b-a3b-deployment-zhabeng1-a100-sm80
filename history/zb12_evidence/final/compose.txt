@@ -1,0 +1,47 @@
+{
+ "chosen": [
+  "qsatriton",
+  "cpp8k"
+ ],
+ "off_flags": [
+  "--disable-prefill-cuda-graph"
+ ],
+ "ple": false,
+ "mrr": null,
+ "ctxs": [],
+ "n_candidates": 3,
+ "verdicts": {
+  "base": "BASE",
+  "base0": "MIXED",
+  "cpp16k": "MIXED",
+  "cpp8k": "WIN",
+  "ctx1500k": "NOFIT",
+  "ctx1m": "NOFIT",
+  "ctx2m": "NOFIT",
+  "final": "MIXED",
+  "final_cand_1": "MIXED",
+  "final_rejected_cand_0": "MIXED",
+  "hc2": "LOSS",
+  "k2s3d6": "BROKEN",
+  "moecfg": "MIXED",
+  "mrr24": "MIXED",
+  "mrr32": "BROKEN",
+  "mtprefill": "MIXED",
+  "pgraph": "LOSS",
+  "plefile": "BROKEN",
+  "qsatriton": "WIN",
+  "ref": "KL_ONLY",
+  "s2d3": "LOSS",
+  "s4d5": "BROKEN",
+  "s5d6": "BROKEN",
+  "s6d7": "BROKEN",
+  "sef": "WIN",
+  "tier0": "MIXED",
+  "tier1": "MIXED",
+  "tier2": "MIXED",
+  "tokfix": "NOT_ACTIVE",
+  "tokmap16k": "BROKEN",
+  "tokmap32k": "BROKEN",
+  "w4a8": "BROKEN"
+ }
+}

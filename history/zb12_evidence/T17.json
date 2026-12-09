@@ -1,0 +1,12 @@
+{
+ "task": "T17",
+ "title": "FP4 KV（真 FA2）",
+ "started": "2026-12-09T17:17:07+0000",
+ "ended": "2026-12-09T17:17:07+0000",
+ "status": "BLOCKED",
+ "metrics": {},
+ "note": "",
+ "attempts": 1,
+ "evidence": [],
+ "blocked_by": "T09"
+}

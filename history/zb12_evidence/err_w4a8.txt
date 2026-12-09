@@ -1,0 +1,42 @@
+298-[2026-12-09 17:17:00 PID94878] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+299-[2026-12-09 17:17:00 PID94878] Capture target verify CUDA graph begin. backend=full, num_tokens_per_req=4, avail mem=9.32 GB
+300-  0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=16 avail_mem=9.26 GB):   0%|          | 0/12 [00:00<?, ?it/s]Capturing batches (bs=16 avail_mem=9.26 GB):   0%|          | 0/12 [00:01<?, ?it/s]
+301:[2026-12-09 17:17:02 PID94878] Scheduler hit an exception: Traceback (most recent call last):
+302-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 7168, in run_scheduler_process
+303-    scheduler = Scheduler(server_args, port_args)
+304-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+305-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 634, in __init__
+306-    self.init_model_worker()
+307-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 1219, in init_model_worker
+308-    self.init_all_cuda_graphs()
+309-  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+310-    return func(*args, **kwargs)
+311-           ^^^^^^^^^^^^^^^^^^^^^
+312-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/scheduler.py", line 1197, in init_all_cuda_graphs
+313-    self.tp_worker.init_cuda_graphs()
+314-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/managers/tp_worker.py", line 438, in init_cuda_graphs
+315-    self.model_runner.init_cuda_graphs(
+316-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner.py", line 1284, in init_cuda_graphs
+317-    capture = capture_cuda_graphs(
+318-              ^^^^^^^^^^^^^^^^^^^^
+319-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner_components/cuda_graph_setup.py", line 453, in capture_cuda_graphs
+320-    decode = capture_decode_graph(
+321-             ^^^^^^^^^^^^^^^^^^^^^
+322-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/model_runner_components/cuda_graph_setup.py", line 847, in capture_decode_graph
+323-    runner = GraphRunnerCls(model_runner)
+324-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+325-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py", line 687, in __init__
+326-    self.capture()
+327-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py", line 1309, in capture
+328-    self._capture()
+329-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py", line 1371, in _capture
+330-    self._capture_one_stream()
+331-  File "/opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py", line 1426, in _capture_one_stream
+--
+424-  File "/opt/conda/lib/python3.11/ctypes/__init__.py", line 376, in __init__
+425-    self._handle = _dlopen(self._name, mode)
+426-                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+427:OSError: /opt/qwen4_sm80_ops_v5.so: cannot open shared object file: No such file or directory
+428-
+429-[2026-12-09 17:17:02] Received sigquit from a child process. It usually means the child failed.
+430-[2026-12-09 17:17:02] kill_process_tree called: parent_pid=94728, include_parent=True, pid=94728

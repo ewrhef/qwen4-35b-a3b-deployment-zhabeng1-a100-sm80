@@ -26,3 +26,14 @@
 | V-19 | parser `qwen3`/`qwen3_coder` | 生产在用 | **待测** | SGLang 官方 Qwen4 recipe 用 `qwen4`。之前 no-think 15/16 的残留问题可能与此有关。 |
 | V-20 | 公网“偶发报错” | 执行 agent 判断为“客户端问题” | **成立（A）：网络路径** | 12 条 CF 连接器全落在 LAX，候选 IP 50/50 都在 174–185ms；大 body 跨洋上传偶发卡 20–35s，约占 10%。客户端 gzip 计数为 0。**ITER_08：香港/国内反代 + body 空闲超时。** |
 | V-21 | **草稿模型在 loop2 下接受率低** | 被当成“loop 的代价”接受 | **成立（A/B），可解** | 所有现成草稿（官方 MTP 含 c93e、RadixArk DFlash2）都训练在不带 loop 的 Qwen4 上。证据：Strata loop2 下 DFlash2 AL 2.72（官方 4.66）；V11 MTP accept 2.65–2.80；12/09 单样本 3.89（短文本）。这是 loop2 单流速度的头号瓶颈。**解法：loop 定版后，用 loop2 自产数据自蒸馏微调 MTP 头 / DFlash2 drafter**（GOAL §3 第 0 项）。训练需要独占 GPU 数小时或另租卡，计划在 ITER_03 前评估。 |
+
+
+## v1.2 更新（12/10）
+| ID | 方向 | 新判定 | 依据 |
+|---|---|---|---|
+| V-05 / PLE | PLE 放 NVMe | **bug 可修（已修，待实测是否掉速）** | 属性 88=1；卡在 tl.float8e4nv（sm_80 不支持），plefp8 改 uint8 位解码 |
+| V-07 | DRAFT>4 | **bug 可修（已移植闸门，待实测）** | 生产 backend 缺 V11.1 的 wide-draft 闸门 |
+| V-22 | QSA pending ring | **生产 bug（已修）** | backend 4 个调用点按 4 步长，pool/metadata/indexer/graph 按 16 |
+| V-23 | QSA decode 走 Triton | **成立（WIN）** | c1 +22%、C16 +34% |
+| V-24 | 树形草稿 topk=2 | **真死** | QSA target verify 与 replayssm 都只支持链式 |
+| V-25 | 测量噪声 | **成立** | 同配置 c1 ±10%、C16 ±5%，1% 阈值无效，已按噪声定阈值 |

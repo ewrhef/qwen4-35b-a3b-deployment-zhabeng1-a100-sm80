@@ -1,0 +1,45 @@
+{
+ "task": "T30",
+ "title": "QSA decode 走 Triton（FA2 替代）",
+ "started": "2026-12-09T19:35:05+0000",
+ "ended": "2026-12-09T19:38:22+0000",
+ "status": "DONE",
+ "runs": {
+  "qsatriton": {
+   "verdict": "WIN",
+   "launch_ok": true,
+   "active": true,
+   "headline": {
+    "c1_short_tps": 200.80378789325968,
+    "c1_30k_tps": null,
+    "c4_tps": null,
+    "c16_tps": 1048.8132548800568,
+    "c32_tps": null,
+    "prefill_8k_tps": 7403.857923290365,
+    "prefill_32k_tps": null,
+    "prefill_128k_tps": null,
+    "prefill_512k_s": null,
+    "prefill_976k_s": null,
+    "mt_ttft_t2_s": 2.074616519967094,
+    "mt_ttft_t3_s": 0.2356527589727193,
+    "accept_len_c1": 2.923,
+    "accept_len_c16": 2.743,
+    "error_count": 0
+   },
+   "vs_base": {
+    "c1_short_tps": 22.17,
+    "c16_tps": 34.1,
+    "prefill_8k_tps": 0.0,
+    "mt_ttft_t2_s": 0.32,
+    "mt_ttft_t3_s": 1.43,
+    "dnll_vs_base": 0.0,
+    "top1_vs_base_pp": 0.0,
+    "sc_agree_vs_base_pp": -0.92
+   }
+  }
+ },
+ "metrics": {},
+ "note": "verdict=WIN",
+ "attempts": 1,
+ "evidence": []
+}

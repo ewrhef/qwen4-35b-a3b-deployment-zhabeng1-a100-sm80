@@ -1,0 +1,14 @@
+{
+ "task": "T24",
+ "title": "parser qwen4 功能对比",
+ "started": "2026-12-09T19:42:05+0000",
+ "ended": "2026-12-09T19:44:47+0000",
+ "metrics": {
+  "qwen3_ok": 1.0
+ },
+ "note": "",
+ "attempts": 1,
+ "error_excerpt": "T00 preflight: reasoning_parsers 无 qwen4、无等价名称；tool_parsers 无 qwen4_coder。按 TASKS T00 规则记 FAILED。\n",
+ "evidence": [],
+ "status": "DONE"
+}

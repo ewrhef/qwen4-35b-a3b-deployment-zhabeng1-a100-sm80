@@ -1,0 +1,14 @@
+===== apply mtprefill 2026-12-09 17:47:34
+launched prof log=/data/zb1/logs/sglang_prof.log
+{"tag":"prof","ok":1,"health":"200","ready_s":117,"loop2":1,"kv_tokens":800000,"avail_gpu_gb":3.51,"capped_lines":0,"anon_gib":4.92,"log":"/data/zb1/logs/sglang_prof.log"}
+{
+ "label": "before",
+ "start_profile_status": 403,
+ "ttft_hist_s": 2.243285864824429,
+ "ttft_incr_s": 0.3533539099153131,
+ "prompt_tokens": 20785,
+ "cached_tokens": null,
+ "gpu_ms_total": 0.0
+}
+MTPREFILL_PROFILE_DONE
+===== apply mtprefill rc=0

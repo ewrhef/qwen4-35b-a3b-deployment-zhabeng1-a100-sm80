@@ -1,0 +1,11 @@
+===== eval s6d7 level=quick 2026-12-09 17:30:00
+launched s6d7 log=/data/zb1/logs/sglang_s6d7.log
+/data/zb1/ITER_01/bin/serve_zb1.sh: line 42: 100415 Killed                  setsid /opt/sglang-venv/bin/python -m sglang.launch_server --model-path "$MODEL" --trust-remote-code --host 127.0.0.1 --port 30000 --context-length "$CTX" --max-total-tokens "$MAXTOK" --mem-fraction-static "$MF" --kv-cache-dtype "$KV" $PLE_ARGS $OFF_FLAGS --enable-multimodal --cuda-graph-max-bs-decode "$MAXBS" --chunked-prefill-size "$CPP" --max-prefill-tokens "$MPT" --max-running-requests "$MRR" --max-mamba-cache-size "$MAMBA" --model-loader-extra-config '{"enable_multithread_load": false}' --reasoning-parser "$RPARSER" --tool-call-parser "$TPARSER" $COMMON_EXTRA $SPEC $EXTRA_ARGS > "$LOG" 2>&1 < /dev/null
+{"tag":"s6d7","ok":0,"health":"000","ready_s":100,"loop2":1,"kv_tokens":null,"avail_gpu_gb":null,"capped_lines":0,"anon_gib":0.08,"log":"/data/zb1/logs/sglang_s6d7.log"}
+[2026-12-09 17:31:45 PID100588] Scheduler hit an exception: Traceback (most recent call last):
+    raise NotImplementedError(
+NotImplementedError: Qwen QSA requires speculative_num_draft_tokens <= the QSA compress ratio (4): the pending index-key ring holds one group; got 7
+Traceback (most recent call last):
+[FAIL] not ready
+[audit] ACTIVE {"active": true, "require": {"installed: K=2": true, "tier=3 quantized": true}, "forbid_hits": {}, "extra": {"fa2_is_shim": true, "default_moe_cfg_warn": 0, "slow_tokenizer_warn": true, "dp4a_prealloc_failed": false, "zb1_active_markers": [], "tracebacks": 2}}
+[summary] s6d7 verdict=BROKEN vs_base={}

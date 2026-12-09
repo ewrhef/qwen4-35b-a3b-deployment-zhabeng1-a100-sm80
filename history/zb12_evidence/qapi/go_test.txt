@@ -1,0 +1,343 @@
+=== RUN   TestStripWaitingNoticeKeepsReasoning
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+--- PASS: TestStripWaitingNoticeKeepsReasoning (0.03s)
+=== RUN   TestStripQueueNoticeWithDynamicSuffix
+2026/12/09 19:50:25 INFO injected notice text stripped lines=3
+--- PASS: TestStripQueueNoticeWithDynamicSuffix (0.00s)
+=== RUN   TestStripPrefillSuffixVariant
+2026/12/09 19:50:25 INFO injected notice text stripped lines=3
+--- PASS: TestStripPrefillSuffixVariant (0.00s)
+=== RUN   TestNoNoticeUntouched
+--- PASS: TestNoNoticeUntouched (0.00s)
+=== RUN   TestUserContentNotTouched
+--- PASS: TestUserContentNotTouched (0.00s)
+=== RUN   TestZB1PrepareEquivalentToOldChain
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=100 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=100 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=100 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=100 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=100 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=100 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=100 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=100 raised=4096
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=16 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=16 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=16 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=16 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=16 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=16 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=16 raised=4096
+2026/12/09 19:50:25 WARN max_tokens raised field=max_tokens/max_completion_tokens requested=16 raised=4096
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 WARN role normalized from=developer to=system
+2026/12/09 19:50:25 INFO system message hoisted count=2
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO injected notice text stripped lines=2
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 WARN role normalized from=human to=user
+2026/12/09 19:50:25 WARN role normalized from=ai to=assistant
+2026/12/09 19:50:25 WARN role normalized from=function to=tool
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/chat/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+2026/12/09 19:50:25 INFO priority boosted key=owner priority=10 path=/v1/completions
+--- PASS: TestZB1PrepareEquivalentToOldChain (0.02s)
+=== RUN   TestZB1EffortNoneNoConflict
+--- PASS: TestZB1EffortNoneNoConflict (0.00s)
+=== RUN   TestZB1NestedEffortNormalizedWithoutTopLevel
+--- PASS: TestZB1NestedEffortNormalizedWithoutTopLevel (0.00s)
+=== RUN   TestZB1BadJSONPassthrough
+--- PASS: TestZB1BadJSONPassthrough (0.00s)
+=== RUN   TestZB1EstimateTokensBytes
+--- PASS: TestZB1EstimateTokensBytes (0.00s)
+=== RUN   TestZB1FitPromptBudgetEquivalent
+2026/12/09 19:50:25 INFO max_tokens clamped to fit KV pool prompt_tokens=19 want_out=9000 clamped_to=8957 pool=10000
+2026/12/09 19:50:25 INFO max_tokens clamped to fit KV pool prompt_tokens=19 want_out=9000 clamped_to=8957 pool=10000
+2026/12/09 19:50:25 INFO max_tokens clamped to fit KV pool prompt_tokens=19 want_out=9000 clamped_to=1957 pool=3000
+2026/12/09 19:50:25 INFO max_tokens clamped to fit KV pool prompt_tokens=19 want_out=9000 clamped_to=1957 pool=3000
+--- PASS: TestZB1FitPromptBudgetEquivalent (0.00s)
+=== RUN   TestZB1BufPool
+--- PASS: TestZB1BufPool (0.00s)
+=== RUN   TestZB1AcquireWaitWakesImmediately
+--- PASS: TestZB1AcquireWaitWakesImmediately (0.00s)
+PASS
+ok  	qapi_zh	0.066s

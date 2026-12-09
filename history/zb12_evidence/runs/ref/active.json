@@ -1,0 +1,15 @@
+{
+ "active": true,
+ "require": {
+  "installed: K=2": true
+ },
+ "forbid_hits": {},
+ "extra": {
+  "fa2_is_shim": true,
+  "default_moe_cfg_warn": 0,
+  "slow_tokenizer_warn": true,
+  "dp4a_prealloc_failed": false,
+  "zb1_active_markers": [],
+  "tracebacks": 0
+ }
+}

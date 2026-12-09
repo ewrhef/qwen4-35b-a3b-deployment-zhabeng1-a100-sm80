@@ -1,0 +1,244 @@
+== /data/zb1/results/ITER_01/toolchain/fa2_build.log
+192:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/ATen/ATen.h:5:2: error: #error C++20 or later compatible compiler is required to use ATen.
+193:      5 | #error C++20 or later compatible compiler is required to use ATen.
+201:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDAMiscFunctions.h:7:10: fatal error: cuda_runtime.h: No such file or directory
+208:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: namespace "std" has no member "strong_ordering"
+212:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: an operator name must be declared as a function
+216:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: expected a ";"
+220:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(826): warning #12-D: parsing restarts here after previous syntax error
+226:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: intrusive_target_default_null_type is not a template
+230:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: identifier "detail" is undefined
+234:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: expected a "," or ">"
+238:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(834): error: identifier "intrusive_ptr_target" is undefined
+242:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(878): error: intrusive_ptr is not a template
+246:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(944): error: intrusive_ptr is not a template
+250:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1013): error: intrusive_ptr is not a template
+254:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: namespace "std" has no member "strong_ordering"
+258:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: an operator name must be declared as a function
+262:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: invalid friend declaration
+266:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: expected a ";"
+270:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(857): error: name followed by "::" must be a class or namespace name
+274:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(866): error: name followed by "::" must be a class or namespace name
+278:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: name followed by "::" must be a class or namespace name
+282:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: type name is not allowed
+286:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: type name is not allowed
+290:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: too many initializer values
+294:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: name followed by "::" must be a class or namespace name
+298:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: type name is not allowed
+302:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: type name is not allowed
+306:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: too many initializer values
+310:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: identifier "intrusive_ptr" is undefined
+314:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: type name is not allowed
+318:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: type name is not allowed
+322:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: expected an expression
+326:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1021): error: name followed by "::" must be a class or namespace name
+330:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: identifier "intrusive_ptr" is undefined
+334:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: type name is not allowed
+338:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: type name is not allowed
+342:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: expected an expression
+346:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1026): error: name followed by "::" must be a class or namespace name
+350:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1026): error: the global scope has no "can_have_pyobject"
+354:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1027): error: name followed by "::" must be a class or namespace name
+358:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1028): error: name followed by "::" must be a class or namespace name
+362:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: identifier "intrusive_ptr" is undefined
+366:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: type name is not allowed
+370:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: type name is not allowed
+374:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: expected an expression
+378:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1041): error: name followed by "::" must be a class or namespace name
+382:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1045): error: name followed by "::" must be a class or namespace name
+386:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1045): error: the global scope has no "can_have_pyobject"
+390:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1046): error: name followed by "::" must be a class or namespace name
+394:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: identifier "intrusive_ptr" is undefined
+398:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: type name is not allowed
+402:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: type name is not allowed
+406:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1052): error: name followed by "::" must be a class or namespace name
+410:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1052): error: expected a ")"
+414:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: namespace "std" has no member "strong_ordering"
+418:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: an operator name must be declared as a function
+422:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: expected a ";"
+426:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1140): warning #12-D: parsing restarts here after previous syntax error
+430:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: incomplete type "void" is not allowed
+434:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: identifier "intrusive_ptr_target" is undefined
+438:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: identifier "self" is undefined
+442:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: expected a ";"
+446:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1200): warning #12-D: parsing restarts here after previous syntax error
+450:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: incomplete type "void" is not allowed
+454:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: identifier "weak_intrusive_ptr_target" is undefined
+458:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: identifier "self" is undefined
+462:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: expected a ";"
+466:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1231): warning #12-D: parsing restarts here after previous syntax error
+470:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1235): error: expected a declaration
+474:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(62): warning #12-D: parsing restarts here after previous syntax error
+478:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(64): error: identifier "DeviceType" is undefined
+482:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(64): error: name followed by "::" must be a class or namespace name
+486:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(65): error: identifier "DeviceType" is undefined
+490:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(65): error: name followed by "::" must be a class or namespace name
+494:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(66): error: identifier "DeviceType" is undefined
+498:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(66): error: name followed by "::" must be a class or namespace name
+502:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(67): error: identifier "DeviceType" is undefined
+506:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(67): error: name followed by "::" must be a class or namespace name
+510:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(68): error: identifier "DeviceType" is undefined
+514:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(68): error: name followed by "::" must be a class or namespace name
+-- tail
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 273, in build_extension
+      _build_ext.build_extension(self, ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/Cython/Distutils/build_ext.py", line 140, in build_extension
+      super().build_extension(ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 585, in build_extension
+      objects = self.compiler.compile(
+                ^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1032, in unix_wrap_ninja_compile
+      _write_ninja_file_and_compile_objects(
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2487, in _write_ninja_file_and_compile_objects
+      _run_ninja_build(
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2923, in _run_ninja_build
+      raise RuntimeError(message) from e
+  RuntimeError: Error compiling objects for extension
+  error: subprocess-exited-with-error
+  
+  × Building wheel for flash_attn (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> See above for output.
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  full command: /opt/sglang-venv/bin/python /opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py build_wheel /tmp/tmpyb357_4j
+  cwd: /data/zb1/build/fa_2.8.3/flash_attn-2.8.3
+  Building wheel for flash_attn (pyproject.toml): finished with status 'error'
+  ERROR: Failed building wheel for flash_attn
+Failed to build flash_attn
+ERROR: Failed to build one or more wheels
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip
+===== try flash-attn latest Wed Dec  9 19:46:23 UTC 2026
+Collecting flash-attn
+  Using cached flash_attn-2.8.3.post2.tar.gz (8.5 MB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Saved ./flash_attn-2.8.3.post2.tar.gz
+Successfully downloaded flash-attn
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip
+== /data/zb1/zb12_ev/toolchain/fa2_build.log
+192:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/ATen/ATen.h:5:2: error: #error C++20 or later compatible compiler is required to use ATen.
+193:      5 | #error C++20 or later compatible compiler is required to use ATen.
+201:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDAMiscFunctions.h:7:10: fatal error: cuda_runtime.h: No such file or directory
+208:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: namespace "std" has no member "strong_ordering"
+212:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: an operator name must be declared as a function
+216:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: expected a ";"
+220:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(826): warning #12-D: parsing restarts here after previous syntax error
+226:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: intrusive_target_default_null_type is not a template
+230:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: identifier "detail" is undefined
+234:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: expected a "," or ">"
+238:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(834): error: identifier "intrusive_ptr_target" is undefined
+242:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(878): error: intrusive_ptr is not a template
+246:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(944): error: intrusive_ptr is not a template
+250:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1013): error: intrusive_ptr is not a template
+254:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: namespace "std" has no member "strong_ordering"
+258:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: an operator name must be declared as a function
+262:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: invalid friend declaration
+266:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: expected a ";"
+270:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(857): error: name followed by "::" must be a class or namespace name
+274:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(866): error: name followed by "::" must be a class or namespace name
+278:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: name followed by "::" must be a class or namespace name
+282:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: type name is not allowed
+286:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: type name is not allowed
+290:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: too many initializer values
+294:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: name followed by "::" must be a class or namespace name
+298:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: type name is not allowed
+302:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: type name is not allowed
+306:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: too many initializer values
+310:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: identifier "intrusive_ptr" is undefined
+314:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: type name is not allowed
+318:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: type name is not allowed
+322:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: expected an expression
+326:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1021): error: name followed by "::" must be a class or namespace name
+330:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: identifier "intrusive_ptr" is undefined
+334:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: type name is not allowed
+338:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: type name is not allowed
+342:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: expected an expression
+346:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1026): error: name followed by "::" must be a class or namespace name
+350:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1026): error: the global scope has no "can_have_pyobject"
+354:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1027): error: name followed by "::" must be a class or namespace name
+358:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1028): error: name followed by "::" must be a class or namespace name
+362:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: identifier "intrusive_ptr" is undefined
+366:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: type name is not allowed
+370:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: type name is not allowed
+374:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: expected an expression
+378:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1041): error: name followed by "::" must be a class or namespace name
+382:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1045): error: name followed by "::" must be a class or namespace name
+386:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1045): error: the global scope has no "can_have_pyobject"
+390:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1046): error: name followed by "::" must be a class or namespace name
+394:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: identifier "intrusive_ptr" is undefined
+398:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: type name is not allowed
+402:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: type name is not allowed
+406:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1052): error: name followed by "::" must be a class or namespace name
+410:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1052): error: expected a ")"
+414:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: namespace "std" has no member "strong_ordering"
+418:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: an operator name must be declared as a function
+422:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: expected a ";"
+426:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1140): warning #12-D: parsing restarts here after previous syntax error
+430:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: incomplete type "void" is not allowed
+434:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: identifier "intrusive_ptr_target" is undefined
+438:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: identifier "self" is undefined
+442:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: expected a ";"
+446:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1200): warning #12-D: parsing restarts here after previous syntax error
+450:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: incomplete type "void" is not allowed
+454:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: identifier "weak_intrusive_ptr_target" is undefined
+458:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: identifier "self" is undefined
+462:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: expected a ";"
+466:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1231): warning #12-D: parsing restarts here after previous syntax error
+470:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1235): error: expected a declaration
+474:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(62): warning #12-D: parsing restarts here after previous syntax error
+478:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(64): error: identifier "DeviceType" is undefined
+482:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(64): error: name followed by "::" must be a class or namespace name
+486:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(65): error: identifier "DeviceType" is undefined
+490:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(65): error: name followed by "::" must be a class or namespace name
+494:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(66): error: identifier "DeviceType" is undefined
+498:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(66): error: name followed by "::" must be a class or namespace name
+502:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(67): error: identifier "DeviceType" is undefined
+506:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(67): error: name followed by "::" must be a class or namespace name
+510:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(68): error: identifier "DeviceType" is undefined
+514:  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(68): error: name followed by "::" must be a class or namespace name
+-- tail
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 273, in build_extension
+      _build_ext.build_extension(self, ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/Cython/Distutils/build_ext.py", line 140, in build_extension
+      super().build_extension(ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 585, in build_extension
+      objects = self.compiler.compile(
+                ^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1032, in unix_wrap_ninja_compile
+      _write_ninja_file_and_compile_objects(
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2487, in _write_ninja_file_and_compile_objects
+      _run_ninja_build(
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2923, in _run_ninja_build
+      raise RuntimeError(message) from e
+  RuntimeError: Error compiling objects for extension
+  error: subprocess-exited-with-error
+  
+  × Building wheel for flash_attn (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> See above for output.
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  full command: /opt/sglang-venv/bin/python /opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py build_wheel /tmp/tmpyb357_4j
+  cwd: /data/zb1/build/fa_2.8.3/flash_attn-2.8.3
+  Building wheel for flash_attn (pyproject.toml): finished with status 'error'
+  ERROR: Failed building wheel for flash_attn
+Failed to build flash_attn
+ERROR: Failed to build one or more wheels
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip
+===== try flash-attn latest Wed Dec  9 19:46:23 UTC 2026
+Collecting flash-attn
+  Using cached flash_attn-2.8.3.post2.tar.gz (8.5 MB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Saved ./flash_attn-2.8.3.post2.tar.gz
+Successfully downloaded flash-attn
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip

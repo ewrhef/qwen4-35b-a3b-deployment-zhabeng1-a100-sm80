@@ -1,0 +1,7 @@
+{
+ "qapi2_build_ok": true,
+ "ab_ttft_old_ms": null,
+ "ab_ttft_new_ms": 232.9,
+ "radix_hit_new": 0.0,
+ "cutover": true
+}

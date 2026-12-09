@@ -1,0 +1,1845 @@
+===== try flash-attn==2.8.3 Wed Dec  9 16:19:49 UTC 2026
+Collecting flash-attn==2.8.3
+  Downloading flash_attn-2.8.3.tar.gz (8.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 106.1 kB/s eta 0:00:00
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/_vendor/wheel/bdist_wheel.py:4: FutureWarning: The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command, and will be removed in a future release. Please update to setuptools v70.1 or later which contains an integrated version of this command.
+    warn(
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: BSD License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+
+
+  torch.__version__  = 2.14.1+cu130
+
+
+  running dist_info
+  creating /tmp/pip-modern-metadata-x7aufdx1/flash_attn.egg-info
+  writing /tmp/pip-modern-metadata-x7aufdx1/flash_attn.egg-info/PKG-INFO
+  writing dependency_links to /tmp/pip-modern-metadata-x7aufdx1/flash_attn.egg-info/dependency_links.txt
+  writing requirements to /tmp/pip-modern-metadata-x7aufdx1/flash_attn.egg-info/requires.txt
+  writing top-level names to /tmp/pip-modern-metadata-x7aufdx1/flash_attn.egg-info/top_level.txt
+  writing manifest file '/tmp/pip-modern-metadata-x7aufdx1/flash_attn.egg-info/SOURCES.txt'
+  reading manifest file '/tmp/pip-modern-metadata-x7aufdx1/flash_attn.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  warning: no files found matching '*.cu' under directory 'flash_attn'
+  warning: no files found matching '*.h' under directory 'flash_attn'
+  warning: no files found matching '*.cuh' under directory 'flash_attn'
+  warning: no files found matching '*.cpp' under directory 'flash_attn'
+  warning: no files found matching '*.hpp' under directory 'flash_attn'
+  adding license file 'LICENSE'
+  adding license file 'AUTHORS'
+  writing manifest file '/tmp/pip-modern-metadata-x7aufdx1/flash_attn.egg-info/SOURCES.txt'
+  creating '/tmp/pip-modern-metadata-x7aufdx1/flash_attn-2.8.3.dist-info'
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: flash-attn
+  Building wheel for flash-attn (pyproject.toml): started
+  Running command Building wheel for flash-attn (pyproject.toml)
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/_vendor/wheel/bdist_wheel.py:4: FutureWarning: The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command, and will be removed in a future release. Please update to setuptools v70.1 or later which contains an integrated version of this command.
+    warn(
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: BSD License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+
+
+  torch.__version__  = 2.14.1+cu130
+
+
+  running bdist_wheel
+  Guessing wheel URL:  https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3+cu12torch2.14cxx11abiTRUE-cp311-cp311-linux_x86_64.whl
+  Precompiled wheel not found. Building from source...
+  running build
+  running build_py
+  creating build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/bert_padding.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_attn_interface.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_attn_triton.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_attn_triton_og.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_blocksparse_attention.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_blocksparse_attn_interface.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  creating build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/__init__.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_attn.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_flash_attention_fp8.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_mla_decode.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_split_kv.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/flash_attn_interface.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/generate_kernels.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/padding.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/setup.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_attn_kvcache.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_flash_attn.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_kvcache.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_util.py -> build/lib.linux-x86_64-cpython-311/hopper
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/ampere_helpers.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/blackwell_helpers.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/block_info.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/fast_math.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_bwd.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_bwd_postprocess.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_bwd_preprocess.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_fwd.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_fwd_sm100.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/hopper_helpers.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/interface.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/mask.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/mma_sm100_desc.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/named_barrier.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/pack_gqa.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/pipeline.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/seqlen_info.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/softmax.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/tile_scheduler.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/utils.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bench.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill_fused.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill_onekernel.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill_split.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_ref.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fp8.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fwd_decode.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fwd_prefill.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fwd_ref.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/interface_fa.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/test.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/train.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/utils.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  copying flash_attn/layers/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  copying flash_attn/layers/patch_embed.py -> build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  copying flash_attn/layers/rotary.py -> build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/losses
+  copying flash_attn/losses/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/losses
+  copying flash_attn/losses/cross_entropy.py -> build/lib.linux-x86_64-cpython-311/flash_attn/losses
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/baichuan.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/bert.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/bigcode.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/btlm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/falcon.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/gpt.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/gpt_neox.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/gptj.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/llama.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/opt.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/vit.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/block.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/embedding.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/mha.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/mlp.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/activations.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/fused_dense.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/layer_norm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/rms_norm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/benchmark.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/distributed.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/generation.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/library.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/pretrained.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/testing.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/torch.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/cross_entropy.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/k_activations.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/layer_norm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/linear.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/mlp.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/rotary.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  running build_ext
+  building 'flash_attn_2_cuda' extension
+  [1/73] c++ -MMD -MF /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o.d -pthread -B /opt/conda/compiler_compat -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /opt/conda/include -fPIC -O2 -isystem /opt/conda/include -fPIC -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn/src -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/cutlass/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/opt/cuda13/include -I/opt/sglang-venv/include -I/opt/conda/include/python3.11 -c -c /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn/flash_api.cpp -o /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o -O3 -std=c++17 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=flash_attn_2_cuda
+  FAILED: [code=1] /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o
+  c++ -MMD -MF /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o.d -pthread -B /opt/conda/compiler_compat -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /opt/conda/include -fPIC -O2 -isystem /opt/conda/include -fPIC -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn/src -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/cutlass/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/opt/cuda13/include -I/opt/sglang-venv/include -I/opt/conda/include/python3.11 -c -c /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn/flash_api.cpp -o /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o -O3 -std=c++17 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=flash_attn_2_cuda
+  In file included from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include/torch/types.h:4,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include/torch/detail/static.h:5,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include/torch/python.h:4,
+                   from /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn/flash_api.cpp:6:
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/ATen/ATen.h:5:2: error: #error C++20 or later compatible compiler is required to use ATen.
+      5 | #error C++20 or later compatible compiler is required to use ATen.
+        |  ^~~~~
+  In file included from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDAException.h:6,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDAAllocatorConfig.h:5,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDACachingAllocator.h:6,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/impl/CUDAGuardImpl.h:10,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDAGuard.h:8,
+                   from /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn/flash_api.cpp:8:
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDAMiscFunctions.h:7:10: fatal error: cuda_runtime.h: No such file or directory
+      7 | #include <cuda_runtime.h>
+        |          ^~~~~~~~~~~~~~~~
+  compilation terminated.
+  [2/73] /opt/cuda13/bin/nvcc -MD -MF /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.o.d -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn/src -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/cutlass/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/opt/cuda13/include -I/opt/sglang-venv/include -I/opt/conda/include/python3.11 -c -c /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.cu -o /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -std=c++17 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ --expt-relaxed-constexpr --expt-extended-lambda --use_fast_math -gencode arch=compute_80,code=sm_80 --threads 1 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=flash_attn_2_cuda
+  FAILED: [code=4] /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.o
+  /opt/cuda13/bin/nvcc -MD -MF /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.o.d -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn/src -I/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/cutlass/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/opt/cuda13/include -I/opt/sglang-venv/include -I/opt/conda/include/python3.11 -c -c /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.cu -o /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -std=c++17 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ --expt-relaxed-constexpr --expt-extended-lambda --use_fast_math -gencode arch=compute_80,code=sm_80 --threads 1 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=flash_attn_2_cuda
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: namespace "std" has no member "strong_ordering"
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: an operator name must be declared as a function
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                                              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: expected a ";"
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(826): warning #12-D: parsing restarts here after previous syntax error
+    };
+    ^
+
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: intrusive_target_default_null_type is not a template
+        class NullType = detail::intrusive_target_default_null_type<TTarget>>
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: identifier "detail" is undefined
+        class NullType = detail::intrusive_target_default_null_type<TTarget>>
+                         ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: expected a "," or ">"
+        class NullType = detail::intrusive_target_default_null_type<TTarget>>
+                               ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(834): error: identifier "intrusive_ptr_target" is undefined
+          std::is_base_of_v<intrusive_ptr_target, TTarget>,
+                            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(878): error: intrusive_ptr is not a template
+      explicit weak_intrusive_ptr(const intrusive_ptr<TTarget, NullType>& ptr)
+                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(944): error: intrusive_ptr is not a template
+          const intrusive_ptr<TTarget, NullType>& rhs) & noexcept {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1013): error: intrusive_ptr is not a template
+      intrusive_ptr<TTarget, NullType> lock() const noexcept {
+      ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: namespace "std" has no member "strong_ordering"
+      friend std::strong_ordering operator<=>(
+                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: an operator name must be declared as a function
+      friend std::strong_ordering operator<=>(
+                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: invalid friend declaration
+      friend std::strong_ordering operator<=>(
+                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: expected a ";"
+      friend std::strong_ordering operator<=>(
+                                            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(857): error: name followed by "::" must be a class or namespace name
+              detail::atomic_weakcount_increment(target_->combined_refcount_);
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(866): error: name followed by "::" must be a class or namespace name
+            detail::atomic_weakcount_decrement(target_->combined_refcount_) == 0) {
+            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: name followed by "::" must be a class or namespace name
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: type name is not allowed
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: type name is not allowed
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: too many initializer values
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: name followed by "::" must be a class or namespace name
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: type name is not allowed
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: type name is not allowed
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: too many initializer values
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: identifier "intrusive_ptr" is undefined
+          return intrusive_ptr<TTarget, NullType>();
+                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: type name is not allowed
+          return intrusive_ptr<TTarget, NullType>();
+                               ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: type name is not allowed
+          return intrusive_ptr<TTarget, NullType>();
+                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: expected an expression
+          return intrusive_ptr<TTarget, NullType>();
+                                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1021): error: name followed by "::" must be a class or namespace name
+            if (detail::refcount(combined_refcount) == 0) {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: identifier "intrusive_ptr" is undefined
+              return intrusive_ptr<TTarget, NullType>();
+                     ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: type name is not allowed
+              return intrusive_ptr<TTarget, NullType>();
+                                   ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: type name is not allowed
+              return intrusive_ptr<TTarget, NullType>();
+                                            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: expected an expression
+              return intrusive_ptr<TTarget, NullType>();
+                                                      ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1026): error: name followed by "::" must be a class or namespace name
+            if constexpr (detail::TargetTraits<TTarget>::can_have_pyobject) {
+                          ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1026): error: the global scope has no "can_have_pyobject"
+            if constexpr (detail::TargetTraits<TTarget>::can_have_pyobject) {
+                                                         ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1027): error: name followed by "::" must be a class or namespace name
+              if (detail::has_pyobject(combined_refcount) &&
+                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1028): error: name followed by "::" must be a class or namespace name
+                  detail::refcount(combined_refcount) == 1 && !increfed) {
+                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: identifier "intrusive_ptr" is undefined
+                  return intrusive_ptr<TTarget, NullType>();
+                         ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: type name is not allowed
+                  return intrusive_ptr<TTarget, NullType>();
+                                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: type name is not allowed
+                  return intrusive_ptr<TTarget, NullType>();
+                                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: expected an expression
+                  return intrusive_ptr<TTarget, NullType>();
+                                                          ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1041): error: name followed by "::" must be a class or namespace name
+              combined_refcount + detail::kReferenceCountOne,
+                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1045): error: name followed by "::" must be a class or namespace name
+          if constexpr (detail::TargetTraits<TTarget>::can_have_pyobject) {
+                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1045): error: the global scope has no "can_have_pyobject"
+          if constexpr (detail::TargetTraits<TTarget>::can_have_pyobject) {
+                                                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1046): error: name followed by "::" must be a class or namespace name
+            if (increfed && detail::refcount(combined_refcount) != 1) {
+                            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: identifier "intrusive_ptr" is undefined
+          return intrusive_ptr<TTarget, NullType>(
+                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: type name is not allowed
+          return intrusive_ptr<TTarget, NullType>(
+                               ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: type name is not allowed
+          return intrusive_ptr<TTarget, NullType>(
+                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1052): error: name followed by "::" must be a class or namespace name
+              target_, raw::DontIncreaseRefcount{});
+                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1052): error: expected a ")"
+              target_, raw::DontIncreaseRefcount{});
+                                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: namespace "std" has no member "strong_ordering"
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: an operator name must be declared as a function
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                                              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: expected a ";"
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1140): warning #12-D: parsing restarts here after previous syntax error
+    using weak_intrusive_ptr_target = intrusive_ptr_target;
+                                                          ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: incomplete type "void" is not allowed
+    inline void incref(intrusive_ptr_target* self) {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: identifier "intrusive_ptr_target" is undefined
+    inline void incref(intrusive_ptr_target* self) {
+                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: identifier "self" is undefined
+    inline void incref(intrusive_ptr_target* self) {
+                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: expected a ";"
+    inline void incref(intrusive_ptr_target* self) {
+                                                   ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1200): warning #12-D: parsing restarts here after previous syntax error
+    }
+    ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: incomplete type "void" is not allowed
+    inline void incref(weak_intrusive_ptr_target* self) {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: identifier "weak_intrusive_ptr_target" is undefined
+    inline void incref(weak_intrusive_ptr_target* self) {
+                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: identifier "self" is undefined
+    inline void incref(weak_intrusive_ptr_target* self) {
+                                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: expected a ";"
+    inline void incref(weak_intrusive_ptr_target* self) {
+                                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1231): warning #12-D: parsing restarts here after previous syntax error
+    }
+    ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1235): error: expected a declaration
+    }
+    ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(62): warning #12-D: parsing restarts here after previous syntax error
+    };
+     ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(64): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kCPU = DeviceType::CPU;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(64): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kCPU = DeviceType::CPU;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(65): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kCUDA = DeviceType::CUDA;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(65): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kCUDA = DeviceType::CUDA;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(66): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kHIP = DeviceType::HIP;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(66): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kHIP = DeviceType::HIP;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(67): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kFPGA = DeviceType::FPGA;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(67): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kFPGA = DeviceType::FPGA;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(68): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kMAIA = DeviceType::MAIA;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(68): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kMAIA = DeviceType::MAIA;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(69): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kXLA = DeviceType::XLA;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(69): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kXLA = DeviceType::XLA;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(70): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kMPS = DeviceType::MPS;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(70): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kMPS = DeviceType::MPS;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(71): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kMeta = DeviceType::Meta;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(71): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kMeta = DeviceType::Meta;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(72): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kVulkan = DeviceType::Vulkan;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(72): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kVulkan = DeviceType::Vulkan;
+                                   ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(73): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kMetal = DeviceType::Metal;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(73): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kMetal = DeviceType::Metal;
+                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(74): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kXPU = DeviceType::XPU;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(74): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kXPU = DeviceType::XPU;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(75): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kHPU = DeviceType::HPU;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(75): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kHPU = DeviceType::HPU;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(76): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kVE = DeviceType::VE;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(76): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kVE = DeviceType::VE;
+                               ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(77): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kLazy = DeviceType::Lazy;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(77): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kLazy = DeviceType::Lazy;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(78): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kIPU = DeviceType::IPU;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(78): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kIPU = DeviceType::IPU;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(79): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kMTIA = DeviceType::MTIA;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(79): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kMTIA = DeviceType::MTIA;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(80): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kPrivateUse1 = DeviceType::PrivateUse1;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(80): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kPrivateUse1 = DeviceType::PrivateUse1;
+                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(84): error: name followed by "::" must be a class or namespace name
+        static_cast<int>(DeviceType::COMPILE_TIME_MAX_DEVICE_TYPES);
+                         ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(97): error: expected a declaration
+    }
+    ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/core/Device.h(47): warning #12-D: parsing restarts here after previous syntax error
+                     Device(const std::string& device_string);
+                                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/core/Device.h(51): error: identifier "Device" is undefined
+      bool operator==(const Device& other) const noexcept {
+                            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/core/Device.h(51): error: a type qualifier is not allowed on a nonmember function
+      bool operator==(const Device& other) const noexcept {
+                                           ^
+
+  Error limit reached.
+  100 errors detected in the compilation of "/tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.cu".
+  Compilation terminated.
+  ninja: build stopped: subcommand failed.
+  Traceback (most recent call last):
+    File "<string>", line 486, in run
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 241, in urlretrieve
+      with contextlib.closing(urlopen(url, data)) as fp:
+                              ^^^^^^^^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 216, in urlopen
+      return opener.open(url, data, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 525, in open
+      response = meth(req, response)
+                 ^^^^^^^^^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 634, in http_response
+      response = self.parent.error(
+                 ^^^^^^^^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 563, in error
+      return self._call_chain(*args)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 496, in _call_chain
+      result = func(*args)
+               ^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 643, in http_error_default
+      raise HTTPError(req.full_url, code, msg, hdrs, fp)
+  urllib.error.HTTPError: HTTP Error 404: Not Found
+
+  During handling of the above exception, another exception occurred:
+
+  Traceback (most recent call last):
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2906, in _run_ninja_build
+      subprocess.run(
+    File "/opt/conda/lib/python3.11/subprocess.py", line 571, in run
+      raise CalledProcessError(retcode, process.args,
+  subprocess.CalledProcessError: Command '['ninja', '-v', '-j', '2']' returned non-zero exit status 4.
+
+  The above exception was the direct cause of the following exception:
+
+  Traceback (most recent call last):
+    File "/opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 353, in <module>
+      main()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 335, in main
+      json_out['return_val'] = hook(**hook_input['kwargs'])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 251, in build_wheel
+      return _build_backend().build_wheel(wheel_directory, config_settings,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 441, in build_wheel
+      return _build(['bdist_wheel', '--dist-info-dir', str(metadata_directory)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 429, in _build
+      return self._build_with_temp_dir(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 410, in _build_with_temp_dir
+      self.run_setup()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 520, in run_setup
+      super().run_setup(setup_script=setup_script)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 317, in run_setup
+      exec(code, locals())  # noqa: S102 # exec is intentional here
+      ^^^^^^^^^^^^^^^^^^^^
+    File "<string>", line 526, in <module>
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/__init__.py", line 117, in setup
+      return distutils.core.setup(**attrs)  # type: ignore[return-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 168, in setup
+      return run_commands(dist)
+             ^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 184, in run_commands
+      dist.run_commands()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1028, in run_commands
+      self.run_command(cmd)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+      super().run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+      cmd_obj.run()
+    File "<string>", line 503, in run
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/command/bdist_wheel.py", line 454, in run
+      self.run_command("build")
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/cmd.py", line 342, in run_command
+      self.distribution.run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+      super().run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+      cmd_obj.run()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build.py", line 137, in run
+      self.run_command(cmd_name)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/cmd.py", line 342, in run_command
+      self.distribution.run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+      super().run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+      cmd_obj.run()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 108, in run
+      _build_ext.run(self)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 382, in run
+      self.build_extensions()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1294, in build_extensions
+      super().build_extensions()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 498, in build_extensions
+      self._build_extensions_serial()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 524, in _build_extensions_serial
+      self.build_extension(ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 273, in build_extension
+      _build_ext.build_extension(self, ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/Cython/Distutils/build_ext.py", line 140, in build_extension
+      super().build_extension(ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 585, in build_extension
+      objects = self.compiler.compile(
+                ^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1032, in unix_wrap_ninja_compile
+      _write_ninja_file_and_compile_objects(
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2487, in _write_ninja_file_and_compile_objects
+      _run_ninja_build(
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2923, in _run_ninja_build
+      raise RuntimeError(message) from e
+  RuntimeError: Error compiling objects for extension
+  error: subprocess-exited-with-error
+  
+  × Building wheel for flash-attn (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> See above for output.
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  full command: /opt/sglang-venv/bin/python /opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py build_wheel /tmp/tmp7zse57yp
+  cwd: /tmp/pip-wheel-buwmon0x/flash-attn_03a824bc60d441378e622569ef630f11
+  Building wheel for flash-attn (pyproject.toml): finished with status 'error'
+  ERROR: Failed building wheel for flash-attn
+Failed to build flash-attn
+ERROR: Failed to build one or more wheels
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip
+===== try flash-attn Wed Dec  9 16:21:49 UTC 2026
+Collecting flash-attn
+  Downloading flash_attn-2.8.3.post2.tar.gz (8.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.5/8.5 MB 5.8 MB/s eta 0:00:00
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/_vendor/wheel/bdist_wheel.py:4: FutureWarning: The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command, and will be removed in a future release. Please update to setuptools v70.1 or later which contains an integrated version of this command.
+    warn(
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: BSD License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+
+
+  torch.__version__  = 2.14.1+cu130
+
+
+  running dist_info
+  creating /tmp/pip-modern-metadata-_xuvx4pi/flash_attn.egg-info
+  writing /tmp/pip-modern-metadata-_xuvx4pi/flash_attn.egg-info/PKG-INFO
+  writing dependency_links to /tmp/pip-modern-metadata-_xuvx4pi/flash_attn.egg-info/dependency_links.txt
+  writing requirements to /tmp/pip-modern-metadata-_xuvx4pi/flash_attn.egg-info/requires.txt
+  writing top-level names to /tmp/pip-modern-metadata-_xuvx4pi/flash_attn.egg-info/top_level.txt
+  writing manifest file '/tmp/pip-modern-metadata-_xuvx4pi/flash_attn.egg-info/SOURCES.txt'
+  reading manifest file '/tmp/pip-modern-metadata-_xuvx4pi/flash_attn.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  warning: no files found matching '*.cu' under directory 'flash_attn'
+  warning: no files found matching '*.h' under directory 'flash_attn'
+  warning: no files found matching '*.cuh' under directory 'flash_attn'
+  warning: no files found matching '*.cpp' under directory 'flash_attn'
+  warning: no files found matching '*.hpp' under directory 'flash_attn'
+  adding license file 'LICENSE'
+  adding license file 'AUTHORS'
+  writing manifest file '/tmp/pip-modern-metadata-_xuvx4pi/flash_attn.egg-info/SOURCES.txt'
+  creating '/tmp/pip-modern-metadata-_xuvx4pi/flash_attn-2.8.3.post2.dist-info'
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: flash-attn
+  Building wheel for flash-attn (pyproject.toml): started
+  Running command Building wheel for flash-attn (pyproject.toml)
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/_vendor/wheel/bdist_wheel.py:4: FutureWarning: The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command, and will be removed in a future release. Please update to setuptools v70.1 or later which contains an integrated version of this command.
+    warn(
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: BSD License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+
+
+  torch.__version__  = 2.14.1+cu130
+
+
+  running bdist_wheel
+  Guessing wheel URL:  https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3.post2/flash_attn-2.8.3.post2+cu13torch2.14cxx11abiTRUE-cp311-cp311-linux_x86_64.whl
+  Precompiled wheel not found. Building from source...
+  running build
+  running build_py
+  creating build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/bert_padding.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_attn_interface.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_attn_triton.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_attn_triton_og.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_blocksparse_attention.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_blocksparse_attn_interface.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  creating build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/__init__.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_attn.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_flash_attention_fp8.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_mla_decode.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_split_kv.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/flash_attn_interface.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/generate_kernels.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/padding.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/setup.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_attn_kvcache.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_flash_attn.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_kvcache.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_util.py -> build/lib.linux-x86_64-cpython-311/hopper
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/ampere_helpers.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/blackwell_helpers.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/block_info.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/fast_math.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_bwd.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_bwd_postprocess.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_bwd_preprocess.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_fwd.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_fwd_sm100.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/hopper_helpers.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/interface.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/mask.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/mma_sm100_desc.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/named_barrier.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/pack_gqa.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/pipeline.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/seqlen_info.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/softmax.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/tile_scheduler.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/utils.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bench.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill_fused.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill_onekernel.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill_split.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_ref.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fp8.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fwd_decode.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fwd_prefill.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fwd_ref.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/interface_fa.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/test.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/train.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/utils.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  copying flash_attn/layers/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  copying flash_attn/layers/patch_embed.py -> build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  copying flash_attn/layers/rotary.py -> build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/losses
+  copying flash_attn/losses/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/losses
+  copying flash_attn/losses/cross_entropy.py -> build/lib.linux-x86_64-cpython-311/flash_attn/losses
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/baichuan.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/bert.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/bigcode.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/btlm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/falcon.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/gpt.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/gpt_neox.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/gptj.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/llama.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/opt.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/vit.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/block.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/embedding.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/mha.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/mlp.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/activations.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/fused_dense.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/layer_norm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/rms_norm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/benchmark.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/distributed.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/generation.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/library.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/pretrained.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/testing.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/torch.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/cross_entropy.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/k_activations.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/layer_norm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/linear.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/mlp.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/rotary.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  running build_ext
+  building 'flash_attn_2_cuda' extension
+  [1/73] c++ -MMD -MF /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o.d -pthread -B /opt/conda/compiler_compat -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /opt/conda/include -fPIC -O2 -isystem /opt/conda/include -fPIC -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn/src -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/cutlass/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/opt/cuda13/include -I/opt/sglang-venv/include -I/opt/conda/include/python3.11 -c -c /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn/flash_api.cpp -o /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o -O3 -std=c++17 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=flash_attn_2_cuda
+  FAILED: [code=1] /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o
+  c++ -MMD -MF /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o.d -pthread -B /opt/conda/compiler_compat -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /opt/conda/include -fPIC -O2 -isystem /opt/conda/include -fPIC -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn/src -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/cutlass/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/opt/cuda13/include -I/opt/sglang-venv/include -I/opt/conda/include/python3.11 -c -c /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn/flash_api.cpp -o /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o -O3 -std=c++17 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=flash_attn_2_cuda
+  In file included from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include/torch/types.h:4,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include/torch/detail/static.h:5,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include/torch/python.h:4,
+                   from /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn/flash_api.cpp:6:
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/ATen/ATen.h:5:2: error: #error C++20 or later compatible compiler is required to use ATen.
+      5 | #error C++20 or later compatible compiler is required to use ATen.
+        |  ^~~~~
+  In file included from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDAException.h:6,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDAAllocatorConfig.h:5,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDACachingAllocator.h:6,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/impl/CUDAGuardImpl.h:10,
+                   from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDAGuard.h:8,
+                   from /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn/flash_api.cpp:8:
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/cuda/CUDAMiscFunctions.h:7:10: fatal error: cuda_runtime.h: No such file or directory
+      7 | #include <cuda_runtime.h>
+        |          ^~~~~~~~~~~~~~~~
+  compilation terminated.
+  [2/73] /opt/cuda13/bin/nvcc -MD -MF /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.o.d -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn/src -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/cutlass/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/opt/cuda13/include -I/opt/sglang-venv/include -I/opt/conda/include/python3.11 -c -c /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.cu -o /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -std=c++17 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ --expt-relaxed-constexpr --expt-extended-lambda --use_fast_math -gencode arch=compute_80,code=sm_80 --threads 1 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=flash_attn_2_cuda
+  FAILED: [code=4] /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.o
+  /opt/cuda13/bin/nvcc -MD -MF /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.o.d -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn/src -I/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/cutlass/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/opt/cuda13/include -I/opt/sglang-venv/include -I/opt/conda/include/python3.11 -c -c /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.cu -o /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -std=c++17 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ -U__CUDA_NO_BFLOAT16_CONVERSIONS__ --expt-relaxed-constexpr --expt-extended-lambda --use_fast_math -gencode arch=compute_80,code=sm_80 --threads 1 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=flash_attn_2_cuda
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: namespace "std" has no member "strong_ordering"
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: an operator name must be declared as a function
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                                              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(775): error: expected a ";"
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(826): warning #12-D: parsing restarts here after previous syntax error
+    };
+    ^
+
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: intrusive_target_default_null_type is not a template
+        class NullType = detail::intrusive_target_default_null_type<TTarget>>
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: identifier "detail" is undefined
+        class NullType = detail::intrusive_target_default_null_type<TTarget>>
+                         ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(830): error: expected a "," or ">"
+        class NullType = detail::intrusive_target_default_null_type<TTarget>>
+                               ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(834): error: identifier "intrusive_ptr_target" is undefined
+          std::is_base_of_v<intrusive_ptr_target, TTarget>,
+                            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(878): error: intrusive_ptr is not a template
+      explicit weak_intrusive_ptr(const intrusive_ptr<TTarget, NullType>& ptr)
+                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(944): error: intrusive_ptr is not a template
+          const intrusive_ptr<TTarget, NullType>& rhs) & noexcept {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1013): error: intrusive_ptr is not a template
+      intrusive_ptr<TTarget, NullType> lock() const noexcept {
+      ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: namespace "std" has no member "strong_ordering"
+      friend std::strong_ordering operator<=>(
+                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: an operator name must be declared as a function
+      friend std::strong_ordering operator<=>(
+                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: invalid friend declaration
+      friend std::strong_ordering operator<=>(
+                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1104): error: expected a ";"
+      friend std::strong_ordering operator<=>(
+                                            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(857): error: name followed by "::" must be a class or namespace name
+              detail::atomic_weakcount_increment(target_->combined_refcount_);
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(866): error: name followed by "::" must be a class or namespace name
+            detail::atomic_weakcount_decrement(target_->combined_refcount_) == 0) {
+            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: name followed by "::" must be a class or namespace name
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: type name is not allowed
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: type name is not allowed
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(892): error: too many initializer values
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: name followed by "::" must be a class or namespace name
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: type name is not allowed
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: type name is not allowed
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(908): error: too many initializer values
+                detail::assign_ptr_<TTarget, NullType, FromNullType>(rhs.target_)) {
+                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: identifier "intrusive_ptr" is undefined
+          return intrusive_ptr<TTarget, NullType>();
+                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: type name is not allowed
+          return intrusive_ptr<TTarget, NullType>();
+                               ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: type name is not allowed
+          return intrusive_ptr<TTarget, NullType>();
+                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1015): error: expected an expression
+          return intrusive_ptr<TTarget, NullType>();
+                                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1021): error: name followed by "::" must be a class or namespace name
+            if (detail::refcount(combined_refcount) == 0) {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: identifier "intrusive_ptr" is undefined
+              return intrusive_ptr<TTarget, NullType>();
+                     ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: type name is not allowed
+              return intrusive_ptr<TTarget, NullType>();
+                                   ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: type name is not allowed
+              return intrusive_ptr<TTarget, NullType>();
+                                            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1024): error: expected an expression
+              return intrusive_ptr<TTarget, NullType>();
+                                                      ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1026): error: name followed by "::" must be a class or namespace name
+            if constexpr (detail::TargetTraits<TTarget>::can_have_pyobject) {
+                          ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1026): error: the global scope has no "can_have_pyobject"
+            if constexpr (detail::TargetTraits<TTarget>::can_have_pyobject) {
+                                                         ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1027): error: name followed by "::" must be a class or namespace name
+              if (detail::has_pyobject(combined_refcount) &&
+                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1028): error: name followed by "::" must be a class or namespace name
+                  detail::refcount(combined_refcount) == 1 && !increfed) {
+                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: identifier "intrusive_ptr" is undefined
+                  return intrusive_ptr<TTarget, NullType>();
+                         ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: type name is not allowed
+                  return intrusive_ptr<TTarget, NullType>();
+                                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: type name is not allowed
+                  return intrusive_ptr<TTarget, NullType>();
+                                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1034): error: expected an expression
+                  return intrusive_ptr<TTarget, NullType>();
+                                                          ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1041): error: name followed by "::" must be a class or namespace name
+              combined_refcount + detail::kReferenceCountOne,
+                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1045): error: name followed by "::" must be a class or namespace name
+          if constexpr (detail::TargetTraits<TTarget>::can_have_pyobject) {
+                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1045): error: the global scope has no "can_have_pyobject"
+          if constexpr (detail::TargetTraits<TTarget>::can_have_pyobject) {
+                                                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1046): error: name followed by "::" must be a class or namespace name
+            if (increfed && detail::refcount(combined_refcount) != 1) {
+                            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: identifier "intrusive_ptr" is undefined
+          return intrusive_ptr<TTarget, NullType>(
+                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: type name is not allowed
+          return intrusive_ptr<TTarget, NullType>(
+                               ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1051): error: type name is not allowed
+          return intrusive_ptr<TTarget, NullType>(
+                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1052): error: name followed by "::" must be a class or namespace name
+              target_, raw::DontIncreaseRefcount{});
+                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1052): error: expected a ")"
+              target_, raw::DontIncreaseRefcount{});
+                                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: namespace "std" has no member "strong_ordering"
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: an operator name must be declared as a function
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                                              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1124): error: expected a ";"
+    [[nodiscard]] inline std::strong_ordering operator<=>(
+                                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1140): warning #12-D: parsing restarts here after previous syntax error
+    using weak_intrusive_ptr_target = intrusive_ptr_target;
+                                                          ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: incomplete type "void" is not allowed
+    inline void incref(intrusive_ptr_target* self) {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: identifier "intrusive_ptr_target" is undefined
+    inline void incref(intrusive_ptr_target* self) {
+                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: identifier "self" is undefined
+    inline void incref(intrusive_ptr_target* self) {
+                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1160): error: expected a ";"
+    inline void incref(intrusive_ptr_target* self) {
+                                                   ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1200): warning #12-D: parsing restarts here after previous syntax error
+    }
+    ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: incomplete type "void" is not allowed
+    inline void incref(weak_intrusive_ptr_target* self) {
+                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: identifier "weak_intrusive_ptr_target" is undefined
+    inline void incref(weak_intrusive_ptr_target* self) {
+                       ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: identifier "self" is undefined
+    inline void incref(weak_intrusive_ptr_target* self) {
+                                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1204): error: expected a ";"
+    inline void incref(weak_intrusive_ptr_target* self) {
+                                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1231): warning #12-D: parsing restarts here after previous syntax error
+    }
+    ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/util/intrusive_ptr.h(1235): error: expected a declaration
+    }
+    ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(62): warning #12-D: parsing restarts here after previous syntax error
+    };
+     ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(64): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kCPU = DeviceType::CPU;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(64): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kCPU = DeviceType::CPU;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(65): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kCUDA = DeviceType::CUDA;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(65): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kCUDA = DeviceType::CUDA;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(66): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kHIP = DeviceType::HIP;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(66): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kHIP = DeviceType::HIP;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(67): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kFPGA = DeviceType::FPGA;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(67): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kFPGA = DeviceType::FPGA;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(68): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kMAIA = DeviceType::MAIA;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(68): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kMAIA = DeviceType::MAIA;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(69): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kXLA = DeviceType::XLA;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(69): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kXLA = DeviceType::XLA;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(70): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kMPS = DeviceType::MPS;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(70): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kMPS = DeviceType::MPS;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(71): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kMeta = DeviceType::Meta;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(71): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kMeta = DeviceType::Meta;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(72): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kVulkan = DeviceType::Vulkan;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(72): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kVulkan = DeviceType::Vulkan;
+                                   ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(73): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kMetal = DeviceType::Metal;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(73): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kMetal = DeviceType::Metal;
+                                  ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(74): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kXPU = DeviceType::XPU;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(74): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kXPU = DeviceType::XPU;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(75): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kHPU = DeviceType::HPU;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(75): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kHPU = DeviceType::HPU;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(76): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kVE = DeviceType::VE;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(76): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kVE = DeviceType::VE;
+                               ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(77): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kLazy = DeviceType::Lazy;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(77): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kLazy = DeviceType::Lazy;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(78): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kIPU = DeviceType::IPU;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(78): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kIPU = DeviceType::IPU;
+                                ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(79): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kMTIA = DeviceType::MTIA;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(79): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kMTIA = DeviceType::MTIA;
+                                 ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(80): error: identifier "DeviceType" is undefined
+    constexpr DeviceType kPrivateUse1 = DeviceType::PrivateUse1;
+              ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(80): error: name followed by "::" must be a class or namespace name
+    constexpr DeviceType kPrivateUse1 = DeviceType::PrivateUse1;
+                                        ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(84): error: name followed by "::" must be a class or namespace name
+        static_cast<int>(DeviceType::COMPILE_TIME_MAX_DEVICE_TYPES);
+                         ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/headeronly/core/DeviceType.h(97): error: expected a declaration
+    }
+    ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/core/Device.h(47): warning #12-D: parsing restarts here after previous syntax error
+                     Device(const std::string& device_string);
+                                                             ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/core/Device.h(51): error: identifier "Device" is undefined
+      bool operator==(const Device& other) const noexcept {
+                            ^
+
+  /opt/sglang-venv/lib/python3.11/site-packages/torch/include/c10/core/Device.h(51): error: a type qualifier is not allowed on a nonmember function
+      bool operator==(const Device& other) const noexcept {
+                                           ^
+
+  Error limit reached.
+  100 errors detected in the compilation of "/tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.cu".
+  Compilation terminated.
+  ninja: build stopped: subcommand failed.
+  Traceback (most recent call last):
+    File "<string>", line 491, in run
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 241, in urlretrieve
+      with contextlib.closing(urlopen(url, data)) as fp:
+                              ^^^^^^^^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 216, in urlopen
+      return opener.open(url, data, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 525, in open
+      response = meth(req, response)
+                 ^^^^^^^^^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 634, in http_response
+      response = self.parent.error(
+                 ^^^^^^^^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 563, in error
+      return self._call_chain(*args)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 496, in _call_chain
+      result = func(*args)
+               ^^^^^^^^^^^
+    File "/opt/conda/lib/python3.11/urllib/request.py", line 643, in http_error_default
+      raise HTTPError(req.full_url, code, msg, hdrs, fp)
+  urllib.error.HTTPError: HTTP Error 404: Not Found
+
+  During handling of the above exception, another exception occurred:
+
+  Traceback (most recent call last):
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2906, in _run_ninja_build
+      subprocess.run(
+    File "/opt/conda/lib/python3.11/subprocess.py", line 571, in run
+      raise CalledProcessError(retcode, process.args,
+  subprocess.CalledProcessError: Command '['ninja', '-v', '-j', '2']' returned non-zero exit status 4.
+
+  The above exception was the direct cause of the following exception:
+
+  Traceback (most recent call last):
+    File "/opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 353, in <module>
+      main()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 335, in main
+      json_out['return_val'] = hook(**hook_input['kwargs'])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 251, in build_wheel
+      return _build_backend().build_wheel(wheel_directory, config_settings,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 441, in build_wheel
+      return _build(['bdist_wheel', '--dist-info-dir', str(metadata_directory)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 429, in _build
+      return self._build_with_temp_dir(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 410, in _build_with_temp_dir
+      self.run_setup()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 520, in run_setup
+      super().run_setup(setup_script=setup_script)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 317, in run_setup
+      exec(code, locals())  # noqa: S102 # exec is intentional here
+      ^^^^^^^^^^^^^^^^^^^^
+    File "<string>", line 531, in <module>
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/__init__.py", line 117, in setup
+      return distutils.core.setup(**attrs)  # type: ignore[return-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 168, in setup
+      return run_commands(dist)
+             ^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 184, in run_commands
+      dist.run_commands()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1028, in run_commands
+      self.run_command(cmd)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+      super().run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+      cmd_obj.run()
+    File "<string>", line 508, in run
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/command/bdist_wheel.py", line 454, in run
+      self.run_command("build")
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/cmd.py", line 342, in run_command
+      self.distribution.run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+      super().run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+      cmd_obj.run()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build.py", line 137, in run
+      self.run_command(cmd_name)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/cmd.py", line 342, in run_command
+      self.distribution.run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+      super().run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+      cmd_obj.run()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 108, in run
+      _build_ext.run(self)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 382, in run
+      self.build_extensions()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1294, in build_extensions
+      super().build_extensions()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 498, in build_extensions
+      self._build_extensions_serial()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 524, in _build_extensions_serial
+      self.build_extension(ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 273, in build_extension
+      _build_ext.build_extension(self, ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/Cython/Distutils/build_ext.py", line 140, in build_extension
+      super().build_extension(ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 585, in build_extension
+      objects = self.compiler.compile(
+                ^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1032, in unix_wrap_ninja_compile
+      _write_ninja_file_and_compile_objects(
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2487, in _write_ninja_file_and_compile_objects
+      _run_ninja_build(
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2923, in _run_ninja_build
+      raise RuntimeError(message) from e
+  RuntimeError: Error compiling objects for extension
+  error: subprocess-exited-with-error
+  
+  × Building wheel for flash-attn (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> See above for output.
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  full command: /opt/sglang-venv/bin/python /opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py build_wheel /tmp/tmp_z03y1bx
+  cwd: /tmp/pip-wheel-ly_vzxme/flash-attn_0e07c5df5b6e458384b0db10a1a8dd0b
+  Building wheel for flash-attn (pyproject.toml): finished with status 'error'
+  ERROR: Failed building wheel for flash-attn
+Failed to build flash-attn
+ERROR: Failed to build one or more wheels
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip
+FA2_BUILD_DONE ok=0 wheel= minutes=2
+===== try flash-attn 2.8.3 Wed Dec  9 19:13:45 UTC 2026
+Collecting flash-attn==2.8.3
+  Using cached flash_attn-2.8.3.tar.gz (8.4 MB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Saved ./flash_attn-2.8.3.tar.gz
+Successfully downloaded flash-attn
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip
+201:    "-std=c++17",
+220:    compiler_c17_flag=["-O3", "-std=c++17"]
+377:        cc_flag += ["-O3","-std=c++17",
+409:            "cxx": ["-O3", "-std=c++17"] + generator_flag,
+Processing /data/zb1/build/fa_2.8.3/flash_attn-2.8.3
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/_vendor/wheel/bdist_wheel.py:4: FutureWarning: The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command, and will be removed in a future release. Please update to setuptools v70.1 or later which contains an integrated version of this command.
+    warn(
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: BSD License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+
+
+  torch.__version__  = 2.14.1+cu130
+
+
+  running dist_info
+  creating /tmp/pip-modern-metadata-o62vhazc/flash_attn.egg-info
+  writing /tmp/pip-modern-metadata-o62vhazc/flash_attn.egg-info/PKG-INFO
+  writing dependency_links to /tmp/pip-modern-metadata-o62vhazc/flash_attn.egg-info/dependency_links.txt
+  writing requirements to /tmp/pip-modern-metadata-o62vhazc/flash_attn.egg-info/requires.txt
+  writing top-level names to /tmp/pip-modern-metadata-o62vhazc/flash_attn.egg-info/top_level.txt
+  writing manifest file '/tmp/pip-modern-metadata-o62vhazc/flash_attn.egg-info/SOURCES.txt'
+  reading manifest file '/tmp/pip-modern-metadata-o62vhazc/flash_attn.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  warning: no files found matching '*.cu' under directory 'flash_attn'
+  warning: no files found matching '*.h' under directory 'flash_attn'
+  warning: no files found matching '*.cuh' under directory 'flash_attn'
+  warning: no files found matching '*.cpp' under directory 'flash_attn'
+  warning: no files found matching '*.hpp' under directory 'flash_attn'
+  adding license file 'LICENSE'
+  adding license file 'AUTHORS'
+  writing manifest file '/tmp/pip-modern-metadata-o62vhazc/flash_attn.egg-info/SOURCES.txt'
+  creating '/tmp/pip-modern-metadata-o62vhazc/flash_attn-2.8.3.dist-info'
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: flash_attn
+  Building wheel for flash_attn (pyproject.toml): started
+  Running command Building wheel for flash_attn (pyproject.toml)
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/_vendor/wheel/bdist_wheel.py:4: FutureWarning: The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command, and will be removed in a future release. Please update to setuptools v70.1 or later which contains an integrated version of this command.
+    warn(
+  /opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: BSD License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+
+
+  torch.__version__  = 2.14.1+cu130
+
+
+  running bdist_wheel
+  running build
+  running build_py
+  creating build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/bert_padding.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_attn_interface.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_attn_triton.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_attn_triton_og.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_blocksparse_attention.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  copying flash_attn/flash_blocksparse_attn_interface.py -> build/lib.linux-x86_64-cpython-311/flash_attn
+  creating build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/__init__.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_attn.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_flash_attention_fp8.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_mla_decode.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/benchmark_split_kv.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/flash_attn_interface.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/generate_kernels.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/padding.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/setup.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_attn_kvcache.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_flash_attn.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_kvcache.py -> build/lib.linux-x86_64-cpython-311/hopper
+  copying hopper/test_util.py -> build/lib.linux-x86_64-cpython-311/hopper
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/ampere_helpers.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/blackwell_helpers.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/block_info.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/fast_math.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_bwd.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_bwd_postprocess.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_bwd_preprocess.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_fwd.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/flash_fwd_sm100.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/hopper_helpers.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/interface.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/mask.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/mma_sm100_desc.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/named_barrier.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/pack_gqa.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/pipeline.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/seqlen_info.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/softmax.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/tile_scheduler.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  copying flash_attn/cute/utils.py -> build/lib.linux-x86_64-cpython-311/flash_attn/cute
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bench.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill_fused.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill_onekernel.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_prefill_split.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/bwd_ref.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fp8.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fwd_decode.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fwd_prefill.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/fwd_ref.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/interface_fa.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/test.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/train.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  copying flash_attn/flash_attn_triton_amd/utils.py -> build/lib.linux-x86_64-cpython-311/flash_attn/flash_attn_triton_amd
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  copying flash_attn/layers/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  copying flash_attn/layers/patch_embed.py -> build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  copying flash_attn/layers/rotary.py -> build/lib.linux-x86_64-cpython-311/flash_attn/layers
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/losses
+  copying flash_attn/losses/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/losses
+  copying flash_attn/losses/cross_entropy.py -> build/lib.linux-x86_64-cpython-311/flash_attn/losses
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/baichuan.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/bert.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/bigcode.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/btlm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/falcon.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/gpt.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/gpt_neox.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/gptj.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/llama.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/opt.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  copying flash_attn/models/vit.py -> build/lib.linux-x86_64-cpython-311/flash_attn/models
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/block.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/embedding.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/mha.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  copying flash_attn/modules/mlp.py -> build/lib.linux-x86_64-cpython-311/flash_attn/modules
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/activations.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/fused_dense.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/layer_norm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  copying flash_attn/ops/rms_norm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/benchmark.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/distributed.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/generation.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/library.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/pretrained.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/testing.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  copying flash_attn/utils/torch.py -> build/lib.linux-x86_64-cpython-311/flash_attn/utils
+  creating build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/__init__.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/cross_entropy.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/k_activations.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/layer_norm.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/linear.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/mlp.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  copying flash_attn/ops/triton/rotary.py -> build/lib.linux-x86_64-cpython-311/flash_attn/ops/triton
+  running build_ext
+  building 'flash_attn_2_cuda' extension
+  [1/73] c++ -MMD -MF /data/zb1/build/fa_2.8.3/flash_attn-2.8.3/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o.d -pthread -B /opt/conda/compiler_compat -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /opt/conda/include -fPIC -O2 -isystem /opt/conda/include -fPIC -I/data/zb1/build/fa_2.8.3/flash_attn-2.8.3/csrc/flash_attn -I/data/zb1/build/fa_2.8.3/flash_attn-2.8.3/csrc/flash_attn/src -I/data/zb1/build/fa_2.8.3/flash_attn-2.8.3/csrc/cutlass/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/opt/cuda13/include -I/opt/sglang-venv/include -I/opt/conda/include/python3.11 -c -c /data/zb1/build/fa_2.8.3/flash_attn-2.8.3/csrc/flash_attn/flash_api.cpp -o /data/zb1/build/fa_2.8.3/flash_attn-2.8.3/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o -O3 -std=c++20 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=flash_attn_2_cuda
+  FAILED: [code=1] /data/zb1/build/fa_2.8.3/flash_attn-2.8.3/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o
+  c++ -MMD -MF /data/zb1/build/fa_2.8.3/flash_attn-2.8.3/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o.d -pthread -B /opt/conda/compiler_compat -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /opt/conda/include -fPIC -O2 -isystem /opt/conda/include -fPIC -I/data/zb1/build/fa_2.8.3/flash_attn-2.8.3/csrc/flash_attn -I/data/zb1/build/fa_2.8.3/flash_attn-2.8.3/csrc/flash_attn/src -I/data/zb1/build/fa_2.8.3/flash_attn-2.8.3/csrc/cutlass/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include -I/opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/opt/cuda13/include -I/opt/sglang-venv/include -I/opt/conda/include/python3.11 -c -c /data/zb1/build/fa_2.8.3/flash_attn-2.8.3/csrc/flash_attn/flash_api.cpp -o /data/zb1/build/fa_2.8.3/flash_attn-2.8.3/build/temp.linux-x86_64-cpython-311/csrc/flash_attn/flash_api.o -O3 -std=c++20 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=flash_attn_2_cuda
+  c++: fatal error: Terminated signal terminated program cc1plus
+  compilation terminated.
+  ninja: build stopped: interrupted by user.
+  Traceback (most recent call last):
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2906, in _run_ninja_build
+      subprocess.run(
+    File "/opt/conda/lib/python3.11/subprocess.py", line 571, in run
+      raise CalledProcessError(retcode, process.args,
+  subprocess.CalledProcessError: Command '['ninja', '-v', '-j', '3']' returned non-zero exit status 130.
+
+  The above exception was the direct cause of the following exception:
+
+  Traceback (most recent call last):
+    File "/opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 353, in <module>
+      main()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 335, in main
+      json_out['return_val'] = hook(**hook_input['kwargs'])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 251, in build_wheel
+      return _build_backend().build_wheel(wheel_directory, config_settings,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 441, in build_wheel
+      return _build(['bdist_wheel', '--dist-info-dir', str(metadata_directory)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 429, in _build
+      return self._build_with_temp_dir(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 410, in _build_with_temp_dir
+      self.run_setup()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 520, in run_setup
+      super().run_setup(setup_script=setup_script)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/build_meta.py", line 317, in run_setup
+      exec(code, locals())  # noqa: S102 # exec is intentional here
+      ^^^^^^^^^^^^^^^^^^^^
+    File "<string>", line 526, in <module>
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/__init__.py", line 117, in setup
+      return distutils.core.setup(**attrs)  # type: ignore[return-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 168, in setup
+      return run_commands(dist)
+             ^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 184, in run_commands
+      dist.run_commands()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1028, in run_commands
+      self.run_command(cmd)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+      super().run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+      cmd_obj.run()
+    File "<string>", line 481, in run
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/command/bdist_wheel.py", line 454, in run
+      self.run_command("build")
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/cmd.py", line 342, in run_command
+      self.distribution.run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+      super().run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+      cmd_obj.run()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build.py", line 137, in run
+      self.run_command(cmd_name)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/cmd.py", line 342, in run_command
+      self.distribution.run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+      super().run_command(command)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+      cmd_obj.run()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 108, in run
+      _build_ext.run(self)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 382, in run
+      self.build_extensions()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1294, in build_extensions
+      super().build_extensions()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 498, in build_extensions
+      self._build_extensions_serial()
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 524, in _build_extensions_serial
+      self.build_extension(ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 273, in build_extension
+      _build_ext.build_extension(self, ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/Cython/Distutils/build_ext.py", line 140, in build_extension
+      super().build_extension(ext)
+    File "/opt/sglang-venv/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 585, in build_extension
+      objects = self.compiler.compile(
+                ^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1032, in unix_wrap_ninja_compile
+      _write_ninja_file_and_compile_objects(
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2487, in _write_ninja_file_and_compile_objects
+      _run_ninja_build(
+    File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2923, in _run_ninja_build
+      raise RuntimeError(message) from e
+  RuntimeError: Error compiling objects for extension
+  error: subprocess-exited-with-error
+  
+  × Building wheel for flash_attn (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> See above for output.
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  full command: /opt/sglang-venv/bin/python /opt/sglang-venv/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py build_wheel /tmp/tmpyb357_4j
+  cwd: /data/zb1/build/fa_2.8.3/flash_attn-2.8.3
+  Building wheel for flash_attn (pyproject.toml): finished with status 'error'
+  ERROR: Failed building wheel for flash_attn
+Failed to build flash_attn
+ERROR: Failed to build one or more wheels
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip
+===== try flash-attn latest Wed Dec  9 19:46:23 UTC 2026
+Collecting flash-attn
+  Using cached flash_attn-2.8.3.post2.tar.gz (8.5 MB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Saved ./flash_attn-2.8.3.post2.tar.gz
+Successfully downloaded flash-attn
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip

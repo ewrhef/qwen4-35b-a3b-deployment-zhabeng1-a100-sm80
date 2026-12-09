@@ -1,0 +1,59 @@
+{
+ "tag": "pgraph",
+ "level": "quick",
+ "launch_ok": true,
+ "launch": {
+  "tag": "pgraph",
+  "ok": 1,
+  "health": "200",
+  "ready_s": 147,
+  "loop2": 1,
+  "kv_tokens": 800000,
+  "avail_gpu_gb": 1.01,
+  "capped_lines": 0,
+  "anon_gib": 5.61,
+  "log": "/data/zb1/logs/sglang_pgraph.log"
+ },
+ "active": true,
+ "active_detail": {
+  "active": true,
+  "require": {
+   "installed: K=2": true,
+   "tier=3 quantized": true
+  },
+  "forbid_hits": {},
+  "extra": {
+   "fa2_is_shim": true,
+   "default_moe_cfg_warn": 0,
+   "slow_tokenizer_warn": true,
+   "dp4a_prealloc_failed": false,
+   "zb1_active_markers": [],
+   "tracebacks": 0
+  }
+ },
+ "headline": {
+  "c1_short_tps": 174.31564429541663,
+  "c1_30k_tps": null,
+  "c4_tps": null,
+  "c16_tps": 783.2102990766615,
+  "c32_tps": null,
+  "prefill_8k_tps": null,
+  "prefill_32k_tps": null,
+  "prefill_128k_tps": null,
+  "prefill_512k_s": null,
+  "prefill_976k_s": null,
+  "mt_ttft_t2_s": null,
+  "mt_ttft_t3_s": null,
+  "accept_len_c1": 3.017,
+  "accept_len_c16": 2.661,
+  "error_count": 2
+ },
+ "kl": null,
+ "selfcons": null,
+ "bench_ok": true,
+ "vs_base": {
+  "c1_short_tps": 0.54,
+  "c16_tps": -2.38
+ },
+ "verdict": "LOSS"
+}

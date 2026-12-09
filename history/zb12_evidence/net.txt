@@ -1,0 +1,14 @@
+https://hf-mirror.com 200 1.189523s
+https://huggingface.co 000 0.396779s
+https://www.modelscope.cn 302 0.421537s
+https://pypi.org/simple/ 200 4.137153s
+https://mirrors.aliyun.com/pypi/simple/ 200 2.440514s
+https://github.com 200 7.999561s
+https://golang.google.cn 200 1.077363s
+https://www.baidu.com/img/flexible/logo/pc/result.png 200 0.125252s
+WARNING: pip index is currently an experimental command. It may be removed/changed in a future release without prior warning.
+specforge (0.2.0)
+Available versions: 0.2.0, 0.1.0
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip

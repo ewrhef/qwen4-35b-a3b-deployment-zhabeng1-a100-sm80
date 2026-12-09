@@ -1,0 +1,84 @@
+{
+ "tag": "final_cand_1",
+ "level": "full",
+ "launch_ok": true,
+ "launch": {
+  "tag": "final",
+  "ok": 1,
+  "health": "200",
+  "ready_s": 116,
+  "loop2": 1,
+  "kv_tokens": 800000,
+  "avail_gpu_gb": 3.51,
+  "capped_lines": 0,
+  "anon_gib": 4.92,
+  "log": "/data/zb1/logs/sglang_final.log"
+ },
+ "active": true,
+ "active_detail": {
+  "active": true,
+  "require": {
+   "installed: K=2": true,
+   "tier=3 quantized": true
+  },
+  "forbid_hits": {},
+  "extra": {
+   "fa2_is_shim": true,
+   "default_moe_cfg_warn": 0,
+   "slow_tokenizer_warn": true,
+   "dp4a_prealloc_failed": false,
+   "zb1_active_markers": [],
+   "tracebacks": 0
+  }
+ },
+ "headline": {
+  "c1_short_tps": 178.58573061842887,
+  "c1_30k_tps": 157.30889938460285,
+  "c4_tps": 410.75926176362054,
+  "c16_tps": 816.6931507010149,
+  "c32_tps": 761.9819594270433,
+  "prefill_8k_tps": 7149.979071715562,
+  "prefill_32k_tps": 9142.710442654206,
+  "prefill_128k_tps": 8874.894970510359,
+  "prefill_512k_s": 74.01694809785113,
+  "prefill_976k_s": null,
+  "mt_ttft_t2_s": 2.0693633661139756,
+  "mt_ttft_t3_s": 0.2354681110009551,
+  "accept_len_c1": 3.142,
+  "accept_len_c16": 2.797,
+  "error_count": 0
+ },
+ "kl": {
+  "nll_ref": 1.2290503978729248,
+  "nll_x": 1.231723666191101,
+  "dnll": 0.0026732683181762695,
+  "top1_agree": 0.9547491039426523,
+  "kl_mean": 0.01737910322844982,
+  "kl_p99": 0.1749047040939331,
+  "abs_dlogprob_mean": 0.08400116115808487
+ },
+ "selfcons": {
+  "sc_mean_abs_dlp": 0.031611530297117364,
+  "sc_p99_abs_dlp": 0.22385451346635826,
+  "sc_argmax_agree": 0.9731675392670157,
+  "sc_tokens": 1528
+ },
+ "bench_ok": true,
+ "vs_base": {
+  "c1_short_tps": 8.65,
+  "c1_30k_tps": 2.97,
+  "c4_tps": 4.07,
+  "c16_tps": 4.42,
+  "c32_tps": -0.5,
+  "prefill_8k_tps": -3.43,
+  "prefill_32k_tps": 0.15,
+  "prefill_128k_tps": -0.03,
+  "mt_ttft_t2_s": 0.58,
+  "mt_ttft_t3_s": 1.5,
+  "prefill_512k_s": 0.11,
+  "dnll_vs_base": 0.0,
+  "top1_vs_base_pp": 0.0,
+  "sc_agree_vs_base_pp": 0.0
+ },
+ "verdict": "MIXED"
+}

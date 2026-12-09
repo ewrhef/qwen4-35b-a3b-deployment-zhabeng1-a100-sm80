@@ -1,0 +1,22 @@
+===== eval tier2 level=quick 2026-12-09 17:11:02
+launched tier2 log=/data/zb1/logs/sglang_tier2.log
+{"tag":"tier2","ok":1,"health":"200","ready_s":117,"loop2":1,"kv_tokens":800000,"avail_gpu_gb":3.21,"capped_lines":0,"anon_gib":4.91,"log":"/data/zb1/logs/sglang_tier2.log"}
+[audit] ACTIVE {"active": true, "require": {"installed: K=2": true, "tier=2 quantized": true}, "forbid_hits": {}, "extra": {"fa2_is_shim": true, "default_moe_cfg_warn": 0, "slow_tokenizer_warn": true, "dp4a_prealloc_failed": false, "zb1_active_markers": [], "tracebacks": 0}}
+dump 24/24
+saved /data/zb1/results/ITER_01/runs/tier2/kl.npz
+{
+ "nll_ref": 1.2290503978729248,
+ "nll_x": 1.2293040752410889,
+ "dnll": 0.0002536773681640625,
+ "top1_agree": 0.9574780058651027,
+ "kl_mean": 0.01344810426235199,
+ "kl_p99": 0.14255787432193756,
+ "abs_dlogprob_mean": 0.07283660769462585
+}
+{
+ "sc_mean_abs_dlp": 0.03207387499196892,
+ "sc_p99_abs_dlp": 0.2568648540973664,
+ "sc_argmax_agree": 0.9692408376963351,
+ "sc_tokens": 1528
+}
+[summary] tier2 verdict=MIXED vs_base={"c1_short_tps": -2.45, "c16_tps": -1.03, "prefill_8k_tps": -0.21, "mt_ttft_t2_s": -1.49, "mt_ttft_t3_s": 5.38, "dnll_vs_base": -0.00242, "top1_vs_base_pp": 0.27, "sc_agree_vs_base_pp": -0.39}

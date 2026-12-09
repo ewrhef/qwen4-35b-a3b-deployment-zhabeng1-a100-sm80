@@ -1,0 +1,22 @@
+===== eval hc2 level=quick 2026-12-09 19:24:04
+launched hc2 log=/data/zb1/logs/sglang_hc2.log
+{"tag":"hc2","ok":1,"health":"200","ready_s":117,"loop2":1,"kv_tokens":800000,"avail_gpu_gb":3.51,"capped_lines":0,"anon_gib":4.92,"log":"/data/zb1/logs/sglang_hc2.log"}
+[audit] ACTIVE {"active": true, "require": {"installed: K=2": true, "tier=3 quantized": true, "\\[ZB1-ACTIVE\\] hc2": true}, "forbid_hits": {"\\[ZB1-HC2\\] wrap failed": null}, "extra": {"fa2_is_shim": true, "default_moe_cfg_warn": 2, "slow_tokenizer_warn": true, "dp4a_prealloc_failed": false, "zb1_active_markers": ["hc2"], "tracebacks": 0}}
+dump 24/24
+saved /data/zb1/results/ITER_01/runs/hc2/kl.npz
+{
+ "nll_ref": 1.2290503978729248,
+ "nll_x": 1.231723666191101,
+ "dnll": 0.0026732683181762695,
+ "top1_agree": 0.9547491039426523,
+ "kl_mean": 0.01737910322844982,
+ "kl_p99": 0.1749047040939331,
+ "abs_dlogprob_mean": 0.08400116115808487
+}
+{
+ "sc_mean_abs_dlp": 0.033679398224213127,
+ "sc_p99_abs_dlp": 0.25908239185810095,
+ "sc_argmax_agree": 0.9692408376963351,
+ "sc_tokens": 1528
+}
+[summary] hc2 verdict=LOSS vs_base={"c1_short_tps": -2.94, "c16_tps": -8.14, "prefill_8k_tps": -0.26, "mt_ttft_t2_s": 0.36, "mt_ttft_t3_s": -0.1, "dnll_vs_base": 0.0, "top1_vs_base_pp": 0.0, "sc_agree_vs_base_pp": -0.39}

@@ -1,0 +1,46 @@
+{
+ "task": "T11",
+ "title": "HC v2 CUDA kernel（补丁）",
+ "started": "2026-12-09T19:23:52+0000",
+ "ended": "2026-12-09T19:27:35+0000",
+ "metrics": {},
+ "note": "",
+ "attempts": 1,
+ "error_excerpt": "===== apply hc2 2026-12-09 16:56:46\n[1/2] /opt/cuda13/bin/nvcc -MD -MF zb1_ops.cuda.o.d -DTORCH_EXTENSION_NAME=zb1_ops -DTORCH_API_INCLUDE_EXTENSION_H -isystem /opt/sglang-venv/lib/python3.11/site-packages/torch/include -isystem /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /opt/cuda13/include -isystem /opt/conda/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -gencode=arch=compute_80,code=sm_80 -lineinfo --ptxas-options=-v -std=c++20 -c /data/zb1/ITER_01/patches/zb1_ops.cu -o zb1_ops.cuda.o \nFAILED: [code=1] zb1_ops.cuda.o \n/opt/cuda13/bin/nvcc -MD -MF zb1_ops.cuda.o.d -DTORCH_EXTENSION_NAME=zb1_ops -DTORCH_API_INCLUDE_EXTENSION_H -isystem /opt/sglang-venv/lib/python3.11/site-packages/torch/include -isystem /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /opt/cuda13/include -isystem /opt/conda/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -gencode=arch=compute_80,code=sm_80 -lineinfo --ptxas-options=-v -std=c++20 -c /data/zb1/ITER_01/patches/zb1_ops.cu -o zb1_ops.cuda.o \nIn file included from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/ATen/cuda/CUDAContext.h:4,\n                 from /data/zb1/ITER_01/patches/zb1_ops.cu:7:\n/opt/sglang-venv/lib/python3.11/site-packages/torch/include/ATen/cuda/CUDAContextLight.h:10:10: fatal error: cusparse.h: No such file or directory\n   10 | #include <cusparse.h>\n      |          ^~~~~~~~~~~~\ncompilation terminated.\nninja: build stopped: subcommand failed.\nTraceback (most recent call last):\n  File \"/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py\", line 2906, in _run_ninja_build\n    subprocess.run(\n  File \"/opt/conda/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['ninja', '-v', '-j', '2']' returned non-zero exit status 1.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/data/zb1/ITER_01/patches/build_ext.py\", line 14, in <module>\n    load(name=\"zb1_ops\", sources=src, build_directory=\"/data/zb1/ext/build\", is_python_module=False, verbose=True,\n  File \"/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py\", line 1937, in load\n    return _jit_compile(\n           ^^^^^^^^^^^^^\n  File \"/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py\", line 2398, in _jit_compile\n    _write_ninja_file_and_build_library(\n  File \"/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py\", line 2555, in _write_ninja_file_and_build_library\n    _run_ninja_build(\n  File \"/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py\", line 2923, in _run_ninja_build\n    raise RuntimeError(message) from e\nRuntimeError: Error building extension 'zb1_ops'\n[FAIL] zb1_ops 编译失败\n",
+ "evidence": [],
+ "status": "DONE",
+ "runs": {
+  "hc2": {
+   "verdict": "LOSS",
+   "launch_ok": true,
+   "active": true,
+   "headline": {
+    "c1_short_tps": 159.53698605182268,
+    "c1_30k_tps": null,
+    "c4_tps": null,
+    "c16_tps": 718.418200927298,
+    "c32_tps": null,
+    "prefill_8k_tps": 7384.500267806383,
+    "prefill_32k_tps": null,
+    "prefill_128k_tps": null,
+    "prefill_512k_s": null,
+    "prefill_976k_s": null,
+    "mt_ttft_t2_s": 2.073897863039747,
+    "mt_ttft_t3_s": 0.23931543505750597,
+    "accept_len_c1": 3.015,
+    "accept_len_c16": 2.67,
+    "error_count": 0
+   },
+   "vs_base": {
+    "c1_short_tps": -2.94,
+    "c16_tps": -8.14,
+    "prefill_8k_tps": -0.26,
+    "mt_ttft_t2_s": 0.36,
+    "mt_ttft_t3_s": -0.1,
+    "dnll_vs_base": 0.0,
+    "top1_vs_base_pp": 0.0,
+    "sc_agree_vs_base_pp": -0.39
+   }
+  }
+ }
+}

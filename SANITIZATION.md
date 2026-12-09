@@ -90,3 +90,12 @@
 2. 不要把你自己的 `.env`、权重、日志原件直接提交；
 3. 保留 `NOTICE` 中的第三方许可说明；
 4. 引用历史性能数字时，**连口径和可信度等级一起引用**。
+
+## 七、v1.2 final 镜像（2026-12-10 追加）
+
+- 新增 `iterations/ZB1_ITER_01_v1_2_final/`，来源 `ZB1_ITER_01_v1_2_final.tar.gz`（sha256 `5bd5bd38…`，2,999,692 B，101 文件 / 100 MANIFEST 条目）。
+- **移除** `data/corpus.txt`（9.6MB 第三方代码/路径语料，含其他项目用户名）；需要复现基准时用 `bin/build_corpus.py` + 自备语料重建。
+- **替换** 项目网关域名（`<GATEWAY_HOST>`）、个人路径（`<USER>`）、非回环 IP（`<IP>`）。
+- **重新生成** `MANIFEST.sha256`，只覆盖镜像文件；原包哈希见 `PACKAGE_PROVENANCE.md`。
+- 新增 `history/zb12_evidence/`，来源 `ZB12_EVIDENCE.tar.gz`（sha256 `f5e8d9a3…`，314,717 B），共 261 个文本文件；已做同样的域名/路径/IP 替换。
+- 公开镜像中的 QAPI 默认域名已被替换，直接上 Pod 前请改回你自己的域名。

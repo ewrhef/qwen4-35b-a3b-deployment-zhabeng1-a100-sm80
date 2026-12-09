@@ -1,0 +1,23 @@
+{
+ "task": "T06",
+ "title": "KL 参考档 + 基线漂移",
+ "started": "2026-12-09T16:40:32+0000",
+ "ended": "2026-12-09T16:42:32+0000",
+ "status": "DONE",
+ "runs": {
+  "ref": {
+   "verdict": "KL_ONLY",
+   "launch_ok": true,
+   "active": true,
+   "headline": {},
+   "vs_base": {
+    "dnll_vs_base": -0.00267,
+    "top1_vs_base_pp": 4.53
+   }
+  }
+ },
+ "metrics": {},
+ "note": "base dNLL=0.00267 top1=0.9547",
+ "attempts": 1,
+ "evidence": []
+}

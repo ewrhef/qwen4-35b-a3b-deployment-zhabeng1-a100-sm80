@@ -1,0 +1,14 @@
+{
+ "task": "T15",
+ "title": "Humming MoE 接入（补丁）",
+ "started": "2026-12-09T19:27:35+0000",
+ "ended": "2026-12-09T19:27:53+0000",
+ "metrics": {},
+ "note": "v1.1 重试仍 HUMMING_SELFTEST_FAIL",
+ "attempts": 2,
+ "error_excerpt": "===== apply humming 2026-12-09 17:14:36\ninstalled /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/zb1_ops.py sha=944a2f62c4d00be1\nappended block moe to /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/quantization/w8a8_int8.py\n[humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context\nTraceback (most recent call last):\n  File \"/data/zb1/ITER_01/patches/selftest_humming.py\", line 25, in <module>\n    raise RuntimeError(\"maybe_prepare_humming_layer returned False\")\nRuntimeError: maybe_prepare_humming_layer returned False\n\nHUMMING_SELFTEST_FAIL\n===== apply humming rc=1\n===== apply humming 2026-12-09 19:27:35\ninstalled /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/zb1_ops.py sha=60ee6369f42760cc\nblock moe already in /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/layers/quantization/w8a8_int8.py\n[humming-v11] SMOKE FAIL (gemm_type must be specify for MoE GEMM); rejecting Humming context\nTraceback (most recent call last):\n  File \"/data/zb1/ITER_01/patches/selftest_humming.py\", line 25, in <module>\n    raise RuntimeError(\"maybe_prepare_humming_layer returned False\")\nRuntimeError: maybe_prepare_humming_layer returned False\n\nHUMMING_SELFTEST_FAIL\n===== apply humming rc=1\n",
+ "evidence": [
+  "/data/zb1/results/ITER_01/patches_applied/humming.txt"
+ ],
+ "status": "FAILED"
+}

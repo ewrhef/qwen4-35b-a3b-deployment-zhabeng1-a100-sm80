@@ -1,0 +1,15 @@
+{
+ "task": "T01",
+ "title": "全量快照+恢复演练",
+ "started": "2026-12-09T16:33:50+0000",
+ "ended": "2026-12-09T16:33:50+0000",
+ "status": "DONE",
+ "metrics": {
+  "snapshot_sha256": "8ba1bc2fab4814ac0c9b97b9869d6c87a10db78a6eef6c931ad200e07a86376f",
+  "snapshot_files": 7088,
+  "drill_mismatch": 0
+ },
+ "note": "恢复演练实际耗时远超 25 分钟预算（JuiceFS 小文件与逐文件 sha256 极慢）；drill_mismatch=0",
+ "attempts": 1,
+ "evidence": []
+}

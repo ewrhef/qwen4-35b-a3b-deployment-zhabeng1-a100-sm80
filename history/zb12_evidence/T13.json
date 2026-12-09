@@ -1,0 +1,39 @@
+{
+ "task": "T13",
+ "title": "prefill CUDA graph",
+ "started": "2026-12-09T17:00:24+0000",
+ "ended": "2026-12-09T17:03:59+0000",
+ "status": "DONE",
+ "runs": {
+  "pgraph": {
+   "verdict": "LOSS",
+   "launch_ok": true,
+   "active": true,
+   "headline": {
+    "c1_short_tps": 174.31564429541663,
+    "c1_30k_tps": null,
+    "c4_tps": null,
+    "c16_tps": 783.2102990766615,
+    "c32_tps": null,
+    "prefill_8k_tps": null,
+    "prefill_32k_tps": null,
+    "prefill_128k_tps": null,
+    "prefill_512k_s": null,
+    "prefill_976k_s": null,
+    "mt_ttft_t2_s": null,
+    "mt_ttft_t3_s": null,
+    "accept_len_c1": 3.017,
+    "accept_len_c16": 2.661,
+    "error_count": 2
+   },
+   "vs_base": {
+    "c1_short_tps": 0.54,
+    "c16_tps": -2.38
+   }
+  }
+ },
+ "metrics": {},
+ "note": "",
+ "attempts": 1,
+ "evidence": []
+}

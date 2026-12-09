@@ -40,3 +40,13 @@
 |---|---|---|
 | MTP / DFlash2 自蒸馏（loop2 自产数据微调草稿） | 待定 | 独占 GPU 数小时，停生产或另租卡；loop 定版后再训，否则要重训 |
 | Strata 官方 loop adapter 移植到 SGLang | 待定 | 需从 hf-mirror 下载 Loop.safetensors（147MB）；需临时恢复 Strata 单槽做逐 token/KL 金标准对照，期间停生产 |
+
+
+## ITER_01 中途结论（12/10 04:40，总控据取证包 zb12_evidence 写；最终数字以执行 agent 的结果包为准）
+- 真实口径基线（chat、开思考）：单流 160–180 t/s、C16 约 780 t/s、8K prefill 约 7.4K tok/s；同配置复测噪声 c1 ±10%、C16 ±5%
+- **qsatriton**（QSA decode 走 Triton）：c1 +22%、C16 +34%，质量不变 → 最大赢家
+- **生产 bug 已修**：QSA pending ring 步长不一致（zb12ring）
+- PLE 放 NVMe：硬件支持（属性 88=1/HMM），卡点是 gather kernel 的 fp8e4nv → plefp8 补丁；PLE 离显存后 avail 3.5→24GB
+- 降智不是 TIER=3；树形草稿判死；HC INT8 永久关；HC v2 更慢不上线；parser 只能 qwen3
+- QAPI Go 优化版已上线（大请求体错误 8→0，effort:none 修复）
+- 交接：`ZB1_ITER_01/FINAL_HANDOFF_1_2.md`（执行 agent 自行收尾的规则）

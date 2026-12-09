@@ -1,0 +1,406 @@
+{
+ "iter": "ZB1_ITER_01",
+ "results_dir": "/data/zb1/results/ITER_01",
+ "tasks": [
+  {
+   "id": "T00",
+   "title": "预检与参数探测",
+   "must_done": true,
+   "max_min": 15,
+   "required_metrics": [
+    "gpu_name",
+    "nproc",
+    "cgroup_mem_max_gib",
+    "data_free_gib",
+    "sglang_version",
+    "torch_version",
+    "flag_ple_offload_backend",
+    "flag_speculative_token_map",
+    "reasoning_parsers"
+   ],
+   "required_artifacts": [
+    "preflight/help.txt",
+    "preflight/env.txt"
+   ]
+  },
+  {
+   "id": "T01",
+   "title": "全量快照+恢复演练",
+   "must_done": true,
+   "max_min": 25,
+   "required_metrics": [
+    "snapshot_sha256",
+    "snapshot_files",
+    "drill_mismatch"
+   ],
+   "required_artifacts": [
+    "snap/drill_report.txt"
+   ]
+  },
+  {
+   "id": "T02",
+   "title": "启动看门狗",
+   "must_done": true,
+   "max_min": 5,
+   "required_metrics": [
+    "watchdog_pid"
+   ],
+   "required_artifacts": [
+    "watchdog/watchdog.log"
+   ]
+  },
+  {
+   "id": "T03",
+   "title": "安装 nvcc 13.0 并验证 torch 扩展编译",
+   "max_min": 40,
+   "required_metrics": [
+    "nvcc_version",
+    "cuda_home",
+    "cpp_ext_ok"
+   ],
+   "required_artifacts": [
+    "toolchain/nvcc_check.txt"
+   ]
+  },
+  {
+   "id": "T04",
+   "title": "后台构建真 FA2 wheel（不安装）",
+   "max_min": 150,
+   "required_metrics": [
+    "fa2_wheel",
+    "build_minutes"
+   ],
+   "required_artifacts": [
+    "toolchain/fa2_build.log"
+   ]
+  },
+  {
+   "id": "T05",
+   "title": "语料+生产原样基线全量 bench",
+   "max_min": 60,
+   "runs": [
+    "base"
+   ],
+   "run_level": "full"
+  },
+  {
+   "id": "T06",
+   "title": "KL 参考档 + 基线漂移",
+   "max_min": 30,
+   "runs": [
+    "ref"
+   ],
+   "run_level": "kl"
+  },
+  {
+   "id": "T07",
+   "title": "修 slow tokenizer",
+   "max_min": 30,
+   "required_metrics": [
+    "is_fast_before",
+    "is_fast_after",
+    "tok30k_ms_before",
+    "tok30k_ms_after"
+   ],
+   "required_artifacts": [
+    "tokenizer/report.json"
+   ],
+   "runs": [
+    "tokfix"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T08",
+   "title": "补齐缺失 MoE 配置（草稿 N=512 等）",
+   "max_min": 60,
+   "required_metrics": [
+    "missing_before",
+    "missing_after"
+   ],
+   "required_artifacts": [
+    "moecfg/report.json"
+   ],
+   "runs": [
+    "moecfg"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T09",
+   "title": "安装真 FA2 并评估",
+   "max_min": 40,
+   "required_metrics": [
+    "fa2_file",
+    "fa2_max_abs_err",
+    "fa2_vs_shim_speedup"
+   ],
+   "required_artifacts": [
+    "toolchain/fa2_verify.json"
+   ],
+   "runs": [
+    "fa2"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T10",
+   "title": "dp4a MoE 小 M 快路径（补丁）",
+   "max_min": 50,
+   "required_artifacts": [
+    "patches_applied/dp4a.txt"
+   ],
+   "runs": [
+    "dp4a"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T11",
+   "title": "HC v2 CUDA kernel（补丁）",
+   "max_min": 60,
+   "required_artifacts": [
+    "patches_applied/hc2.txt",
+    "microbench/hc2.json"
+   ],
+   "runs": [
+    "hc2"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T12",
+   "title": "shared experts fusion",
+   "max_min": 20,
+   "runs": [
+    "sef"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T13",
+   "title": "prefill CUDA graph",
+   "max_min": 20,
+   "runs": [
+    "pgraph"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T14",
+   "title": "fast_int8 TIER 0/1/2 对比",
+   "max_min": 45,
+   "runs": [
+    "tier0",
+    "tier1",
+    "tier2"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T15",
+   "title": "Humming MoE 接入（补丁）",
+   "max_min": 60,
+   "required_artifacts": [
+    "patches_applied/humming.txt"
+   ],
+   "runs": [
+    "humming"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T16",
+   "title": "W4A8 专家",
+   "max_min": 25,
+   "runs": [
+    "w4a8"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T17",
+   "title": "FP4 KV（真 FA2）",
+   "max_min": 30,
+   "runs": [
+    "fp4kv"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T18",
+   "title": "FR-Spec 草稿热词表",
+   "max_min": 50,
+   "required_metrics": [
+    "tokmap_size",
+    "coverage"
+   ],
+   "required_artifacts": [
+    "tokmap/report.json"
+   ],
+   "runs": [
+    "tokmap16k",
+    "tokmap32k"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T19",
+   "title": "投机配置扫描",
+   "max_min": 60,
+   "runs": [
+    "s2d3",
+    "s4d5",
+    "s5d6",
+    "s6d7",
+    "k2s3d6"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T20",
+   "title": "并发上限 24/32",
+   "max_min": 30,
+   "runs": [
+    "mrr24",
+    "mrr32"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T21",
+   "title": "PLE 放 NVMe（不许掉速）",
+   "max_min": 50,
+   "runs": [
+    "plefile"
+   ],
+   "run_level": "full"
+  },
+  {
+   "id": "T22",
+   "title": "chunk 8K/16K",
+   "max_min": 30,
+   "runs": [
+    "cpp8k",
+    "cpp16k"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T23",
+   "title": "多轮增量 prefill 剖析 + 零拷贝开关对照",
+   "max_min": 60,
+   "required_artifacts": [
+    "patches_applied/mtprefill.txt",
+    "profile/mtprefill_before.json"
+   ],
+   "runs": [
+    "mtprefill"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T24",
+   "title": "parser 功能测试（qwen4 parser 不存在则只测 qwen3）",
+   "max_min": 20,
+   "required_metrics": [
+    "qwen3_ok"
+   ],
+   "required_artifacts": [
+    "parser/report.json"
+   ]
+  },
+  {
+   "id": "T25",
+   "title": "decode 每步耗时拆解（profiler）",
+   "max_min": 45,
+   "required_artifacts": [
+    "profile/decode_c1_base.json",
+    "profile/decode_c16_base.json"
+   ]
+  },
+  {
+   "id": "T26",
+   "title": "上下文容量 1M/1.5M/2M",
+   "max_min": 45,
+   "runs": [
+    "ctx1m",
+    "ctx1500k",
+    "ctx2m"
+   ],
+   "run_level": "cap"
+  },
+  {
+   "id": "T27",
+   "title": "QAPI Go 定点优化：编译+等价测试、A/B、切换",
+   "max_min": 60,
+   "required_metrics": [
+    "qapi2_build_ok",
+    "ab_ttft_old_ms",
+    "ab_ttft_new_ms",
+    "radix_hit_new",
+    "cutover"
+   ],
+   "required_artifacts": [
+    "qapi/ab.json",
+    "qapi/go_test.txt",
+    "qapi/go_build.txt"
+   ]
+  },
+  {
+   "id": "T28",
+   "title": "组合 final 档+全量 bench+30 分钟浸泡+上线",
+   "must_done": true,
+   "max_min": 90,
+   "required_metrics": [
+    "final_profile",
+    "soak_errors",
+    "oom_kill"
+   ],
+   "required_artifacts": [
+    "final/final.env",
+    "final/soak.json"
+   ],
+   "runs": [
+    "final"
+   ],
+   "run_level": "full"
+  },
+  {
+   "id": "T29",
+   "title": "打结果包",
+   "max_min": 15,
+   "required_metrics": [
+    "result_tar_sha256"
+   ],
+   "required_artifacts": [
+    "SUMMARY.md"
+   ]
+  },
+  {
+   "id": "T30",
+   "title": "QSA decode 走 Triton（FA2 替代）",
+   "max_min": 30,
+   "required_artifacts": [
+    "patches_applied/qsatriton.txt"
+   ],
+   "runs": [
+    "qsatriton"
+   ],
+   "run_level": "quick"
+  },
+  {
+   "id": "T31",
+   "title": "v1.2.1 新增档：多轮 radix（mtr64/mtrlazy）、草稿 MoE 配置（draftcfg）、C32+PLE（mrr32ple）",
+   "max_min": 90,
+   "required_artifacts": [],
+   "runs": [
+    "mtr64",
+    "mtrlazy",
+    "draftcfg",
+    "mrr32ple"
+   ],
+   "run_level": "quick"
+  }
+ ]
+}

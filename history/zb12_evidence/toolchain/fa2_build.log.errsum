@@ -1,0 +1,5 @@
+1523:  note: This error originates from a subprocess, and is likely not a problem with pip.
+1730:  c++: fatal error: Terminated signal terminated program cc1plus
+1819:  RuntimeError: Error compiling objects for extension
+1820:  error: subprocess-exited-with-error
+1826:  note: This error originates from a subprocess, and is likely not a problem with pip.

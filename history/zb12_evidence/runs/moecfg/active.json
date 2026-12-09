@@ -1,0 +1,18 @@
+{
+ "active": true,
+ "require": {
+  "installed: K=2": true,
+  "tier=3 quantized": true
+ },
+ "forbid_hits": {
+  "Using default MoE kernel config": null
+ },
+ "extra": {
+  "fa2_is_shim": true,
+  "default_moe_cfg_warn": 0,
+  "slow_tokenizer_warn": true,
+  "dp4a_prealloc_failed": false,
+  "zb1_active_markers": [],
+  "tracebacks": 0
+ }
+}

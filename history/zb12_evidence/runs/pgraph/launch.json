@@ -1,0 +1,1 @@
+{"tag":"pgraph","ok":1,"health":"200","ready_s":147,"loop2":1,"kv_tokens":800000,"avail_gpu_gb":1.01,"capped_lines":0,"anon_gib":5.61,"log":"/data/zb1/logs/sglang_pgraph.log"}

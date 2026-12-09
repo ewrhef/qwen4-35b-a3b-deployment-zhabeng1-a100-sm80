@@ -1,0 +1,13 @@
+{
+ "task": "T02",
+ "title": "启动看门狗",
+ "started": "2026-12-09T16:13:46+0000",
+ "ended": "2026-12-09T16:13:46+0000",
+ "status": "DONE",
+ "metrics": {
+  "watchdog_pid": 57527
+ },
+ "note": "",
+ "attempts": 1,
+ "evidence": []
+}

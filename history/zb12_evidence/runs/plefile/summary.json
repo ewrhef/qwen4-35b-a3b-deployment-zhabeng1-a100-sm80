@@ -1,0 +1,40 @@
+{
+ "tag": "plefile",
+ "level": "full",
+ "launch_ok": false,
+ "launch": {
+  "tag": "plefile",
+  "ok": 0,
+  "health": "000",
+  "ready_s": 120,
+  "loop2": 1,
+  "kv_tokens": null,
+  "avail_gpu_gb": null,
+  "capped_lines": 0,
+  "anon_gib": 0.08,
+  "log": "/data/zb1/logs/sglang_plefile.log"
+ },
+ "active": true,
+ "active_detail": {
+  "active": true,
+  "require": {
+   "installed: K=2": true,
+   "tier=3 quantized": true
+  },
+  "forbid_hits": {},
+  "extra": {
+   "fa2_is_shim": true,
+   "default_moe_cfg_warn": 0,
+   "slow_tokenizer_warn": true,
+   "dp4a_prealloc_failed": false,
+   "zb1_active_markers": [],
+   "tracebacks": 2
+  }
+ },
+ "headline": {},
+ "kl": null,
+ "selfcons": null,
+ "bench_ok": false,
+ "vs_base": {},
+ "verdict": "BROKEN"
+}

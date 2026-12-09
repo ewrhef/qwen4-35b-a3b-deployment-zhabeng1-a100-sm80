@@ -1,0 +1,15 @@
+{
+ "task": "T09",
+ "title": "安装真 FA2 并评估",
+ "started": "2026-12-09T16:49:49+0000",
+ "ended": "2026-12-09T16:56:22+0000",
+ "status": "FAILED",
+ "metrics": {},
+ "note": "真 FA2 未激活已回退 shim；基线已按 T07/T08 后重建",
+ "attempts": 2,
+ "evidence": [
+  "/data/zb1/results/ITER_01/runs/fa2/eval.txt"
+ ],
+ "blocked_by": "T04",
+ "error_excerpt": "读取失败 [Errno 2] No such file or directory: '/data/zb1/results/ITER_01/runs/fa2/eval.txt'"
+}

@@ -1,0 +1,50 @@
+{
+ "task": "T07",
+ "title": "修 slow tokenizer",
+ "started": "2026-12-09T19:38:22+0000",
+ "ended": "2026-12-09T19:42:05+0000",
+ "runs": {
+  "tokfix": {
+   "verdict": "NOT_ACTIVE",
+   "launch_ok": true,
+   "active": false,
+   "headline": {
+    "c1_short_tps": 169.4981742350145,
+    "c1_30k_tps": null,
+    "c4_tps": null,
+    "c16_tps": 762.270162879271,
+    "c32_tps": null,
+    "prefill_8k_tps": 7399.680305990483,
+    "prefill_32k_tps": null,
+    "prefill_128k_tps": null,
+    "prefill_512k_s": null,
+    "prefill_976k_s": null,
+    "mt_ttft_t2_s": 2.0712328900117427,
+    "mt_ttft_t3_s": 0.2333153230138123,
+    "accept_len_c1": 2.925,
+    "accept_len_c16": 2.59,
+    "error_count": 0
+   },
+   "vs_base": {
+    "c1_short_tps": 3.12,
+    "c16_tps": -2.54,
+    "prefill_8k_tps": -0.05,
+    "mt_ttft_t2_s": 0.49,
+    "mt_ttft_t3_s": 2.4,
+    "dnll_vs_base": 0.0,
+    "top1_vs_base_pp": 0.0,
+    "sc_agree_vs_base_pp": 0.0
+   }
+  }
+ },
+ "metrics": {
+  "is_fast_before": false,
+  "is_fast_after": false,
+  "tok30k_ms_before": 50.46275909990072,
+  "tok30k_ms_after": 50.36991601809859
+ },
+ "note": "v1.1 重跑，first_diff 见 tokenizer/metrics.json",
+ "attempts": 1,
+ "evidence": [],
+ "status": "DONE"
+}

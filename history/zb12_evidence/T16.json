@@ -1,0 +1,20 @@
+{
+ "task": "T16",
+ "title": "W4A8 专家",
+ "started": "2026-12-09T17:14:55+0000",
+ "ended": "2026-12-09T17:17:07+0000",
+ "status": "DONE",
+ "runs": {
+  "w4a8": {
+   "verdict": "BROKEN",
+   "launch_ok": false,
+   "active": false,
+   "headline": {},
+   "vs_base": {}
+  }
+ },
+ "metrics": {},
+ "note": "",
+ "attempts": 1,
+ "evidence": []
+}

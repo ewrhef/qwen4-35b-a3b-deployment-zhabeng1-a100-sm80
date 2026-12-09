@@ -1,0 +1,72 @@
+{
+ "task": "T22",
+ "title": "chunk 8K/16K",
+ "started": "2026-12-09T17:41:00+0000",
+ "ended": "2026-12-09T17:47:33+0000",
+ "status": "DONE",
+ "runs": {
+  "cpp8k": {
+   "verdict": "MIXED",
+   "launch_ok": true,
+   "active": true,
+   "headline": {
+    "c1_short_tps": 163.74839988369817,
+    "c1_30k_tps": null,
+    "c4_tps": null,
+    "c16_tps": 775.4174574145413,
+    "c32_tps": null,
+    "prefill_8k_tps": 8359.03965064529,
+    "prefill_32k_tps": null,
+    "prefill_128k_tps": null,
+    "prefill_512k_s": null,
+    "prefill_976k_s": null,
+    "mt_ttft_t2_s": 1.8860495809931308,
+    "mt_ttft_t3_s": 0.23816342884674668,
+    "accept_len_c1": 3.029,
+    "accept_len_c16": 2.731,
+    "error_count": 0
+   },
+   "vs_base": {
+    "c1_short_tps": -5.55,
+    "c16_tps": -3.35,
+    "prefill_8k_tps": 13.71,
+    "mt_ttft_t2_s": 9.47,
+    "mt_ttft_t3_s": 2.48,
+    "dnll_vs_base": 0.0,
+    "top1_vs_base_pp": 0.0,
+    "sc_agree_vs_base_pp": 0.0
+   }
+  },
+  "cpp16k": {
+   "verdict": "MIXED",
+   "launch_ok": true,
+   "active": true,
+   "headline": {
+    "c1_short_tps": 183.76638241017994,
+    "c1_30k_tps": null,
+    "c4_tps": null,
+    "c16_tps": 751.1070262147816,
+    "c32_tps": null,
+    "prefill_8k_tps": 8579.83773323269,
+    "prefill_32k_tps": null,
+    "prefill_128k_tps": null,
+    "prefill_512k_s": null,
+    "prefill_976k_s": null,
+    "mt_ttft_t2_s": null,
+    "mt_ttft_t3_s": null,
+    "accept_len_c1": 3.003,
+    "accept_len_c16": 2.598,
+    "error_count": 0
+   },
+   "vs_base": {
+    "c1_short_tps": 6.0,
+    "c16_tps": -6.38,
+    "prefill_8k_tps": 16.71
+   }
+  }
+ },
+ "metrics": {},
+ "note": "",
+ "attempts": 1,
+ "evidence": []
+}

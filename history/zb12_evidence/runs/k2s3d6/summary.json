@@ -1,0 +1,40 @@
+{
+ "tag": "k2s3d6",
+ "level": "quick",
+ "launch_ok": false,
+ "launch": {
+  "tag": "k2s3d6",
+  "ok": 0,
+  "health": "000",
+  "ready_s": 15,
+  "loop2": 0,
+  "kv_tokens": null,
+  "avail_gpu_gb": null,
+  "capped_lines": 0,
+  "anon_gib": 0.08,
+  "log": "/data/zb1/logs/sglang_k2s3d6.log"
+ },
+ "active": false,
+ "active_detail": {
+  "active": false,
+  "require": {
+   "installed: K=2": false,
+   "tier=3 quantized": false
+  },
+  "forbid_hits": {},
+  "extra": {
+   "fa2_is_shim": false,
+   "default_moe_cfg_warn": 0,
+   "slow_tokenizer_warn": false,
+   "dp4a_prealloc_failed": false,
+   "zb1_active_markers": [],
+   "tracebacks": 1
+  }
+ },
+ "headline": {},
+ "kl": null,
+ "selfcons": null,
+ "bench_ok": false,
+ "vs_base": {},
+ "verdict": "BROKEN"
+}

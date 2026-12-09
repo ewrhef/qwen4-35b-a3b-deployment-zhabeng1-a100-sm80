@@ -1,0 +1,48 @@
+{
+ "task": "T08",
+ "title": "补齐缺失 MoE 配置（草稿 N=512 等）",
+ "started": "2026-12-09T19:20:30+0000",
+ "ended": "2026-12-09T19:20:31+0000",
+ "runs": {
+  "moecfg": {
+   "verdict": "MIXED",
+   "launch_ok": true,
+   "active": true,
+   "headline": {
+    "c1_short_tps": 170.48241061954982,
+    "c1_30k_tps": null,
+    "c4_tps": null,
+    "c16_tps": 780.756761527985,
+    "c32_tps": null,
+    "prefill_8k_tps": 5944.402141362266,
+    "prefill_32k_tps": null,
+    "prefill_128k_tps": null,
+    "prefill_512k_s": null,
+    "prefill_976k_s": null,
+    "mt_ttft_t2_s": 2.0731201299931854,
+    "mt_ttft_t3_s": 0.2395706051029265,
+    "accept_len_c1": 3.138,
+    "accept_len_c16": 2.715,
+    "error_count": 0
+   },
+   "vs_base": {
+    "c1_short_tps": 3.72,
+    "c16_tps": -0.17,
+    "prefill_8k_tps": -19.71,
+    "mt_ttft_t2_s": 0.4,
+    "mt_ttft_t3_s": -0.21,
+    "dnll_vs_base": 0.0,
+    "top1_vs_base_pp": 0.0,
+    "sc_agree_vs_base_pp": 0.0
+   }
+  }
+ },
+ "metrics": {
+  "missing_before": 2,
+  "missing_after": 0
+ },
+ "note": "v1.1：moecfg verdict=MIXED 非 WIN，已 --revert 回滚常驻配置；base 已按回滚后重测",
+ "attempts": 1,
+ "evidence": [],
+ "status": "DONE"
+}

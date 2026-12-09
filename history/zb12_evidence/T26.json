@@ -1,0 +1,34 @@
+{
+ "task": "T26",
+ "title": "上下文容量 1M/1.5M/2M",
+ "started": "2026-12-09T18:01:07+0000",
+ "ended": "2026-12-09T18:09:49+0000",
+ "status": "DONE",
+ "runs": {
+  "ctx1m": {
+   "verdict": "NOFIT",
+   "launch_ok": false,
+   "active": true,
+   "headline": {},
+   "vs_base": {}
+  },
+  "ctx1500k": {
+   "verdict": "NOFIT",
+   "launch_ok": false,
+   "active": false,
+   "headline": {},
+   "vs_base": {}
+  },
+  "ctx2m": {
+   "verdict": "NOFIT",
+   "launch_ok": false,
+   "active": false,
+   "headline": {},
+   "vs_base": {}
+  }
+ },
+ "metrics": {},
+ "note": "ctx1m=NOFIT ctx1500k=NOFIT ctx2m=NOFIT",
+ "attempts": 1,
+ "evidence": []
+}

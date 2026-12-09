@@ -1,0 +1,45 @@
+{
+ "task": "T23",
+ "title": "多轮增量 prefill 剖析 + 零拷贝开关对照",
+ "started": "2026-12-09T17:47:34+0000",
+ "ended": "2026-12-09T17:53:33+0000",
+ "status": "DONE",
+ "runs": {
+  "mtprefill": {
+   "verdict": "LOSS",
+   "launch_ok": true,
+   "active": true,
+   "headline": {
+    "c1_short_tps": 168.7683407927098,
+    "c1_30k_tps": null,
+    "c4_tps": null,
+    "c16_tps": 760.1409267251266,
+    "c32_tps": null,
+    "prefill_8k_tps": 5329.900413166449,
+    "prefill_32k_tps": null,
+    "prefill_128k_tps": null,
+    "prefill_512k_s": null,
+    "prefill_976k_s": null,
+    "mt_ttft_t2_s": 2.086165835149586,
+    "mt_ttft_t3_s": 0.9073067060671747,
+    "accept_len_c1": 2.863,
+    "accept_len_c16": 2.69,
+    "error_count": 0
+   },
+   "vs_base": {
+    "c1_short_tps": -2.65,
+    "c16_tps": -5.25,
+    "prefill_8k_tps": -27.5,
+    "mt_ttft_t2_s": -0.13,
+    "mt_ttft_t3_s": -271.5,
+    "dnll_vs_base": 0.0,
+    "top1_vs_base_pp": 0.0,
+    "sc_agree_vs_base_pp": 0.0
+   }
+  }
+ },
+ "metrics": {},
+ "note": "",
+ "attempts": 1,
+ "evidence": []
+}

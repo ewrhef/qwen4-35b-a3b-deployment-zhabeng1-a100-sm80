@@ -1,0 +1,16 @@
+{
+ "active": false,
+ "require": {
+  "installed: K=2": false,
+  "tier=3 quantized": false
+ },
+ "forbid_hits": {},
+ "extra": {
+  "fa2_is_shim": false,
+  "default_moe_cfg_warn": 0,
+  "slow_tokenizer_warn": false,
+  "dp4a_prealloc_failed": false,
+  "zb1_active_markers": [],
+  "tracebacks": 1
+ }
+}

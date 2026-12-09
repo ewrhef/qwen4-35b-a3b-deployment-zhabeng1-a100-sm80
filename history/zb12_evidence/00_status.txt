@@ -1,0 +1,20 @@
+Wed Dec  9 19:52:52 UTC 2026
+== driver
+== health
+health=000
+== mem
+anon 2764259328
+low 0
+high 0
+max 78629
+oom 0
+oom_kill 0
+oom_group_kill 0
+memory.used [MiB], memory.total [MiB]
+504 MiB, 81920 MiB
+== disk
+Filesystem              Size  Used Avail Use% Mounted on
+overlay                 3.5T  346G  3.2T  10% /
+JuiceFS:discovery-prod   30G  8.5G   22G  29% /data
+== 包版本
+v1.2 未换

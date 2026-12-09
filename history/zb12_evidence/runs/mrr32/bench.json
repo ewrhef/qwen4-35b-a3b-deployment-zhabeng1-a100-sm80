@@ -1,0 +1,498 @@
+{
+ "level": "quick",
+ "base": "http://127.0.0.1:30000",
+ "elapsed_s": 47.9,
+ "headline": {
+  "c1_short_tps": 176.6126998799465,
+  "c1_30k_tps": null,
+  "c4_tps": null,
+  "c16_tps": 779.6467053133666,
+  "c32_tps": null,
+  "prefill_8k_tps": null,
+  "prefill_32k_tps": null,
+  "prefill_128k_tps": null,
+  "prefill_512k_s": null,
+  "prefill_976k_s": null,
+  "mt_ttft_t2_s": null,
+  "mt_ttft_t3_s": null,
+  "accept_len_c1": 3.046,
+  "accept_len_c16": 2.699,
+  "error_count": 7
+ },
+ "scenarios": {
+  "c1_short": {
+   "C": 1,
+   "n": 3,
+   "ok": 3,
+   "errors": [],
+   "wall_s": 14.32,
+   "steady_tps": 160.06952050485768,
+   "makespan_tps": 161.12027135985835,
+   "per_req_decode_tps_median": 176.6126998799465,
+   "ttft_median_s": 0.22542506689205766,
+   "completion_tokens_median": 903,
+   "hit_max_frac": 0.3333333333333333,
+   "accept_len": 3.046,
+   "raw": [
+    {
+     "ok": true,
+     "ttft": 0.2220556039828807,
+     "e2e": 2.3559492479544133,
+     "prompt_tokens": 114,
+     "completion_tokens": 381,
+     "cached_tokens": null,
+     "chunks": 120,
+     "finish": "stop",
+     "decode_tps": 178.0782285347439,
+     "content": "解法：\n\n1. 设水池容量为 1。  \n2. 进水管的注水速度：单开 6 小时注满，所以每小时注入 \\(\\frac{1}{6}\\) 池。  \n3. 出水管的排水速度：单开 9 小时放空，所以每小时排出 \\(\\frac{1}{9}\\) 池。  \n4. 两管同时开时，净注水速度为：  \n   \\[\n   \\frac{1}{6} - \\frac{1}{9}\n   \\]\n   通分得：  \n   \\[\n   \\frac{3}{18} - \\frac{2}{18} = \\frac{1}{18}\n   \\]\n   即每小时净注入 \\(\\frac{1}{18}\\) 池。  \n5. 从空池开始，注满一池水所需时间为：  \n   \\[\n   \\frac{1}{\\frac{1}{18}} = 18 \\text{ 小时}\n   \\]\n\n答案：18 小时。",
+     "reasoning_len": 395
+    },
+    {
+     "ok": true,
+     "ttft": 0.22542506689205766,
+     "e2e": 5.944599658949301,
+     "prompt_tokens": 90,
+     "completion_tokens": 903,
+     "cached_tokens": null,
+     "chunks": 319,
+     "finish": "stop",
+     "decode_tps": 157.71506630566805,
+     "content": "，命题成立。\n  - 若 $B,C,D$ 之间没有任何一对认识，则 $B,C,D$ 三人两两不认识，命题成立。\n\n- **情形二：$A$ 至少不认识 3 人。** 不妨设 $A$ 不认识 $B,C,D$。考察 $B,C,D$ 三人之间：\n  - 若其中有两两不认识的一对（例如 $B$ 不认识 $C$），则 $A,B,C$ 三人两两不认识，命题成立。\n  - 若 $B,C,D$ 之间两两都认识，则 $B,C,D$ 三人两两认识，命题成立。\n\n两种情形穷尽了所有可能，且每种情形都必然得出 3 人两两认识或 3 人两两不认识。故命题成立。$\\blacksquare$\n\n## 补充：6 是最小的\n\n5 个人时结论不成立。取 5 个人围成一圈，每人只认识左右相邻的两人，与隔一位的人不认识。此时任意三人中必有两人相邻、两人不相邻，既无三角形也无大小为 3 的独立集。这说明 6 是满足该性质的最小人数。",
+     "reasoning_len": 1287
+    },
+    {
+     "ok": true,
+     "ttft": 0.22849883884191513,
+     "e2e": 6.020834275055677,
+     "prompt_tokens": 88,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 320,
+     "finish": "length",
+     "decode_tps": 176.6126998799465,
+     "content": "",
+     "reasoning_len": 3784
+    }
+   ]
+  },
+  "c16": {
+   "C": 16,
+   "n": 16,
+   "ok": 16,
+   "errors": [],
+   "wall_s": 20.78,
+   "steady_tps": 779.6467053133666,
+   "makespan_tps": 698.1050127583244,
+   "per_req_decode_tps_median": 54.738727270191674,
+   "ttft_median_s": 0.5353973100427538,
+   "completion_tokens_median": 1024.0,
+   "hit_max_frac": 0.6875,
+   "accept_len": 2.699,
+   "raw": [
+    {
+     "ok": true,
+     "ttft": 0.5437538980040699,
+     "e2e": 9.793616778915748,
+     "prompt_tokens": 109,
+     "completion_tokens": 554,
+     "cached_tokens": null,
+     "chunks": 176,
+     "finish": "stop",
+     "decode_tps": 59.784670012913274,
+     "content": "}$ 池。\n- 出水管：单开 9 小时放空，所以每小时排出 $\\dfrac{1}{9}$ 池。\n\n**3. 计算同时开时的净注水速率**\n\n同时开时，水池每小时净增加的水量为：\n\n$$\n\\frac{1}{6} - \\frac{1}{9}\n= \\frac{3}{18} - \\frac{2}{18}\n= \\frac{1}{18} \\text{（池/小时）}\n$$\n\n**4. 计算注满所需时间**\n\n注满整个水池（容量为 1）所需时间为：\n\n$$\n\\frac{1}{\\frac{1}{18}} = 18 \\text{（小时）}\n$$\n\n**5. 验证**\n\n18 小时内：\n- 进水管注入：$18 \\times \\dfrac{1}{6} = 3$ 池\n- 出水管排出：$18 \\times \\dfrac{1}{9} = 2$ 池\n- 净增加：$3 - 2 = 1$ 池 ✓\n\n**答案：18 小时。**",
+     "reasoning_len": 646
+    },
+    {
+     "ok": true,
+     "ttft": 0.526045000879094,
+     "e2e": 11.31264185695909,
+     "prompt_tokens": 89,
+     "completion_tokens": 582,
+     "cached_tokens": null,
+     "chunks": 205,
+     "finish": "stop",
+     "decode_tps": 53.86314217097233,
+     "content": "识，则把\"认识\"与\"不认识\"互换，论证完全对称。\n\n现在考察 $B, C, D$ 三人之间的三条边 $BC, BD, CD$：\n\n- 若其中有一条（例如 $BC$）是红边，即 $B$ 与 $C$ 认识，则 $A, B, C$ 三人两两认识，结论成立；\n- 若三条边都不是红边，即 $BC, BD, CD$ 全为蓝边，则 $B, C, D$ 三人两两不认识，结论成立。\n\n两种情形必居其一，故命题得证。$\\blacksquare$\n\n**注**：结论中的\"6\"不能再减小。对 5 个人，可把 $\\{1,2,3,4,5\\}$ 中的边按\"距离为 1 或 4 则认识，距离为 2 或 3 则不认识\"（即模 5 的循环图）染色，得到的红图是 5 阶圈 $C_5$，蓝图也是 $C_5$，而 $C_5$ 无三角形，故不存在单色三角形。因此 6 是使结论成立的最小人数，即 Ramsey 数 $R(3,3)=6$。",
+     "reasoning_len": 263
+    },
+    {
+     "ok": true,
+     "ttft": 0.5375359910540283,
+     "e2e": 11.839621823048219,
+     "prompt_tokens": 92,
+     "completion_tokens": 719,
+     "cached_tokens": null,
+     "chunks": 214,
+     "finish": "stop",
+     "decode_tps": 63.528096554307695,
+     "content": "值\n\n$$\n\\begin{aligned}\nf(-1) &= (-1)^3 - 3(-1)^2 + 2 = -1 - 3 + 2 = -2\\\\[4pt]\nf(0) &= 0 - 0 + 2 = 2\\\\[4pt]\nf(2) &= 8 - 12 + 2 = -2\\\\[4pt]\nf(3) &= 27 - 27 + 2 = 2\n\\end{aligned}\n$$\n\n### 4. 比较得出结论\n\n- **最大值**：$\\boxed{f_{\\max} = 2}$，在 $x = 0$ 和 $x = 3$ 处取得。\n- **最小值**：$\\boxed{f_{\\min} = -2}$，在 $x = -1$ 和 $x = 2$ 处取得。\n\n**几何解释**：函数从 $(-1,-2)$ 上升到 $(0,2)$，再下降到 $(2,-2)$，最后上升到 $(3,2)$。由于两个端点值恰好与极值相等，最值各有两处取到。",
+     "reasoning_len": 519
+    },
+    {
+     "ok": true,
+     "ttft": 0.5299592008814216,
+     "e2e": 13.095684384927154,
+     "prompt_tokens": 113,
+     "completion_tokens": 793,
+     "cached_tokens": null,
+     "chunks": 240,
+     "finish": "stop",
+     "decode_tps": 63.02859472094576,
+     "content": "tep 4 – When**\n3 hours after 10:30 is:\n\\[\n10:30 + 3:00 = 13:30\n\\]\n\n**Step 5 – Where**\nFrom the station, Train 2 covers:\n\\[\n120\\ \\text{km/h} \\times 3\\ \\text{h} = 360\\ \\text{km}\n\\]\n\n(Check with Train 1: it left at 9:00 and by 13:30 it has traveled 4.5 h → \\(80 \\times 4.5 = 360\\) km. ✔)\n\n---\n\n**Answer:**  \nThe second train catches up with the first at **13:30 (1:30 PM)**, **360 km from the station**.",
+     "reasoning_len": 896
+    },
+    {
+     "ok": true,
+     "ttft": 0.5487786119338125,
+     "e2e": 16.386724760057405,
+     "prompt_tokens": 111,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 309,
+     "finish": "length",
+     "decode_tps": 64.59170844707036,
+     "content": "",
+     "reasoning_len": 2296
+    },
+    {
+     "ok": true,
+     "ttft": 0.527111612027511,
+     "e2e": 17.06314627896063,
+     "prompt_tokens": 80,
+     "completion_tokens": 598,
+     "cached_tokens": null,
+     "chunks": 322,
+     "finish": "stop",
+     "decode_tps": 36.10297220734622,
+     "content": "的思考需要安静的土壤。爱因斯坦在撰写相对论时，花了整整七年时间思考一个核心问题。这种\"慢\"，是建立在对自己思考能力的充分自信之上的。他相信，慢下来反而能走得更远。\n\n**慢，是对生命质量的尊重。**\n\n我们常常为了赶进度而忽略了过程中的美好。一顿饭匆匆吃完，一本书草草翻过，一次旅行变成了打卡。慢下来，意味着重新审视生活的质感——慢慢吃饭，才能尝出味道；慢慢读书，才能与作者对话；慢慢生活，才能感受到活着的真实。这种勇气，是对浮华生活的拒绝，是对生命本真状态的回归。\n\n**结语**\n\n在这个推崇速度与效率的时代，慢下来确实需要勇气。它要求我们抵抗外界的压力，坚守内心的判断，相信深度的价值。但正是这种勇气，让我们能够在喧嚣中保持清醒，在快节奏中守住从容。\n\n慢下来，不是退步，而是一种更深层的进步。它需要的是比\"快\"更稀缺的品质——清醒、自信与定力。这份勇气，值得每一个被时代推着走的人，重新拾起。",
+     "reasoning_len": 49
+    },
+    {
+     "ok": true,
+     "ttft": 0.5417963159270585,
+     "e2e": 17.283964545000345,
+     "prompt_tokens": 86,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 329,
+     "finish": "length",
+     "decode_tps": 61.103196790456884,
+     "content": "ey: int, value: int) -> None:\n        \"\"\"\n        插入或更新 key-value 对。\n        如果超出容量，则淘汰最久未使用的条目。\n        \"\"\"\n        node = self._map.get(key)\n\n        if node is not None:\n            # 已存在：更新值并移到头部\n            node.value = value\n            self._move_to_front(node)\n        else:\n            # 新节点\n            new_node = Node(key, value)\n            self._map[key] = new_node\n            self._add",
+     "reasoning_len": 931
+    },
+    {
+     "ok": true,
+     "ttft": 0.5437477440573275,
+     "e2e": 18.163692098110914,
+     "prompt_tokens": 97,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 349,
+     "finish": "length",
+     "decode_tps": 58.05920719407107,
+     "content": "---- 主程序 ----------\nif __name__ == \"__main__\":\n    urls = [f\"https://example.com/page{i}\" for i in range(100)]\n    asyncio.run(download_all(urls))\n```\n\n**关键点：**\n\n- `aiohttp` 是专为异步设计的 HTTP 客户端，比 `requests` 快得多（无阻塞 I/O）。\n- `asyncio.Semaphore` 控制并发数量，避免瞬间发出 100 个请求导致服务器拒绝或本地资源耗尽。\n- `asyncio.gather` 并发执行所有协程，总耗时 ≈ 最慢的那个请求（或受并发限制）。\n- 文件写入使用 `Path.write_text`（同步但很快，通常不会成为瓶颈）。\n\n> **注意**：如果必须使用 `requests`",
+     "reasoning_len": 1539
+    },
+    {
+     "ok": true,
+     "ttft": 0.534813994076103,
+     "e2e": 18.307377899065614,
+     "prompt_tokens": 93,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 354,
+     "finish": "length",
+     "decode_tps": 57.56063140179795,
+     "content": "索引。\n\n## 示例验证\n\n```cpp\n#include <iostream>\nint main() {\n    std::vector<int> nums = {1, 2, 3, 4, 5};\n    int k = 9;\n    // 子数组 [3,4,5] 和为 12，不是 9\n    // 子数组 [2,3,4] 和为 9，长度 3\n    std::cout << maxLengthSubarrayWithSum(nums, k) << std::endl; // 输出 3\n    \n    nums = {1, -1, 5, -2, 3};\n    k = 4;\n    // 子数组 [1,-1,5,-2,3] 和为 6，不是 4\n    // 子数组 [-1,5,-2,3] 和为 5，不是 4\n    // 子数组 [5,-2,3] 和为 6，不是 4\n    // 子数组",
+     "reasoning_len": 1002
+    },
+    {
+     "ok": true,
+     "ttft": 0.5259957360103726,
+     "e2e": 18.92054124805145,
+     "prompt_tokens": 80,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 370,
+     "finish": "length",
+     "decode_tps": 55.61431236941102,
+     "content": "",
+     "reasoning_len": 4211
+    },
+    {
+     "ok": true,
+     "ttft": 0.5253918571397662,
+     "e2e": 19.658682215958834,
+     "prompt_tokens": 93,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 393,
+     "finish": "length",
+     "decode_tps": 53.46701904455606,
+     "content": "容性好。\n\n**缺点**：\n- 在丢包率较高的网络（如无线）中性能下降。\n- 无法区分拥塞丢包和随机丢包。\n- 窗口调整基于反馈，反应速度受 RTT 影响。\n\n### BBR（Bottleneck Bandwidth and Round-trip propagation time）\n\n**核心思想**：\n- 基于模型（model-based）的拥塞控制。\n- 通过测量瓶颈带宽（BtlBw）和最小 RTT（RTprop）来估计网络容量。\n- 使用两个状态：ProbeBandwidth（探测带宽）和 ProbeRTT（探测 RTT）。\n\n**优点**：\n- 不依赖丢包，对随机丢包鲁棒。\n- 在高速、高延迟网络中表现优异（如卫星、数据中心）。\n- 能够更准确地估计可用带宽，避免过度拥塞。\n- 窗口调整基于模型，反应更直接。\n\n**缺点**：\n- 对丢包不敏感，可能在某些场景下导致过度使用带宽。\n",
+     "reasoning_len": 249
+    },
+    {
+     "ok": true,
+     "ttft": 0.46837034402415156,
+     "e2e": 20.01030053012073,
+     "prompt_tokens": 89,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 404,
+     "finish": "length",
+     "decode_tps": 52.348974244510906,
+     "content": "# CUDA Shared Memory Bank Conflict 分析与无冲突矩阵转置\n\n## 一、Bank Conflict 成因分析\n\n### 1.1 Shared Memory 的 Bank 结构\n\nCUDA 的 shared memory 被划分为 **32 个 bank**，每个 bank 宽度为 **4 字节**（一个 3",
+     "reasoning_len": 3626
+    },
+    {
+     "ok": true,
+     "ttft": 0.5202044839970767,
+     "e2e": 20.204722817987204,
+     "prompt_tokens": 89,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 411,
+     "finish": "length",
+     "decode_tps": 51.9697755689323,
+     "content": "",
+     "reasoning_len": 4626
+    },
+    {
+     "ok": true,
+     "ttft": 0.5359806260094047,
+     "e2e": 20.64087088103406,
+     "prompt_tokens": 90,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 429,
+     "finish": "length",
+     "decode_tps": 50.8831427092386,
+     "content": "索引 1 万张照片应在可接受时间内完成（具体指标待确认）。\n- **准确性**：人脸聚类准确率需达到一定水平，允许用户纠错。\n- **跨平台**：桌面应用需支持 Windows / macOS / Linux（待确认优先级）。\n- **存储**：索引数据库大小可控，支持大量照片（如 10 万张以上）。\n\n## 5. 范围外（当前版本不做）\n\n- 云端同步与多设备共享。\n- 照片编辑功能。\n- 移动端应用。\n- 在线地图服务（若地点归类需要地图，需单独评估离线方案）。\n\n## 6. 开放问题（需用户确认）\n\n1. 目标操作系统优先级？（Windows / macOS / Linux）\n2. 照片规模预期？（几千张 / 几万张 / 十几万张）影响性能设计。\n3. 地点归类是否需要地图可视化？如需要，是否接受离线地图包（增加体积）？\n4. 人脸归类是否需要支持\"宠物\"或\"物体\"识别？还是仅限人？",
+     "reasoning_len": 362
+    },
+    {
+     "ok": true,
+     "ttft": 0.5421265189070255,
+     "e2e": 20.702249080874026,
+     "prompt_tokens": 87,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 430,
+     "finish": "length",
+     "decode_tps": 50.74373912438095,
+     "content": "",
+     "reasoning_len": 3932
+    },
+    {
+     "ok": true,
+     "ttft": 0.5473955511115491,
+     "e2e": 20.779000664129853,
+     "prompt_tokens": 92,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 434,
+     "finish": "length",
+     "decode_tps": 50.56445073365615,
+     "content": "",
+     "reasoning_len": 4416
+    }
+   ]
+  },
+  "prefill_8k": {
+   "n_tokens": 8192,
+   "ok": 0,
+   "n": 2,
+   "errors": [
+    "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))",
+    "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+   ],
+   "ttft_median_s": null,
+   "prefill_tps_median": null,
+   "raw": [
+    {
+     "ok": false,
+     "err": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    }
+   ]
+  },
+  "multiturn_20k": {
+   "hist_tokens": 20000,
+   "ttft_t1_s": null,
+   "ttft_t2_s": null,
+   "ttft_t3_s": null,
+   "cached_t2": null,
+   "cached_t3": null,
+   "turns": [
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    }
+   ]
+  },
+  "c32": {
+   "C": 32,
+   "n": 32,
+   "ok": 0,
+   "errors": [
+    "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+   ],
+   "wall_s": 0.09,
+   "steady_tps": null,
+   "makespan_tps": null,
+   "per_req_decode_tps_median": null,
+   "ttft_median_s": null,
+   "completion_tokens_median": null,
+   "hit_max_frac": 0.0,
+   "accept_len": null,
+   "raw": [
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    }
+   ]
+  }
+ },
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95
+ },
+ "extra": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "separate_reasoning": true
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "task": "T20",
+ "title": "并发上限 24/32",
+ "started": "2026-12-09T19:27:53+0000",
+ "ended": "2026-12-09T19:35:05+0000",
+ "runs": {
+  "mrr24": {
+   "verdict": "MIXED",
+   "launch_ok": true,
+   "active": true,
+   "headline": {
+    "c1_short_tps": 178.22048264484457,
+    "c1_30k_tps": null,
+    "c4_tps": null,
+    "c16_tps": 781.0623470850567,
+    "c32_tps": 885.2340010755192,
+    "prefill_8k_tps": 7128.194542166364,
+    "prefill_32k_tps": null,
+    "prefill_128k_tps": null,
+    "prefill_512k_s": null,
+    "prefill_976k_s": null,
+    "mt_ttft_t2_s": 2.0756509301718324,
+    "mt_ttft_t3_s": 0.24249129206873477,
+    "accept_len_c1": 3.2,
+    "accept_len_c16": 2.755,
+    "error_count": 0
+   },
+   "vs_base": {
+    "c1_short_tps": 8.43,
+    "c16_tps": -0.14,
+    "c32_tps": 15.59,
+    "prefill_8k_tps": -3.72,
+    "mt_ttft_t2_s": 0.27,
+    "mt_ttft_t3_s": -1.43,
+    "dnll_vs_base": 0.0,
+    "top1_vs_base_pp": 0.0,
+    "sc_agree_vs_base_pp": 0.0
+   }
+  },
+  "mrr32": {
+   "verdict": "BROKEN",
+   "launch_ok": true,
+   "active": true,
+   "headline": {
+    "c1_short_tps": 176.6126998799465,
+    "c1_30k_tps": null,
+    "c4_tps": null,
+    "c16_tps": 779.6467053133666,
+    "c32_tps": null,
+    "prefill_8k_tps": null,
+    "prefill_32k_tps": null,
+    "prefill_128k_tps": null,
+    "prefill_512k_s": null,
+    "prefill_976k_s": null,
+    "mt_ttft_t2_s": null,
+    "mt_ttft_t3_s": null,
+    "accept_len_c1": 3.046,
+    "accept_len_c16": 2.699,
+    "error_count": 7
+   },
+   "vs_base": {
+    "c1_short_tps": 7.45,
+    "c16_tps": -0.32
+   }
+  }
+ },
+ "metrics": {},
+ "note": "v1.1 新测法（并发档 quick 也测 C32）；capped: none",
+ "attempts": 1,
+ "evidence": [],
+ "status": "DONE"
+}

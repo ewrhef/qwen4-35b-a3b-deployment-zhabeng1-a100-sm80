@@ -1,0 +1,84 @@
+{
+ "tag": "base0",
+ "level": "full",
+ "launch_ok": true,
+ "launch": {
+  "tag": "base",
+  "ok": 1,
+  "health": "200",
+  "ready_s": 116,
+  "loop2": 1,
+  "kv_tokens": 800000,
+  "avail_gpu_gb": 3.51,
+  "capped_lines": 0,
+  "anon_gib": 4.92,
+  "log": "/data/zb1/logs/sglang_base.log"
+ },
+ "active": true,
+ "active_detail": {
+  "active": true,
+  "require": {
+   "installed: K=2": true,
+   "tier=3 quantized": true
+  },
+  "forbid_hits": {},
+  "extra": {
+   "fa2_is_shim": true,
+   "default_moe_cfg_warn": 2,
+   "slow_tokenizer_warn": true,
+   "dp4a_prealloc_failed": false,
+   "zb1_active_markers": [],
+   "tracebacks": 0
+  }
+ },
+ "headline": {
+  "c1_short_tps": 181.17632685401773,
+  "c1_30k_tps": 164.20272884307212,
+  "c4_tps": 368.60549261735474,
+  "c16_tps": 741.0310988033551,
+  "c32_tps": 765.7450540327408,
+  "prefill_8k_tps": 7363.749643650953,
+  "prefill_32k_tps": 9104.869276085345,
+  "prefill_128k_tps": 8853.878536971795,
+  "prefill_512k_s": 74.16979972901754,
+  "prefill_976k_s": null,
+  "mt_ttft_t2_s": 2.0747509638313204,
+  "mt_ttft_t3_s": 0.2554056579247117,
+  "accept_len_c1": 3.024,
+  "accept_len_c16": 2.727,
+  "error_count": 0
+ },
+ "kl": {
+  "nll_ref": 1.2290503978729248,
+  "nll_x": 1.231723666191101,
+  "dnll": 0.0026732683181762695,
+  "top1_agree": 0.9547491039426523,
+  "kl_mean": 0.01737910322844982,
+  "kl_p99": 0.1749047040939331,
+  "abs_dlogprob_mean": 0.08400116115808487
+ },
+ "selfcons": {
+  "sc_mean_abs_dlp": 0.031611530297117364,
+  "sc_p99_abs_dlp": 0.22385451346635826,
+  "sc_argmax_agree": 0.9731675392670157,
+  "sc_tokens": 1528
+ },
+ "bench_ok": true,
+ "vs_base": {
+  "c1_short_tps": 10.23,
+  "c1_30k_tps": 7.48,
+  "c4_tps": -6.61,
+  "c16_tps": -5.25,
+  "c32_tps": -0.01,
+  "prefill_8k_tps": -0.54,
+  "prefill_32k_tps": -0.26,
+  "prefill_128k_tps": -0.27,
+  "mt_ttft_t2_s": 0.32,
+  "mt_ttft_t3_s": -6.84,
+  "prefill_512k_s": -0.1,
+  "dnll_vs_base": 0.0,
+  "top1_vs_base_pp": 0.0,
+  "sc_agree_vs_base_pp": 0.0
+ },
+ "verdict": "MIXED"
+}

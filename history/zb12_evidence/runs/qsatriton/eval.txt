@@ -1,0 +1,22 @@
+===== eval qsatriton level=quick 2026-12-09 19:35:06
+launched qsatriton log=/data/zb1/logs/sglang_qsatriton.log
+{"tag":"qsatriton","ok":1,"health":"200","ready_s":116,"loop2":1,"kv_tokens":800000,"avail_gpu_gb":3.71,"capped_lines":0,"anon_gib":5.25,"log":"/data/zb1/logs/sglang_qsatriton.log"}
+[audit] ACTIVE {"active": true, "require": {"installed: K=2": true, "tier=3 quantized": true, "\\[ZB1-ACTIVE\\] qsatriton": true}, "forbid_hits": {}, "extra": {"fa2_is_shim": true, "default_moe_cfg_warn": 2, "slow_tokenizer_warn": true, "dp4a_prealloc_failed": false, "zb1_active_markers": ["qsatriton"], "tracebacks": 0}}
+dump 24/24
+saved /data/zb1/results/ITER_01/runs/qsatriton/kl.npz
+{
+ "nll_ref": 1.2290503978729248,
+ "nll_x": 1.231723666191101,
+ "dnll": 0.0026732683181762695,
+ "top1_agree": 0.9547491039426523,
+ "kl_mean": 0.01737910322844982,
+ "kl_p99": 0.1749047040939331,
+ "abs_dlogprob_mean": 0.08400116115808487
+}
+{
+ "sc_mean_abs_dlp": 0.03613459224524206,
+ "sc_p99_abs_dlp": 0.28696229279041313,
+ "sc_argmax_agree": 0.9640052356020943,
+ "sc_tokens": 1528
+}
+[summary] qsatriton verdict=WIN vs_base={"c1_short_tps": 22.17, "c16_tps": 34.1, "prefill_8k_tps": 0.0, "mt_ttft_t2_s": 0.32, "mt_ttft_t3_s": 1.43, "dnll_vs_base": 0.0, "top1_vs_base_pp": 0.0, "sc_agree_vs_base_pp": -0.92}

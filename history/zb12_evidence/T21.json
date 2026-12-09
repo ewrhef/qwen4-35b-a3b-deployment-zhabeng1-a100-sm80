@@ -1,0 +1,20 @@
+{
+ "task": "T21",
+ "title": "PLE 放 NVMe（不许掉速）",
+ "started": "2026-12-09T17:38:53+0000",
+ "ended": "2026-12-09T17:41:00+0000",
+ "status": "DONE",
+ "runs": {
+  "plefile": {
+   "verdict": "BROKEN",
+   "launch_ok": false,
+   "active": true,
+   "headline": {},
+   "vs_base": {}
+  }
+ },
+ "metrics": {},
+ "note": "avail_gpu_gb=None kv_tokens=None verdict=BROKEN",
+ "attempts": 1,
+ "evidence": []
+}

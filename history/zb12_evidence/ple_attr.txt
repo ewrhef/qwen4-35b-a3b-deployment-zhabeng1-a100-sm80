@@ -1,0 +1,6 @@
+attr 88 rc 0 val 1
+attr 100 rc 0 val 0
+NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  580.65.06  Release Build  (dvs-builder@U22-I3-AF03-09-1)  Sun Jul 27 06:54:38 UTC 2025
+GCC version:  gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
+Driver Version                            : 580.65.06
+    Addressing Mode                       : HMM

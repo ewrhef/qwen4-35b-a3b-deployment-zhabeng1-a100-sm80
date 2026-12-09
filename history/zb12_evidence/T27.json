@@ -1,0 +1,17 @@
+{
+ "task": "T27",
+ "title": "QAPI Go 定点优化：编译+等价测试、A/B、切换",
+ "started": "2026-12-09T19:49:45+0000",
+ "ended": "2026-12-09T19:52:25+0000",
+ "metrics": {
+  "qapi2_build_ok": true,
+  "ab_ttft_old_ms": null,
+  "ab_ttft_new_ms": 232.9,
+  "radix_hit_new": 0.0,
+  "cutover": true
+ },
+ "note": "",
+ "attempts": 1,
+ "evidence": [],
+ "status": "DONE"
+}

@@ -1,0 +1,6 @@
+{
+ "ok": false,
+ "humming_version": "0.1.20",
+ "ready": false,
+ "error": "Traceback (most recent call last):\n  File \"/data/zb1/ITER_01/patches/selftest_humming.py\", line 25, in <module>\n    raise RuntimeError(\"maybe_prepare_humming_layer returned False\")\nRuntimeError: maybe_prepare_humming_layer returned False\n"
+}

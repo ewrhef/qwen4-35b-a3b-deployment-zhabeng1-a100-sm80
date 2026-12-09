@@ -7,6 +7,33 @@
 
 ---
 
+## 最新：v1.2 final（2026-12-10）
+
+第 1 轮迭代的最终包已归档到 [`iterations/ZB1_ITER_01_v1_2_final/`](iterations/ZB1_ITER_01_v1_2_final/FINAL_HANDOFF_1_2.md)。
+
+| 项 | 值 |
+|---|---|
+| 原包 | `ZB1_ITER_01_v1_2_final.tar.gz` |
+| sha256 | `5bd5bd3858a46d609ce5eb63bbcf74af93c3ed77e2069880a88ca4ba4a88b84c` |
+| 大小 / 文件 | 2,999,692 B / 101 个文件（`MANIFEST.sha256` 覆盖 100 个） |
+| 任务表 | T00–T31 共 32 项（交接书 §0 仍写 T00–T29，属于文档滞后，以 `tasks.json` 为准） |
+| 交接书 | [`FINAL_HANDOFF_1_2.md`](iterations/ZB1_ITER_01_v1_2_final/FINAL_HANDOFF_1_2.md) |
+| 验收报告 | [`docs/iteration/acceptance/`](docs/iteration/acceptance/) |
+
+**执行 agent 已确认的关键结果（T30；最终数字以结果包为准）：**
+
+- `qsatriton`：c1 **+22%**（201 t/s）、C16 **+34%**（1,049 t/s），dNLL 不变；
+- `zb12ring`：修复生产 QSA pending ring 步长 bug（backend 按 4，其他文件按 16）；
+- PLE 放 NVMe：硬件支持（属性 88=1 / HMM），`plefp8` 修 sm_80 不支持的 `fp8e4nv`，可用显存 **3.5GB → 24GB**；
+- 测量噪声：同配置 c1 **±10%**、C16 **±5%**，1% 阈值无效；
+- 树形草稿 topk=2 判死；HC INT8 永久关闭；parser 用 `qwen3` / `qwen3_coder`。
+
+> 这些是执行 agent 在 Pod 上的报告。公开仓库只做了包完整性、MANIFEST、语法和密钥验收；A100 运行时验收、T28 上线自查和 30 分钟浸泡仍须按 `FINAL_HANDOFF_1_2.md` 在 Pod 上执行。
+
+公开镜像是脱敏版：移除了 `data/corpus.txt`（第三方语料），网关域名/个人路径替换为占位符，`MANIFEST.sha256` 已按镜像重新生成。需要逐字节原包时请向项目所有者索取。
+
+---
+
 ## 这是什么
 
 这不是一份“跑通教程”，而是一份**带完整证据链的工程档案**：
@@ -108,7 +135,9 @@ CPP/MPT 4096 · NEXTN 3/1/4 · replayssm 16 · radix on · 确定性 off
 | [`ENV.md`](ENV.md) | Pod 环境、路径、恢复流程 |
 | [`REQUIREMENTS.md`](REQUIREMENTS.md) | 用户全部要求与偏好（摘要） |
 | [`code/`](code/) | SGLang 补丁、CUDA 算子、启动/测速/质量脚本、QAPI 源码、各版本 DELTA 包 |
-| [`iterations/ZB1_ITER_01/`](iterations/ZB1_ITER_01/) | ZB1 第一轮迭代包：尺子、守护、快照、A/B、补丁 |
+| [`iterations/ZB1_ITER_01/`](iterations/ZB1_ITER_01/) | ZB1 第一轮迭代包 v1.0：尺子、守护、快照、A/B、补丁 |
+| [`iterations/ZB1_ITER_01_v1_2_final/`](iterations/ZB1_ITER_01_v1_2_final/) | **v1.2 final**：交接书、T00–T31、补丁、判定规则（脱敏镜像） |
+| [`history/zb12_evidence/`](history/zb12_evidence/) | v1.2 取证包：PLE / FA2 / qsatriton / T00–T31 结果与 runs 数据 |
 | [`pod_snapshot/20261209/`](pod_snapshot/20261209/) | 从生产 Pod 拉回的真实源码/配置/进程快照 |
 | [`history/`](history/) | Strata/SGLang 全时期文档、日志、基准、事故复盘、验证证据 |
 | [`handoff/`](handoff/) | 已脱敏的交接包与 Downloads 文档 |
@@ -122,6 +151,8 @@ CPP/MPT 4096 · NEXTN 3/1/4 · replayssm 16 · radix on · 确定性 off
 ## 快速开始（给想复现的人）
 
 > 没有模型权重、没有凭据、没有二进制。你需要自备 A100-80G、Qwen4-35B-A3B 权重和对应 adapter。
+>
+> **只想跑最新一轮**：直接从 [`iterations/ZB1_ITER_01_v1_2_final/`](iterations/ZB1_ITER_01_v1_2_final/FINAL_HANDOFF_1_2.md) 开始，先读 `FINAL_HANDOFF_1_2.md`。下面是从零复现的完整路径。
 
 1. **先读** [`00_START_HERE.md`](00_START_HERE.md) → [`RULES.md`](RULES.md) → [`PROGRESS.md`](PROGRESS.md) → [`VERDICTS.md`](VERDICTS.md)。
 2. **搭环境**：按 [`ENV.md`](ENV.md) 装 SGLang 1.0.0 / torch 2.14.1 / CUDA 12.8 / FA2 2.8.3。
@@ -131,7 +162,7 @@ CPP/MPT 4096 · NEXTN 3/1/4 · replayssm 16 · radix on · 确定性 off
 6. **测速**：用 `iterations/ZB1_ITER_01/bin/bench_zb1.py`（真实口径）和 `perf_v6_same_ruler.py`（历史 V6 尺子），两份都跑，别混口径。
 7. **验收**：`run_quality_16.py`、`verify_mtp_equiv.py`、`kl_drift.py`。
 
-**重要**：`iterations/ZB1_ITER_01/data/corpus.txt` 因包含第三方项目内容已移除；用 `bin/build_corpus.py` + 你自己的语料重建（需 >1.1M token）。
+**重要**：`iterations/ZB1_ITER_01/data/corpus.txt` 与 `iterations/ZB1_ITER_01_v1_2_final/data/corpus.txt` 均因包含第三方项目内容被移除；用 `bin/build_corpus.py` + 你自己的语料重建（需 >1.1M token）。
 
 ---
 

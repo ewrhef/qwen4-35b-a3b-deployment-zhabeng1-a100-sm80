@@ -1,0 +1,8 @@
+go version go1.23.4 linux/amd64
+gofmt-reformatted: errors_zh.go
+gofmt-reformatted: warm.go
+go vet rc=0 (只记录，不阻塞)
+PASS
+ok  	qapi_zh	0.066s
+d573e28af67076f9b9799a66dfbe070376f1aa79582d0545007bd9d291ce13d7  /data/zb1/qapi/qapi_zh.zb1
+QAPI_BUILD_OK

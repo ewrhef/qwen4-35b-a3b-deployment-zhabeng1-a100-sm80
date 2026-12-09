@@ -1,0 +1,5 @@
+===== try /data/zb1/final_candidates/cand_0.env
+/data/zb1/final_candidates/cand_0.env accepted=0 verdict=MIXED
+===== try /data/zb1/final_candidates/cand_1.env
+/data/zb1/final_candidates/cand_1.env accepted=1 verdict=MIXED
+===== try /data/zb1/final_candidates/cand_0.env

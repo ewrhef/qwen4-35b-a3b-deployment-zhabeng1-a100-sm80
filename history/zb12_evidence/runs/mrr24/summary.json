@@ -1,0 +1,79 @@
+{
+ "tag": "mrr24",
+ "level": "quick",
+ "launch_ok": true,
+ "launch": {
+  "tag": "mrr24",
+  "ok": 1,
+  "health": "200",
+  "ready_s": 117,
+  "loop2": 1,
+  "kv_tokens": 699968,
+  "avail_gpu_gb": 2.51,
+  "capped_lines": 0,
+  "anon_gib": 4.98,
+  "log": "/data/zb1/logs/sglang_mrr24.log"
+ },
+ "active": true,
+ "active_detail": {
+  "active": true,
+  "require": {
+   "installed: K=2": true,
+   "tier=3 quantized": true
+  },
+  "forbid_hits": {},
+  "extra": {
+   "fa2_is_shim": true,
+   "default_moe_cfg_warn": 2,
+   "slow_tokenizer_warn": true,
+   "dp4a_prealloc_failed": false,
+   "zb1_active_markers": [],
+   "tracebacks": 0
+  }
+ },
+ "headline": {
+  "c1_short_tps": 178.22048264484457,
+  "c1_30k_tps": null,
+  "c4_tps": null,
+  "c16_tps": 781.0623470850567,
+  "c32_tps": 885.2340010755192,
+  "prefill_8k_tps": 7128.194542166364,
+  "prefill_32k_tps": null,
+  "prefill_128k_tps": null,
+  "prefill_512k_s": null,
+  "prefill_976k_s": null,
+  "mt_ttft_t2_s": 2.0756509301718324,
+  "mt_ttft_t3_s": 0.24249129206873477,
+  "accept_len_c1": 3.2,
+  "accept_len_c16": 2.755,
+  "error_count": 0
+ },
+ "kl": {
+  "nll_ref": 1.2290503978729248,
+  "nll_x": 1.231723666191101,
+  "dnll": 0.0026732683181762695,
+  "top1_agree": 0.9547491039426523,
+  "kl_mean": 0.01737910322844982,
+  "kl_p99": 0.1749047040939331,
+  "abs_dlogprob_mean": 0.08400116115808487
+ },
+ "selfcons": {
+  "sc_mean_abs_dlp": 0.031611530297117364,
+  "sc_p99_abs_dlp": 0.22385451346635826,
+  "sc_argmax_agree": 0.9731675392670157,
+  "sc_tokens": 1528
+ },
+ "bench_ok": true,
+ "vs_base": {
+  "c1_short_tps": 8.43,
+  "c16_tps": -0.14,
+  "c32_tps": 15.59,
+  "prefill_8k_tps": -3.72,
+  "mt_ttft_t2_s": 0.27,
+  "mt_ttft_t3_s": -1.43,
+  "dnll_vs_base": 0.0,
+  "top1_vs_base_pp": 0.0,
+  "sc_agree_vs_base_pp": 0.0
+ },
+ "verdict": "MIXED"
+}

@@ -1,0 +1,348 @@
+{
+ "level": "quick",
+ "base": "http://127.0.0.1:30000",
+ "elapsed_s": 50.7,
+ "headline": {
+  "c1_short_tps": 174.31564429541663,
+  "c1_30k_tps": null,
+  "c4_tps": null,
+  "c16_tps": 783.2102990766615,
+  "c32_tps": null,
+  "prefill_8k_tps": null,
+  "prefill_32k_tps": null,
+  "prefill_128k_tps": null,
+  "prefill_512k_s": null,
+  "prefill_976k_s": null,
+  "mt_ttft_t2_s": null,
+  "mt_ttft_t3_s": null,
+  "accept_len_c1": 3.017,
+  "accept_len_c16": 2.661,
+  "error_count": 2
+ },
+ "scenarios": {
+  "c1_short": {
+   "C": 1,
+   "n": 3,
+   "ok": 3,
+   "errors": [],
+   "wall_s": 16.66,
+   "steady_tps": 158.7141748855542,
+   "makespan_tps": 164.6631789330947,
+   "per_req_decode_tps_median": 174.31564429541663,
+   "ttft_median_s": 0.10031282086856663,
+   "completion_tokens_median": 902,
+   "hit_max_frac": 0.3333333333333333,
+   "accept_len": 3.017,
+   "raw": [
+    {
+     "ok": true,
+     "ttft": 0.09510796214453876,
+     "e2e": 4.71724011702463,
+     "prompt_tokens": 111,
+     "completion_tokens": 818,
+     "cached_tokens": null,
+     "chunks": 257,
+     "finish": "stop",
+     "decode_tps": 176.75825195465333,
+     "content": "）\n\n**第三步：求两管同时开时的净速率**\n\n两管同时开，一边进一边出，净速率 = 进水速率 − 出水速率：\n\n$$\\frac{1}{6} - \\frac{1}{9}$$\n\n通分（公分母为 18）：\n\n$$\\frac{1}{6} - \\frac{1}{9} = \\frac{3}{18} - \\frac{2}{18} = \\frac{1}{18}$$\n\n即净速率 = 1/18（池/小时）。\n\n**第四步：求注满所需时间**\n\n净速率 1/18 表示每小时净增 1/18 池，注满 1 池所需时间：\n\n$$\\text{时间} = \\frac{1}{1/18} = 18 \\text{ 小时}$$\n\n## 验证\n\n18 小时内：\n- 进水管注入：18 × 1/6 = 3 池\n- 出水管排出：18 × 1/9 = 2 池\n- 净增：3 − 2 = 1 池 ✓\n\n## 答案\n\n**18 小时**注满。",
+     "reasoning_len": 1376
+    },
+    {
+     "ok": true,
+     "ttft": 0.10197311895899475,
+     "e2e": 5.955720917088911,
+     "prompt_tokens": 90,
+     "completion_tokens": 902,
+     "cached_tokens": null,
+     "chunks": 328,
+     "finish": "stop",
+     "decode_tps": 153.91848625385612,
+     "content": "X,Y$）互相认识，则 $A,X,Y$ 三人两两认识（因为 $A$ 认识 $X$、$A$ 认识 $Y$、$X$ 认识 $Y$）。结论成立。\n- 若 $X,Y,Z$ 中任何两人都互不认识，则 $X,Y,Z$ 三人两两不认识。结论成立。\n\n**情形二：$A$ 不认识 $X,Y,Z$。**\n\n- 若 $X,Y,Z$ 中有两人（例如 $X,Y$）互不认识，则 $A,X,Y$ 三人两两不认识。结论成立。\n- 若 $X,Y,Z$ 中任何两人都互相认识，则 $X,Y,Z$ 三人两两认识。结论成立。\n\n两种情形都得到所求的 3 人。$\\blacksquare$\n\n## 附注：6 是最小的\n\n结论对 5 个人不成立：把 5 人排成正五边形，相邻的两人认识（实线），不相邻的两人不认识（虚线）。则任意三人中必有两人相邻、两人不相邻，故不存在三人两两认识或两两不认识。因此 Ramsey 数 $R(3,3)=6$。",
+     "reasoning_len": 1017
+    },
+    {
+     "ok": true,
+     "ttft": 0.10031282086856663,
+     "e2e": 5.968977128854021,
+     "prompt_tokens": 88,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 323,
+     "finish": "length",
+     "decode_tps": 174.31564429541663,
+     "content": "    self._remove(lru_node)\n            del self._map[lru_node.key]\n\n        new_node = Node(key, value)\n        self._add_front(new_node)\n        self._map[key] = new_node\n```\n\n## Unit Tests (using `unittest`)\n\n```python\nimport unittest\n\n\nclass TestLRUCache(unittest.TestCase):\n    def test_basic_get_put(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        self",
+     "reasoning_len": 1020
+    }
+   ]
+  },
+  "c16": {
+   "C": 16,
+   "n": 16,
+   "ok": 16,
+   "errors": [],
+   "wall_s": 22.07,
+   "steady_tps": 783.2102990766615,
+   "makespan_tps": 690.3422395851632,
+   "per_req_decode_tps_median": 55.2277845687264,
+   "ttft_median_s": 0.48764195444528013,
+   "completion_tokens_median": 1024.0,
+   "hit_max_frac": 0.75,
+   "accept_len": 2.661,
+   "raw": [
+    {
+     "ok": true,
+     "ttft": 0.49799197213724256,
+     "e2e": 8.994073037058115,
+     "prompt_tokens": 113,
+     "completion_tokens": 544,
+     "cached_tokens": null,
+     "chunks": 162,
+     "finish": "stop",
+     "decode_tps": 63.91181956137058,
+     "content": "0(t-1.5)\\).\n\nWhen the second train catches the first, their positions are equal:\n\n\\[\n80t = 120(t-1.5)\n\\]\n\n\\[\n80t = 120t - 180\n\\]\n\n\\[\n40t = 180\n\\]\n\n\\[\nt = 4.5\\ \\text{hours after 9:00}\n\\]\n\nThus the second train catches up at **13:30 (1:30 PM)**.\n\nDistance from the station:\n\n\\[\nx = 80 \\times 4.5 = 360\\ \\text{km}.\n\\]\n\n**Answer:** The second train catches up at **1:30 PM**, **360 km** from the station.",
+     "reasoning_len": 584
+    },
+    {
+     "ok": true,
+     "ttft": 0.4774994719773531,
+     "e2e": 10.170593656832352,
+     "prompt_tokens": 92,
+     "completion_tokens": 663,
+     "cached_tokens": null,
+     "chunks": 184,
+     "finish": "stop",
+     "decode_tps": 68.29604534683503,
+     "content": "，找临界点\n\n$$f'(x) = 3x^2 - 6x = 3x(x-2)$$\n\n令 $f'(x) = 0$：\n\n$$3x(x-2) = 0 \\implies x = 0 \\text{ 或 } x = 2$$\n\n两个临界点都在区间 $[-1, 3]$ 内。\n\n### 2. 计算临界点和端点的函数值\n\n| $x$ | $f(x)$ |\n|---|---|\n| $-1$ | $(-1)^3 - 3(-1)^2 + 2 = -1 - 3 + 2 = -2$ |\n| $0$ | $0 - 0 + 2 = 2$ |\n| $2$ | $8 - 12 + 2 = -2$ |\n| $3$ | $27 - 27 + 2 = 2$ |\n\n### 3. 比较各值\n\n- **最大值**：$f(0) = f(3) = \\mathbf{2}$\n- **最小值**：$f(-1) = f(2) = \\mathbf{-2}$",
+     "reasoning_len": 768
+    },
+    {
+     "ok": true,
+     "ttft": 0.4889341271482408,
+     "e2e": 12.550511595094576,
+     "prompt_tokens": 112,
+     "completion_tokens": 754,
+     "cached_tokens": null,
+     "chunks": 230,
+     "finish": "stop",
+     "decode_tps": 62.42964504444787,
+     "content": "水池总容量为 1。\n\n- 进水管每小时注入：$\\dfrac{1}{6}$ 池\n- 出水管每小时排出：$\\dfrac{1}{9}$ 池\n\n**第二步：计算净速率**\n\n两管同时开，每小时净注入的水量：\n\n$$\\frac{1}{6} - \\frac{1}{9} = \\frac{3}{18} - \\frac{2}{18} = \\frac{1}{18} \\text{ 池/小时}$$\n\n**第三步：计算注满时间**\n\n注满整个水池（总量为 1）所需时间：\n\n$$\\frac{1}{\\frac{1}{18}} = 18 \\text{ 小时}$$\n\n## 验证\n\n18 小时后：\n- 进水管注入：$18 \\times \\frac{1}{6} = 3$ 池\n- 出水管排出：$18 \\times \\frac{1}{9} = 2$ 池\n- 净增加：$3 - 2 = 1$ 池 ✓\n\n## 答案\n\n**18 小时**",
+     "reasoning_len": 697
+    },
+    {
+     "ok": true,
+     "ttft": 0.417600646847859,
+     "e2e": 17.476733993040398,
+     "prompt_tokens": 111,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 327,
+     "finish": "length",
+     "decode_tps": 59.96787640025836,
+     "content": "",
+     "reasoning_len": 2558
+    },
+    {
+     "ok": true,
+     "ttft": 0.48857882199808955,
+     "e2e": 17.62662577489391,
+     "prompt_tokens": 87,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 331,
+     "finish": "length",
+     "decode_tps": 59.691749171403885,
+     "content": "che[lru_node.key]\n\n    def _move_to_front(self, node: Node) -> None:\n        \"\"\"将节点移到链表头部\"\"\"\n        self._remove(node)\n        self._add_to_front(node)\n\n    def _add_to_front(self, node: Node) -> None:\n        \"\"\"将节点插入到头部哨兵之后\"\"\"\n        node.prev = self.head\n        node.next = self.head.next\n        self.head.next.prev = node\n        self.head.next = node\n\n    def _remove_from_tail(self) -> Node",
+     "reasoning_len": 1495
+    },
+    {
+     "ok": true,
+     "ttft": 0.5127881770022213,
+     "e2e": 18.01892089494504,
+     "prompt_tokens": 92,
+     "completion_tokens": 988,
+     "cached_tokens": null,
+     "chunks": 338,
+     "finish": "stop",
+     "decode_tps": 56.38024205016905,
+     "content": "动\n    ↓\n创建 100 个下载任务（放入队列）\n    ↓\n调度器执行任务1 → 遇到 await → 挂起，切换到任务2\n    ↓\n任务2 → 遇到 await → 挂起，切换到任务3\n    ↓\n... 循环调度所有任务\n    ↓\n某个任务 IO 完成 → 唤醒该任务继续执行\n```\n\n**关键优化**：\n- **连接复用**：`ClientSession` 维护连接池，减少 TCP 握手开销\n- **信号量控制**：防止同时发起 100 个请求导致服务器拒绝\n- **异步文件 IO**：`asyncio.to_thread` 将文件写入放入线程池，避免阻塞事件循环\n\n**性能对比**：\n- 同步 `requests`：100 个 URL × 平均 1 秒 = **100 秒**\n- 异步 `aiohttp`：100 个 URL / 10 并发 ≈ **10 秒**（理论值）",
+     "reasoning_len": 164
+    },
+    {
+     "ok": true,
+     "ttft": 0.5032664008904248,
+     "e2e": 18.40013507893309,
+     "prompt_tokens": 90,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 347,
+     "finish": "length",
+     "decode_tps": 57.16083737347303,
+     "content": "           if (prefixMap.find(currentSum) == prefixMap.end()) {\n                prefixMap[currentSum] = i;\n            }\n        }\n        \n        return maxLen;\n    }\n};\n```\n\n### 复杂度分析\n\n- **时间复杂度**：`O(n)`，每个元素只遍历一次，哈希表操作平均为 `O(1)`。\n- **空间复杂度**：`O(n)`，哈希表最坏情况下存储所有前缀和。\n\n### 注意事项\n\n- 数组中可能包含负数，因此不能使用滑动窗口（因为窗口扩大时和不一定单调增加）。前缀和 + 哈希表方法适用于任意整数数组。\n- 如果要求返回子数组本身（起始和结束索引），可以在更新 `max_len` 时记录起始索引 `prefixMap",
+     "reasoning_len": 549
+    },
+    {
+     "ok": true,
+     "ttft": 0.5088996649719775,
+     "e2e": 18.65566626098007,
+     "prompt_tokens": 87,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 352,
+     "finish": "length",
+     "decode_tps": 56.37367927711367,
+     "content": "$A$ 至少不认识 3 个人。**\n\n下面分两种情形讨论。\n\n### 三、情形 1：$A$ 认识至少 3 个人\n\n设 $A$ 认识 $B,\\;C,\\;D$ 三人。考察 $B,C,D$ 之间的 3 条边 $BC, BD, CD$：\n\n- **若其中某条边是红色**，例如 $B$ 与 $C$ 互相认识。由于 $A$ 认识 $B$、$A$ 认识 $C$、$B$ 认识 $C$，所以 $\\{A,B,C\\}$ 三人两两认识，命题成立。\n\n- **若三条边都不是红色**，即 $BC, BD, CD$ 全为蓝色，则 $B,C,D$ 三人两两互不认识，命题成立。\n\n两种子情形都得到结论。\n\n### 四、情形 2：$A$ 至少不认识 3 个人\n\n设 $A$ 不认识 $B,\\;C,\\;D$ 三人。同样考察 $B,C,D$ 之间的 3 条边：\n\n- **若其中某条边是蓝色**，例如 $B$ 与 $C$ 互不认识。",
+     "reasoning_len": 1581
+    },
+    {
+     "ok": true,
+     "ttft": 0.47657386399805546,
+     "e2e": 19.392332958988845,
+     "prompt_tokens": 84,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 373,
+     "finish": "length",
+     "decode_tps": 54.081889860339125,
+     "content": "",
+     "reasoning_len": 4029
+    },
+    {
+     "ok": true,
+     "ttft": 0.4855570390354842,
+     "e2e": 19.951898122904822,
+     "prompt_tokens": 96,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 388,
+     "finish": "length",
+     "decode_tps": 52.55224880692667,
+     "content": "动（保守）\n- 快重传：cwnd → ssthresh + 3，直接进入拥塞避免（激进但合理）\n\n---\n\n## 三、BBR 与 CUBIC 对比\n\n### CUBIC（Linux 默认，RFC 8312）\n\n**核心思想**：在拥塞避免阶段，使用 **三次函数** 而非线性增长 cwnd，使窗口增长更快接近饱和点。\n\n**特点**：\n- 基于 **丢包** 作为拥塞信号（Loss-based）\n- 使用 **RTprop**（往返传播时间）估计来调整窗口增长速率\n- 在长肥管道（LFN，高带宽×高延迟）中表现优于传统 Reno\n- 在丢包时，窗口按三次函数快速回退，然后缓慢恢复\n\n**优点**：\n- 对丢包敏感，适合有线网络\n- 实现相对简单，与旧 TCP 兼容性好\n- 在公平性方面经过广泛验证\n\n**缺点**：\n- 在 **高延迟、高丢包** 的无线网络（如 4G/5G）中表现不佳\n-",
+     "reasoning_len": 89
+    },
+    {
+     "ok": true,
+     "ttft": 0.488022344885394,
+     "e2e": 20.1403691789601,
+     "prompt_tokens": 89,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 393,
+     "finish": "length",
+     "decode_tps": 52.05485169975966,
+     "content": "parsed HTTP/1.1 request.\n/// All fields borrow from the original buffer, so the struct has a lifetime `'a`.\npub struct Request<'a> {\n    pub method: &'a [u8],\n    pub path: &'a [u8],\n    pub version: &'a [u8],\n    /// Iterator over header name/value pairs (each also borrows from the buffer).\n    pub headers: HeaderIterator<'a>,\n}\n\n/// Iterator that yields (name, value) pairs from a header section.",
+     "reasoning_len": 3458
+    },
+    {
+     "ok": true,
+     "ttft": 0.49053598614409566,
+     "e2e": 20.28929305402562,
+     "prompt_tokens": 88,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 398,
+     "finish": "length",
+     "decode_tps": 51.669910211664686,
+     "content": "",
+     "reasoning_len": 3821
+    },
+    {
+     "ok": true,
+     "ttft": 0.48342202394269407,
+     "e2e": 20.363043950870633,
+     "prompt_tokens": 91,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 401,
+     "finish": "length",
+     "decode_tps": 51.459731163915926,
+     "content": "",
+     "reasoning_len": 3655
+    },
+    {
+     "ok": true,
+     "ttft": 0.4829628090374172,
+     "e2e": 21.07651748904027,
+     "prompt_tokens": 89,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 431,
+     "finish": "length",
+     "decode_tps": 49.67573669995753,
+     "content": "",
+     "reasoning_len": 4569
+    },
+    {
+     "ok": true,
+     "ttft": 0.47528383997268975,
+     "e2e": 21.304845242062584,
+     "prompt_tokens": 90,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 442,
+     "finish": "length",
+     "decode_tps": 49.112892021689866,
+     "content": "| 核心约束 | 完全离线运行，不依赖云端服务 |\n\n## 2. 背景与目标\n### 2.1 背景\n家庭照片数量庞大（通常数万至数十万张），手动整理耗时且难以按人物、地点快速检索。用户希望有一个自动化、保护隐私的本地工具。\n\n### 2.2 产品目标\n- **自动化**：无需人工干预即可完成照片的归类整理。\n- **智能化**：基于人脸和地点两个维度自动分类。\n- **隐私安全**：所有数据处理均在本地完成，不上传任何照片或元数据到云端。\n- **易用性**：普通家庭用户可轻松上手。\n\n## 3. 用户画像\n- **主要用户**：家庭照片管理者（父母、祖父母、摄影爱好者）。\n- **使用场景**：\n  - 从相机、手机、旧硬盘导入大量照片。\n  - 想快速找到“和孩子的合影”或“去年去日本的旅行照片”。\n  - 希望按人物或地点批量整理文件夹结构。\n\n## 4. 功能需求\n\n### 4.1",
+     "reasoning_len": 1155
+    },
+    {
+     "ok": true,
+     "ttft": 0.4872615640051663,
+     "e2e": 22.044484546175227,
+     "prompt_tokens": 81,
+     "completion_tokens": 1024,
+     "cached_tokens": null,
+     "chunks": 481,
+     "finish": "length",
+     "decode_tps": 47.455092005409114,
+     "content": "",
+     "reasoning_len": 2458
+    }
+   ]
+  },
+  "prefill_8k": {
+   "n_tokens": 8192,
+   "ok": 0,
+   "n": 2,
+   "errors": [
+    "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))",
+    "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+   ],
+   "ttft_median_s": null,
+   "prefill_tps_median": null,
+   "raw": [
+    {
+     "ok": false,
+     "err": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+    },
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    }
+   ]
+  },
+  "multiturn_20k": {
+   "hist_tokens": 20000,
+   "ttft_t1_s": null,
+   "ttft_t2_s": null,
+   "ttft_t3_s": null,
+   "cached_t2": null,
+   "cached_t3": null,
+   "turns": [
+    {
+     "ok": false,
+     "err": "ConnectionError(MaxRetryError('HTTPConnectionPool(host=\\'127.0.0.1\\', port=30000): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host=\\'127.0.0.1\\', port=30000): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
+    }
+   ]
+  }
+ },
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95
+ },
+ "extra": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "separate_reasoning": true
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "label": "before",
+ "start_profile_status": 403,
+ "ttft_hist_s": 2.243285864824429,
+ "ttft_incr_s": 0.3533539099153131,
+ "prompt_tokens": 20785,
+ "cached_tokens": null,
+ "gpu_ms_total": 0.0,
+ "traces": [],
+ "top": []
+}

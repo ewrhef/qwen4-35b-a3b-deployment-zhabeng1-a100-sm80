@@ -1,0 +1,56 @@
+===== apply hc2 2026-12-09 16:56:46
+[1/2] /opt/cuda13/bin/nvcc -MD -MF zb1_ops.cuda.o.d -DTORCH_EXTENSION_NAME=zb1_ops -DTORCH_API_INCLUDE_EXTENSION_H -isystem /opt/sglang-venv/lib/python3.11/site-packages/torch/include -isystem /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /opt/cuda13/include -isystem /opt/conda/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -gencode=arch=compute_80,code=sm_80 -lineinfo --ptxas-options=-v -std=c++20 -c /data/zb1/ITER_01/patches/zb1_ops.cu -o zb1_ops.cuda.o 
+FAILED: [code=1] zb1_ops.cuda.o 
+/opt/cuda13/bin/nvcc -MD -MF zb1_ops.cuda.o.d -DTORCH_EXTENSION_NAME=zb1_ops -DTORCH_API_INCLUDE_EXTENSION_H -isystem /opt/sglang-venv/lib/python3.11/site-packages/torch/include -isystem /opt/sglang-venv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /opt/cuda13/include -isystem /opt/conda/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -gencode=arch=compute_80,code=sm_80 -lineinfo --ptxas-options=-v -std=c++20 -c /data/zb1/ITER_01/patches/zb1_ops.cu -o zb1_ops.cuda.o 
+In file included from /opt/sglang-venv/lib/python3.11/site-packages/torch/include/ATen/cuda/CUDAContext.h:4,
+                 from /data/zb1/ITER_01/patches/zb1_ops.cu:7:
+/opt/sglang-venv/lib/python3.11/site-packages/torch/include/ATen/cuda/CUDAContextLight.h:10:10: fatal error: cusparse.h: No such file or directory
+   10 | #include <cusparse.h>
+      |          ^~~~~~~~~~~~
+compilation terminated.
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2906, in _run_ninja_build
+    subprocess.run(
+  File "/opt/conda/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v', '-j', '2']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/data/zb1/ITER_01/patches/build_ext.py", line 14, in <module>
+    load(name="zb1_ops", sources=src, build_directory="/data/zb1/ext/build", is_python_module=False, verbose=True,
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1937, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2398, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2555, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/opt/sglang-venv/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2923, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'zb1_ops'
+[FAIL] zb1_ops 编译失败
+===== apply hc2 2026-12-09 19:23:53
+ZB1_EXT_UP_TO_DATE /data/zb1/ext/zb1_ops.so c805fc970e88e184
+installed /opt/sglang-venv/lib/python3.11/site-packages/sglang/srt/zb1_ops.py sha=60ee6369f42760cc
+appended block hc2 to /opt/sglang-venv/lib/python3.11/site-packages/sglang/kernels/ops/gemm/hc_mix.py
+[ZB1-ACTIVE] hc2 rows<=16
+{'M': 1, 'cos': 0.9999983906745911, 'max_abs': 0.0019443631172180176, 'deterministic': True, 'old_max_abs_vs_ref': 0.0019443631172180176, 'ok': True}
+{'M': 2, 'cos': 0.9999986886978149, 'max_abs': 0.001953125, 'deterministic': True, 'old_max_abs_vs_ref': 0.001953125, 'ok': True}
+{'M': 3, 'cos': 0.9999985694885254, 'max_abs': 0.0019489526748657227, 'deterministic': True, 'old_max_abs_vs_ref': 0.0019489526748657227, 'ok': True}
+{'M': 4, 'cos': 0.9999986290931702, 'max_abs': 0.0019519925117492676, 'deterministic': True, 'old_max_abs_vs_ref': 0.0019519925117492676, 'ok': True}
+{'M': 5, 'cos': 0.9999986290931702, 'max_abs': 0.0019484758377075195, 'deterministic': True, 'old_max_abs_vs_ref': 0.0019484758377075195, 'ok': True}
+{'M': 8, 'cos': 0.9999985694885254, 'max_abs': 0.0019519329071044922, 'deterministic': True, 'old_max_abs_vs_ref': 0.0019519329071044922, 'ok': True}
+{'M': 12, 'cos': 0.9999985694885254, 'max_abs': 0.0019521713256835938, 'deterministic': True, 'old_max_abs_vs_ref': 0.0020539164543151855, 'ok': True}
+{'M': 16, 'cos': 0.9999985098838806, 'max_abs': 0.0038720369338989258, 'deterministic': True, 'old_max_abs_vs_ref': 0.003940463066101074, 'ok': True}
+/opt/sglang-venv/lib/python3.11/site-packages/torch/cuda/graphs.py:630: UserWarning: The CUDA Graph is empty. This usually means that the graph was attempted to be captured on wrong device or stream. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/cuda/CUDAGraph.cpp:249.)
+  super().capture_end_pre()
+M 1 {'new': 13.75960512086749, 'old': 0.09080115705728531}
+M 2 {'new': 17.189403995871544, 'old': 0.0830991193652153}
+M 4 {'new': 22.149804048240185, 'old': 0.08209794759750366}
+M 8 {'new': 30.857047997415066, 'old': 0.08955411612987518}
+M 16 {'new': 46.88140912912786, 'old': 13.433023821562529}
+HC2_SELFTEST_OK
+===== apply hc2 rc=0

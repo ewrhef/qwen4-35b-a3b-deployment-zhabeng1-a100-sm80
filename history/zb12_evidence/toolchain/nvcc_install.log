@@ -1,0 +1,118 @@
+torch cuda=13.0
+Channels:
+ - nvidia/label/cuda-13.0.0
+ - conda-forge
+Platform: linux-64
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... failed
+
+PackagesNotFoundError: The following packages are not available from current channels:
+
+  - cuda-cusparse-dev
+
+Current channels:
+
+  - https://conda.anaconda.org/nvidia/label/cuda-13.0.0
+  - https://conda.anaconda.org/conda-forge
+
+To search for alternate channels that may provide the conda package you're
+looking for, navigate to
+
+    https://anaconda.org
+
+and use the search bar at the top of the page.
+
+
+Channels:
+ - nvidia
+ - conda-forge
+Platform: linux-64
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... done
+
+
+==> WARNING: A newer version of conda exists. <==
+    current version: 25.5.0
+    latest version: 26.10.0
+
+Please update conda by running
+
+    $ conda update -n base -c conda-forge conda
+
+
+
+## Package Plan ##
+
+  environment location: /opt/cuda13
+
+  added / updated specs:
+    - libcublas-dev
+    - libcurand-dev
+    - libcusolver-dev
+    - libcusparse-dev
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    libcusolver-<IP>      |       h3570045_0       153.5 MB  nvidia
+    libcusolver-dev-<IP>  |       h3570045_0          54 KB  nvidia
+    ------------------------------------------------------------
+                                           Total:       153.5 MB
+
+The following NEW packages will be INSTALLED:
+
+  libcusolver        nvidia/linux-64::libcusolver-<IP>-h3570045_0 
+  libcusolver-dev    nvidia/linux-64::libcusolver-dev-<IP>-h3570045_0 
+
+
+
+Downloading and Extracting Packages: ...working...libcusolver-<IP> | 153.5 MB  |            |   0% 
+libcusolver-dev-12.0 | 54 KB     |            |   0% [A
+libcusolver-dev-12.0 | 54 KB     | ##9        |  30% [A
+libcusolver-dev-12.0 | 54 KB     | ########## | 100% [A
+libcusolver-dev-12.0 | 54 KB     | ########## | 100% [Alibcusolver-<IP> | 153.5 MB  |            |   0% libcusolver-<IP> | 153.5 MB  |            |   0% libcusolver-<IP> | 153.5 MB  |            |   0% libcusolver-<IP> | 153.5 MB  |            |   0% libcusolver-<IP> | 153.5 MB  |            |   0% libcusolver-<IP> | 153.5 MB  |            |   0% libcusolver-<IP> | 153.5 MB  |            |   0% libcusolver-<IP> | 153.5 MB  |            |   1% libcusolver-<IP> | 153.5 MB  |            |   1% libcusolver-<IP> | 153.5 MB  | 1          |   1% libcusolver-<IP> | 153.5 MB  | 1          |   2% libcusolver-<IP> | 153.5 MB  | 2          |   3% libcusolver-<IP> | 153.5 MB  | 3          |   4% libcusolver-<IP> | 153.5 MB  | 5          |   5% libcusolver-<IP> | 153.5 MB  | 6          |   6% libcusolver-<IP> | 153.5 MB  | 7          |   8% libcusolver-<IP> | 153.5 MB  | 9          |   9% libcusolver-<IP> | 153.5 MB  | #          |  11% libcusolver-<IP> | 153.5 MB  | #1         |  12% libcusolver-<IP> | 153.5 MB  | #3         |  13% libcusolver-<IP> | 153.5 MB  | #4         |  15% libcusolver-<IP> | 153.5 MB  | #6         |  16% libcusolver-<IP> | 153.5 MB  | #7         |  17% libcusolver-<IP> | 153.5 MB  | #8         |  19% libcusolver-<IP> | 153.5 MB  | ##         |  20% libcusolver-<IP> | 153.5 MB  | ##1        |  22% libcusolver-<IP> | 153.5 MB  | ##2        |  23% libcusolver-<IP> | 153.5 MB  | ##4        |  24% libcusolver-<IP> | 153.5 MB  | ##5        |  26% libcusolver-<IP> | 153.5 MB  | ##7        |  27% libcusolver-<IP> | 153.5 MB  | ##8        |  28% libcusolver-<IP> | 153.5 MB  | ##9        |  30% libcusolver-<IP> | 153.5 MB  | ###1       |  31% libcusolver-<IP> | 153.5 MB  | ###2       |  33% libcusolver-<IP> | 153.5 MB  | ###3       |  34% libcusolver-<IP> | 153.5 MB  | ###5       |  35% libcusolver-<IP> | 153.5 MB  | ###6       |  37% libcusolver-<IP> | 153.5 MB  | ###8       |  38% libcusolver-<IP> | 153.5 MB  | ###9       |  39% libcusolver-<IP> | 153.5 MB  | ####       |  41% libcusolver-<IP> | 153.5 MB  | ####2      |  42% libcusolver-<IP> | 153.5 MB  | ####3      |  44% libcusolver-<IP> | 153.5 MB  | ####5      |  45% libcusolver-<IP> | 153.5 MB  | ####6      |  46% libcusolver-<IP> | 153.5 MB  | ####7      |  48% libcusolver-<IP> | 153.5 MB  | ####9      |  49% libcusolver-<IP> | 153.5 MB  | #####      |  51% libcusolver-<IP> | 153.5 MB  | #####1     |  52% libcusolver-<IP> | 153.5 MB  | #####3     |  53% libcusolver-<IP> | 153.5 MB  | #####4     |  55% libcusolver-<IP> | 153.5 MB  | #####5     |  56% libcusolver-<IP> | 153.5 MB  | #####7     |  57% libcusolver-<IP> | 153.5 MB  | #####8     |  59% libcusolver-<IP> | 153.5 MB  | ######     |  60% libcusolver-<IP> | 153.5 MB  | ######1    |  61% libcusolver-<IP> | 153.5 MB  | ######2    |  63% libcusolver-<IP> | 153.5 MB  | ######4    |  64% libcusolver-<IP> | 153.5 MB  | ######5    |  66% libcusolver-<IP> | 153.5 MB  | ######7    |  67% libcusolver-<IP> | 153.5 MB  | ######8    |  68% libcusolver-<IP> | 153.5 MB  | ######9    |  70% libcusolver-<IP> | 153.5 MB  | #######1   |  71% libcusolver-<IP> | 153.5 MB  | #######2   |  72% libcusolver-<IP> | 153.5 MB  | #######3   |  74% libcusolver-<IP> | 153.5 MB  | #######5   |  75% libcusolver-<IP> | 153.5 MB  | #######6   |  77% libcusolver-<IP> | 153.5 MB  | #######7   |  78% libcusolver-<IP> | 153.5 MB  | #######9   |  79% libcusolver-<IP> | 153.5 MB  | ########   |  81% libcusolver-<IP> | 153.5 MB  | ########2  |  82% libcusolver-<IP> | 153.5 MB  | ########3  |  84% libcusolver-<IP> | 153.5 MB  | ########5  |  85% libcusolver-<IP> | 153.5 MB  | ########6  |  86% libcusolver-<IP> | 153.5 MB  | ########7  |  88% libcusolver-<IP> | 153.5 MB  | ########9  |  89% libcusolver-<IP> | 153.5 MB  | #########  |  91% libcusolver-<IP> | 153.5 MB  | #########1 |  92% libcusolver-<IP> | 153.5 MB  | #########3 |  93% libcusolver-<IP> | 153.5 MB  | #########4 |  95% libcusolver-<IP> | 153.5 MB  | #########6 |  96% libcusolver-<IP> | 153.5 MB  | #########7 |  97% libcusolver-<IP> | 153.5 MB  | #########8 |  99% libcusolver-<IP> | 153.5 MB  | ########## | 100% libcusolver-<IP> | 153.5 MB  | ########## | 100%                                                      
+                                                     [A done
+Preparing transaction: - done
+Verifying transaction: | / - done
+Executing transaction: | done
+Collecting nvidia-cusparse
+  Downloading nvidia_cusparse-<IP>-py3-none-manylinux_2_24_x86_64.whl.metadata (622 bytes)
+Collecting nvidia-cublas
+  Downloading nvidia_cublas-<IP>-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (940 bytes)
+Collecting nvidia-curand
+  Downloading nvidia_curand-<IP>-py3-none-manylinux_2_27_x86_64.whl.metadata (601 bytes)
+Collecting nvidia-cusolver
+  Downloading nvidia_cusolver-<IP>-py3-none-manylinux_2_27_x86_64.whl.metadata (1.0 kB)
+Collecting nvidia-nvjitlink (from nvidia-cusparse)
+  Downloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (968 bytes)
+Collecting nvidia-cuda-nvrtc (from nvidia-cublas)
+  Downloading nvidia_cuda_nvrtc-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (576 bytes)
+Collecting nvidia-cuda-runtime (from nvidia-curand)
+  Downloading nvidia_cuda_runtime-13.5.76-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (527 bytes)
+Downloading nvidia_cusparse-<IP>-py3-none-manylinux_2_24_x86_64.whl (117.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.7/117.7 MB 19.7 MB/s eta 0:00:00
+Downloading nvidia_cublas-<IP>-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (401.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 401.1/401.1 MB 13.1 MB/s eta 0:00:00
+Downloading nvidia_curand-<IP>-py3-none-manylinux_2_27_x86_64.whl (77.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.3/77.3 MB 22.4 MB/s eta 0:00:00
+Downloading nvidia_cusolver-<IP>-py3-none-manylinux_2_27_x86_64.whl (255.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 255.8/255.8 MB 16.9 MB/s eta 0:00:00
+Downloading nvidia_cuda_nvrtc-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (59.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.0/59.0 MB 17.7 MB/s eta 0:00:00
+Downloading nvidia_cuda_runtime-13.5.76-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 88.4 MB/s eta 0:00:00
+Downloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.3/47.3 MB 23.5 MB/s eta 0:00:00
+Installing collected packages: nvidia-nvjitlink, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cusparse, nvidia-curand, nvidia-cublas, nvidia-cusolver
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+sglang 1.0.0 requires humming-kernels[cu13]==0.1.18, but you have humming-kernels 0.1.20 which is incompatible.
+Successfully installed nvidia-cublas-<IP> nvidia-cuda-nvrtc-13.5.79 nvidia-cuda-runtime-13.5.76 nvidia-curand-<IP> nvidia-cusolver-<IP> nvidia-cusparse-<IP> nvidia-nvjitlink-13.5.79
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip
+Requirement already satisfied: ninja in /opt/sglang-venv/lib/python3.11/site-packages (1.13.2)
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /opt/sglang-venv/bin/python -m pip install --upgrade pip
