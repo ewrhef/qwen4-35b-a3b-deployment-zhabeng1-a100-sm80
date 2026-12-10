@@ -7,117 +7,124 @@
   ███╔╝  ██╔══██║██╔══██║██╔══██╗██╔══╝  ██║╚██╗██║██║   ██║    ██╔══██║ ██║████╔╝██║████╔╝██║
  ███████╗██║  ██║██║  ██║██████╔╝███████╗██║ ╚████║╚██████╔╝    ██║  ██║ ██║╚██████╔╝╚██████╔╝
  ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝     ╚═╝  ╚═╝ ╚═╝ ╚═════╝  ╚═════╝
-   ⚡ ZHABENG PROJECT · Single A100-80G (sm_80) Open Compute Playground · 100% AI-Engineered ⚡
+       ⚡ ZHABENG OPEN INFERENCE LAB · Single-GPU Compute Hacking & Open Community ⚡
 ```
 
 🌐 [简体中文](README.md) | **English** | [Русский](README.ru.md)
 
-### 🚀 Pushing a Single A100-80GB to 94.4% of Physical HBM Bandwidth — An Open Inference-Hacking Mini-Community
+### 🚀 An Open Inference-Modding Lab Pushing a Single A100-80GB to 94.4% of Physical HBM Bandwidth
 
 **Qwen4-35B-A3B · Loop2 (56 Virtual Layers) · INT8 W8A8 · QSA Triton Acceleration · MTP Speculative Decoding · Custom `sm_80` CUDA Kernels · 800K→2M Context · C16+ Concurrency · Go Production Gateway**
 
-[](#-welcome-to-the-zhabeng-mini-community-hack-away)
+[](#-community-co-creation--open-roadmap)
 [](ENV.md)
 [Engine](https://www.google.com/search?q=code/V11_1_current_base/)
 [Release](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/FINAL_HANDOFF_1_2.md)
-[](#-the-ai-engineering-legion-100-ai-driven)
-[](SANITIZATION.md)
+[](README.md)
 [License](https://www.google.com/search?q=LICENSE)
 
 <br/>
 
-[**🎢 Community Playground**](#-welcome-to-the-zhabeng-mini-community-hack-away) · [**🔥 6 Core Edges**](#-why-zhabeng-a100-leads-the-community) · [**📊 True-Ruler Benchmarks**](#-hardcore-benchmarks-true-ruler) · [**🏗️ Full-Stack Architecture**](#️-full-stack-architecture) · [**📜 47-Day 6-Era Chronicle**](#-project-chronicle-47-days-across-6-eras) · [**🗺️ Ready-to-Use Index**](#️-ready-to-use-repository-index) · [**🚀 Quick Start**](#-5-minute-quick-start--reproduction) · [**⚖️ 25 Verdicts**](#-highlights-from-25-independent-technical-verdicts)
+[**🎢 Open Roadmap**](#-community-co-creation--open-roadmap) · [**🔬 Technical Deep Dive**](#-deep-dive-into-core-modded-technologies) · [**📊 Benchmarks**](#-verified-benchmarks-true-ruler) · [**🏗️ Architecture**](#️-full-stack-architecture) · [**🛠️ Modder's Playbook**](#️-modders-playbook-how-to-hack-this-repo) · [**🗺️ File-by-File Map**](#️-complete-file-by-file-repository-blueprint) · [**🚀 Quick Start**](#-5-minute-quick-start) · [**⚖️ 25 Verdicts**](#-highlights-from-25-independent-technical-verdicts) · [**📜 Milestones**](#-project-evolution--milestones)
 
 &lt;/div&gt;
 
 ---
 
-## 🎢 Welcome to the ZHABENG Mini-Community: Hack Away!
+## 🎢 Community Co-Creation & Open Roadmap
 
-> **This is NOT a locked-away archive — it's an open, wide-door inference lab built for every GPU hacker on the internet! 🧪**
->
-> Through 100% AI-driven engineering, we've pushed a single NVIDIA A100-80GB to community-leading throughput, but **the true ceiling of single-GPU compute is still ahead of us**. We put all 47 days of source code, CUDA/Triton patches, blood-and-tears OOM postmortems, anti-cheat benchmark scripts, and 3,239 files right on the table — **zero gatekeeping, zero secrets, fork it freely, break our records!**
+**ZHABENG** is a long-running, community-driven **open-source inference optimization project**. Focused on pushing **NVIDIA A100-80GB (`sm_80`)** — a GPU with no native FP8/FP4 Tensor Cores — and portable across Ampere/Ada/Hopper hardware, it combines custom **CUDA/Triton kernels, deep SGLang engine mods, Loop2 virtual-layer reasoning, MTP speculative decoding, and a high-concurrency Go gateway** to explore the physical ceiling of single-GPU LLM serving.
 
-### 🧭 How to Jump In & Play
+Every developer here is an equal co-builder — fork freely, mod any subsystem, port to other GPUs, submit new leaderboard records, or claim an open RFC:
 
-| Playbook | Who Is It For? | How to Start Right Now |
+| Track | Best For | Jump In |
 |---|---|---|
-| **🏆 Beat Our Benchmarks** | Tuning wizards / kernel hackers / throughput chasers | Pull the true ruler [bench\_zb1.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/bench_zb1.py). Beat our single-stream, C16, or Prefill numbers under the **real production ruler** and open a PR to engrave your setup on the leaderboard! |
-| **🔥 Claim an Open Bounty** | CUDA / Triton / SGLang / vLLM / distillation pros | Pick any of the 6 high-impact frontiers below, open an Issue to brainstorm with the community, or drop a PR straight in! |
-| **💥 Share Your Crash Logs** | Everyone who hit a wall in the trenches | **In ZHABENG, a failed experiment with clean logs is just as valuable as a +30% speedup PR!** Save everyone else $100 in GPU bills and you're an instant community hero! |
-| **🃏 Cross-GPU Ports & Mods** | 3090 / 4090 / A800 / L40S / H100 builders | Port our QSA Triton patch, Loop2 virtual-layer scripts, or Go QAPI gateway to your card or engine, and drop your real-world numbers in Discussions! |
+| **🏆 Beat the Leaderboard** | Kernel hackers / tuning wizards / throughput chasers | Run the unified true-ruler suite [bench\_zb1.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/bench_zb1.py). Beat our single-stream, C16, or Prefill numbers under production conditions and PR your setup onto the board! |
+| **🔥 Claim an Open RFC** | CUDA / Triton / SGLang / vLLM / distillation engineers | Pick any of the 6 community frontiers below, open an Issue to align on design, or submit a modular PR directly! |
+| **🧪 Contribute Negative Results** | Anyone testing hypotheses in the trenches | **Well-logged failed experiments are just as valuable as speedup PRs!** Help the community falsify dead ends and save GPU hours by updating [`VERDICTS.md`](VERDICTS.md). |
+| **🃏 Cross-GPU Ports & Extensions** | 3090 / 4090 / A800 / L40S / H100 / vLLM builders | Port QSA Triton, Loop2 virtual-layer scripts, PLE NVMe offload, or the QAPI Go gateway to your card or engine and share your profiles! |
 
-### 🎯 Open Community Frontiers (Bounties Ready to Claim!)
+### 🎯 Open Community RFCs & Long-Term Targets
 
-Our moonshot target: **Single A100-80GB · Loop2 ON · Single-stream `≥ 320 tok/s` · C16 `≥ 2,000 tok/s` · C32 `≥ 3,000 tok/s` · `1M → 2M` Context · Multi-turn TTFT `< 1s`!**
+**Community North Star**: Single 80GB GPU · Loop2 ON · Single-stream **`≥ 320 tok/s`** · C16 **`≥ 2,000 tok/s`** · C32 **`≥ 3,000 tok/s`** · **`1M → 2M`** Context · Multi-turn TTFT **`< 1s`**.
 
-| Priority | Frontier | Why It's Huge (Expected Payoff) | Entry Point |
+| Priority | Open RFC | Core Bottleneck & Expected Payoff | Entry Point |
 |:-:|---|---|---|
-| **🔥🔥🔥 P0** | **Loop2 Self-Distilled Draft Model (MTP / DFlash2)** | **#1 nuclear lever!** Existing drafts never saw Loop2's distribution, capping accept length at 2.7–3.0. Self-distill on Loop2 rollouts to unlock **AL ≥ 4.0 and 320+ tok/s single-stream**! | [`GOAL.md`](GOAL.md) §3.0 · [`VERDICTS.md`](VERDICTS.md) V-21 |
-| **🔥🔥🔥 P0** | **Strata Official Loop Port & Token-by-Token Alignment** | Settle the V-01 mystery once and for all: combine Strata's official Loop intelligence with SGLang's C16+ raw throughput! | [`VERDICTS.md`](VERDICTS.md) V-01 · [`ENV.md`](ENV.md) §4 |
-| **🔥🔥 P1** | **Fused HC CUDA Kernel (`combine + norm + down`)** | 112 HC mixes per token burn `3.35 ms` (**36% of decode time**!). Fuse into one kernel under `< 1 ms` to supercharge both single-stream and batch! | [code/V11\_1\_current\_base/](https://www.google.com/search?q=code/V11_1_current_base/) · `hyperconnection.py` |
-| **🔥🔥 P1** | **MoE M16/M32 CUDA Graph + Triton Autotune + Humming PK** | Fix the M16 capture shape bug & unlock Triton autotuning — launch C16 toward **2,000+** and 8K Prefill toward **18K+**! | [`VERDICTS.md`](VERDICTS.md) V-08/10/11 |
-| **⚡ P2** | **True-FA2 FP4 KV Retest + PLE NVMe Concurrency Tuning** | Stack memory levers (+6.5 GB / +20.5 GB) to comfortably run **2M context + C32/C48** on one 80GB card! | [iterations/ZB1\_ITER\_01\_v1\_2\_final/profiles/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/profiles/) |
-| **🌐 P2** | **Zero-Rewrite QAPI Radix Prefix + APAC Proxy + vLLM Head-to-Head** | Push multi-turn TTFT `< 1s`, eliminate trans-Pacific latency, and run an apples-to-apples showdown against vLLM! | [iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/src/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/) |
-
-> 💬 **Got a wild idea?** Hit **Star ⭐ / Fork 🍴 / Issues 💬 / Pull Requests 🛠️**! Even an untested hypothesis is welcome — let's brainstorm together and push single-GPU inference to the physical limit!
+| **🔥🔥🔥 P0** | **Loop2 Self-Distilled Draft Model (MTP / DFlash2)** | Existing draft heads were trained without Loop2, capping accept length (AL) at 2.7–3.0. Self-distilling on Loop2 rollouts unlocks **AL ≥ 4.0 and 320+ tok/s single-stream**. | [`GOAL.md`](GOAL.md) §3.0 · [`VERDICTS.md`](VERDICTS.md) V-21 |
+| **🔥🔥🔥 P0** | **Strata Official Loop Port & Token-by-Token Alignment** | Settle V-01: achieve exact token-level alignment with Strata's official `Loop.safetensors` inside SGLang, pairing top reasoning quality with C16+ throughput. | [`VERDICTS.md`](VERDICTS.md) V-01 · [code/rebuild\_scripts/qwen4\_loopus\_port.py](https://www.google.com/search?q=code/rebuild_scripts/qwen4_loopus_port.py) |
+| **🔥🔥 P1** | **Fused HyperConnection CUDA Kernel (`combine + norm + down`)** | Profiling shows 112 HC mixes/token consume `3.35 ms` (**36% of decode time**). Fusing into one kernel `< 1 ms` lifts both single-stream and batch throughput. | [code/V11\_1\_current\_base/payload/sp/sglang/srt/layers/hyperconnection.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/layers/hyperconnection.py) · `hc_mix.py` |
+| **🔥🔥 P1** | **MoE M16/M32 CUDA Graph + Triton Autotune + Humming** | Fix M16 capture shape mismatch, finish `sm_80` MoE Triton autotuning, and validate Humming routing — pushing C16 toward **2,000+** and 8K Prefill toward **18K+**. | [`VERDICTS.md`](VERDICTS.md) V-08/10/11 · `qwen4_humming_moe.py` |
+| **⚡ P2** | **True-FA2 FP4 KV Retest + PLE NVMe Concurrency Tuning** | Stack FP4 KV (+6.5 GB) and PLE offload (+20.5 GB) to sustain **2M context + C32/C48** on a single 80GB card. | [iterations/ZB1\_ITER\_01\_v1\_2\_final/profiles/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/profiles/) |
+| **🌐 P2** | **Zero-Rewrite QAPI Radix Prefix + vLLM Head-to-Head** | Eliminate proxy prefix mutations for `< 1s` multi-turn TTFT and build a continuous apples-to-apples benchmark against vLLM. | [iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/src/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/) |
 
 ---
 
-## 🔥 Why ZHABENG A100 Leads the Community
+## 🔬 Deep Dive into Core Modded Technologies
 
-On a single **A100-80GB with NO FP8/FP4 Tensor Cores** inside a brutal **16 GiB RAM, swap=0 container**, we took zero shortcuts — hacking every single layer from **CUDA kernels → Triton → SGLang engine → Speculative Decoding → Memory Topology → Go Gateway**:
+Rather than tweaking surface launch flags, ZHABENG re-engineers **6 modular layers** across SGLang 1.0.0, Ampere (`sm_80`) CUDA/Triton kernels, memory topology, and the API gateway:
 
-1. **💎 Full-Stack Coexistence on One Card — Zero Feature Cuts for Vanity Scores**
-   One 80GB GPU simultaneously runs **Loop2 (40 physical → 56 virtual layers) + MTP Speculative Decoding (NEXTN 3/1/4, `c93e` head) + QSA Sparse Attention + 800K (pushing 1M–2M) Context + C16 Concurrency + Multimodal Vision + Go Production Gateway**, with `oom_kill=0` and `error_count=0`.
-2. **⚡ `qsatriton` Breakthrough: +22.2% Single-Stream, +34.1% C16, Zero Quality Loss**
-   Switching the QSA decode path to Triton in v1.2 under the **real production ruler** (`/v1/chat/completions` + thinking ON + real text): short single-stream jumped from `164.4` to **`200.8 tok/s` (+22.17%)**, C16 aggregate throughput surged from `782.1` to **`1,048.8 tok/s` (+34.10%)**, with **`dnll_vs_base = 0.0000`**, **`top1 = 0.0pp`**, and `+0.2 GB` *more* free VRAM! Single-sample production bursts hit **`318 tok/s`** (`accept 3.89`, estimated HBM read bandwidth **`1,925 GB/s`** — **94.4%** of A100's `2,039 GB/s` physical ceiling!).
-3. **🛠️ Root-Caused Hidden Production Bug (`zb12ring`) + Shattered the VRAM Wall (`plefp8`)**
-   - **`zb12ring`**: Tracked down a hidden stride mismatch in SGLang's QSA pending ring (stride 4 in backend vs. stride 16 in 4 other places) and fixed it cleanly, unblocking wide-draft (`DRAFT > 4`) exploration.
-   - **`plefp8`**: Confirmed open-driver HMM support (`attr 88=1`) on A100 and wrote a `uint8` bit-decode workaround bypassing `sm_80`'s lack of `tl.float8e4nv`, freeing **`3.5 GB → 24 GB` VRAM (+20.5 GB)** via NVMe PLE offload!
-4. **📏 Anti-Cheat "True Ruler" + 25 Independent Technical Verdicts**
-   Radical honesty: we publicly invalidated our own historical "274 / 1,455 tok/s" numbers (measured on fake FA2 shims, bare `/generate`, thinking OFF, or fixed 159-token math) as Grade C/D. Every metric in this repo carries an **A/B/C/D trust grade + calibrated noise band (c1 ±10%, C16 ±5%) + raw JSON/logs**, backed by **25 adversarial verdicts** ([`VERDICTS.md`](VERDICTS.md)).
-5. **🌐 Production-Ready Go Gateway (`QAPI v1.2`) Out of the Box**
-   Custom high-performance Go gateway [zb1\_fast.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/zb1_fast.go): fixes `effort:none` 400 errors and Base64 vision payloads, cuts large-body errors **`8 → 0`**, passes C32 stress with **0 errors**, and hits **`232.9 ms` TTFT**.
-6. **🤖 100% AI-Driven Autonomous Engineering, 3,239 Files Open-Sourced**
-   Humans only set goals, supplied hardware, and verified final UX; architecture, CUDA/Triton kernels, automated experiment bundles, and adversarial reviews were produced entirely by a multi-model AI legion — every log and script shared openly.
+### 1. ⚡ QSA Triton Decode Engine (`qsatriton`) & Pending Ring Unification (`zb12ring`)
+- **Bottleneck**: Native QSA (Qwen Sparse Attention) decode incurred heavy kernel-launch and memory-access overhead on `sm_80`, throttling both single-stream and batch throughput.
+- **Modded Solution**: [zb12\_patch.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb12_patch.py) routes QSA decode through an optimized Triton path (`qwen_sparse_attn_backend.py` + `qsa/kernel.py`), delivering under the **real production ruler** (`/v1/chat/completions` + thinking ON + real text):
+  - Single-stream short decode: `164.4 → 200.8 tok/s` (**+22.17%**)
+  - C16 aggregate throughput: `782.1 → 1,048.8 tok/s` (**+34.10%**)
+  - Quality & VRAM: **`dnll_vs_base = 0.0000`**, **`top1 = 0.0pp`**, plus **`+0.2 GB`** more free VRAM.
+- **Root-Cause Bugfix (`zb12ring`)**: Discovered a hidden stride mismatch in SGLang's QSA pending ring — stride `4` in the backend vs. stride `16` across pool, metadata, indexer, and CUDA Graph. Unifying all 5 sites eliminates silent corruption and unlocks wide-draft (`DRAFT > 4`) exploration.
+
+### 2. 🔁 Loop2 Virtual Layer Expansion (40 → 56 Layers) & `fast_int8` In-Place Quantization
+- **Reasoning Boost**: [qwen4\_loopus\_port.py](https://www.google.com/search?q=code/rebuild_scripts/qwen4_loopus_port.py) and [prepare\_loop\_model.py](https://www.google.com/search?q=code/rebuild_scripts/prepare_loop_model.py) unfold 40 physical layers into **56 virtual layers (Loop K=2)**, repeating the reasoning core without multiplying weight VRAM.
+- **Lossless INT8 Speedup (`fast_int8 TIER=3`)**: [qwen4\_fast\_int8.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/models/qwen4_fast_int8.py) and [w8a8\_int8.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/layers/quantization/w8a8_int8.py) fuse activation quantization in-place. v1.2 T14 ablations confirmed `dNLL < 0.003` across TIER 0–3, clearing `TIER=3` of quality-degradation suspicion.
+
+### 3. 🛠️ Custom Ampere (`sm_80`) CUDA Kernel Stack (`qwen4_sm80_ops` & `zb1_ops.cu`)
+- **Built for `sm_80`**: Exploits A100's `624 TOPS INT8` and `2,039 GB/s HBM2e` without relying on Hopper FP8/FP4 Tensor Cores via [qwen4\_sm80\_ops\_v5\~v11.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/qwen4_sm80_ops_v5.cu) and [zb1\_ops.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb1_ops.cu):
+  - **dp4a INT8 MoE kernels** tailored for sparse `E=256` low-batch decode;
+  - **Device-specific MoE Triton tile configs** (`E=256, N=512/1024/2048` per-channel INT8 W8A8 JSONs);
+  - **Fused QSA Top-K & RMSNorm+INT8** reducing per-layer launch latency;
+  - **HyperConnection Profiling**: Falsified HC INT8 (quality collapsed to 5/16; must stay BF16/FP8) and pinpointed 112 HC mixes burning `3.35 ms/tok` (36% of decode) — giving kernel hackers a clear P1 fusion target.
+
+### 4. 💾 Breaking the 80GB VRAM Wall: PLE FP8 NVMe Offload (`plefp8`) & Mamba Concurrency
+- **`plefp8` (+20.5 GB VRAM Freed)**: Leverages Linux HMM (`attr 88=1`) on open A100 kernel drivers plus a custom **`uint8` bit-level FP8 decoder** that bypasses `sm_80`'s missing `tl.float8e4nv` support — offloading PLE to NVMe expands free VRAM from **`3.5 GB → 24 GB` (+20.5 GB)**.
+- **Mamba Slot Concurrency Fix**: Under Loop2, each concurrent request consumes **5 Mamba state slots**. Default `mamba=24` silently caps C16 concurrency to 4; raising to **`mamba=80` + `fp8_e5m2` KV + Radix Cache** unlocks full `1,048–1,087 tok/s` C16 throughput.
+
+### 5. 🎯 MTP Speculative Decoding (`NEXTN 3/1/4`) & Anti-Cheat True-Ruler Verification
+- **Approaching Physical Bandwidth**: [eagle\_worker\_v2.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/speculative/eagle_worker_v2.py) with the `c93e` MTP head (`NEXTN 3/1/4`, `replayssm 16`) reaches single-sample bursts of **`318.0 tok/s`** (`accept 3.89`, estimated **`1,925 GB/s`** HBM read — **94.4%** of A100's `2,039 GB/s` ceiling).
+- **Calibrated Engineering Verification**: [bench\_zb1.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/bench_zb1.py) + [kl\_drift.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/kl_drift.py) enforce real chat requests, thinking ON, and token-level dNLL/Top-1 gates with calibrated noise bands (**c1 ±10%, C16 ±5%**).
+
+### 6. 🌐 High-Concurrency Go Production Gateway (`QAPI v1.2`)
+- [zb1\_fast.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/zb1_fast.go) & [warm.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/warm.go) deliver slot-managed OpenAI/Anthropic compatibility, SSE+Gzip streaming, `effort:none` 400 fixes, Base64 multimodal vision, **`8 → 0` big-body errors**, **0 errors at C32**, and **`232.9 ms` TTFT**.
 
 ---
 
-## 📊 Hardcore Benchmarks (True Ruler)
+## 📊 Verified Benchmarks (True Ruler)
 
-> **📐 What is the "True Ruler"?**
-> Must satisfy ALL conditions simultaneously: `/v1/chat/completions` endpoint + **thinking ON** + **real text input** + **post-warmup** + **median across repeated runs**.
-> Any number from thinking-OFF, bare `/generate`, or fixed-159-token extrapolation is downgraded to C/D and banned as a baseline (see [`VERDICTS.md`](VERDICTS.md) V-03).
+> **📐 True-Ruler Standard**: Grade A numbers require `/v1/chat/completions` + **thinking ON** + **real text** + **post-warmup median**. Bare `/generate`, thinking-OFF, or fixed-token extrapolations are graded C/D and excluded as baselines ([`VERDICTS.md`](VERDICTS.md) V-03).
 
-### 1. ZB1 v1.2 Latest Verified Results ([history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/))
+### 1. ZB1 v1.2 Verified Results ([history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/))
 
-| Metric | v1.2 True-Ruler Baseline (`base` / `base0`) | v1.2 Breakthrough (`qsatriton` / `cpp8k` / `QAPI v1.2`) | Gain & Quality Gate | Community Moonshot ([`GOAL.md`](GOAL.md)) |
+| Metric | v1.2 Baseline (`base` / `base0`) | v1.2 Modded (`qsatriton` / `cpp8k` / `QAPI v1.2`) | Gain & Quality Gate | Community Target ([`GOAL.md`](GOAL.md)) |
 |---|---:|---:|---|---|
-| **Single-Stream Decode (Short · Thinking ON)** | `164.4` – `181.2 tok/s` | **`200.8 tok/s`** (`qsatriton`) | **🚀 +22.17%** · `dNLL = 0.0000` | `≥ 320 tok/s` |
-| **Single-Stream Decode (30K · Thinking max)** | `152.8` – `164.2 tok/s` | **`157.3 tok/s`** (`final` cand) | `dNLL = 0.0000` · `error = 0` | `≥ 220 tok/s` |
-| **Single-Stream Burst Peak (12/09 Prod Sample)** | — | **`318.0 tok/s`** (`accept 3.89`) | Est. HBM read **`1,925 GB/s`** (**94.4%** of physical ceiling) | Make it steady-state |
-| **C16 Aggregate Throughput (Thinking ON)** | `741.0` – `782.1 tok/s` | **`1,048.8 tok/s`** (`qsatriton`) | **🚀 +34.10%** · `dNLL = 0.0000` | `≥ 2,000 tok/s` |
-| **C16 Production Verified (12/09 V6 Ruler)** | — | **`1,086.7 tok/s`** | Grade A logs, zero silent concurrency caps | `≥ 2,000 tok/s` |
+| **Single-Stream Decode (Short · Think ON)** | `164.4` – `181.2 tok/s` | **`200.8 tok/s`** (`qsatriton`) | **🚀 +22.17%** · `dNLL = 0.0000` | `≥ 320 tok/s` |
+| **Single-Stream Decode (30K · Think max)** | `152.8` – `164.2 tok/s` | **`157.3 tok/s`** (`final` cand) | `dNLL = 0.0000` · `error = 0` | `≥ 220 tok/s` |
+| **Single-Stream Burst Peak (Prod Sample)** | — | **`318.0 tok/s`** (`accept 3.89`) | Est. HBM **`1,925 GB/s`** (**94.4%** of ceiling) | Stabilize steady-state |
+| **C16 Aggregate Throughput (Think ON)** | `741.0` – `782.1 tok/s` | **`1,048.8 tok/s`** (`qsatriton`) | **🚀 +34.10%** · `dNLL = 0.0000` | `≥ 2,000 tok/s` |
+| **C16 Production Verified (V6 Ruler)** | — | **`1,086.7 tok/s`** | Grade A logs, zero silent caps | `≥ 2,000 tok/s` |
 | **8K Prefill Throughput** | `7,403.7 tok/s` | **`8,359.0 tok/s`** (`cpp8k`) | **⚡ +12.90%** · `dNLL = 0.0000` | `≥ 18,000 tok/s` |
-| **32K / 128K Prefill Throughput** | `9,128.8` / `8,877.7 tok/s` | **`9,142.7`** / **`8,874.9 tok/s`** | Steady high throughput; 512K in `74.0s` | — |
+| **32K / 128K Prefill Throughput** | `9,128.8` / `8,877.7 tok/s` | **`9,142.7`** / **`8,874.9 tok/s`** | Steady throughput; 512K in `74.0s` | — |
 | **1M Prefill (No MTP)** | `177.2` – `187.7 s` (V10/V11) | — | Exact `input_ids` verified | `≤ 130 s` |
 | **Multi-Turn Turn 2 / Turn 3 TTFT** | `2.08 s` / `0.24 s` | **`1.89 s`** (`cpp8k`) / **`0.235 s`** | Sub-second TTFT on cache hit | `< 1.0 s` |
 | **Free VRAM Headroom** | `3.51 GB` (800K KV) | **`3.71 GB`** (`qsatriton`) / **`24 GB`** (`plefp8`) | **💾 +20.5 GB VRAM freed** | Push **1M → 2M** + C32 |
-| **QAPI Go Gateway (v1.2 Optimized)** | `bigbody_errors=8`, `nothink=400` | **`bigbody_errors=0`**, **`c32_errors=0`**, **`TTFT 232.9ms`** | Think / non-think / tools / Base64 vision all pass | 0 stalls + Radix hit |
+| **QAPI Go Gateway (v1.2)** | `bigbody_errors=8`, `nothink=400` | **`bigbody_errors=0`**, **`c32_errors=0`**, **`TTFT 232.9ms`** | Think / non-think / tools / Base64 vision pass | 0 stalls + Radix hit |
 
-> ✅ **v1.2 Acceptance Status**: [iterations/ZB1\_ITER\_01\_v1\_2\_final/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/) passed full package integrity, MANIFEST, syntax, and secret-scan verification ([ACCEPTANCE\_2026-12-10.md](https://www.google.com/search?q=docs/iteration/acceptance/ACCEPTANCE_2026-12-10.md)). Same-config noise bands are calibrated at **c1 ±10%, C16 ±5%**; every kept optimization must pass all quality gates and win twice on retest.
+### 2. Cross-Version Comparison (Full Ruler Transparency)
 
-### 2. Cross-Era Historical Comparison (Full Ruler Transparency)
-
-| Era / Release | Representative Stack | Key Numbers | Measurement Ruler | Grade | Raw Evidence |
+| Release | Stack | Key Numbers | Ruler | Grade | Evidence |
 |---|---|---|---|:-:|---|
-| **Strata Era** (12/04–12/06) | UD-Q4_K_XL + Official Loop2 + MTP spec3 (1 slot) | 180K Prefill `3,091` / Decode **`81.9 tok/s`**; 1M Decode `58.4` | real / single-slot | **A** | [history/strata\_era/](https://www.google.com/search?q=history/strata_era/) |
+| **Strata Baseline** (12/04–12/06) | UD-Q4_K_XL + Official Loop2 + MTP spec3 (1 slot) | 180K Prefill `3,091` / Decode **`81.9 tok/s`**; 1M Decode `58.4` | real / 1-slot | **A** | [history/strata\_era/](https://www.google.com/search?q=history/strata_era/) |
 | **SGLang Day 1 → v4** (12/06–12/07) | INT8 W8A8 + LoopUS K=2 + MoE Tile | A1 `77.2` / C16 `693.7` / 8K `12,151`; MTP bs1 `189.2` | gen syn | **B** | [history/bundle\_baseline/](https://www.google.com/search?q=history/bundle_baseline/) |
-| **SGLang v6 (R6)** (12/07) | dp4a MoE + fast_int8 + 1M + MTP | 1M+MTP `263.51s` (A); A2 `246.7–274` / C16 `1,416–1,456` (**inflated legacy ruler**) | gen syn / fixed 159 tok | **A / C** | [history/delta\_stage/](https://www.google.com/search?q=history/delta_stage/) |
-| **SGLang v7** (12/07 night) | SDPA fake FA2 shim | A2 `224.5` / C16 `899` / FP4 KV `16.7` (**all invalidated**) | shim | **D** | [code/DELTA\_V9\_FINAL\_20261208/](https://www.google.com/search?q=code/DELTA_V9_FINAL_20261208/) |
-| **V10.1 / V10.3 / V11.1** (12/08) | Independent review + real FA2 + `MAMBA=24` cap root-cause | 1M `177.2–187.7s`; 8K `10.5K–12.8K`; MTP `170–183` (AL 2.65–2.80) | mixed / client batch | **A / B** | [history/V11\_FINAL\_DELIVERY/](https://www.google.com/search?q=history/V11_FINAL_DELIVERY/) |
-| **12/09 Final Prod** (`v6c16_r800k_m80`) | V11.1 base + V6 patches + c93e MTP + mamba 80 | 30K think max **`147.3`**; C16 **`1,086.7`**; sample peak **`318`** | chat real / V6 ruler | **A** | [pod\_snapshot/20261209/](https://www.google.com/search?q=pod_snapshot/20261209/) |
+| **SGLang v6 (R6)** (12/07) | dp4a MoE + fast_int8 + 1M + MTP | 1M+MTP `263.51s` (A); A2 `246.7–274` / C16 `1,416–1,456` (legacy ruler) | gen syn / 159 tok | **A / C** | [history/delta\_stage/](https://www.google.com/search?q=history/delta_stage/) |
+| **SGLang v7** (12/07) | SDPA fake FA2 shim | A2 `224.5` / C16 `899` / FP4 KV `16.7` (invalidated) | shim | **D** | [code/DELTA\_V9\_FINAL\_20261208/](https://www.google.com/search?q=code/DELTA_V9_FINAL_20261208/) |
+| **V10.1 / V10.3 / V11.1** (12/08) | Independent review + real FA2 + `MAMBA=24` fix | 1M `177.2–187.7s`; 8K `10.5K–12.8K`; MTP `170–183` (AL 2.65–2.80) | mixed / batch | **A / B** | [history/V11\_FINAL\_DELIVERY/](https://www.google.com/search?q=history/V11_FINAL_DELIVERY/) |
+| **V6best Prod** (12/09) | V11.1 base + V6 patches + c93e MTP + mamba 80 | 30K think max **`147.3`**; C16 **`1,086.7`**; sample peak **`318`** | chat real / V6 | **A** | [pod\_snapshot/20261209/](https://www.google.com/search?q=pod_snapshot/20261209/) |
 | **ZB1 v1.2 Final** (12/10) | `zb12ring` + `qsatriton` + `cpp8k` + QAPI v1.2 | True-ruler c1 **`200.8` (+22.2%)** / C16 **`1,048.8` (+34.1%)** / 8K **`8,359`** | **chat real think** | **A** | [history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/) |
 
 ---
@@ -129,8 +136,8 @@ On a single **A100-80GB with NO FP8/FP4 Tensor Cores** inside a brutal **16 GiB 
                               │
                               ▼
   ╔══════════════════════════════════════════════════════════════════════╗
-  ║  🌐 QAPI v1.2 (High-Performance Go Production Gateway · zb1_fast.go) ║
-  ║  · Slot control · effort:none 400 fix · Base64 vision · 0 bigbody err║
+  ║  🌐 QAPI v1.2 (High-Performance Go Gateway · zb1_fast.go / warm.go)  ║
+  ║  · Slot control · effort:none fix · Base64 vision · 0 bigbody errors ║
   ╚═══════════════════════════╤══════════════════════════════════════════╝
                               ▼  127.0.0.1:30000
   ╔══════════════════════════════════════════════════════════════════════╗
@@ -145,186 +152,235 @@ On a single **A100-80GB with NO FP8/FP4 Tensor Cores** inside a brutal **16 GiB 
                               ▼
   ┌──────────────────────────────────────────────────────────────────────┐
   │  🟢 NVIDIA A100-SXM4-80GB (sm_80 · 2,039 GB/s HBM · 624 TOPS INT8)   │
-  │  ⚠️ Host Limits: 4 vCPU · 16 GiB cgroup · swap=0 · /data 30G         │
+  │  🔧 Modular design: portable to RTX 3090 / 4090 / A800 / L40S / H100 │
   └──────────────────────────────────────────────────────────────────────┘
 ```
 
-**Production Parameter Snapshot**:
+---
 
-```text
-Engine:  SGLang 1.0.0 (Python 3.11 / Torch 2.14.1 / CUDA 12.8 / Triton 3.8.0 / FA2 2.8.3)
-Model:   Qwen4-35B-A3B INT8 W8A8 + Loop2 (56 virtual layers) + c93e MTP head + fast_int8 TIER=3
-Runtime: CTX 800,000 · MF 0.96 · KV fp8_e5m2 · MRR 16 · mamba 80 (bf16) · CPP/MPT 4096→8192
-Spec:    NEXTN 3/1/4 · replayssm 16 · radix ON · determinism OFF · parser qwen3/qwen3_coder
-ZB1.2:   zb12ring (stride fix) + qsatriton (Triton QSA decode) + cpp8k + QAPI zb1_fast.go
-```
+## 🛠️ Modder's Playbook: How to Hack This Repo
+
+Pick any of the 5 modular tracks to build your own optimizations:
+
+### Track 1: Hack CUDA / Triton Kernels
+- **Files**: [zb1\_ops.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb1_ops.cu), [qwen4\_sm80\_ops\_v5.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/qwen4_sm80_ops_v5.cu), [qwen4\_sm80\_ops\_v11.cu](https://www.google.com/search?q=code/V11_1_current_base/payload/opt/sglang_a100/qwen4_sm80_ops_v11.cu), [hyperconnection.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/layers/hyperconnection.py)
+- **Workflow**: Edit `.cu` / Triton kernel → compile with [build\_ext.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/build_ext.py) → run [selftest\_dp4a.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_dp4a.py) / [selftest\_hc2.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_hc2.py) / [selftest\_humming.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_humming.py) → verify end-to-end with `eval_profile.sh`.
+
+### Track 2: Hack SGLang Engine, QSA & Speculative Decoding
+- **Files**: [zb12\_patch.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb12_patch.py), [qwen\_sparse\_attn\_backend.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/layers/attention/qwen_sparse_attn_backend.py), [eagle\_worker\_v2.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/speculative/eagle_worker_v2.py), [qwen4\_loopus\_port.py](https://www.google.com/search?q=code/rebuild_scripts/qwen4_loopus_port.py)
+- **Workflow**: Add a reversible patch in `zb12_patch.py` → apply via [patches/apply.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/apply.sh) → roll back cleanly anytime with [bin/restore.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/restore.sh).
+
+### Track 3: Add New `.env` Tuning Profiles (Zero-Code Experiments)
+- **Files**: [iterations/ZB1\_ITER\_01\_v1\_2\_final/profiles/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/profiles/) (39 ready-to-clone `.env` profiles)
+- **Workflow**: Clone `qsatriton.env` or `final.env`, tweak `CPP/MPT`, draft depth (`s4d5`/`s5d6`), `MRR`, `plefile`, or `fp4kv`, and run `bash iterations/ZB1_ITER_01_v1_2_final/bin/eval_profile.sh <your_profile> quick`.
+
+### Track 4: Extend the Go Gateway (`QAPI`)
+- **Files**: [iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/src/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/) (`zb1_fast.go`, `main_zh.go`, `warm.go`, `errors_zh.go`)
+- **Workflow**: Edit routing/slot/Radix logic → run `go test ./...` (`zb1_fast_test.go`, `strip_test.go`) → benchmark with [qapi/ab\_test.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/ab_test.py) → deploy via [qapi/deploy.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/deploy.sh).
+
+### Track 5: Port to Other GPUs (`3090 / 4090 / A800 / L40S / H100`)
+- Regenerate device-specific MoE Triton JSONs in [code/V11\_1\_current\_base/payload/moe\_cfg/](https://www.google.com/search?q=code/V11_1_current_base/payload/moe_cfg/) using [autotune\_moe\_v10.py](https://www.google.com/search?q=code/V11_1_current_base/payload/opt/sglang_a100/autotune_moe_v10.py), update the CUDA arch target (`sm_86`/`sm_89`/`sm_90`), and reuse the full Loop2 + QSA Triton + QAPI stack!
 
 ---
 
-## 📜 Project Chronicle: 47 Days Across 6 Eras
+## 🗺️ Complete File-by-File Repository Blueprint
 
-Not a weekend toy — a **47-day engineering odyssey (2026-10-25 → 2026-12-10)** forged through **10+ full-machine OOM rebuilds, 20+ architectural migrations, and thousands of experiment logs** (full ledger in [`HISTORY.md`](HISTORY.md)):
+### 1. Root Documentation
 
-| Era | Dates (CST) | Theme | Key Milestones & Turning Points |
-|---|---|---|---|
-| **🌱 Era 1** | `2026-10-25` – `11-07` | **Ancient Prehistory & Engine Sweep** | Swept `coder390` (Qwen3.8-27B INT8+DFLASH), `Nanbeige4.3-33B` (NVFP4), and `Whittle-45B-A3B` across llama.cpp / ik_llama.cpp / ExLlamaV3 / vLLM / SGLang / Ascend 910B2; built Gen-1 Go QAPI gateway + Cloudflare multi-protocol tunnels; compiled Day-0 Qwen4 architecture intel ([history/strata\_era/zbs/research/](https://www.google.com/search?q=history/strata_era/zbs/research/)). |
-| **🔮 Era 2** | `12-04` – `12-06` | **Strata Era & Loop2 Awakening** | Ran Unsloth `UD-Q4_K_XL` + Strata 0.1.74 + **Strata official Loop adapter** (`dual_coda`, `cd_thinking`) on A100-80G: single-slot 1M + Loop2 + MTP spec3 + int8 KV + GPU vision (180K prefill `3,091` / decode `81.9 tok/s`, quality 14/16). **Controlled A/B tests proved Loop2 is a generational intelligence leap**, establishing the "Loop2 Mandatory" rule. Hit Strata's `loop+batch` ceiling and pivoted to deep engine modding! |
-| **⚡ Era 3** | `12-06 eve` – `12-07` | **SGLang Migration & Kernel Sprint** (`Day1 → v4 → v6`) | Migrated to **SGLang 1.0.0** + Avesed INT8 W8A8 + LoopUS K=2 (56 virtual layers). Hand-wrote `qwen4_sm80_ops` v1→v6 (dp4a MoE, `fast_int8` in-place quant, HC mix, QSA top-k, MoE static tiles) and fixed multimodal `chat_template`. **First single-GPU coexistence of 1M + Loop2 + MTP + C16** (v6 1M+MTP 263.51s). |
-| **🔥 Era 4** | `12-07 eve` – `12-08` | **Adversarial Review, OOM Cataclysm & Rebirth** (`v7 → V10.5 → V11.1`) | v7 falsified HC INT8 (quality collapsed to 5/16, permanently killed) and exposed the fake FA2 shim trap. V10/V10.5 added independent adversarial review + 4 unit-test suites, cut 1M prefill to `177.2–187.7s`, and pinpointed HC mix burning 36% of decode (`3.35 ms/tok`). **12/08 stress at 1.2 GB headroom triggered OOM #10, wiping the pod** — forging [`RULES.md`](RULES.md). V11.1 uncovered `MAMBA=24` silently capping concurrency to 4. |
-| **🎯 Era 5** | `12-09` | **Production Lock & Ruler Revolution** (`V6best → c93e`) | Fixed QAPI 429 leaks, swapped in `c93e` MTP head, raised `mamba=80` + 800K KV + Radix Cache → C16 bounced to **`1,086.7 tok/s`** and single-sample burst hit **`318 tok/s` (1,925 GB/s HBM)**. Abolished legacy synthetic rulers in favor of `chat + thinking ON + real text`, and diagnosed Cloudflare routing all traffic through LAX. |
-| **🚀 Era 6** | `12-09 eve` – `12-10` | **Project ZHABENG1** (`v1.0 → v1.2 Final`) | Multi-AI orchestrator architecture delivered 25 independent verdicts and T00–T31 experiment bundles. **`qsatriton` (+22.2% / +34.1%), `cpp8k` (+12.9%), `zb12ring` bugfix, `plefp8` (+20.5 GB VRAM), and QAPI v1.2 (bigbody 8→0)** landed; 3,239 files fully sanitized and open-sourced — **launching the ZHABENG Mini-Community!** |
-
----
-
-## 🗺️ Ready-to-Use Repository Index
-
-### ⚡ 10-Second Direct Jump
-
-| What Do You Need Right Now? | Direct Link |
-|---|---|
-| 🚀 **Latest v1.2 Final bundle & deployment handoff** | [iterations/ZB1\_ITER\_01\_v1\_2\_final/FINAL\_HANDOFF\_1\_2.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/FINAL_HANDOFF_1_2.md) |
-| 🧩 **SGLang patches & custom `sm_80` CUDA/Triton kernels** | [iterations/ZB1\_ITER\_01\_v1\_2\_final/patches/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/) · [code/V11\_1\_current\_base/](https://www.google.com/search?q=code/V11_1_current_base/) · [code/V6\_FINAL/](https://www.google.com/search?q=code/V6_FINAL/) |
-| 🌐 **Build & deploy the QAPI v1.2 Go OpenAI gateway** | [iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/src/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/) |
-| 📏 **True-ruler benchmarks, KL drift checks & OOM watchdog** | [iterations/ZB1\_ITER\_01\_v1\_2\_final/bin/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/) |
-| 🧠 **Skip the traps: what's dead vs. what's still alive** | [`VERDICTS.md`](VERDICTS.md) · [`RULES.md`](RULES.md) · [`GOAL.md`](GOAL.md) |
-| 📈 **Audit every raw JSON & log evidence bundle** | [history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/) · [history/V11\_FINAL\_DELIVERY/](https://www.google.com/search?q=history/V11_FINAL_DELIVERY/) |
-
-### 📁 Root Documentation (What Every File Represents)
-
-| File | Role | One-Line Summary |
+| File | Role | Description |
 |---|---|---|
-| [`00_START_HERE.md`](00_START_HERE.md) | 🧭 Entry Guide | 20-minute onboarding map for humans or AI agents |
-| [`GOAL.md`](GOAL.md) | 🎯 Master Plan | Moonshot targets, hard constraints, 8 ranked optimization levers & 8-round roadmap |
-| [`PROGRESS.md`](PROGRESS.md) | 📡 Live Status | Production state, latest v1.2 numbers, open issues & pending high-leverage items |
-| [`VERDICTS.md`](VERDICTS.md) | ⚖️ **Verdict Book** | **25 independent technical reviews** (dead / invalid / fixable bug / WIN) — anti-trap bible |
-| [`HISTORY.md`](HISTORY.md) | 📜 Full Ledger | Complete timeline from Strata to SGLang v4/v6/V10/V11/ZB1, A/B/C/D scoreboards & incidents |
-| [`RULES.md`](RULES.md) | 🛡️ **Ops Iron Laws** | 20 hard survival rules forged from 10 OOMs (cgroup `anon`, `MAX_JOBS=1`, never `pkill -f`, etc.) |
-| [`ENV.md`](ENV.md) | 🔧 Env Dictionary | A100-80G hardware, CUDA 12.8/Torch 2.14.1/SGLang 1.0.0 stack, paths & recovery guide |
-| [`REQUIREMENTS.md`](REQUIREMENTS.md) | 📌 Hard Specs | Complete user requirements & preferences (Loop2 ON, C16+, multimodal vision, etc.) |
-| [`PROTOCOL.md`](PROTOCOL.md) | 🤝 Collab Spec | Handoff & receipt protocol across Orchestrator AI, Execution Agent & Reviewer AI |
-| [`INDEX.md`](INDEX.md) | 🗂️ Directory Map | Full directory & size manifest aligned with `ZB1_BASE_v1` |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 🌟 Contrib Guide | PR guidelines, secret-scan commands, benchmark ruler rules & priority bounties |
-| [`SANITIZATION.md`](SANITIZATION.md) | 🔒 Audit Report | Exact record of removed/replaced items, automated rescan workflow & security notes |
-| [LICENSE](https://www.google.com/search?q=LICENSE) / [NOTICE](https://www.google.com/search?q=NOTICE) | 📜 Legal | Original https://www.google.com/search?q=code/docs under MIT; third-party modified files (SGLang/PyTorch/FlashInfer) attribution |
+| [`00_START_HERE.md`](00_START_HERE.md) | 🧭 Entry Guide | 20-minute onboarding map for contributors and AI agents |
+| [`GOAL.md`](GOAL.md) | 🎯 Roadmap | North-star KPIs, hard constraints, 8 ranked optimization levers |
+| [`PROGRESS.md`](PROGRESS.md) | 📡 Live Status | Latest v1.2 baseline numbers and open high-leverage items |
+| [`VERDICTS.md`](VERDICTS.md) | ⚖️ **Verdict Book** | **25 independent technical reviews** (WIN / fixable bug / invalid / dead) |
+| [`HISTORY.md`](HISTORY.md) | 📜 Changelog | Complete evolution from Strata to SGLang v4/v6/V10/V11/ZB1 with A/B/C/D grades |
+| [`ENV.md`](ENV.md) | 🔧 Stack Spec | Hardware, Python 3.11 / Torch 2.14.1 / CUDA 12.8 / Triton 3.8.0 / SGLang 1.0.0 / FA2 2.8.3 |
+| [`RULES.md`](RULES.md) | 🛡️ Engineering Rules | Reproducibility discipline, process safety, and benchmarking standards |
+| [`REQUIREMENTS.md`](REQUIREMENTS.md) | 📌 Feature Spec | Core requirements (Loop2 ON, C16+, multimodal vision, long context) |
+| [`PROTOCOL.md`](PROTOCOL.md) | 🤝 Collab Spec | Multi-role handoff protocol across Architect, Executor, and Reviewer |
+| [`INDEX.md`](INDEX.md) | 🗂️ Directory Map | Full directory tree and module size manifest |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 🌟 Contrib Guide | PR checklist, secret-scan reminder, benchmark ruler rules & open bounties |
+| [LICENSE](https://www.google.com/search?q=LICENSE) / [NOTICE](https://www.google.com/search?q=NOTICE) | 📜 License | MIT for original https://www.google.com/search?q=code/docs; original licenses preserved for modified third-party files |
 
-### 🗂️ Code, Iteration Bundles & Evidence Directories
+### 2. Active Mainline Bundle: `iterations/ZB1_ITER_01_v1_2_final/` (⭐ Primary Dev Directory)
 
-| Directory | Contents & Direct Usage |
+#### 2.1 Guides & Task Orchestration
+| File | Description |
 |---|---|
-| [iterations/ZB1\_ITER\_01\_v1\_2\_final/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/) | **⭐ Latest Authoritative Bundle (v1.2 final)**: `FINAL_HANDOFF_1_2.md`, T00–T31 `tasks.json`, 38 `.env` tuning profiles (`profiles/`), patches (`zb12_patch.py` / `zb1_ops.cu` / `qwen4_sm80_ops_v5.cu`), unified bench/watchdog tools (`bench_zb1.py` / `kl_drift.py` / `watchdog.py` / `compose_final.py` / `soak.py`), and **full QAPI v1.2 Go source** (`qapi/src/`). |
-| [iterations/ZB1\_ITER\_01/](https://www.google.com/search?q=iterations/ZB1_ITER_01/) | Initial ZB1 Round-1 baseline bundle (v1.0) for diffing evolution. |
-| [code/V11\_1\_current\_base/](https://www.google.com/search?q=code/V11_1_current_base/) | **Production Base Bundle (V11.1)**: `APPLY_V11_1.sh`, `qwen4_sm80_ops_v10/v11.cu`, MoE Triton configs, core modded SGLang files (`qwen_sparse_attn_backend.py`, `hyperconnection.py`, `w8a8_int8.py`, `qwen4_fast_int8.py`, `qwen4_humming_moe.py`, `qwen4_loopus_port.py`, `eagle_worker_v2.py`), MTP weight tools & unit tests. |
-| [code/V6\_FINAL/](https://www.google.com/search?q=code/V6_FINAL/) | **7 core production patches** layered atop V11.1, `qwen4_sm80_ops_v6.cu`, launch & quality scripts. |
-| [code/V11\_2\_R1/](https://www.google.com/search?q=code/V11_2_R1/) & [code/DEPLOY\_V6BEST/](https://www.google.com/search?q=code/DEPLOY_V6BEST/) | V6best-on-V11 deployment artifacts, `perf_v6_same_ruler.py` & Humming v112 routing experiments. |
-| [code/V10\_5\_SANITIZED\_REVIEW/](https://www.google.com/search?q=code/V10_5_SANITIZED_REVIEW/) | Independent adversarial review (GPT-6.1 Sol): deep audit + 4 core regression suites (`test_bench_v105.py`, `test_equivalence_v105.py`, `test_kernel_contracts_v105.py`, `test_runtime_v105.py`). |
-| [code/DELTA\_V7\~V10\*](https://www.google.com/search?q=code/) & [code/rebuild\_scripts/](https://www.google.com/search?q=code/rebuild_scripts/) | Historical delta bundles (v7–v10.4), model prep scripts (`prepare_int8_model.py`, `prepare_loop_model.py`) & `ZB12_COLLECT.sh`. |
-| [pod\_snapshot/20261209/](https://www.google.com/search?q=pod_snapshot/20261209/) | Live A100 Pod snapshot: exact `sglang_original/` vs `sglang_changed/` diff, `pip_freeze.txt`, model configs, `nvidia_smi` topology & runtime flags. |
-| [history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/) | **⭐ v1.2 Full Evidence Bundle (261 files)**: T00–T30 JSONs, 30+ `runs/*/summary.json`, `microbench/`, `qapi/ab.json`, `final/compose.json`, FA2/nvcc logs. |
-| [history/V11\_FINAL\_DELIVERY/](https://www.google.com/search?q=history/V11_FINAL_DELIVERY/) | V11.1 delivery logs, GLM-5.4 consult notes, `mtp_equiv_gold.json` & full `g1–g14` acceptance logs. |
-| [history/strata\_era/](https://www.google.com/search?q=history/strata_era/) | **Prehistory & Strata Vault**: Oct Qwen3.8/Whittle chronicles, A100-80G model surveys, 544KB master doc, Strata Loop2 tests & handoffs. |
-| [history/bundle\_baseline/](https://www.google.com/search?q=history/bundle_baseline/) · [delta\_stage/](https://www.google.com/search?q=history/delta_stage/) · [pod\_logs\_20261208/](https://www.google.com/search?q=history/pod_logs_20261208/) · [work/](https://www.google.com/search?q=history/work/) | Early SGLang pitfalls (P01–P41), MFU raw data, R2–R6/V6/V9 logs, OOM postmortems & debug utilities. |
-| [docs/](https://www.google.com/search?q=docs/) & [handoff/](https://www.google.com/search?q=handoff/) | Iteration plans (`ITER_01_PLAN.md`), orchestrator anchors, diagnostics specs, v1.2 acceptance reports ([docs/iteration/acceptance/](https://www.google.com/search?q=docs/iteration/acceptance/)) & sanitized handoffs. |
-| [scripts/](https://www.google.com/search?q=scripts/) | Automated secret scanner [check\_secrets.py](https://www.google.com/search?q=scripts/check_secrets.py) (wired to GitHub Actions CI, zero-tolerance gate). |
+| [FINAL\_HANDOFF\_1\_2.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/FINAL_HANDOFF_1_2.md) | **Authoritative v1.2 handbook**: all patches, profiles, rollout steps & verified results |
+| [00\_README\_FIRST.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/00_README_FIRST.md) / [MISSION.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/MISSION.md) | Bundle quick-start and technical mission |
+| [CHANGES\_1\_1.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/CHANGES_1_1.md) / [CHANGES\_1\_2.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/CHANGES_1_2.md) / [CHANGES\_1\_2\_1.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/CHANGES_1_2_1.md) | Changelogs across v1.1 → v1.2 → v1.2.1 |
+| [TASKS.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/TASKS.md) / [tasks.json](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/tasks.json) | T00–T31 systematic experiment matrix (Markdown + machine-readable JSON) |
+| [MANIFEST.sha256](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/MANIFEST.sha256) / [PACKAGE\_PROVENANCE.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/PACKAGE_PROVENANCE.md) | File-level SHA256 integrity manifest and provenance |
+
+#### 2.2 Core Kernels & Engine Patches: `iterations/ZB1_ITER_01_v1_2_final/patches/` (11 files)
+| File | Description |
+|---|---|
+| [zb12\_patch.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb12_patch.py) | **⭐ Core hot-patcher**: implements `zb12ring` (QSA ring stride fix), `qsatriton` (Triton QSA decode), `plefp8` (`uint8` bit-decode), and wide-draft gates |
+| [apply.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/apply.sh) | One-command reversible patch applier |
+| [zb1\_ops.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb1_ops.cu) / [zb1\_ops.cpp](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb1_ops.cpp) / [zb1\_ops.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb1_ops.py) | Custom ZB1 CUDA kernels, PyBind11 C++ bindings & Python wrapper |
+| [qwen4\_sm80\_ops\_v5.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/qwen4_sm80_ops_v5.cu) | `sm_80` CUDA kernels (dp4a MoE / HC mix / RMSNorm+INT8) |
+| [build\_ext.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/build_ext.py) | CUDA extension build script |
+| [mtprefill\_profile.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/mtprefill_profile.py) | Multi-threaded Prefill profiler |
+| [selftest\_dp4a.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_dp4a.py) / [selftest\_hc2.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_hc2.py) / [selftest\_humming.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_humming.py) | Numerical equivalence self-tests for dp4a, HC2 & Humming MoE |
+
+#### 2.3 Benchmarking, Quality & Ops Toolchain: `iterations/ZB1_ITER_01_v1_2_final/bin/` (29 files)
+&lt;details&gt;
+&lt;summary&gt;&lt;b&gt;📂 Click to expand all 29 toolchain scripts&lt;/b&gt;&lt;/summary&gt;
+
+| Category | Files | Description |
+|---|---|---|
+| **Benchmarking & Aggregation** | [bench\_zb1.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/bench_zb1.py) | Core true-ruler benchmark suite (short/30K/C16/8K–128K Prefill/multi-turn TTFT) |
+| | [eval\_profile.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/eval_profile.sh) / [final\_driver.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/final_driver.sh) | End-to-end runner (launch → bench → KL gate → archive) |
+| | [compose\_final.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/compose_final.py) / [summarize.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/summarize.py) / [zb1\_result.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/zb1_result.py) | Multi-WIN composition verifier & summary generator |
+| | [soak.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/soak.py) / [profile\_decode.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/profile_decode.py) | Long-running soak stress test & per-op decode profiler |
+| **Quality & Correctness** | [kl\_drift.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/kl_drift.py) / [rekl.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/rekl.sh) | Token-level dNLL / Top-1 drift quality gate |
+| | [parser\_test.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/parser_test.py) / [audit.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/audit.py) / [zb1\_check.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/zb1_check.py) | Thinking/tool-call parser regression, static audit & health check |
+| | [build\_corpus.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/build_corpus.py) | Builds local >1.1M-token benchmark corpus |
+| **Serving & Rollback** | [serve\_zb1.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/serve_zb1.sh) / [preflight.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/preflight.sh) / [watchdog.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/watchdog.py) | Unified launcher, preflight checks & runtime monitor |
+| | [snapshot.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/snapshot.sh) / [restore.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/restore.sh) / [pack\_result.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/pack_result.sh) | Pre-patch snapshot, one-click rollback & result packer |
+| **Probes & Tooling** | [build\_fa2.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/build_fa2.sh) / [install\_fa2.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/install_fa2.sh) / [fa2\_verify.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/fa2_verify.py) / [install\_nvcc.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/install_nvcc.sh) | Real FlashAttention-2 build/verify & NVCC installer |
+| | [ple\_probe.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/ple_probe.py) | HMM attribute probe & PLE NVMe offload check |
+| | [draft\_moe\_cfg.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/draft_moe_cfg.py) / [moe\_cfg\_fix.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/moe_cfg_fix.py) | MoE Triton config generator & fixer |
+| | [build\_tokmap.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/build_tokmap.py) / [tokfix.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/tokfix.py) | Tokenizer map builder & patcher |
+
+&lt;/details&gt;
+
+#### 2.4 39 Ready-to-Use Tuning Profiles: `iterations/ZB1_ITER_01_v1_2_final/profiles/`
+&lt;details&gt;
+&lt;summary&gt;&lt;b&gt;📂 Click to expand all 39 `.env` profiles by category&lt;/b&gt;&lt;/summary&gt;
+
+| Category | Profiles | Purpose |
+|---|---|---|
+| **Baselines & Winners** | `base.env`, `ref.env`, `qsatriton.env`, `final.env`, `prof.env` | Baseline, reference, **Triton QSA winner**, final composition & profiling |
+| **Prefill & Chunking** | `cpp8k.env`, `cpp16k.env`, `mtprefill.env`, `mtr64.env`, `mtrlazy.env`, `fa2.env` | Chunked Prefill 8K/16K (**8K +12.9%**), multi-threaded prefill & FA2 |
+| **Speculative Depth** | `s2d3.env`, `s4d5.env`, `s5d6.env`, `s6d7.env`, `k2s3d6.env`, `draftcfg.env` | MTP step/draft sweeps (`2/3 → 6/7`) and K=2 combinations |
+| **Context & Memory** | `ctx1m.env`, `ctx1500k.env`, `ctx2m.env`, `fp4kv.env`, `plefile.env`, `mrr24.env`, `mrr32.env`, `mrr32ple.env` | 1M/1.5M/2M context, FP4 KV, **PLE NVMe offload (+20.5 GB)** & MRR 24/32 |
+| **Quant & Kernel Ablations** | `tier0.env`, `tier1.env`, `tier2.env`, `dp4a.env`, `hc2.env`, `humming.env`, `moecfg.env`, `w4a8.env`, `pgraph.env` | `fast_int8` TIER 0–2, dp4a MoE, HC2, Humming, W4A8 & Piecewise CUDA Graph |
+| **Parser & Vocab** | `parser4.env`, `tokfix.env`, `tokmap16k.env`, `tokmap32k.env`, `sef.env` | Qwen4 parser, tokenizer fix & 16K/32K vocab mapping |
+
+&lt;/details&gt;
+
+#### 2.5 High-Performance Go Gateway: `iterations/ZB1_ITER_01_v1_2_final/qapi/`
+| File | Description |
+|---|---|
+| [qapi/src/zb1\_fast.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/zb1_fast.go) | **⭐ Gateway core**: slot control, SSE streaming, `effort:none` fix, Base64 vision & 0 big-body errors |
+| [qapi/src/main\_zh.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/main_zh.go) / [warm.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/warm.go) / [errors\_zh.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/errors_zh.go) | Entrypoint, connection warm-up & error wrappers |
+| [qapi/src/zb1\_fast\_test.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/zb1_fast_test.go) / [strip\_test.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/strip_test.go) / [go.mod](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/go.mod) | Go unit tests & module definition |
+| [qapi/ab\_test.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/ab_test.py) / [deploy.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/deploy.sh) / [mkrun.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/mkrun.py) | Automated A/B stress harness, build/deploy & runner |
+
+### 3. Engine Base & Historical Kernel Library: `code/`
+
+&lt;details&gt;
+&lt;summary&gt;&lt;b&gt;📂 Click to expand modded SGLang sources, CUDA kernels &amp; regression suites in `code/`&lt;/b&gt;&lt;/summary&gt;
+
+| Directory | Detailed Contents |
+|---|---|
+| **[code/V11\_1\_current\_base/](https://www.google.com/search?q=code/V11_1_current_base/)** | **Production Base (V11.1)**:<br>• Deploy/verify: `APPLY_V11_1.sh`, `VERIFY_SHA256.sh`, `FILES.tsv`<br>• **Modded SGLang files** (`payload/sp/sglang/`): `qwen_sparse_attn_backend.py`, `qsa/kernel.py`, `qsa/qsa_indexer.py`, `hyperconnection.py`, `hc_mix.py`, `w8a8_int8.py`, `qwen4_fast_int8.py`, `qwen4_humming_moe.py`, `qwen4_loopus_port.py`, `eagle_worker_v2.py`, `kv_cache_hook.py`, `model_runner.py`, `fused_moe_triton_config.py`<br>• Low-level patches: `flashinfer/data/include/flashinfer/sampling.cuh`, `torch/utils/cpp_extension.py`<br>• **A100 MoE Triton JSONs** (`payload/moe_cfg/`): 6 tuned `E=256, N=512/1024/2048` INT8 W8A8 configs<br>• **CUDA & Scripts** (`payload/opt/sglang_a100/`): `qwen4_sm80_ops_v10.cu`, `qwen4_sm80_ops_v11.cu`, `autotune_moe_v10.py`, `update_mtp_weights_v11_1.py`, `verify_mtp_equiv.py`, `probe_fp4_kv_sm80.py`, `probe_humming_sm80.py`, `multimodal_verify.py`, `run_quality_16.py` |
+| **[code/V6\_FINAL/](https://www.google.com/search?q=code/V6_FINAL/)** | **7 production patches** (`hc_mix.py`, `hyperconnection.py`, `kv_cache_hook.py`, `qwen4_fast_int8.py`, `qwen_sparse_attn_backend.py`, `w8a8_int8.py`, `flash_attn/__init__.py`) + `kernel/qwen4_sm80_ops_v6.cu` |
+| **[code/rebuild\_scripts/](https://www.google.com/search?q=code/rebuild_scripts/)** | Model prep toolchain: `fetch_int8.sh`, `prepare_int8_model.py`, `prepare_loop_model.py`, `prepare_virtual_model.py`, `qwen4_loopus_port.py`, `k2r.sh` |
+| **[code/V10\_5\_SANITIZED\_REVIEW/](https://www.google.com/search?q=code/V10_5_SANITIZED_REVIEW/)** | Independent review (`INDEPENDENT_REVIEW_20261208.md`) + 4 core regression suites (`test_bench_v105.py`, `test_equivalence_v105.py`, `test_kernel_contracts_v105.py`, `test_runtime_v105.py`) |
+| **[code/V11\_2\_R1/](https://www.google.com/search?q=code/V11_2_R1/)** & **[code/DEPLOY\_V6BEST/](https://www.google.com/search?q=code/DEPLOY_V6BEST/)** | `perf_v6_same_ruler.py`, deployment bundle & Humming v112 routing tests |
+| **[code/DELTA\_V7\~V10\*](https://www.google.com/search?q=code/)** | Historical incremental delta bundles (v7–v10.4) |
+
+&lt;/details&gt;
+
+### 4. Snapshots, Evidence, Docs & CI: `pod_snapshot/` · `history/` · `docs/` · `scripts/`
+
+| Directory | Description |
+|---|---|
+| [pod\_snapshot/20261209/](https://www.google.com/search?q=pod_snapshot/20261209/) | Exact `sglang_original/` vs `sglang_changed/` diff, `pip_freeze.txt`, model configs & flags |
+| [history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/) | **Full v1.2 raw evidence (261 files)**: T00–T30 JSONs, 30+ `runs/*/summary.json`, `microbench/`, `qapi/ab.json`, `final/compose.json` |
+| [history/V11\_FINAL\_DELIVERY/](https://www.google.com/search?q=history/V11_FINAL_DELIVERY/) | V11.1 logs, `mtp_equiv_gold.json` & `g1–g14` acceptance records |
+| [history/strata\_era/](https://www.google.com/search?q=history/strata_era/) | Multi-engine benchmarks (llama.cpp / ExLlamaV3 / vLLM / SGLang / Ascend 910B2), Qwen4 architecture research & Strata Loop2 data |
+| [history/bundle\_baseline/](https://www.google.com/search?q=history/bundle_baseline/) · [delta\_stage/](https://www.google.com/search?q=history/delta_stage/) · [work/](https://www.google.com/search?q=history/work/) | Early pitfall catalog (P01–P41), MFU raw data, R2–R6/V6/V9 logs & debug tools |
+| [docs/](https://www.google.com/search?q=docs/) & [handoff/](https://www.google.com/search?q=handoff/) | Iteration plans (`ITER_01_PLAN.md`), diagnostics specs & acceptance reports |
+| [scripts/check\_secrets.py](https://www.google.com/search?q=scripts/check_secrets.py) | Automated secret scanner (wired to GitHub Actions CI for contributor pre-PR checks) |
 
 ---
 
-## 🚀 5-Minute Quick Start & Reproduction
+## 🚀 5-Minute Quick Start
 
-> **💡 Prerequisites**: No model weights, LoRA/adapter binaries, or credentials are bundled. Bring your **A100-80GB (`sm_80`)** (or any GPU you want to mod!), **Qwen4-35B-A3B INT8 W8A8 weights** (`Avesed/Qwen4-35B-A3B-INT8-W8A8`), and the matching **Loop adapter**.
+> **Prerequisites**: Bring an **A100-80GB (`sm_80`)** (or your target GPU), **Qwen4-35B-A3B INT8 W8A8 weights** (`Avesed/Qwen4-35B-A3B-INT8-W8A8`), and the matching **Loop adapter**.
 
 ### Path A: Jump Straight into ZB1 v1.2 Final (Recommended ⭐)
 
 ```bash
-# 1. Read the authoritative handoff (10 min to master all rules)
+# 1. Read the authoritative v1.2 handbook
 cat iterations/ZB1_ITER_01_v1_2_final/FINAL_HANDOFF_1_2.md
 
-# 2. Rebuild benchmark corpus (>1.1M tokens from your own text; third-party corpus.txt removed)
+# 2. Build >1.1M-token local benchmark corpus
 python3 iterations/ZB1_ITER_01_v1_2_final/bin/build_corpus.py
 
-# 3. Apply v1.2 flagship patches (zb12ring stride fix + qsatriton Triton acceleration)
+# 3. Apply v1.2 flagship patches (zb12ring stride fix + qsatriton Triton decode)
 bash iterations/ZB1_ITER_01_v1_2_final/patches/apply.sh zb12ring
 bash iterations/ZB1_ITER_01_v1_2_final/patches/apply.sh qsatriton
 
-# 4. Run OOM watchdog + true-ruler benchmark + KL quality gate!
+# 4. Run true-ruler benchmark + KL drift quality gate
 bash iterations/ZB1_ITER_01_v1_2_final/bin/eval_profile.sh qsatriton quick
 ```
 
-### Path B: Rebuild the Full Production Stack from Scratch
+### Path B: Build the Full Stack from Scratch
 
-1. **Read the Iron Laws**: [`00_START_HERE.md`](00_START_HERE.md) → [`RULES.md`](RULES.md) (OOM survival!) → [`VERDICTS.md`](VERDICTS.md).
-2. **Setup Environment**: Follow [`ENV.md`](ENV.md) for Python 3.11 / Torch 2.14.1 / CUDA 12.8 / Triton 3.8.0 / SGLang 1.0.0 / FA2 2.8.3 (lock `MAX_JOBS=1` on low-RAM containers!).
-3. **Apply Patches**: Run [code/V11\_1\_current\_base/APPLY\_V11\_1.sh](https://www.google.com/search?q=code/V11_1_current_base/APPLY_V11_1.sh) → layer the 7 patches from [code/V6\_FINAL/](https://www.google.com/search?q=code/V6_FINAL/) → layer v1.2 `zb12ring` + `qsatriton`.
-4. **Prepare Model**: `prepare_int8_model.py` → `prepare_loop_model.py` (56 virtual layers + LoopUS LoRA merge) → `update_mtp_weights_v11_1.py` (`c93e` MTP head).
-5. **Launch Stack**: Use `serve_zb1.sh` / `serve_v6_c16_loop2.sh` (**always set `mamba=80` slots!**) and deploy QAPI Go gateway via [iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/deploy.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/deploy.sh).
-6. **Verify**: Run `bin/bench_zb1.py` (true ruler) + `kl_drift.py` (KL drift) + `soak.py` (30-min soak).
+1. **Setup Stack**: Follow [`ENV.md`](ENV.md) for Python 3.11 / Torch 2.14.1 / CUDA 12.8 / Triton 3.8.0 / SGLang 1.0.0 / FA2 2.8.3.
+2. **Apply Patches**: Run [code/V11\_1\_current\_base/APPLY\_V11\_1.sh](https://www.google.com/search?q=code/V11_1_current_base/APPLY_V11_1.sh) → layer [code/V6\_FINAL/](https://www.google.com/search?q=code/V6_FINAL/) → layer v1.2 `zb12ring` & `qsatriton`.
+3. **Prepare Model**: `prepare_int8_model.py` → `prepare_loop_model.py` (56 virtual layers) → `update_mtp_weights_v11_1.py` (`c93e` MTP head).
+4. **Launch Stack**: Start via `serve_zb1.sh` (**set `mamba=80` slots for C16+**) and deploy QAPI via [iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/deploy.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/deploy.sh).
+5. **Verify**: Run `bin/bench_zb1.py` + `kl_drift.py` + `soak.py`.
 
 ---
 
 ## ⚖️ Highlights from 25 Independent Technical Verdicts
 
-Historical logs were full of premature "broken / killed" labels. We ran an **independent adversarial audit** (all 25 in [`VERDICTS.md`](VERDICTS.md)) so you know exactly what to chase and what to avoid:
+Selected from [`VERDICTS.md`](VERDICTS.md) to help contributors immediately distinguish **proven wins, fixable bugs, and dead ends**:
 
 | ID | Direction | Verdict | One-Line Evidence |
 |---|---|---|---|
-| **V-23** | **QSA Decode via Triton (`qsatriton`)** | **🏆 WIN** | **v1.2 MVP**: true-ruler c1 **+22.2% (200.8 t/s)**, C16 **+34.1% (1,048.8 t/s)**, dNLL=0 |
-| **V-22** | **QSA Pending Ring Stride Unification (`zb12ring`)** | **✅ Prod Bug Fixed** | Caught stride-4 vs. stride-16 mismatch across 5 sites; cleanly patched |
-| **V-05/PLE** | **PLE NVMe Offload (`plefp8`)** | **🔧 Fixed (Ready to Bench)** | HMM supported (`attr 88=1`); `uint8` bit-decode fixes `fp8e4nv`, VRAM **3.5 → 24 GB** |
-| **V-01** | **Loop Adapter Selection** | **⚠️ Core Mystery** | Prod uses LoopUS instead of Strata's verified `Loop.safetensors` — open for A/B showdown |
-| **V-02** | **`fast_int8 TIER=3` Extra Quant** | **✅ Cleared** | v1.2 T14 showed TIER 0–3 all have `dNLL < 0.003`; not the cause of quality drop |
-| **V-21** | **Low Draft Accept Rate under Loop2** | **🚀 #1 Lever** | Existing MTP/DFlash2 drafts trained without Loop2; self-distillation unlocks 320+ tok/s |
-| **V-03** | **Legacy V6 "274 / 1,455" Scores** | **❌ Invalid Ruler (D)** | Bare `/generate` + thinking OFF + fixed 159-tok inflation; permanently banned |
-| **V-05** | **FP4 KV "16.7 t/s Killed"** | **🔄 Invalid Test (Retest)** | Ran on fake FA2 shim; never tested on real FA2 — saves 6.5 GB VRAM |
+| **V-23** | **QSA Decode via Triton (`qsatriton`)** | **🏆 WIN** | True-ruler c1 **+22.2% (200.8 t/s)**, C16 **+34.1% (1,048.8 t/s)**, `dNLL = 0` |
+| **V-22** | **QSA Pending Ring Stride Fix (`zb12ring`)** | **✅ Bug Fixed** | Unified stride-4 vs. stride-16 across 5 sites; unlocks wide-draft exploration |
+| **V-05/PLE** | **PLE NVMe Offload (`plefp8`)** | **🔧 Ready to Bench** | HMM supported (`attr 88=1`); `uint8` decode bypasses `fp8e4nv`, VRAM **3.5 → 24 GB** |
+| **V-01** | **Loop Adapter Selection** | **⚠️ Open RFC** | Prod uses LoopUS; token-level alignment with Strata's `Loop.safetensors` is open |
+| **V-02** | **`fast_int8 TIER=3`** | **✅ Cleared** | v1.2 T14 confirmed TIER 0–3 all have `dNLL < 0.003` |
+| **V-21** | **Loop2 Draft Accept Rate** | **🚀 P0 #1 Lever** | Existing drafts trained without Loop2; self-distillation unlocks 320+ tok/s |
+| **V-03** | **Legacy "274 / 1,455" Scores** | **❌ Invalid Ruler (D)** | Bare `/generate` + thinking OFF + fixed 159-tok extrapolation; banned as baseline |
+| **V-05** | **FP4 KV "16.7 t/s Killed"** | **🔄 Retest Needed** | Ran on fake FA2 shim; untested on real FA2 (saves 6.5 GB VRAM) |
 | **V-06/07** | **DFlash2 & `DRAFT > 4` Wide Draft** | **🔧 Fixable Bug** | Blocked by QSA chain limit & loop aux unpack; wide-draft gate ported in v1.2 |
-| **V-09** | **C16 Dropping to 284** | **✅ Config Bug (A)** | `MAMBA=24` with 5 slots/req under Loop2 silently capped C16 to 4; `mamba=80` restored 1,087 |
-| **V-12** | **HC INT8** | **☠️ Permanently Dead (A)** | Quality collapsed to 5/16, tool-calling broke; HC must stay BF16 (FP8 TBD) |
-| **V-24** | **Tree Draft `topk=2`** | **☠️ Permanently Dead** | QSA target verify & `replayssm` only support chain speculation at source level |
-| **V-25** | **Same-Config Retest Noise** | **📏 Calibrated** | Measured c1 ±10%, C16 ±5%; 1% thresholds are pure noise |
+| **V-09** | **C16 Dropping to 284** | **✅ Config Root-Cause (A)** | `MAMBA=24` with 5 slots/req under Loop2 silently capped C16 to 4; `mamba=80` restores 1,087 |
+| **V-12** | **HC INT8** | **☠️ Dead End (A)** | Quality collapsed to 5/16, tool-calling broke; HC must stay BF16 (FP8 TBD) |
+| **V-24** | **Tree Draft `topk=2`** | **☠️ Dead End** | QSA target verify & `replayssm` only support chain speculation at source level |
+| **V-25** | **Same-Config Noise Band** | **📏 Calibrated** | Measured c1 ±10%, C16 ±5%; all verdicts calibrated to noise bands |
 
 ---
 
-## 💣 Hard-Won Survival Guide (Forged from 10 OOMs)
+## 📜 Project Evolution & Milestones
 
-- **💀 In a 16 GiB swap-free container, 1 OOM = Full Pod Wipe**: Watch cgroup `anon` and `oom_kill` (never trust `memory.current` with page cache), never overlap download/compile/serving, lock `MAX_JOBS=1`, disable multi-thread loading, and never run full concurrency stress with `< 6 GB` free VRAM.
-- **🕳️ Mamba Slots Are the Silent Concurrency Killer**: Loop2 consumes **5 mamba slots per request** — `mamba=24` silently `capped to 4`, halving C16 throughput without throwing an error.
-- **🎭 Never Trust "All-Time Best" Without Checking the Ruler**: Bare `/generate`, thinking OFF, cold JIT mixed in, or fake FA2 SDPA shims can distort scores by 2× in either direction.
-- **🧊 Radix Cache Hit Rate = 0%? Check Your Gateway!**: Any proxy rewriting history prefixes or injecting prompts silently nukes Radix prefix reuse.
-- **⚠️ Never Run `pkill -f sglang` Inside a Remote Container**: It kills your own shell too — always match PIDs via `/proc/*/cmdline`.
-
----
-
-## 🤖 The AI Engineering Legion (100% AI-Driven)
-
-This repo is a real-world experiment in **autonomous multi-model AI systems engineering** — humans only defined goals, provided the A100, managed budget, and verified UX. All architecture, CUDA/Triton kernels, experiment harnesses, adversarial reviews, and postmortems were built by:
-
-- **Claude Opus 5.5** · **GPT-6.1 Sol** · **Gemini 4 Neon** · **Carbon** · **DeepSeek V4.11017** · **Qwen4 Max** · **Baidu 5.5 Flash** · **GLM-5.4** · **Qwen3.8 Flash** (and collaborating models)
-
-**4-Role Closed Loop**: `Orchestrator AI (design & bundles)` → `Execution Agent (SOP runs on Pod)` → `Independent Reviewer AI (adversarial audit)` → `Consult Models (second opinions)`.
+| Phase | Dates | Key Engineering Milestones |
+|---|---|---|
+| **🌱 Phase 1 · Multi-Engine Sweep** | `2026-10-25` – `11-07` | Benchmarked llama.cpp / ik_llama.cpp / ExLlamaV3 / vLLM / SGLang / Ascend 910B2; built Gen-1 Go gateway QAPI; compiled Day-0 Qwen4 architecture analysis. |
+| **🔮 Phase 2 · Loop2 Validation** | `12-04` – `12-06` | Ran 1M + official Loop2 + MTP + GPU vision on Strata; controlled A/B tests confirmed Loop2 as a generational reasoning leap. |
+| **⚡ Phase 3 · SGLang Kernel Stack** | `12-06` – `12-07` | Migrated to SGLang 1.0.0 + INT8 W8A8 + LoopUS K=2 (56 virtual layers); wrote `qwen4_sm80_ops` v1→v6; achieved first single-GPU coexistence of 1M + Loop2 + MTP + C16. |
+| **🔥 Phase 4 · Independent Audit** | `12-08` | Added adversarial review + 4 regression suites; falsified HC INT8 and fake FA2 shim; cut 1M prefill to `177.2–187.7s`; pinpointed HC mix (36% decode) & `MAMBA=24` concurrency cap. |
+| **🎯 Phase 5 · Production & True Ruler** | `12-09` | Swapped in `c93e` MTP + `mamba=80` + 800K KV + Radix Cache → C16 hit `1,086.7 tok/s`, burst peak `318 tok/s` (94.4% HBM); established the unified `chat + thinking ON + real text` ruler. |
+| **🚀 Phase 6 · ZB1 v1.2 Open Community** | `12-10` | Released ZB1 v1.2 (`qsatriton` +22.2%/+34.1%, `cpp8k` +12.9%, `zb12ring`, `plefp8` +20.5 GB VRAM, QAPI v1.2) and opened full community co-creation. |
 
 ---
 
-## 🤝 Submit Your First PR (3 Lightweight Rules)
+## 🤝 Contributing, Collaboration & License
 
-All code optimizations, kernel PRs, script improvements, cross-GPU benchmarks, and failure postmortems are welcome (see [`CONTRIBUTING.md`](CONTRIBUTING.md)):
+All **CUDA/Triton kernel PRs, SGLang patches, cross-GPU profiles, Go gateway improvements, and negative-result postmortems** are welcome (see [`CONTRIBUTING.md`](CONTRIBUTING.md)):
 
-1. **🔒 Security First**: Run `python scripts/check_secrets.py` before committing — zero keys, tokens, real IPs, or personal paths allowed.
-2. **📏 Speak True Ruler**: Include GPU/driver/engine version, thinking ON/OFF, input/output lengths, warmup count, sanitized logs, and A/B/C/D grade (**failed runs are equally welcome!**).
-3. **↩️ Stay Reversible**: Document baseline version, modified files, and `APPLY` / `RESTORE` steps; no model weights, vendor binaries, or unlicensed third-party source.
-
----
-
-## 🔒 Sanitization Audit, License & Disclaimer
-
-- **Full Sanitization Verified**: Passed [scripts/check\_secrets.py](https://www.google.com/search?q=scripts/check_secrets.py) plus an independent deep scan across all **3,239 files** — **0 hits** for API keys, tokens, private keys, personal emails, local user paths, or non-loopback public IPs ([`SANITIZATION.md`](SANITIZATION.md)).
-- **Open-Source License**: Original code and docs are released under **[MIT License](https://www.google.com/search?q=LICENSE)**; modified third-party open-source files (SGLang / PyTorch / FlashInfer / Qwen, etc.) remain under their original licenses ([NOTICE](https://www.google.com/search?q=NOTICE)).
-- **Disclaimer**: Contains no model weights, LoRA/adapter binaries, build artifacts, or proprietary Strata source. Historical benchmark numbers depend on hardware, drivers, and measurement rulers and are not commercial guarantees. Not affiliated with Qwen, SGLang, Strata, NVIDIA, or Cloudflare.
+1. **🔒 Sanitize Before You PR**: Run `python3 scripts/check_secrets.py` before committing to ensure your logs, configs, and scripts contain no personal API keys, tokens, private keys, real IPs, or local user paths.
+2. **📏 Report Under True Ruler**: Include GPU/driver/engine version, thinking ON/OFF, input/output lengths, warmup count, logs, and A/B/C/D grade (**failed runs are equally welcome**).
+3. **↩️ Keep Patches Reversible**: Document baseline version, modified files, and `APPLY` / `RESTORE` steps; no model weights, proprietary binaries, or unlicensed third-party source.
+4. **🤖 AI-Assisted Engineering**: This project leverages multi-model AI collaboration (Claude Opus 5.5, GPT-6.1 Sol, Gemini 4 Neon, DeepSeek V4.11017, Qwen4 Max, GLM-5.4, etc.) for kernel writing, experiment orchestration, and adversarial review — feel free to bring your own AI coding agents to contribute PRs!
+5. **📜 License & Disclaimer**: Original code and docs are under **[MIT License](https://www.google.com/search?q=LICENSE)**; modified third-party open-source files (SGLang / PyTorch / FlashInfer / Qwen, etc.) retain their original licenses ([NOTICE](https://www.google.com/search?q=NOTICE)). Contains no model weights or proprietary source; unaffiliated with any hardware or model vendor.
 
 &lt;div align=&quot;center&quot;&gt;
 
 ```text
   ╔══════════════════════════════════════════════════════════════════════╗
-  ║  ⚡ ZHABENG CREED: Push this A100 to its physical limit —            ║
-  ║     just don't OOM the pod into oblivion!                            ║
-  ║  🌟 Star · 🍴 Fork & Mod · 🛠️ Open a PR · Peak Single-GPU Compute!   ║
+  ║  ⚡ ZHABENG OPEN LAB · Pushing Single-GPU Compute to Its Limit!      ║
+  ║  🌟 Star · 🍴 Fork & Mod · 💬 Claim an RFC · 🛠️ Open a PR!          ║
   ╚══════════════════════════════════════════════════════════════════════╝
 ```
 
