@@ -7,117 +7,124 @@
   ███╔╝  ██╔══██║██╔══██║██╔══██╗██╔══╝  ██║╚██╗██║██║   ██║    ██╔══██║ ██║████╔╝██║████╔╝██║
  ███████╗██║  ██║██║  ██║██████╔╝███████╗██║ ╚████║╚██████╔╝    ██║  ██║ ██║╚██████╔╝╚██████╔╝
  ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝     ╚═╝  ╚═╝ ╚═╝ ╚═════╝  ╚═════╝
-       ⚡ 炸 绷 计 划 · 单卡 A100-80G (sm_80) 算力极限共创社区 · 100% AI 协作打磨 ⚡
+       ⚡ ZHABENG OPEN INFERENCE LAB · 单卡算力极限魔改与社区共创开源项目 ⚡
 ```
 
 🌐 **简体中文** | [English](README.en.md) | [Русский](README.ru.md)
 
-### 🚀 把单卡 A100-80GB 炸到物理带宽的 94.4% —— 面向全网极客开放的「推理优化小社区」
+### 🚀 面向全球推理极客的开源魔改实验室：把单卡 A100-80GB 推向 94.4% 物理 HBM 带宽
 
 **Qwen4-35B-A3B · Loop2 (56 虚拟层) · INT8 W8A8 · QSA Triton 加速 · MTP 投机解码 · 自研 `sm_80` CUDA 算子 · 800K→2M 上下文 · C16+ 并发 · Go 生产网关**
 
-[](#-欢迎来到炸绷小社区这里随便你折腾)
+[](#-社区共创与开放路线图)
 [](ENV.md)
 [Engine](https://www.google.com/search?q=code/V11_1_current_base/)
 [Release](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/FINAL_HANDOFF_1_2.md)
-[](#-ai-协作军团100-ai-驱动的工程奇迹)
-[](SANITIZATION.md)
+[](README.en.md)
 [License](https://www.google.com/search?q=LICENSE)
 
 <br/>
 
-[**🎢 社区共创游乐场**](#-欢迎来到炸绷小社区这里随便你折腾) · [**🔥 六大王牌优势**](#-为什么炸绷-a100-领先社区) · [**📊 真口径战绩**](#-硬核战绩总览真实口径) · [**🏗️ 全栈架构**](#️-全栈技术架构) · [**📜 47天六大纪元**](#-项目全史47-天六大纪元极限征程) · [**🗺️ 开箱即用索引**](#️-开箱即用全仓库导航索引) · [**🚀 快速上手**](#-5-分钟上手与复现指南) · [**⚖️ 25条复审**](#-25-条技术方向复审判决精华)
+[**🎢 社区共创路线**](#-社区共创与开放路线图) · [**🔬 核心魔改技术深析**](#-核心魔改技术深度解析) · [**📊 真口径基准**](#-真实口径性能基准) · [**🏗️ 全栈架构**](#️-全栈技术架构) · [**🛠️ 二次魔改指南**](#️-开发者二次魔改指南modders-playbook) · [**🗺️ 全仓文件详解**](#️-仓库全文件结构详解) · [**🚀 快速上手**](#-5-分钟快速上手) · [**⚖️ 25条技术复审**](#-25-条技术方向复审判决) · [**📜 演进里程碑**](#-项目技术演进里程碑)
 
 &lt;/div&gt;
 
 ---
 
-## 🎢 欢迎来到「炸绷小社区」：这里随便你折腾！
+## 🎢 社区共创与开放路线图
 
-> **这不是一份高高在上的“结项归档”，而是一座为所有算力极客敞开大门的开源实验室！🧪**
->
-> 我们已经靠 100% AI 协作把单卡 A100 推到了社区领先的高度，但**单卡算力的天花板远不止于此**。我们把 47 天的全部源码、CUDA/Triton 补丁、踩坑血泪、真尺子脚本和 3,239 个文件全部摊开在桌面上——**零藏私、零门槛、随便拿去改、随便来炸榜！**
+**ZHABENG** 是一个长期演进的**单卡大模型极致推理开源项目与技术社区**。项目聚焦于在无原生 FP8/FP4 Tensor Core 的 **NVIDIA A100-80GB (`sm_80`)**（以及任意可移植的 Ampere/Ada/Hopper GPU）上，通过底层 **CUDA/Triton 算子、SGLang 引擎魔改、Loop2 虚拟层推理、投机解码与高性能 Go 网关** 的全栈协同，探索单卡高智商、高并发、超长上下文的物理极限。
 
-### 🧭 在这个小社区里，你可以怎么玩？
+在这里，**每一位开发者都是平等的共建者**——你可以自由 Fork、魔改任意模块、移植到其他显卡、提交新纪录，或认领开放 RFC 一起推进项目：
 
-| 玩法 | 适合谁？ | 怎么直接开干？ |
+| 参与方式 | 适合人群 | 立即切入 |
 |---|---|---|
-| **🏆 打榜破纪录** | 调参大师 / 算子玩家 / 极限压榨党 | 拉下真尺子 [bench\_zb1.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/bench_zb1.py)，只要你在**真实口径**下跑出更快的单流、C16 或 Prefill，欢迎直接提 PR 把你的方案和成绩刻进社区战报！ |
-| **🔥 揭榜攻硬骨头** | CUDA / Triton / SGLang / vLLM / 蒸馏硬核玩家 | 从下面 6 大高悬赏方向里任挑一个最戳你的痛点，开 Issue 组队集思广益，或者直接甩代码 PR！ |
-| **💥 晒翻车现场** | 所有实战踩坑的兄弟 | **在炸绷社区，一份带日志的失败实验和一份提速 30% 的 PR 一样值钱！** 帮社区少烧 500 块钱算力，你就是社区功臣！ |
-| **🃏 跨卡魔改 / 抄作业** | 3090 / 4090 / A800 / L40S / H100 玩家 | 随便把我们的 QSA Triton 补丁、Loop2 虚拟层脚本、Go 网关 QAPI 移植到你的卡或引擎上，欢迎发 Discussion 分享你的实测战果！ |
+| **🏆 提交新纪录（Leaderboard）** | 调优极客 / 算子玩家 / 极限压榨党 | 使用统一真口径脚本 [bench\_zb1.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/bench_zb1.py) 跑分，只要在真实生产口径下刷新单流、C16 或 Prefill 纪录，欢迎提 PR 写入社区榜单！ |
+| **🔥 认领开放 RFC（Open Frontiers）** | CUDA / Triton / SGLang / vLLM / 蒸馏开发者 | 从下方 6 大社区核心攻坚方向任选一项，开 Issue 讨论方案或直接提交模块化 PR！ |
+| **🧪 贡献负向实验与排雷报告** | 所有一线实战开发者 | **带完整日志的失败实验与提速 PR 同等重要！** 帮助社区证伪无效路线、节省算力成本，欢迎直接提 PR 补充进 [`VERDICTS.md`](VERDICTS.md)！ |
+| **🃏 跨卡移植与生态扩展** | 3090 / 4090 / A800 / L40S / H100 / vLLM 玩家 | 将 QSA Triton 加速、Loop2 虚拟层脚本、PLE NVMe 卸载或 Go 网关 QAPI 移植到你的硬件/引擎上，欢迎发 PR 或 Discussion 共享配置！ |
 
-### 🎯 社区高悬赏共创方向（Open Frontiers · 等你来领！）
+### 🎯 社区开放 RFC 与长期靶心（Open Frontiers）
 
-我们的终极梦想：**单卡 A100-80GB · Loop2 全开 · 单流 `≥ 320 tok/s` · C16 `≥ 2,000 tok/s` · C32 `≥ 3,000 tok/s` · `1M → 2M` 上下文 · 多轮首字 `< 1s`！**
+**社区长期目标**：单卡 80GB · Loop2 全开 · 单流 **`≥ 320 tok/s`** · C16 **`≥ 2,000 tok/s`** · C32 **`≥ 3,000 tok/s`** · **`1M → 2M`** 上下文 · 多轮首字 **`< 1s`**。
 
-| 悬赏等级 | 攻坚方向 | 为什么香？（预期收益） | 切入点直达 |
+| 优先级 | 开放 RFC 方向 | 核心技术瓶颈与预期收益 | 代码与文档入口 |
 |:-:|---|---|---|
-| **🔥🔥🔥 P0** | **Loop2 自蒸馏草稿模型（MTP / DFlash2）** | **当前最大核弹杠杆！** 现成草稿都没见过 Loop2 分布，接受长度卡在 2.7–3.0；用 Loop2 自产数据自蒸馏微调，直冲 **AL ≥ 4.0、单流 320+ tok/s**！ | [`GOAL.md`](GOAL.md) §3.0 · [`VERDICTS.md`](VERDICTS.md) V-21 |
-| **🔥🔥🔥 P0** | **Strata 官方 Loop 移植与逐 Token 对齐** | 解决 V-01 世纪悬念：兼得 Strata 官方 Loop 的顶级智商与 SGLang C16+ 的暴力吞吐！ | [`VERDICTS.md`](VERDICTS.md) V-01 · [`ENV.md`](ENV.md) §4 |
-| **🔥🔥 P1** | **HC 融合 CUDA Kernel (`combine + norm + down`)** | 每 token 112 次 HC mix 吃掉 `3.35 ms`（占 decode **36%**！），融成单核打进 `< 1 ms`，单流并发双双起飞！ | [code/V11\_1\_current\_base/](https://www.google.com/search?q=code/V11_1_current_base/) · `hyperconnection.py` |
-| **🔥🔥 P1** | **MoE M16/M32 CUDA Graph + Triton Autotune + Humming PK** | 修掉 M16 capture 形状错、跑通 Triton autotune，C16 直冲 **2,000+**、8K Prefill 直冲 **18K+**！ | [`VERDICTS.md`](VERDICTS.md) V-08/10/11 |
-| **⚡ P2** | **真 FA2 重测 FP4 KV + PLE NVMe 并发调优** | 把显存杠杆拉满（+6.5 GB / +20.5 GB），单卡 80G 稳稳拿下 **2M 上下文 + C32/C48**！ | [iterations/ZB1\_ITER\_01\_v1\_2\_final/profiles/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/profiles/) |
-| **🌐 P2** | **QAPI Radix 前缀零改写 + 亚太反代 + vLLM 同口径横评** | 多轮首字压进 `< 1s`、彻底干掉跨洋卡顿，顺便跟 vLLM 来一场真刀真枪的同口径巅峰对决！ | [iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/src/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/) |
-
-> 💬 **有奇思妙想？** 别犹豫，直接点右上角 **Star ⭐ / Fork 🍴 / Issues 💬 / Pull Requests 🛠️**！哪怕只是一个还没验证的脑洞，也欢迎发出来大家一起头脑风暴，把算力和性能推向极限！
+| **🔥🔥🔥 P0** | **Loop2 自蒸馏草稿模型（MTP / DFlash2）** | 现有开源草稿头均在无 Loop 模型上训练，导致 Loop2 下接受长度（AL）被限制在 2.7–3.0；基于 Loop2 分布自蒸馏微调草稿头，有望直冲 **AL ≥ 4.0、单流 320+ tok/s**。 | [`GOAL.md`](GOAL.md) §3.0 · [`VERDICTS.md`](VERDICTS.md) V-21 |
+| **🔥🔥🔥 P0** | **Strata 官方 Loop 架构移植与逐 Token 对齐** | 解决 V-01 核心悬念：在 SGLang 高并发底座上实现与 Strata 官方 `Loop.safetensors` 逐 token 对齐，兼得顶级推理智商与 C16+ 并发吞吐。 | [`VERDICTS.md`](VERDICTS.md) V-01 · [code/rebuild\_scripts/qwen4\_loopus\_port.py](https://www.google.com/search?q=code/rebuild_scripts/qwen4_loopus_port.py) |
+| **🔥🔥 P1** | **HyperConnection 融合 CUDA 算子 (`combine + norm + down`)** | Profiler 实测每 token 112 次 HC mix 消耗 `3.35 ms`（占 decode 总耗时 **36%**）；融合成单核压进 `< 1 ms`，单流与并发将同步跃升。 | [code/V11\_1\_current\_base/payload/sp/sglang/srt/layers/hyperconnection.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/layers/hyperconnection.py) · `hc_mix.py` |
+| **🔥🔥 P1** | **MoE M16/M32 CUDA Graph + Triton Autotune + Humming** | 修复 M16 capture 形状错、完成 `sm_80` MoE Triton autotune 并验证 Humming 路由，推动 C16 冲刺 **2,000+**、8K Prefill 冲刺 **18K+**。 | [`VERDICTS.md`](VERDICTS.md) V-08/10/11 · `qwen4_humming_moe.py` |
+| **⚡ P2** | **真 FA2 下重测 FP4 KV + PLE NVMe 并发调优** | 叠加 FP4 KV（+6.5 GB）与 PLE 卸载（+20.5 GB）两大显存杠杆，在单卡 80GB 上稳态支持 **2M 上下文 + C32/C48**。 | [iterations/ZB1\_ITER\_01\_v1\_2\_final/profiles/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/profiles/) |
+| **🌐 P2** | **QAPI Radix 前缀零改写 + vLLM 同口径横评** | 彻底消除代理层前缀扰动把多轮 TTFT 压进 `< 1s`，并建立与 vLLM 的持续自动化同口径横评基准。 | [iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/src/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/) |
 
 ---
 
-## 🔥 为什么炸绷 A100 领先社区？
+## 🔬 核心魔改技术深度解析
 
-在一张**没有 FP8/FP4 Tensor Core**、宿主机只有 **16 GiB 内存且 swap=0** 的单卡 A100-80GB 上，我们没有走任何捷径，从 **CUDA 算子 → Triton 内核 → SGLang 引擎 → 投机解码 → 显存拓扑 → Go 网关** 全链路亲手打穿：
+本项目的核心竞争力不在于“调几个启动参数”，而在于对 **SGLang 1.0.0 引擎、Ampere (`sm_80`) CUDA/Triton 算子、显存拓扑与网关层** 进行了 6 大模块化深度重构：
 
-1. **💎 全特性单卡同时成立，拒绝“阉割换跑分”**
-   一张 80GB 卡同时跑通 **Loop2（40 物理层 → 56 虚拟层）+ MTP 投机解码（NEXTN 3/1/4，c93e 头）+ QSA 稀疏注意力 + 800K（冲 1M–2M）上下文 + C16 并发 + 多模态视觉 + Go 生产网关**，全程 `oom_kill=0`、`error_count=0`。
-2. **⚡ `qsatriton` 核弹级提速：真口径单流 +22.2%、C16 +34.1%、零掉智**
-   v1.2 把 QSA decode 路径切到 Triton 后，**真实生产口径**（`/v1/chat/completions` + 开思考 + 真实文本）下：单流短文从 `164.4` 飙到 **`200.8 tok/s`（+22.17%）**，C16 总吞吐从 `782.1` 炸到 **`1,048.8 tok/s`（+34.10%）**，**`dnll_vs_base = 0.0000`、`top1 = 0.0pp`**，可用显存还反赚 `0.2 GB`！单样本峰值更冲到 **`318 tok/s`**（accept 3.89，估算 HBM 读带宽 **`1,925 GB/s`**，摸到 A100 `2,039 GB/s` 物理极限的 **94.4%**！）。
-3. **🛠️ 抓出隐藏生产 Bug（`zb12ring`）+ 撕开显存天花板（`plefp8`）**
-   - **`zb12ring`**：翻遍源码抓出 SGLang QSA pending ring 步长不统一（backend 按 4、其余 4 处按 16）的隐蔽大坑并根治，解锁 `DRAFT > 4` 宽草稿探索。
-   - **`plefp8`**：实测确认 A100 开源驱动支持 HMM（属性 `88=1`），手写 `uint8` 位解码绕开 `sm_80` 不支持 `tl.float8e4nv` 的死结，PLE 离显存后可用显存 **`3.5 GB → 24 GB`（瞬间释放 +20.5 GB）**！
-4. **📏 反作弊「真尺子」+ 25 条独立技术判决书**
-   全网罕见的“自揭老底”精神：我们亲手把历史上在假 FA2 shim、不开思考裸 `/generate`、固定 159 token 算出的“274 / 1,455 tok/s”全标成 C/D 级作废。仓库里每个数字都有 **A/B/C/D 可信度 + 实测噪声带（c1 ±10%、C16 ±5%）+ 原始 JSON/日志**，配合 **25 条独立复审判决**（[`VERDICTS.md`](VERDICTS.md)），帮你直接避开 99% 的玄学坑。
-5. **🌐 生产级 Go 网关 QAPI v1.2 开箱即用**
-   自研高性能 Go 网关 [zb1\_fast.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/zb1_fast.go)：彻底根治 `effort:none` 400 报错与 Base64 视觉问题，大请求体错误 **`8 → 0`**，C32 压测 **0 错**，TTFT **`232.9 ms`**。
-6. **🤖 100% AI 协同自治工程范式，3,239 个文件全量开源**
-   人类只定目标、供机器、做验收；方案、代码、CUDA 核、自动化实验包、对抗复核全由多模型 AI 军团协同产出，完整证据链毫无保留交给社区。
+### 1. ⚡ QSA Triton Decode 加速 (`qsatriton`) 与 Pending Ring 步长根治 (`zb12ring`)
+- **瓶颈剖析**：Qwen4 的稀疏注意力（QSA）在原生 decode 路径上存在较高的 kernel 启动与访存开销，成为 `sm_80` 单流与中高并发下的核心瓶颈。
+- **魔改实现**：通过 [zb12\_patch.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb12_patch.py) 将 QSA decode 路径切换至自优化 Triton 实现（联动 `qwen_sparse_attn_backend.py` 与 `qsa/kernel.py`），在**真实生产口径**（`/v1/chat/completions` + 开思考 + 真实文本）下实现：
+  - 单流短文 Decode：`164.4 → 200.8 tok/s`（**+22.17%**）
+  - C16 并发总吞吐：`782.1 → 1,048.8 tok/s`（**+34.10%**）
+  - 质量与显存：**`dnll_vs_base = 0.0000`**、**`top1 = 0.0pp`**，可用显存反增 **`+0.2 GB`**。
+- **隐藏 Bug 根治 (`zb12ring`)**：源码级排查发现 SGLang QSA pending ring 存在步长分裂——backend 按步长 `4` 索引，而 pool、metadata、indexer、CUDA Graph 4 处按步长 `16` 索引。`zb12ring` 补丁统一了全部 5 处步长，彻底消除越界隐患并解锁 `DRAFT > 4` 宽草稿探索。
+
+### 2. 🔁 Loop2 虚拟层扩展（40 → 56 层）与 `fast_int8` 原地量化体系
+- **推理增强机制**：[qwen4\_loopus\_port.py](https://www.google.com/search?q=code/rebuild_scripts/qwen4_loopus_port.py) 与 [prepare\_loop\_model.py](https://www.google.com/search?q=code/rebuild_scripts/prepare_loop_model.py) 将 40 个物理层展开为 **56 个虚拟层（Loop K=2）**，在不增加主干权重显存的前提下，通过循环前向显著提升复杂推理与代码能力（控制变量实测确认 Loop2 为质变级增益）。
+- **无损 INT8 加速 (`fast_int8 TIER=3`)**：[qwen4\_fast\_int8.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/models/qwen4_fast_int8.py) 与 [w8a8\_int8.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/layers/quantization/w8a8_int8.py) 实现激活原地量化与算子融合；经 v1.2 T14 消融验证，TIER 0–3 各档 `dNLL` 均 `< 0.003`，洗清了额外量化导致掉智的嫌疑。
+
+### 3. 🛠️ 自研 Ampere (`sm_80`) CUDA 算子栈 (`qwen4_sm80_ops` & `zb1_ops.cu`)
+- **直击 `sm_80` 硬件特性**：A100 拥有 `624 TOPS INT8` 与 `2,039 GB/s HBM2e` 带宽，但缺乏 Hopper/Ada 的原生 FP8/FP4 Tensor Core。项目手写并迭代了 [qwen4\_sm80\_ops\_v5\~v11.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/qwen4_sm80_ops_v5.cu) 与 [zb1\_ops.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb1_ops.cu)：
+  - **dp4a INT8 MoE 算子**：针对小 batch / decode 阶段的 E=256 稀疏专家计算优化；
+  - **定制 MoE Triton Tile 配置**：为 `E=256, N=512/1024/2048` 生成专属 A100 INT8 W8A8 per-channel JSON 配置；
+  - **QSA Top-K & RMSNorm+INT8 融合**：压缩逐层小算子启动延迟；
+  - **HyperConnection 精准剖析**：明确证伪 HC INT8（质量崩至 5/16，只允许 BF16/FP8），并通过 nsys/profiler 锁定 112 次 HC mix 占 decode 36%（`3.35 ms/tok`），为社区 P1 融合算子攻关标出最精确靶心。
+
+### 4. 💾 撕开单卡显存天花板：PLE FP8 NVMe 卸载 (`plefp8`) 与 Mamba 并发拓扑
+- **`plefp8` 显存释放 +20.5 GB**：验证 A100 开源内核驱动原生支持 Linux HMM（属性 `88=1`），并在 Triton/CUDA 层手写 **`uint8` 位解码** 绕开 `sm_80` 不支持 `tl.float8e4nv` 指令的硬件限制，将 PLE 权重卸载至 NVMe 后，可用显存从 **`3.5 GB` 暴涨至 `24 GB`（+20.5 GB）**，为单卡 80GB 冲击 **1M→2M 上下文 + C32** 铺平道路。
+- **Mamba 并发陷阱根治**：揭示 Loop2 模式下每条并发请求需占用 **5 个 Mamba 状态槽**；默认 `mamba=24` 会将 C16 并发静默钳制在 4 路，扩展至 **`mamba=80` + `fp8_e5m2` KV + Radix Cache** 后，C16 吞吐瞬间释放至 `1,048–1,087 tok/s`。
+
+### 5. 🎯 MTP 投机解码 (`NEXTN 3/1/4`) 与反作弊「真尺子」评测体系
+- **逼近物理带宽极限**：通过 [eagle\_worker\_v2.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/speculative/eagle_worker_v2.py) 接入 `c93e` MTP 草稿头（`NEXTN 3/1/4` + `replayssm 16`），单样本峰值实测飙到 **`318.0 tok/s`**（`accept 3.89`，估算 HBM 读带宽 **`1,925 GB/s`**，触达 A100 `2,039 GB/s` 物理极限的 **94.4%**）。
+- **可信工程评测规范**：配套 [bench\_zb1.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/bench_zb1.py)（强制 `/v1/chat/completions` + 开思考 + 真实文本 + 预热后中位数）与 [kl\_drift.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/kl_drift.py)（逐 token KL/dNLL 漂移监控），并科学定标同配置复测噪声带（**c1 ±10%、C16 ±5%**），所有优化必须“质量红线全过 + 复测两次 WIN”。
+
+### 6. 🌐 生产级 Go 网关 (`QAPI v1.2`)
+- [zb1\_fast.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/zb1_fast.go) 与 [warm.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/warm.go) 提供高并发 OpenAI/Anthropic 协议适配、并发槽管控、SSE+Gzip 流式加速：彻底修复 `effort:none` 400 报错与 Base64 视觉载荷问题，大请求体错误 **`8 → 0`**，C32 压测 **0 错**，实测 TTFT **`232.9 ms`**。
 
 ---
 
-## 📊 硬核战绩总览（真实口径）
+## 📊 真实口径性能基准
 
-> **📐 什么是「真尺子（True Ruler）」？**
-> 必须同时满足：`/v1/chat/completions` 接口 + **开启思考模式（thinking ON）** + **真实文本输入** + **预热后** + **多次取中位数**。
-> 任何不开思考、裸 `/generate`、固定 159 token 换算的数字均已打为 C/D 级，绝不拿来充基线（见 [`VERDICTS.md`](VERDICTS.md) V-03）。
+> **📐 统一评测口径（True Ruler）**：所有标 A 级成绩均严格满足 `/v1/chat/completions` + **开启思考模式（thinking ON）** + **真实文本输入** + **预热后多次中位数**。任何裸 `/generate`、不开思考或固定 token 换算数据均归为 C/D 级，不作有效基线（见 [`VERDICTS.md`](VERDICTS.md) V-03）。
 
-### 1. ZB1 v1.2 最新实测战绩（[history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/)）
+### 1. ZB1 v1.2 核心实测数据（[history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/)）
 
-| 指标 | v1.2 真口径基线 (`base` / `base0`) | v1.2 最新突破 (`qsatriton` / `cpp8k` / `QAPI v1.2`) | 提升幅度 & 质量红线 | 炸绷社区终极靶心 ([`GOAL.md`](GOAL.md)) |
+| 指标 | v1.2 真口径基线 (`base` / `base0`) | v1.2 魔改突破 (`qsatriton` / `cpp8k` / `QAPI v1.2`) | 提升幅度 & 质量红线 | 社区长期靶心 ([`GOAL.md`](GOAL.md)) |
 |---|---:|---:|---|---|
 | **单流 Decode（短文 · 开思考）** | `164.4` – `181.2 tok/s` | **`200.8 tok/s`** (`qsatriton`) | **🚀 +22.17%** · `dNLL = 0.0000` | `≥ 320 tok/s` |
 | **单流 Decode（30K 长文 · 思考 max）** | `152.8` – `164.2 tok/s` | **`157.3 tok/s`** (`final` 候选) | `dNLL = 0.0000` · `error = 0` | `≥ 220 tok/s` |
-| **单流极限峰值（12/09 生产单样本）** | — | **`318.0 tok/s`** (`accept 3.89`) | 估算 HBM 读带宽 **`1,925 GB/s`**（物理极限 **94.4%**） | 冲刺稳态化 |
+| **单流极限峰值（生产单样本）** | — | **`318.0 tok/s`** (`accept 3.89`) | 估算 HBM 读带宽 **`1,925 GB/s`**（物理极限 **94.4%**） | 冲刺稳态化 |
 | **C16 并发总吞吐（开思考）** | `741.0` – `782.1 tok/s` | **`1,048.8 tok/s`** (`qsatriton`) | **🚀 +34.10%** · `dNLL = 0.0000` | `≥ 2,000 tok/s` |
-| **C16 生产实测（12/09 V6 尺子）** | — | **`1,086.7 tok/s`** | A 级日志验证，无并发静默截断 | `≥ 2,000 tok/s` |
+| **C16 生产实测（V6 尺子）** | — | **`1,086.7 tok/s`** | A 级日志验证，无并发静默截断 | `≥ 2,000 tok/s` |
 | **8K Prefill 吞吐** | `7,403.7 tok/s` | **`8,359.0 tok/s`** (`cpp8k`) | **⚡ +12.90%** · `dNLL = 0.0000` | `≥ 18,000 tok/s` |
 | **32K / 128K Prefill 吞吐** | `9,128.8` / `8,877.7 tok/s` | **`9,142.7`** / **`8,874.9 tok/s`** | 稳态高吞吐，512K 耗时 `74.0s` | — |
 | **1M Prefill（无 MTP）** | `177.2` – `187.7 s` (V10/V11) | — | 精确 `input_ids` 实测 | `≤ 130 s` |
 | **多轮第 2 / 第 3 轮 TTFT** | `2.08 s` / `0.24 s` | **`1.89 s`** (`cpp8k`) / **`0.235 s`** | 缓存命中亚秒级首字 | `< 1.0 s` |
 | **可用显存余量** | `3.51 GB`（800K KV） | **`3.71 GB`** (`qsatriton`) / **`24 GB`** (`plefp8`) | **💾 释放 +20.5 GB VRAM** | 冲 **1M → 2M** + C32 |
-| **QAPI Go 网关（v1.2 优化版）** | `bigbody_errors=8`, `nothink=400` | **`bigbody_errors=0`**, **`c32_errors=0`**, **`TTFT 232.9ms`** | 思考/非思考/工具调用/Base64 图全过 | 0 卡死 + Radix 命中 |
+| **QAPI Go 网关（v1.2）** | `bigbody_errors=8`, `nothink=400` | **`bigbody_errors=0`**, **`c32_errors=0`**, **`TTFT 232.9ms`** | 思考/非思考/工具调用/Base64 视觉全过 | 0 卡死 + Radix 命中 |
 
-> ✅ **v1.2 验收状态**：[iterations/ZB1\_ITER\_01\_v1\_2\_final/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/) 已通过包完整性、MANIFEST、语法与密钥静态验收（[ACCEPTANCE\_2026-12-10.md](https://www.google.com/search?q=docs/iteration/acceptance/ACCEPTANCE_2026-12-10.md)）。同配置实测噪声带已定标为 **c1 ±10%、C16 ±5%**，所有保留项均要求“质量红线全过 + 复测两次 WIN”。
+### 2. 跨版本演进对照（口径全透明）
 
-### 2. 跨时代历史成绩对照（口径全透明，绝不混用）
-
-| 时期 / 版本 | 代表配置 | 核心成绩 | 测量口径 | 等级 | 原始证据 |
+| 阶段 / 版本 | 核心技术栈 | 代表成绩 | 测量口径 | 等级 | 原始证据 |
 |---|---|---|---|:-:|---|
-| **Strata 时期** (12/04–12/06) | UD-Q4_K_XL + 官方 Loop2 + MTP spec3（单槽） | 180K Prefill `3,091` / Decode **`81.9 tok/s`**；1M Decode `58.4` | real / 单槽 | **A** | [history/strata\_era/](https://www.google.com/search?q=history/strata_era/) |
+| **Strata 基线** (12/04–12/06) | UD-Q4_K_XL + 官方 Loop2 + MTP spec3（单槽） | 180K Prefill `3,091` / Decode **`81.9 tok/s`**；1M Decode `58.4` | real / 单槽 | **A** | [history/strata\_era/](https://www.google.com/search?q=history/strata_era/) |
 | **SGLang Day 1 → v4** (12/06–12/07) | INT8 W8A8 + LoopUS K=2 + MoE Tile | A1 `77.2` / C16 `693.7` / 8K `12,151`；MTP bs1 `189.2` | gen syn | **B** | [history/bundle\_baseline/](https://www.google.com/search?q=history/bundle_baseline/) |
-| **SGLang v6 (R6)** (12/07) | dp4a MoE + fast_int8 + 1M + MTP | 1M+MTP `263.51s` (A)；A2 `246.7–274` / C16 `1,416–1,456` (**旧虚标口径**) | gen syn / 固定 159 tok | **A / C** | [history/delta\_stage/](https://www.google.com/search?q=history/delta_stage/) |
-| **SGLang v7** (12/07 晚) | SDPA 假 FA2 shim | A2 `224.5` / C16 `899` / FP4 KV `16.7` (**全部作废**) | shim | **D** | [code/DELTA\_V9\_FINAL\_20261208/](https://www.google.com/search?q=code/DELTA_V9_FINAL_20261208/) |
-| **V10.1 / V10.3 / V11.1** (12/08) | 独立审查 + 真 FA2 + 定位 `MAMBA=24` 锁并发 | 1M `177.2–187.7s`；8K `10.5K–12.8K`；MTP `170–183` (AL 2.65–2.80) | 混合 / client batch | **A / B** | [history/V11\_FINAL\_DELIVERY/](https://www.google.com/search?q=history/V11_FINAL_DELIVERY/) |
-| **12/09 最终生产** (`v6c16_r800k_m80`) | V11.1 底座 + V6 补丁 + c93e MTP + mamba 80 | 30K 思考 max **`147.3`**；C16 **`1,086.7`**；单样本峰值 **`318`** | chat real / V6 尺子 | **A** | [pod\_snapshot/20261209/](https://www.google.com/search?q=pod_snapshot/20261209/) |
+| **SGLang v6 (R6)** (12/07) | dp4a MoE + fast_int8 + 1M + MTP | 1M+MTP `263.51s` (A)；A2 `246.7–274` / C16 `1,416–1,456`（旧合成口径） | gen syn / 固定 159 tok | **A / C** | [history/delta\_stage/](https://www.google.com/search?q=history/delta_stage/) |
+| **SGLang v7** (12/07) | SDPA 假 FA2 shim | A2 `224.5` / C16 `899` / FP4 KV `16.7`（已作废） | shim | **D** | [code/DELTA\_V9\_FINAL\_20261208/](https://www.google.com/search?q=code/DELTA_V9_FINAL_20261208/) |
+| **V10.1 / V10.3 / V11.1** (12/08) | 独立复核 + 真 FA2 + 定位 `MAMBA=24` | 1M `177.2–187.7s`；8K `10.5K–12.8K`；MTP `170–183` (AL 2.65–2.80) | 混合 / client batch | **A / B** | [history/V11\_FINAL\_DELIVERY/](https://www.google.com/search?q=history/V11_FINAL_DELIVERY/) |
+| **V6best Prod** (12/09) | V11.1 底座 + V6 补丁 + c93e MTP + mamba 80 | 30K 思考 max **`147.3`**；C16 **`1,086.7`**；单样本峰值 **`318`** | chat real / V6 尺子 | **A** | [pod\_snapshot/20261209/](https://www.google.com/search?q=pod_snapshot/20261209/) |
 | **ZB1 v1.2 Final** (12/10) | `zb12ring` + `qsatriton` + `cpp8k` + QAPI v1.2 | 真口径单流 **`200.8` (+22.2%)** / C16 **`1,048.8` (+34.1%)** / 8K **`8,359`** | **chat real think** | **A** | [history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/) |
 
 ---
@@ -129,15 +136,15 @@
                               │
                               ▼
   ╔══════════════════════════════════════════════════════════════════════╗
-  ║  🌐 QAPI v1.2 (Go 高性能生产网关 · zb1_fast.go)                       ║
-  ║  · 并发槽管控 · effort:none 400 修复 · Base64 视觉 · bigbody 0 报错  ║
+  ║  🌐 QAPI v1.2 (高性能 Go 生产网关 · zb1_fast.go / warm.go)            ║
+  ║  · 并发槽管控 · effort:none 修复 · Base64 视觉 · bigbody 0 报错      ║
   ╚═══════════════════════════╤══════════════════════════════════════════╝
                               ▼  127.0.0.1:30000
   ╔══════════════════════════════════════════════════════════════════════╗
   ║  ⚡ SGLang 1.0.0 深度魔改引擎 (V11.1 底座 + V6 补丁 + ZB1 v1.2)      ║
   ║  ├─ 🧠 模型拓扑 : Qwen4-35B-A3B (MoE E=256) · Avesed INT8 W8A8       ║
   ║  ├─ 🔁 推理增强 : Loop2 (K=2, 40→56 虚拟层) + fast_int8 TIER=3       ║
-  ║  ├─ 🎯 投机解码 : MTP NEXTN 3/1/4 (c93e 头) + zb12ring 步长修复      ║
+  ║  ├─ 🎯 投机解码 : MTP NEXTN 3/1/4 (c93e 头) + zb12ring 步长统一      ║
   ║  ├─ 🔦 注意力层 : QSA 稀疏注意力 + qsatriton (+22%/+34%) + Top-K     ║
   ║  ├─ 🛠️ 自研算子 : sm_80 CUDA (dp4a MoE / HC Mix / RMSNorm+INT8)      ║
   ║  └─ 💾 显存管理 : 800K fp8_e5m2 KV · Radix · mamba 80 · plefp8       ║
@@ -145,185 +152,237 @@
                               ▼
   ┌──────────────────────────────────────────────────────────────────────┐
   │  🟢 NVIDIA A100-SXM4-80GB (sm_80 · 2,039 GB/s HBM · 624 TOPS INT8)   │
-  │  ⚠️ 极限宿主机：4 vCPU · 16 GiB cgroup · swap=0 · /opt 临时 /data 30G │
+  │  🔧 模块化设计：欢迎移植至 RTX 3090 / 4090 / A800 / L40S / H100      │
   └──────────────────────────────────────────────────────────────────────┘
 ```
 
-**当前生产核心参数快照**：
+---
 
-```text
-Engine:  SGLang 1.0.0 (Python 3.11 / Torch 2.14.1 / CUDA 12.8 / Triton 3.8.0 / FA2 2.8.3)
-Model:   Qwen4-35B-A3B INT8 W8A8 + Loop2 (56 virtual layers) + c93e MTP head + fast_int8 TIER=3
-Runtime: CTX 800,000 · MF 0.96 · KV fp8_e5m2 · MRR 16 · mamba 80 (bf16) · CPP/MPT 4096→8192
-Spec:    NEXTN 3/1/4 · replayssm 16 · radix ON · determinism OFF · parser qwen3/qwen3_coder
-ZB1.2:   zb12ring (stride fix) + qsatriton (Triton QSA decode) + cpp8k + QAPI zb1_fast.go
-```
+## 🛠️ 开发者二次魔改指南（Modder's Playbook）
+
+想基于本仓库直接动手改算子、改引擎、调参数或移植到其他显卡？按下面 5 条模块化路径直接开干：
+
+### 路径 1：魔改 CUDA / Triton 算子（冲刺极致单核）
+- **核心入口**：[zb1\_ops.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb1_ops.cu)、[qwen4\_sm80\_ops\_v5.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/qwen4_sm80_ops_v5.cu)、[qwen4\_sm80\_ops\_v11.cu](https://www.google.com/search?q=code/V11_1_current_base/payload/opt/sglang_a100/qwen4_sm80_ops_v11.cu)、[hyperconnection.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/layers/hyperconnection.py)
+- **工作流**：修改 `.cu` / Triton 核 → 运行 [build\_ext.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/build_ext.py) 编译扩展 → 跑 [selftest\_dp4a.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_dp4a.py) / [selftest\_hc2.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_hc2.py) / [selftest\_humming.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_humming.py) 单元测试 → 接入 `eval_profile.sh` 验真口径与 KL 漂移。
+
+### 路径 2：魔改 SGLang 引擎、QSA 与投机解码
+- **核心入口**：[zb12\_patch.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb12_patch.py)（集中管理 v1.2 所有可逆热补丁）、[qwen\_sparse\_attn\_backend.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/layers/attention/qwen_sparse_attn_backend.py)、[eagle\_worker\_v2.py](https://www.google.com/search?q=code/V11_1_current_base/payload/sp/sglang/srt/speculative/eagle_worker_v2.py)、[qwen4\_loopus\_port.py](https://www.google.com/search?q=code/rebuild_scripts/qwen4_loopus_port.py)
+- **工作流**：在 `zb12_patch.py` 新增补丁模块 → 通过 [patches/apply.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/apply.sh) 应用并保留可回退路径 → 用 [bin/restore.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/restore.sh) 一键回滚。
+
+### 路径 3：新增实验 Profile（零改代码调参打榜）
+- **核心入口**：[iterations/ZB1\_ITER\_01\_v1\_2\_final/profiles/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/profiles/)（内置 39 份开箱即用 `.env` 配置）
+- **工作流**：复制 `qsatriton.env` 或 `final.env` 改名新建你的配置（如调整 `CPP/MPT`、投机深度 `s4d5`/`s5d6`、`MRR`、`plefile`、`fp4kv`）→ 一行跑完评测与质量红线：`bash iterations/ZB1_ITER_01_v1_2_final/bin/eval_profile.sh <your_profile> quick`。
+
+### 路径 4：二次开发 Go 网关（QAPI）
+- **核心入口**：[iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/src/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/)（`zb1_fast.go`、`main_zh.go`、`warm.go`、`errors_zh.go`）
+- **工作流**：修改路由/并发控制/Radix 前缀透传逻辑 → 运行 `go test ./...`（`zb1_fast_test.go` / `strip_test.go`）→ 用 [qapi/ab\_test.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/ab_test.py) 做新旧 A/B 压测对比 → [qapi/deploy.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/deploy.sh) 发布。
+
+### 路径 5：跨卡移植（3090 / 4090 / A800 / L40S / H100）
+- 替换或重新 autotune [code/V11\_1\_current\_base/payload/moe\_cfg/](https://www.google.com/search?q=code/V11_1_current_base/payload/moe_cfg/) 中的设备名称与 tile JSON（可用 [autotune\_moe\_v10.py](https://www.google.com/search?q=code/V11_1_current_base/payload/opt/sglang_a100/autotune_moe_v10.py)），按目标架构修改 `.cu` 编译目标（`sm_86`/`sm_89`/`sm_90`），即可复用整套 Loop2 + QSA Triton + QAPI 架构！
 
 ---
 
-## 📜 项目全史：47 天六大纪元极限征程
+## 🗺️ 仓库全文件结构详解
 
-这不是三天拍脑袋凑出来的玩具，而是横跨 **2026 年 10 月 25 日 → 12 月 10 日**、历经 **10+ 次 OOM 整机重建、20+ 次架构大迁徙、数千份实验日志** 锻造出的完整工程史诗（更细的账本与事故记录见 [`HISTORY.md`](HISTORY.md)）：
+本仓库所有脚本、补丁、配置、评测工具与文档均按模块清晰分层，以下是**逐文件说明**，方便你精准定位任意代码：
 
-| 纪元 | 时间（CST） | 时代主题 | 史诗里程碑与血泪转折 |
-|---|---|---|---|
-| **🌱 纪元一** | `2026-10-25` – `11-07` | **远古前史与全引擎摸底** | 从 `coder390` (Qwen3.8-27B INT8+DFLASH)、`Nanbeige4.3-33B` (NVFP4)、`Whittle-45B-A3B` 一路狂飙，横扫 llama.cpp / ik_llama.cpp / ExLlamaV3 / vLLM / SGLang / 昇腾 910B2；搭起初代 QAPI Go 网关与 Cloudflare 多协议隧道；沉淀全套 Qwen4 Day-0 深度架构情报（[history/strata\_era/zbs/research/](https://www.google.com/search?q=history/strata_era/zbs/research/)）。 |
-| **🔮 纪元二** | `12-04` – `12-06` | **Strata 时期与 Loop2 启蒙** | 在 A100-80G 上跑通 Unsloth `UD-Q4_K_XL` + Strata 0.1.74 + **Strata 官方 Loop adapter**（`dual_coda`, `cd_thinking`），单槽拿下 1M + Loop2 + MTP spec3 + int8 KV + GPU 视觉（180K 预填 `3,091` / 解码 `81.9 tok/s`，质量 14/16）。**用户控制变量实测确认 Loop2 质变级强于原版**，立下“Loop2 必开”铁律；撞上 Strata `loop+batch` 架构死墙后，算术证明调参到顶，果断杀向引擎级魔改！ |
-| **⚡ 纪元三** | `12-06 晚` – `12-07` | **SGLang 迁徙与算子狂飙** (`Day1 → v4 → v6`) | 迁至 **SGLang 1.0.0** + Avesed INT8 W8A8 + LoopUS K=2（56 虚拟层）。手写 `qwen4_sm80_ops` v1→v6（dp4a MoE、`fast_int8` 原地量化、HC mix、QSA top-k、MoE 静态 tile），修复多模态 `chat_template`。**单卡首次同时拿下 1M + Loop2 + MTP + C16**（v6 1M+MTP 263.51s，确定性四档 0/0）。 |
-| **🔥 纪元四** | `12-07 晚` – `12-08` | **独立复审、OOM 浩劫与重生** (`v7 → V10.5 → V11.1`) | v7 证伪 HC INT8（质量崩至 5/16，永久判死）并撕破假 FA2 shim 陷阱；V10/V10.5 引入独立对抗审查与 4 套单元测试，将 1M prefill 压至 `177.2–187.7s`，精准定位 HC mix 吃掉 decode 36% 耗时（3.35 ms/tok）。**12/08 在 1.2 GB 余量下压测触发第 10 次 OOM，整机清空重生**——铸就 [`RULES.md`](RULES.md) 铁律；V11.1 抓出 `MAMBA=24` 静默把并发锁死在 4 的隐蔽大坑。 |
-| **🎯 纪元五** | `12-09` | **生产定型与口径革命** (`V6best → c93e`) | 修复 QAPI 429 泄漏、换装 `c93e` MTP 头、扩 `mamba=80` + 800K KV + Radix Cache，C16 杀回 **`1,086.7 tok/s`**，单样本峰值飙出 **`318 tok/s`（1,925 GB/s 带宽）**；果断废除旧合成尺子，确立「chat + 开思考 + 真文本」铁口径，并定位 Cloudflare 全落洛杉矶的跨洋卡顿元凶。 |
-| **🚀 纪元六** | `12-09 晚` – `12-10` | **炸绷计划 ZHABENG1** (`v1.0 → v1.2 Final`) | 多 AI 总控架构正式接管，输出 25 条独立复审判决与 T00–T31 系统化实验包。**`qsatriton` (+22.2% / +34.1%)、`cpp8k` (+12.9%)、`zb12ring` 根治生产 bug、`plefp8` 释放 20.5 GB 显存、QAPI v1.2 (bigbody 8→0)** 全面爆发，3,239 个文件全量脱敏开源，**炸绷小社区正式启航！** |
+### 1. 根目录核心文档（项目总纲与导航）
 
----
-
-## 🗺️ 开箱即用：全仓库导航索引
-
-### ⚡ 10 秒按需直达（想拿啥，直接点！）
-
-| 你现在想干嘛？ | 一键直达 |
-|---|---|
-| 🚀 **直接上手最新 v1.2 Final 迭代包与上线手册** | [iterations/ZB1\_ITER\_01\_v1\_2\_final/FINAL\_HANDOFF\_1\_2.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/FINAL_HANDOFF_1_2.md) |
-| 🧩 **直接抄 SGLang 补丁 & 自研 `sm_80` CUDA/Triton 算子** | [iterations/ZB1\_ITER\_01\_v1\_2\_final/patches/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/) · [code/V11\_1\_current\_base/](https://www.google.com/search?q=code/V11_1_current_base/) · [code/V6\_FINAL/](https://www.google.com/search?q=code/V6_FINAL/) |
-| 🌐 **直接编译部署 Go OpenAI 兼容网关 QAPI v1.2** | [iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/src/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/) |
-| 📏 **直接用「真尺子」测速、KL 漂移检验与防 OOM 看门狗** | [iterations/ZB1\_ITER\_01\_v1\_2\_final/bin/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/) |
-| 🧠 **直接抄作业避坑：哪些方向真死、哪些能救** | [`VERDICTS.md`](VERDICTS.md) · [`RULES.md`](RULES.md) · [`GOAL.md`](GOAL.md) |
-| 📈 **核查每一组实测原始 JSON 与日志证据链** | [history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/) · [history/V11\_FINAL\_DELIVERY/](https://www.google.com/search?q=history/V11_FINAL_DELIVERY/) |
-
-### 📁 根目录核心文档（每个文件代表啥）
-
-| 文件 | 角色定位 | 一句话说明 |
+| 文件 | 定位 | 详细说明 |
 |---|---|---|
-| [`00_START_HERE.md`](00_START_HERE.md) | 🧭 入口导览 | 新人或 AI Agent 接手本项目的 20 分钟必读路线图 |
-| [`GOAL.md`](GOAL.md) | 🎯 作战蓝图 | 终极性能靶心、硬约束红线、按收益排序的 8 大提速杠杆与 8 轮路线 |
-| [`PROGRESS.md`](PROGRESS.md) | 📡 实时战报 | 生产现状、v1.2 最新实测进展、未关闭问题与待定高杠杆项 |
-| [`VERDICTS.md`](VERDICTS.md) | ⚖️ **技术判决书** | **25 条技术方向独立复审**（真死 / 测量无效 / bug 可修 / 已成立 WIN），防踩坑圣经 |
-| [`HISTORY.md`](HISTORY.md) | 📜 历史总账 | 从 Strata 到 SGLang v4/v6/V10/V11/ZB1 的完整时间线、成绩账本（A/B/C/D 等级）与事故账 |
-| [`RULES.md`](RULES.md) | 🛡️ **运维铁律** | 10 次 OOM 换来的 20 条死纪律（cgroup `anon` 监控、严禁并发编译、禁止 `pkill -f` 等） |
-| [`ENV.md`](ENV.md) | 🔧 环境字典 | A100-80G 硬件规格、CUDA 12.8/Torch 2.14.1/SGLang 1.0.0 软件栈、模型路径与恢复方案 |
-| [`REQUIREMENTS.md`](REQUIREMENTS.md) | 📌 需求红线 | 全部用户硬要求与偏好摘要（Loop2 必开、并发 ≥16、多模态视觉等） |
-| [`PROTOCOL.md`](PROTOCOL.md) | 🤝 协作协议 | 总控 AI、执行 Agent、独立审查 AI 之间的交接与回执规范 |
-| [`INDEX.md`](INDEX.md) | 🗂️ 原始地图 | 与原始 `ZB1_BASE_v1` 对齐的完整目录与体积清单 |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 🌟 贡献指南 | 社区 PR 规范、脱敏自检命令、实验口径要求与推荐攻坚方向 |
-| [`SANITIZATION.md`](SANITIZATION.md) | 🔒 脱敏报告 | 详细列出移除了什么、替换了什么、自动化复扫流程与安全提示 |
-| [LICENSE](https://www.google.com/search?q=LICENSE) / [NOTICE](https://www.google.com/search?q=NOTICE) | 📜 许可声明 | 原创代码与文档 MIT 开源；第三方修改文件（SGLang/PyTorch/FlashInfer 等）归属声明 |
+| [`00_START_HERE.md`](00_START_HERE.md) | 🧭 新人入口 | 开发者与 AI Agent 快速上手本仓库的 20 分钟导览路线图 |
+| [`GOAL.md`](GOAL.md) | 🎯 长期路线图 | 性能终极靶心、功能红线、按收益排序的 8 大提速杠杆与演进规划 |
+| [`PROGRESS.md`](PROGRESS.md) | 📡 最新进展 | 当前版本性能基线、v1.2 最新验证结论与待攻克的高杠杆项 |
+| [`VERDICTS.md`](VERDICTS.md) | ⚖️ **技术判决书** | **25 条技术路线独立复审**（已成立 WIN / Bug 可修 / 测量无效 / 永久淘汰），避坑必读 |
+| [`HISTORY.md`](HISTORY.md) | 📜 版本演进账 | 从 Strata 到 SGLang v4/v6/V10/V11/ZB1 的完整技术演进与 A/B/C/D 级成绩档案 |
+| [`ENV.md`](ENV.md) | 🔧 软件栈字典 | GPU 架构、Python 3.11 / Torch 2.14.1 / CUDA 12.8 / Triton 3.8.0 / SGLang 1.0.0 / FA2 2.8.3 依赖说明 |
+| [`RULES.md`](RULES.md) | 🛡️ 工程规范 | 实验可复现纪律、进程管理规范与评测口径红线 |
+| [`REQUIREMENTS.md`](REQUIREMENTS.md) | 📌 架构红线 | 核心特性约束（Loop2 必开、C16+ 并发、多模态视觉、长上下文等） |
+| [`PROTOCOL.md`](PROTOCOL.md) | 🤝 协作协议 | 多角色（架构设计 / 实验执行 / 独立审查）之间的任务交接与回执格式 |
+| [`INDEX.md`](INDEX.md) | 🗂️ 目录清单 | 完整目录树与模块体积索引 |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 🌟 贡献指南 | PR 流程、评测规范、提交前敏感信息自检要求与推荐认领方向 |
+| [LICENSE](https://www.google.com/search?q=LICENSE) / [NOTICE](https://www.google.com/search?q=NOTICE) | 📜 开源协议 | 原创代码与文档采用 MIT 协议；第三方修改文件（SGLang/PyTorch/FlashInfer 等）版权声明 |
 
-### 🗂️ 代码、迭代包与证据目录全览
+### 2. 最新主线迭代包：`iterations/ZB1_ITER_01_v1_2_final/`（⭐ 核心开发主目录）
 
-| 目录 | 核心内容与怎么直接用 |
+#### 2.1 顶层说明与任务编排
+| 文件 | 说明 |
 |---|---|
-| [iterations/ZB1\_ITER\_01\_v1\_2\_final/](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/) | **⭐ 最新权威版本（v1.2 final）**：含交接书 `FINAL_HANDOFF_1_2.md`、T00–T31 任务表 `tasks.json`、38 份 `.env` 调优配置（`profiles/`）、补丁集（`zb12_patch.py` / `zb1_ops.cu` / `qwen4_sm80_ops_v5.cu`）、统一测速与守护工具（`bench_zb1.py` / `kl_drift.py` / `watchdog.py` / `compose_final.py` / `soak.py`）以及 **QAPI v1.2 完整 Go 源码**（`qapi/src/`）。 |
-| [iterations/ZB1\_ITER\_01/](https://www.google.com/search?q=iterations/ZB1_ITER_01/) | ZB1 第一轮迭代初始基线包（v1.0），用于对照演进差异。 |
-| [code/V11\_1\_current\_base/](https://www.google.com/search?q=code/V11_1_current_base/) | **生产底座全量包（V11.1）**：含 `APPLY_V11_1.sh`、`qwen4_sm80_ops_v10/v11.cu`、MoE Triton 配置、SGLang 核心魔改文件（`qwen_sparse_attn_backend.py` / `hyperconnection.py` / `w8a8_int8.py` / `qwen4_fast_int8.py` / `qwen4_humming_moe.py` / `qwen4_loopus_port.py` / `eagle_worker_v2.py`）、MTP 权重替换工具与单元测试。 |
-| [code/V6\_FINAL/](https://www.google.com/search?q=code/V6_FINAL/) | 叠加在 V11.1 底座上的 **7 个核心生产补丁**、`qwen4_sm80_ops_v6.cu`、启动与质量测试脚本。 |
-| [code/V11\_2\_R1/](https://www.google.com/search?q=code/V11_2_R1/) & [code/DEPLOY\_V6BEST/](https://www.google.com/search?q=code/DEPLOY_V6BEST/) | V6best-on-V11 生产部署件、同口径对比脚本 `perf_v6_same_ruler.py` 与 Humming v112 路由实验。 |
-| [code/V10\_5\_SANITIZED\_REVIEW/](https://www.google.com/search?q=code/V10_5_SANITIZED_REVIEW/) | 独立审查（GPT-6.1 Sol）产出：深度评审报告 + 4 套核心回归测试（`test_bench_v105.py` / `test_equivalence_v105.py` / `test_kernel_contracts_v105.py` / `test_runtime_v105.py`）。 |
-| [code/DELTA\_V7\~V10\*](https://www.google.com/search?q=code/) & [code/rebuild\_scripts/](https://www.google.com/search?q=code/rebuild_scripts/) | 历史各代增量包（v7/v8/v9/v10/v10.1/v10.3/v10.4）、模型准备脚本（`prepare_int8_model.py` / `prepare_loop_model.py`）与取证收集脚本 `ZB12_COLLECT.sh`。 |
-| [pod\_snapshot/20261209/](https://www.google.com/search?q=pod_snapshot/20261209/) | 从生产 A100 Pod 真实拉回的完整代码快照：`sglang_original/` vs `sglang_changed/` 精确对照、`pip_freeze.txt`、模型配置、`nvidia_smi` 拓扑与进程参数。 |
-| [history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/) | **⭐ v1.2 全量取证包（261 文件）**：T00–T30 JSON、30+ 档实验 `runs/*/summary.json`、`microbench/`、`qapi/ab.json`、`final/compose.json`、FA2/nvcc 工具链日志。 |
-| [history/V11\_FINAL\_DELIVERY/](https://www.google.com/search?q=history/V11_FINAL_DELIVERY/) | V11.1 交付日志、GLM-5.4 咨询记录、MTP 等价性金标准 `mtp_equiv_gold.json` 与全套 `g1–g14` 验收日志。 |
-| [history/strata\_era/](https://www.google.com/search?q=history/strata_era/) | **远古前史 + Strata 时期宝库**：10 月 Qwen3.8/Whittle 探索全史、A100 80G 模型横评调研、544KB 主文档、Strata Loop2 实测与交接手册。 |
-| [history/bundle\_baseline/](https://www.google.com/search?q=history/bundle_baseline/) · [delta\_stage/](https://www.google.com/search?q=history/delta_stage/) · [pod\_logs\_20261208/](https://www.google.com/search?q=history/pod_logs_20261208/) · [work/](https://www.google.com/search?q=history/work/) | SGLang 早期踩坑清单（P01–P41）、MFU 原始数据、R2–R6/V6/V9 完整日志、OOM 现场记录与调试工具集。 |
-| [docs/](https://www.google.com/search?q=docs/) & [handoff/](https://www.google.com/search?q=handoff/) | 迭代计划（`ITER_01_PLAN.md`）、总控锚点、诊断规范、v1.2 验收报告（[docs/iteration/acceptance/](https://www.google.com/search?q=docs/iteration/acceptance/)）及脱敏交接包。 |
-| [scripts/](https://www.google.com/search?q=scripts/) | 自动化脱敏审计工具 [check\_secrets.py](https://www.google.com/search?q=scripts/check_secrets.py)（联动 GitHub Actions CI，零容忍凭据入库）。 |
+| [FINAL\_HANDOFF\_1\_2.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/FINAL_HANDOFF_1_2.md) | **v1.2 权威技术手册**：汇总全部核心补丁、配置、上线路径与实测结论 |
+| [00\_README\_FIRST.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/00_README_FIRST.md) / [MISSION.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/MISSION.md) | v1.2 迭代包入口指南与核心技术目标 |
+| [CHANGES\_1\_1.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/CHANGES_1_1.md) / [CHANGES\_1\_2.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/CHANGES_1_2.md) / [CHANGES\_1\_2\_1.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/CHANGES_1_2_1.md) | v1.1 → v1.2 → v1.2.1 逐版变更日志 |
+| [TASKS.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/TASKS.md) / [tasks.json](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/tasks.json) | T00–T31 系统化实验矩阵定义（人类可读版 + 机器调度 JSON） |
+| [MANIFEST.sha256](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/MANIFEST.sha256) / [PACKAGE\_PROVENANCE.md](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/PACKAGE_PROVENANCE.md) | 迭代包全文件 SHA256 校验清单与构建溯源说明 |
+
+#### 2.2 核心算子与引擎补丁：`iterations/ZB1_ITER_01_v1_2_final/patches/`（11 个文件）
+| 文件 | 说明 |
+|---|---|
+| [zb12\_patch.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb12_patch.py) | **⭐ 核心热补丁集**：统一实现 `zb12ring`（QSA pending ring 步长修复）、`qsatriton`（Triton QSA decode）、`plefp8`（`uint8` 位解码绕过 `fp8e4nv`）及宽草稿闸门 |
+| [apply.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/apply.sh) | 补丁一键应用入口脚本（支持按特性名叠加并备份原文件） |
+| [zb1\_ops.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb1_ops.cu) / [zb1\_ops.cpp](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb1_ops.cpp) / [zb1\_ops.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/zb1_ops.py) | ZB1 自定义 CUDA 扩展源码、PyBind11 C++ 绑定与 Python 调用封装 |
+| [qwen4\_sm80\_ops\_v5.cu](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/qwen4_sm80_ops_v5.cu) | `sm_80` 专属 CUDA 算子内核（dp4a MoE / HC mix / RMSNorm+INT8） |
+| [build\_ext.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/build_ext.py) | 自定义 CUDA 算子编译构建脚本 |
+| [mtprefill\_profile.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/mtprefill_profile.py) | 多线程 Prefill 性能剖析工具 |
+| [selftest\_dp4a.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_dp4a.py) / [selftest\_hc2.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_hc2.py) / [selftest\_humming.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/patches/selftest_humming.py) | dp4a 算子、HC2 融合与 Humming MoE 独立数值等价性自测脚本 |
+
+#### 2.3 评测、质检与运维工具链：`iterations/ZB1_ITER_01_v1_2_final/bin/`（29 个文件）
+&lt;details&gt;
+&lt;summary&gt;&lt;b&gt;📂 点击展开全部 29 个工具脚本详解&lt;/b&gt;&lt;/summary&gt;
+
+| 分类 | 文件 | 说明 |
+|---|---|---|
+| **真口径测速与汇总** | [bench\_zb1.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/bench_zb1.py) | 核心真口径基准脚本（短文/30K/C16/8K–128K Prefill/多轮 TTFT） |
+| | [eval\_profile.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/eval_profile.sh) / [final\_driver.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/final_driver.sh) | 端到端实验驱动（启动服务 → 测速 → KL 质检 → 归档） |
+| | [compose\_final.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/compose_final.py) / [summarize.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/summarize.py) / [zb1\_result.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/zb1_result.py) | 多项 WIN 组合验证与实验结果汇总生成器 |
+| | [soak.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/soak.py) / [profile\_decode.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/profile_decode.py) | 长时间稳定性浸泡压测与 Decode 逐算子耗时剖析 |
+| **质量与正确性防线** | [kl\_drift.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/kl_drift.py) / [rekl.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/rekl.sh) | 逐 token dNLL / Top-1 漂移质量红线校验 |
+| | [parser\_test.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/parser_test.py) / [audit.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/audit.py) / [zb1\_check.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/zb1_check.py) | 思考/工具调用解析器回归、静态审计与环境健康检查 |
+| | [build\_corpus.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/build_corpus.py) | 本地 >1.1M token 评测语料重建工具 |
+| **服务启动与回滚** | [serve\_zb1.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/serve_zb1.sh) / [preflight.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/preflight.sh) / [watchdog.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/watchdog.py) | 引擎统一启动脚本、启动前自检与运行期守护进程 |
+| | [snapshot.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/snapshot.sh) / [restore.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/restore.sh) / [pack\_result.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/pack_result.sh) | 补丁前快照、一键回滚与实验日志打包脚本 |
+| **专项探测与工具链** | [build\_fa2.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/build_fa2.sh) / [install\_fa2.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/install_fa2.sh) / [fa2\_verify.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/fa2_verify.py) / [install\_nvcc.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/install_nvcc.sh) | 真 FlashAttention-2 编译安装、防伪校验与 NVCC 工具链安装 |
+| | [ple\_probe.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/ple_probe.py) | HMM 属性探测与 PLE NVMe 卸载可行性验证 |
+| | [draft\_moe\_cfg.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/draft_moe_cfg.py) / [moe\_cfg\_fix.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/moe_cfg_fix.py) | MoE Triton 配置文件生成与修复 |
+| | [build\_tokmap.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/build_tokmap.py) / [tokfix.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/bin/tokfix.py) | Tokenizer 映射构建与修复工具 |
+
+&lt;/details&gt;
+
+#### 2.4 39 份开箱即用调优配置：`iterations/ZB1_ITER_01_v1_2_final/profiles/`
+&lt;details&gt;
+&lt;summary&gt;&lt;b&gt;📂 点击展开全部 39 份 `.env` 调优配置分类说明&lt;/b&gt;&lt;/summary&gt;
+
+| 调优方向 | 包含配置文件 | 用途说明 |
+|---|---|---|
+| **核心基线与推荐组合** | `base.env`, `ref.env`, `qsatriton.env`, `final.env`, `prof.env` | 标准基线、参考对照、**Triton QSA 冠军档**、最终组合档与 Profiling 档 |
+| **Prefill 与分块调优** | `cpp8k.env`, `cpp16k.env`, `mtprefill.env`, `mtr64.env`, `mtrlazy.env`, `fa2.env` | Chunked Prefill 8K/16K（**8K Prefill +12.9%**）、多线程预填与 FA2 开关 |
+| **投机解码宽度探索** | `s2d3.env`, `s4d5.env`, `s5d6.env`, `s6d7.env`, `k2s3d6.env`, `draftcfg.env` | 不同 MTP 步数/草稿数（2/3 → 6/7）与 K=2 组合实验 |
+| **超长上下文与显存杠杆** | `ctx1m.env`, `ctx1500k.env`, `ctx2m.env`, `fp4kv.env`, `plefile.env`, `mrr24.env`, `mrr32.env`, `mrr32ple.env` | 1M / 1.5M / 2M 上下文、FP4 KV、**PLE NVMe 卸载（+20.5 GB）** 与最大并发槽 MRR 24/32 |
+| **量化与算子消融** | `tier0.env`, `tier1.env`, `tier2.env`, `dp4a.env`, `hc2.env`, `humming.env`, `moecfg.env`, `w4a8.env`, `pgraph.env` | `fast_int8` 0–2 档消融、dp4a MoE、HC2 融合、Humming、W4A8 与 Piecewise CUDA Graph |
+| **解析器与词表实验** | `parser4.env`, `tokfix.env`, `tokmap16k.env`, `tokmap32k.env`, `sef.env` | Qwen4 解析器、Tokenizer 修复与小词表映射（16K/32K） |
+
+&lt;/details&gt;
+
+#### 2.5 高性能 Go 生产网关：`iterations/ZB1_ITER_01_v1_2_final/qapi/`
+| 文件 | 说明 |
+|---|---|
+| [qapi/src/zb1\_fast.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/zb1_fast.go) | **⭐ 网关核心**：高并发槽控制、SSE 流式转发、`effort:none` 修复、Base64 视觉与大请求体零报错 |
+| [qapi/src/main\_zh.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/main_zh.go) / [warm.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/warm.go) / [errors\_zh.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/errors_zh.go) | 服务入口、连接预热模块与中文错误封装 |
+| [qapi/src/zb1\_fast\_test.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/zb1_fast_test.go) / [strip\_test.go](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/strip_test.go) / [go.mod](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/src/go.mod) | Go 单元测试与模块依赖定义 |
+| [qapi/ab\_test.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/ab_test.py) / [deploy.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/deploy.sh) / [mkrun.py](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/mkrun.py) | 网关 A/B 自动化压测、编译部署与运行包装脚本 |
+
+### 3. 引擎底座与历史算子库：`code/`
+
+&lt;details&gt;
+&lt;summary&gt;&lt;b&gt;📂 点击展开 `code/` 下全部核心 SGLang 魔改源码、CUDA 内核与回归测试&lt;/b&gt;&lt;/summary&gt;
+
+| 目录 | 核心文件详解 |
+|---|---|
+| **[code/V11\_1\_current\_base/](https://www.google.com/search?q=code/V11_1_current_base/)** | **生产底座全量包（V11.1）**：<br>• 部署校验：`APPLY_V11_1.sh`、`VERIFY_SHA256.sh`、`FILES.tsv`<br>• **SGLang 魔改核心源码** (`payload/sp/sglang/`)：`qwen_sparse_attn_backend.py`、`qsa/kernel.py`、`qsa/qsa_indexer.py`、`hyperconnection.py`、`hc_mix.py`、`w8a8_int8.py`、`qwen4_fast_int8.py`、`qwen4_humming_moe.py`、`qwen4_loopus_port.py`、`eagle_worker_v2.py`、`kv_cache_hook.py`、`model_runner.py`、`fused_moe_triton_config.py`<br>• 底层补丁：`flashinfer/data/include/flashinfer/sampling.cuh`、`torch/utils/cpp_extension.py`<br>• **A100 MoE Triton 配置** (`payload/moe_cfg/`)：6 份 `E=256, N=512/1024/2048` INT8 W8A8 调优 JSON<br>• **CUDA 内核与脚本** (`payload/opt/sglang_a100/`)：`qwen4_sm80_ops_v10.cu`、`qwen4_sm80_ops_v11.cu`、`autotune_moe_v10.py`、`update_mtp_weights_v11_1.py`、`verify_mtp_equiv.py`、`probe_fp4_kv_sm80.py`、`probe_humming_sm80.py`、`multimodal_verify.py`、`run_quality_16.py` 等 |
+| **[code/V6\_FINAL/](https://www.google.com/search?q=code/V6_FINAL/)** | 叠加在底座上的 **7 个生产补丁**（`hc_mix.py`、`hyperconnection.py`、`kv_cache_hook.py`、`qwen4_fast_int8.py`、`qwen_sparse_attn_backend.py`、`w8a8_int8.py`、`flash_attn/__init__.py`）+ `kernel/qwen4_sm80_ops_v6.cu` |
+| **[code/rebuild\_scripts/](https://www.google.com/search?q=code/rebuild_scripts/)** | 模型权重构建工具链：`fetch_int8.sh`、`prepare_int8_model.py`、`prepare_loop_model.py`、`prepare_virtual_model.py`、`qwen4_loopus_port.py`、`k2r.sh` |
+| **[code/V10\_5\_SANITIZED\_REVIEW/](https://www.google.com/search?q=code/V10_5_SANITIZED_REVIEW/)** | 独立技术评审报告 `INDEPENDENT_REVIEW_20261208.md` + 4 套核心回归测试（`test_bench_v105.py`、`test_equivalence_v105.py`、`test_kernel_contracts_v105.py`、`test_runtime_v105.py`） |
+| **[code/V11\_2\_R1/](https://www.google.com/search?q=code/V11_2_R1/)** & **[code/DEPLOY\_V6BEST/](https://www.google.com/search?q=code/DEPLOY_V6BEST/)** | 同口径对比脚本 `perf_v6_same_ruler.py`、生产部署件与 Humming v112 路由实验 |
+| **[code/DELTA\_V7\~V10\*](https://www.google.com/search?q=code/)** | v7 / v8 / v9 / v10 / v10.1 / v10.3 / v10.4 历史演进增量包 |
+
+&lt;/details&gt;
+
+### 4. 快照、证据链、文档与 CI：`pod_snapshot/` · `history/` · `docs/` · `scripts/`
+
+| 目录 | 说明 |
+|---|---|
+| [pod\_snapshot/20261209/](https://www.google.com/search?q=pod_snapshot/20261209/) | 生产环境精确代码对照：`sglang_original/` vs `sglang_changed/` diff、`pip_freeze.txt`、模型配置与运行参数 |
+| [history/zb12\_evidence/](https://www.google.com/search?q=history/zb12_evidence/) | **v1.2 全量原始证据（261 文件）**：T00–T30 JSON、30+ 档实验 `runs/*/summary.json`、`microbench/`、`qapi/ab.json`、`final/compose.json` |
+| [history/V11\_FINAL\_DELIVERY/](https://www.google.com/search?q=history/V11_FINAL_DELIVERY/) | V11.1 交付日志、MTP 等价性金标准 `mtp_equiv_gold.json` 与 `g1–g14` 验收记录 |
+| [history/strata\_era/](https://www.google.com/search?q=history/strata_era/) | 早期多引擎调研（llama.cpp / ExLlamaV3 / vLLM / SGLang / 910B2）、Qwen4 架构分析与 Strata Loop2 实测档案 |
+| [history/bundle\_baseline/](https://www.google.com/search?q=history/bundle_baseline/) · [delta\_stage/](https://www.google.com/search?q=history/delta_stage/) · [work/](https://www.google.com/search?q=history/work/) | SGLang 早期排雷清单（P01–P41）、MFU 原始数据、R2–R6/V6/V9 完整日志与调试工具 |
+| [docs/](https://www.google.com/search?q=docs/) & [handoff/](https://www.google.com/search?q=handoff/) | 迭代计划（`ITER_01_PLAN.md`）、诊断规范与验收报告（[docs/iteration/acceptance/](https://www.google.com/search?q=docs/iteration/acceptance/)） |
+| [scripts/check\_secrets.py](https://www.google.com/search?q=scripts/check_secrets.py) | 自动化敏感信息扫描脚本（联动 GitHub Actions CI，供贡献者提交 PR 前自检） |
 
 ---
 
-## 🚀 5 分钟上手与复现指南
+## 🚀 5 分钟快速上手
 
-> **💡 前置准备**：仓库不含模型权重、LoRA/adapter 二进制或凭据。自备 **A100-80GB（`sm_80`）**（或其他你想魔改的 GPU）、**Qwen4-35B-A3B INT8 W8A8 权重**（`Avesed/Qwen4-35B-A3B-INT8-W8A8`）与对应 **Loop adapter** 即可开冲！
+> **前置准备**：自备 **A100-80GB (`sm_80`)**（或其他拟魔改 GPU）、**Qwen4-35B-A3B INT8 W8A8 权重**（`Avesed/Qwen4-35B-A3B-INT8-W8A8`）与对应 **Loop adapter**。
 
-### 路径 A：直接上手最新 ZB1 v1.2 Final（推荐 ⭐）
+### 路径 A：直接体验 ZB1 v1.2 Final（推荐 ⭐）
 
 ```bash
-# 1. 先翻一遍权威交接书，10 分钟摸清全部规则
+# 1. 阅读 v1.2 技术手册
 cat iterations/ZB1_ITER_01_v1_2_final/FINAL_HANDOFF_1_2.md
 
-# 2. 重建基准语料（公开镜像移除了第三方 corpus.txt，用你自己的文本生成 >1.1M token 语料）
+# 2. 用本地文本生成 >1.1M token 评测语料
 python3 iterations/ZB1_ITER_01_v1_2_final/bin/build_corpus.py
 
-# 3. 一键打上 v1.2 王牌补丁（zb12ring 步长修复 + qsatriton Triton 加速）
+# 3. 应用 v1.2 核心补丁（zb12ring 步长统一 + qsatriton Triton 加速）
 bash iterations/ZB1_ITER_01_v1_2_final/patches/apply.sh zb12ring
 bash iterations/ZB1_ITER_01_v1_2_final/patches/apply.sh qsatriton
 
-# 4. 启动防 OOM 看门狗 + 真口径测速 + KL 质量红线校验！
+# 4. 一键运行真口径测速 + KL 质量红线校验
 bash iterations/ZB1_ITER_01_v1_2_final/bin/eval_profile.sh qsatriton quick
 ```
 
-### 路径 B：从零复现完整生产底座
+### 路径 B：从零构建完整底座
 
-1. **读铁律**：[`00_START_HERE.md`](00_START_HERE.md) → [`RULES.md`](RULES.md)（防 OOM 必读！）→ [`VERDICTS.md`](VERDICTS.md)。
-2. **搭环境**：按 [`ENV.md`](ENV.md) 装 Python 3.11 / Torch 2.14.1 / CUDA 12.8 / Triton 3.8.0 / SGLang 1.0.0 / FA2 2.8.3（小内存容器编译请锁死 `MAX_JOBS=1`）。
-3. **打补丁**：跑 [code/V11\_1\_current\_base/APPLY\_V11\_1.sh](https://www.google.com/search?q=code/V11_1_current_base/APPLY_V11_1.sh) → 叠加 [code/V6\_FINAL/](https://www.google.com/search?q=code/V6_FINAL/) 的 7 个生产补丁 → 叠加 v1.2 的 `zb12ring` 与 `qsatriton`。
-4. **备模型**：`prepare_int8_model.py` → `prepare_loop_model.py` 构建 56 虚拟层并合并 LoopUS LoRA；按 `update_mtp_weights_v11_1.py` 换装 `c93e` MTP 草稿头。
-5. **拉服务**：参考 `serve_zb1.sh` / `serve_v6_c16_loop2.sh` 启动引擎（**务必配足 `mamba=80` 槽**），用 [iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/deploy.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/deploy.sh) 部署 QAPI Go 网关。
-6. **验成色**：跑 `bin/bench_zb1.py`（真口径）+ `kl_drift.py`（KL 漂移）+ `soak.py`（30 分钟浸泡）。
+1. **配置环境**：参照 [`ENV.md`](ENV.md) 安装 Python 3.11 / Torch 2.14.1 / CUDA 12.8 / Triton 3.8.0 / SGLang 1.0.0 / FA2 2.8.3。
+2. **叠加补丁**：执行 [code/V11\_1\_current\_base/APPLY\_V11\_1.sh](https://www.google.com/search?q=code/V11_1_current_base/APPLY_V11_1.sh) → 叠加 [code/V6\_FINAL/](https://www.google.com/search?q=code/V6_FINAL/) 补丁 → 叠加 v1.2 `zb12ring` 与 `qsatriton`。
+3. **准备模型**：运行 `prepare_int8_model.py` → `prepare_loop_model.py`（构建 56 虚拟层）→ `update_mtp_weights_v11_1.py`（挂载 `c93e` MTP 草稿头）。
+4. **启动全栈**：使用 `serve_zb1.sh` 启动引擎（**`mamba=80` 槽位以释放 C16+ 并发**），再用 [iterations/ZB1\_ITER\_01\_v1\_2\_final/qapi/deploy.sh](https://www.google.com/search?q=iterations/ZB1_ITER_01_v1_2_final/qapi/deploy.sh) 启动 QAPI Go 网关。
+5. **回归验证**：运行 `bin/bench_zb1.py` + `kl_drift.py` + `soak.py`。
 
 ---
 
-## ⚖️ 25 条技术方向复审判决精华
+## ⚖️ 25 条技术方向复审判决
 
-历史日志里充斥着“跑不通”“已淘汰”的草率标签。我们做了**独立对抗复审**（完整 25 条见 [`VERDICTS.md`](VERDICTS.md)），直接告诉你哪些该冲、哪些别碰：
+以下精选自 [`VERDICTS.md`](VERDICTS.md) 的 25 条独立复审结论，帮助社区开发者快速区分**已验证增益、可修 Bug 与已证伪死路**：
 
 | ID | 技术方向 | 复审判决 | 一句话核心依据 |
 |---|---|---|---|
-| **V-23** | **QSA Decode 走 Triton (`qsatriton`)** | **🏆 成立（WIN）** | **v1.2 最大赢家**：真口径 c1 **+22.2%（200.8 t/s）**、C16 **+34.1%（1,048.8 t/s）**，dNLL=0 |
-| **V-22** | **QSA Pending Ring 步长一致化 (`zb12ring`)** | **✅ 已修生产 Bug** | 抓出 backend 按 4、其余 4 处按 16 的隐蔽步长不匹配，已打补丁根治 |
-| **V-05/PLE** | **PLE 放 NVMe (`plefp8`)** | **🔧 已修 Bug（待测速）** | 硬件支持 HMM（attr 88=1）；`uint8` 位解码解决 `fp8e4nv` 报错，可用显存 **3.5 → 24 GB** |
-| **V-01** | **Loop Adapter 选型** | **⚠️ 核心悬念** | 生产用 LoopUS，而非 Strata 验证过的官方 `Loop.safetensors`，欢迎社区一起同口径对决 |
-| **V-02** | **`fast_int8 TIER=3` 额外量化** | **✅ 洗清嫌疑** | v1.2 T14 实测 TIER 0–3 `dNLL` 均 `< 0.003`，降智并非由 TIER=3 引起 |
-| **V-21** | **Loop2 下草稿接受率低** | **🚀 头号杠杆** | 现成 MTP/DFlash2 均训在无 Loop 模型上；Loop2 自蒸馏草稿是冲刺 320+ tok/s 的金钥匙 |
-| **V-03** | **V6 历史“274 / 1,455”成绩** | **❌ 口径无效（D）** | 裸 `/generate` + 不开思考 + 固定 159 token 虚标，永久禁当基线 |
-| **V-05** | **FP4 KV “16.7 t/s 淘汰”** | **🔄 测量无效（待重测）** | 跑在假 FA2 shim 上，真 FA2 下从未启测；可省 6.5 GB 显存 |
-| **V-06/07** | **DFlash2 & `DRAFT > 4` 宽草稿** | **🔧 Bug 可修** | 卡在 QSA 链式限制与 loop aux 解包，v1.2 已移植宽草稿闸门 |
-| **V-09** | **C16 掉到 284** | **✅ 配置错（A）** | `MAMBA=24` 下 Loop2 每请求占 5 槽导致并发被静默钳到 4；改 80 槽立刻回 1,087 |
-| **V-12** | **HC INT8** | **☠️ 永久判死（A）** | 质量崩至 5/16、工具调用失灵；HC 只允许 BF16（FP8 待测） |
-| **V-24** | **树形草稿 `topk=2`** | **☠️ 永久判死** | QSA target verify 与 `replayssm` 源码层面均只支持链式投机 |
-| **V-25** | **同配置复测噪声** | **📏 科学定标** | 实测 c1 ±10%、C16 ±5%，1% 阈值纯属噪声，所有判定已按噪声带定标 |
+| **V-23** | **QSA Decode 走 Triton (`qsatriton`)** | **🏆 成立（WIN）** | 真口径 c1 **+22.2%（200.8 t/s）**、C16 **+34.1%（1,048.8 t/s）**，`dNLL = 0` |
+| **V-22** | **QSA Pending Ring 步长统一 (`zb12ring`)** | **✅ Bug 已修** | 根治 backend 步长 4 vs 其余 4 处步长 16 的不匹配，解锁宽草稿探索 |
+| **V-05/PLE** | **PLE 卸载至 NVMe (`plefp8`)** | **🔧 已跑通（待压测）** | 开源驱动支持 HMM（attr 88=1）；`uint8` 位解码绕过 `fp8e4nv`，可用显存 **3.5 → 24 GB** |
+| **V-01** | **Loop Adapter 选型** | **⚠️ 核心 RFC** | 生产用 LoopUS，尚未与 Strata 官方 `Loop.safetensors` 完成逐 token 对齐 |
+| **V-02** | **`fast_int8 TIER=3` 额外量化** | **✅ 洗清嫌疑** | v1.2 T14 实测 TIER 0–3 `dNLL` 均 `< 0.003`，无明显质量损伤 |
+| **V-21** | **Loop2 下草稿接受率偏低** | **🚀 P0 头号杠杆** | 现成 MTP/DFlash2 均训在无 Loop 模型上；自蒸馏微调是冲刺 320+ tok/s 的关键 |
+| **V-03** | **历史“274 / 1,455”合成跑分** | **❌ 口径无效（D）** | 裸 `/generate` + 不开思考 + 固定 159 token 换算，禁用作有效基线 |
+| **V-05** | **FP4 KV “16.7 t/s 淘汰”** | **🔄 测量无效（待重测）** | 跑在假 FA2 shim 上，真 FA2 下尚未评测；理论可省 6.5 GB 显存 |
+| **V-06/07** | **DFlash2 & `DRAFT > 4` 宽草稿** | **🔧 Bug 可修** | 受限于 QSA 链式约束与 loop aux 解包，v1.2 已移植宽草稿闸门 |
+| **V-09** | **C16 并发异常掉速至 284** | **✅ 配置定位（A）** | `MAMBA=24` 下 Loop2 每请求占 5 槽导致并发被静默锁死在 4；改 `mamba=80` 恢复 1,087 |
+| **V-12** | **HC INT8 量化** | **☠️ 永久淘汰（A）** | 质量崩至 5/16、工具调用失灵；HC 仅允许 BF16（FP8 待测） |
+| **V-24** | **树形草稿 `topk=2`** | **☠️ 永久淘汰** | QSA target verify 与 `replayssm` 源码层面均只支持链式投机 |
+| **V-25** | **同配置复测噪声带** | **📏 科学定标** | 实测 c1 ±10%、C16 ±5%，所有胜负判定均按噪声带校准 |
 
 ---
 
-## 💣 血泪避坑指南（10 次 OOM 换来的硬核忠告）
+## 📜 项目技术演进里程碑
 
-- **💀 16 GiB 无 Swap 容器里，OOM 一次 = 整机清空**：盯死 cgroup `anon` 和 `oom_kill`（别信含 page cache 的 `memory.current`），下载/编译/推理绝不并行，编译锁死 `MAX_JOBS=1`，加载关多线程，显存余量 `< 6 GB` 绝不跑全量并发压测。
-- **🕳️ Mamba 槽是并发隐形杀手**：Loop2 每请求占 **5 个 mamba 槽**，`mamba=24` 会把 C16 静默 `capped to 4`，吞吐直接腰斩还悄无声息。
-- **🎭 别信“历史最佳”，先验尺子**：裸 `/generate`、不开思考、混入首次 JIT 编译、假 FA2 SDPA shim——随便一个坑就能让跑分虚高或暴跌 2 倍。
-- **🧊 Radix 命中率为 0？查网关！**：代理层如果在历史前缀里偷偷改写内容或注入提示，Radix 前缀复用会瞬间归零。
-- **⚠️ 严禁在远程容器里敲 `pkill -f sglang`**：它会顺手把你自己的执行 shell 一起干掉，请按 `/proc/*/cmdline` 精准匹配 PID。
-
----
-
-## 🤖 AI 协作军团（100% AI 驱动的工程奇迹）
-
-本项目是一场真实落地的**多模型 AI 自治系统工程实验**——人类只负责设定目标、提供单卡 A100、把控预算与最终体验验收；所有架构设计、CUDA/Triton 算子编写、自动化实验编排、独立对抗审查与事故复盘均由以下 AI 模型协同完成：
-
-- **Claude Opus 5.5** · **GPT-6.1 Sol** · **Gemini 4 Neon** · **Carbon** · **DeepSeek V4.11017** · **Qwen4 Max** · **百度 5.5 Flash** · **GLM-5.4** · **Qwen3.8 Flash**（及其他协作模型）
-
-**四角色闭环**：`总控 AI（出方案 & 迭代包）` → `执行 Agent（Pod 上严格按 SOP 跑数）` → `独立审查 AI（对抗复核）` → `咨询模型（第二意见）`。
+| 阶段 | 时间 | 核心技术突破 |
+|---|---|---|
+| **🌱 Phase 1 · 多引擎摸底** | `2026-10-25` – `11-07` | 横向评测 llama.cpp / ik_llama.cpp / ExLlamaV3 / vLLM / SGLang / 昇腾 910B2；搭建初代 Go 网关 QAPI；完成 Qwen4 Day-0 架构分析。 |
+| **🔮 Phase 2 · Loop2 验证** | `12-04` – `12-06` | 在 Strata 上跑通 1M + 官方 Loop2 + MTP + GPU 视觉；控制变量实测确认 Loop2 显著提升推理质量，确立 Loop2 为核心架构基石。 |
+| **⚡ Phase 3 · SGLang 算子栈** | `12-06` – `12-07` | 迁移至 SGLang 1.0.0 + INT8 W8A8 + LoopUS K=2（56 虚拟层）；开发 `qwen4_sm80_ops` v1→v6（dp4a MoE / `fast_int8` / HC mix / QSA top-k），首次单卡同时跑通 1M + Loop2 + MTP + C16。 |
+| **🔥 Phase 4 · 独立审计与回归** | `12-08` | 引入独立对抗审查与 4 套单元测试；证伪 HC INT8 与假 FA2 shim；1M Prefill 压至 `177.2–187.7s`；定位 HC mix 36% 耗时占比与 `MAMBA=24` 并发锁死陷阱。 |
+| **🎯 Phase 5 · 生产定型与真口径** | `12-09` | 换装 `c93e` MTP 头 + `mamba=80` + 800K KV + Radix Cache，C16 达 `1,086.7 tok/s`，单样本峰值 `318 tok/s`（94.4% HBM 带宽）；确立「chat + 开思考 + 真文本」统一评测尺子。 |
+| **🚀 Phase 6 · ZB1 v1.2 开源社区** | `12-10` | 发布 ZB1 v1.2：`qsatriton`（+22.2% / +34.1%）、`cpp8k`（+12.9%）、`zb12ring` 步长修复、`plefp8`（+20.5 GB VRAM）、QAPI v1.2，全面开放社区共创。 |
 
 ---
 
-## 🤝 提交你的第一个 PR（3 条轻量约定）
+## 🤝 参与贡献、协作说明与开源协议
 
-欢迎一切形式的代码优化、算子 PR、脚本改进、跨卡实测与排雷复盘（详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）：
+欢迎提交任何形式的 **CUDA/Triton 算子 PR、SGLang 补丁、跨卡 Profile、Go 网关优化或负向实验复盘**（完整规范见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）：
 
-1. **🔒 安全红线**：提交前跑一遍 `python scripts/check_secrets.py`，严禁任何凭据、私钥、真实 IP 或个人路径入库。
-2. **📏 真口径说话**：附上 GPU/驱动/引擎版本、是否开思考、输入输出长度、预热次数、脱敏日志与 A/B/C/D 可信度等级（**失败记录同样欢迎！**）。
-3. **↩️ 可回退原则**：新补丁请说明基线版本、修改文件以及 `APPLY` / `RESTORE` 方式；不接收模型权重、厂商二进制与未授权第三方源码。
-
----
-
-## 🔒 脱敏审计、许可与免责
-
-- **全量脱敏验证**：已通过 [scripts/check\_secrets.py](https://www.google.com/search?q=scripts/check_secrets.py) 与全仓 **3,239 个文件**独立深度扫描，**API Key / Token / 私钥 / 个人邮箱 / 个人目录 / 非回环公网 IP 全部 0 命中**（详见 [`SANITIZATION.md`](SANITIZATION.md)）。
-- **开源许可**：原创代码与文档以 **[MIT License](https://www.google.com/search?q=LICENSE)** 发布；涉及修改的第三方开源文件（SGLang / PyTorch / FlashInfer / Qwen 等）仍遵循各自原许可证，详见 [NOTICE](https://www.google.com/search?q=NOTICE)。
-- **免责声明**：本仓库不含模型权重、LoRA/adapter 二进制、编译产物或 Strata 专有源码；历史日志性能数字受硬件/驱动/口径影响，不构成商业承诺；本项目与 Qwen、SGLang、Strata、NVIDIA、Cloudflare 等厂商无隶属关系。
+1. **🔒 提交前务必脱敏自检**：提 PR 前请运行 `python3 scripts/check_secrets.py`，确保你提交的日志、配置和脚本中不包含个人 API Key、Token、私钥、真实 IP 或本地私密路径。
+2. **📏 遵循统一真口径**：提交性能数据时请注明 GPU/驱动/引擎版本、思考模式开关、输入输出长度、预热次数、原始日志与 A/B/C/D 可信度等级（**失败记录同样欢迎**）。
+3. **↩️ 保持补丁可回退**：新特性请标明基线版本、修改文件以及 `APPLY` / `RESTORE` 方式；仓库不接收模型权重、闭源二进制或未授权第三方源码。
+4. **🤖 AI 协同工程**：本项目广泛采用多模型 AI 协同完成算子编写、实验编排与对抗审查（Claude Opus 5.5 / GPT-6.1 Sol / Gemini 4 Neon / DeepSeek V4.11017 / Qwen4 Max / GLM-5.4 等），也欢迎社区开发者带着自己的 AI Coding Agent 一起来提交 PR！
+5. **📜 开源许可与免责**：原创代码与文档遵循 **[MIT License](https://www.google.com/search?q=LICENSE)**；修改的第三方开源文件（SGLang / PyTorch / FlashInfer / Qwen 等）沿用各自原许可证，详见 [NOTICE](https://www.google.com/search?q=NOTICE)。本仓库不含模型权重或专有源码，与相关软硬件厂商无隶属关系。
 
 &lt;div align=&quot;center&quot;&gt;
 
 ```text
   ╔══════════════════════════════════════════════════════════════════════╗
-  ║  ⚡ 炸绷信条：把这张 A100 炸到物理极限，但绝不把机器炸没！            ║
-  ║  🌟 点个 Star · 🍴 Fork 魔改 · 🛠️ 提个 PR · 一起冲击单卡算力之巅！  ║
+  ║  ⚡ ZHABENG OPEN LAB · 探索单卡算力的物理边界，开放给每一位极客！     ║
+  ║  🌟 Star · 🍴 Fork 魔改 · 💬 认领 RFC · 🛠️ 提个 PR · 共创算力巅峰！  ║
   ╚══════════════════════════════════════════════════════════════════════╝
 ```
 
