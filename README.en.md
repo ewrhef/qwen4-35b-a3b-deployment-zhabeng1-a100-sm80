@@ -25,11 +25,17 @@
 
 <br/>
 
-[**🎢 Open Roadmap**](#-community-co-creation--open-roadmap) · [**🔬 Technical Deep Dive**](#-deep-dive-into-core-modded-technologies) · [**📊 Benchmarks**](#-verified-benchmarks-true-ruler) · [**🏗️ Architecture**](#️-full-stack-architecture) · [**🛠️ Modder's Playbook**](#️-modders-playbook-how-to-hack-this-repo) · [**🗺️ File-by-File Map**](#️-complete-file-by-file-repository-blueprint) · [**🚀 Quick Start**](#-5-minute-quick-start) · [**⚖️ 25 Verdicts**](#-highlights-from-25-independent-technical-verdicts) · [**📜 Milestones**](#-project-evolution--milestones)
+[**🎢 Open Roadmap**](#-community-co-creation--open-roadmap) · [**🔬 Technical Deep Dive**](#-deep-dive-into-core-modded-technologies) · [**📊 Benchmarks**](#-verified-benchmarks-true-ruler--loop2-56-virtual-layers) · [**🏗️ Architecture**](#️-full-stack-architecture) · [**🛠️ Modder's Playbook**](#️-modders-playbook-how-to-hack-this-repo) · [**🗺️ File-by-File Map**](#️-complete-file-by-file-repository-blueprint) · [**🚀 Quick Start**](#-5-minute-quick-start) · [**⚖️ 25 Verdicts**](#-highlights-from-25-independent-technical-verdicts) · [**📜 Milestones**](#-project-evolution--milestones)
 
 &lt;/div&gt;
 
 ---
+
+
+> [!IMPORTANT]
+> **🔥 Critical Note: Every benchmark and optimization in this repository runs on `Loop2` (56 virtual layers) — NOT standard `Loop1` (40 physical layers)!**
+>
+> `Loop2` executes **+40% more transformer layers and HyperConnection passes per token** to unlock a generational leap in reasoning and coding intelligence. Achieving **`200.8 tok/s` single-stream**, **`1,048.8–1,086.7 tok/s` C16**, and **`318.0 tok/s` burst (94.4% of A100 HBM bandwidth)** **with Loop2 fully enabled** on a single A100-80GB represents a dramatically higher real-world speedup than Loop1 numbers — **in layer-equivalent throughput, that corresponds to `~280+ tok/s` steady-state and `~445+ tok/s` burst on a standard 40-layer Loop1 pass!**
 
 ## 🎢 Community Co-Creation & Open Roadmap
 
@@ -43,6 +49,17 @@ Every developer here is an equal co-builder — fork freely, mod any subsystem, 
 | **🔥 Claim an Open RFC** | CUDA / Triton / SGLang / vLLM / distillation engineers | Pick any of the 6 community frontiers below, open an Issue to align on design, or submit a modular PR directly! |
 | **🧪 Contribute Negative Results** | Anyone testing hypotheses in the trenches | **Well-logged failed experiments are just as valuable as speedup PRs!** Help the community falsify dead ends and save GPU hours by updating [`VERDICTS.md`](VERDICTS.md). |
 | **🃏 Cross-GPU Ports & Extensions** | 3090 / 4090 / A800 / L40S / H100 / vLLM builders | Port QSA Triton, Loop2 virtual-layer scripts, PLE NVMe offload, or the QAPI Go gateway to your card or engine and share your profiles! |
+
+### 🚀 Next-Step Breakthrough Points (Pushing Loop2 to the Physical Ceiling)
+
+With **Loop2 (56 layers)** already hitting `200.8 tok/s` single-stream and `1,048.8 tok/s` C16 on a single A100, cracking these **6 concrete breakthroughs** can nearly double Loop2 throughput again:
+
+1. **💣 Nuclear Lever · Loop2 Self-Distilled Draft Model (MTP / DFlash2)**: All off-the-shelf drafts were trained on Loop1 (40 layers), causing distribution drift against Loop2 (56 layers) and capping accept length at `2.7–3.0`. Self-distilling on Loop2 rollouts pushes AL **`≥ 4.0`** and launches steady-state single-stream past **`320+ tok/s`**.
+2. **⚡ Kernel Breakthrough · Fused HyperConnection Kernel (`combine + norm + down`)**: Loop2 amplifies HC overhead (112 mixes/token = `3.35 ms` = **36% of total decode time**!). Fusing into a single CUDA/Triton kernel under **`< 1 ms`** unlocks a lossless **+20–30%+** jump across both single-stream and C16.
+3. **🚀 Concurrency & Prefill · MoE M16/M32 CUDA Graph + Triton Autotune + Humming**: Fixing the M16 capture shape bug, finishing `sm_80` MoE Triton autotuning, and validating Humming routing drives C16 toward **`2,000+ tok/s`** and 8K Prefill toward **`18,000+ tok/s`**.
+4. **🧠 Intelligence Alignment · Strata Official `Loop.safetensors` Exact Port**: Solving V-01 achieves token-by-token parity with Strata's official Loop weights inside SGLang — uniting peak Loop2 intelligence with C16/C32 throughput.
+5. **💾 Memory Multiplier · True-FA2 FP4 KV Retest + `plefp8` NVMe Concurrency**: Stacking `plefp8` (**+20.5 GB VRAM** already proven) with FP4 KV on real FA2 (est. **+6.5 GB**) enables **Loop2 + 2M context + C32/C48** on one 80GB card.
+6. **🎯 Wide Drafts & Sub-Second TTFT · `zb12ring` (`DRAFT > 4`) + Zero-Rewrite QAPI Radix**: Build on v1.2's `zb12ring` fix to push `s4d5`/`s5d6`/`k2s3d6` wide drafts, and eliminate proxy prefix mutations to drive multi-turn TTFT **`< 1s`**.
 
 ### 🎯 Open Community RFCs & Long-Term Targets
 
@@ -95,7 +112,7 @@ Rather than tweaking surface launch flags, ZHABENG re-engineers **6 modular laye
 
 ---
 
-## 📊 Verified Benchmarks (True Ruler)
+## 📊 Verified Benchmarks (True Ruler · Loop2 56 Virtual Layers)
 
 > **📐 True-Ruler Standard**: Grade A numbers require `/v1/chat/completions` + **thinking ON** + **real text** + **post-warmup median**. Bare `/generate`, thinking-OFF, or fixed-token extrapolations are graded C/D and excluded as baselines ([`VERDICTS.md`](VERDICTS.md) V-03).
 
